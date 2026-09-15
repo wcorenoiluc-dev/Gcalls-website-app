@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { AlertCircle, ArrowRight, Calendar, FileText, RefreshCw } from 'lucide-react'
+import { CtaButton } from '@/components/common/Button'
 import { Container, Section, SectionHeader } from '@/components/common/primitives'
 import {
   fetchHubs,
@@ -141,7 +142,8 @@ function Skeleton() {
 export function WpBlogArchive() {
   const [state, setState] = useState<State>({ status: 'loading' })
   const [page, setPage] = useState(1)
-  const [hub, setHub] = useState<string | null>(null)
+  // Term ID, not slug — the REST taxonomy filter rejects slugs with a 400.
+  const [hub, setHub] = useState<number | null>(null)
   const [hubs, setHubs] = useState<readonly WpHub[]>([])
   const [reloadKey, setReloadKey] = useState(0)
 
@@ -167,8 +169,8 @@ export function WpBlogArchive() {
     return () => ac.abort()
   }, [page, hub, reloadKey])
 
-  const selectHub = useCallback((slug: string | null) => {
-    setHub(slug)
+  const selectHub = useCallback((id: number | null) => {
+    setHub(id)
     setPage(1)
   }, [])
 
@@ -206,10 +208,10 @@ export function WpBlogArchive() {
               <button
                 key={h.slug}
                 type="button"
-                onClick={() => selectHub(h.slug)}
-                aria-pressed={hub === h.slug}
+                onClick={() => selectHub(h.id)}
+                aria-pressed={hub === h.id}
                 className={`rounded-full border px-4 py-2 text-[13px] font-semibold transition-colors ${
-                  hub === h.slug
+                  hub === h.id
                     ? 'border-brand bg-brand text-white'
                     : 'border-brand-border bg-white text-foreground hover:border-brand'
                 }`}
@@ -239,14 +241,16 @@ export function WpBlogArchive() {
               {state.message} Danh sách bài viết vẫn tồn tại — đây là lỗi kết nối, không
               phải blog trống.
             </p>
-            <button
-              type="button"
-              onClick={() => setReloadKey((k) => k + 1)}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-brand px-4 font-semibold text-white transition-colors hover:bg-brand-dark"
-            >
+            {/*
+              * The shared CTA primitive, not a hand-rolled purple button: it is
+              * what carries `data-gcalls-button` and the variant token that the
+              * contrast guard checks, and what keeps the label white under
+              * WordPress's own link cascade.
+              */}
+            <CtaButton variant="primary" onClick={() => setReloadKey((k) => k + 1)}>
               <RefreshCw size={15} aria-hidden="true" />
               Thử lại
-            </button>
+            </CtaButton>
           </div>
         )}
 

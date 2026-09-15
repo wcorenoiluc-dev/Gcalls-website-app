@@ -51,6 +51,8 @@ export interface WpPostsPage {
 }
 
 export interface WpHub {
+  /** Term id. The REST taxonomy filter takes IDs, not slugs — see fetchPosts. */
+  id: number
   name: string
   slug: string
   count: number
@@ -165,7 +167,15 @@ export class WpRequestError extends Error {
 export async function fetchPosts(options: {
   page?: number
   perPage?: number
-  hub?: string | null
+  /**
+   * Term ID, not slug.
+   *
+   * WordPress's taxonomy query parameter takes term IDs; passing a slug returns
+   * HTTP 400, which the archive would surface as an error state on every hub
+   * click. Verified against the live install: `?gcalls_hub=tong-dai-quoc-te`
+   * -> 400, `?gcalls_hub=12` -> 200.
+   */
+  hub?: number | null
   signal?: AbortSignal
 }): Promise<WpPostsPage> {
   const { page = 1, perPage = 9, hub = null, signal } = options
@@ -175,7 +185,7 @@ export async function fetchPosts(options: {
     _embed: 'wp:featuredmedia,wp:term',
     _fields: 'id,slug,link,date,title,excerpt,_links,_embedded',
   })
-  if (hub) params.set('gcalls_hub', hub)
+  if (hub) params.set('gcalls_hub', String(hub))
 
   let res: Response
   try {
@@ -204,7 +214,7 @@ export async function fetchPosts(options: {
 /** Editorial hubs that actually have posts. Empty array on failure — the filter row simply does not render. */
 export async function fetchHubs(signal?: AbortSignal): Promise<readonly WpHub[]> {
   try {
-    const res = await fetch(`${wpRestBase()}wp/v2/gcalls_hub?per_page=100&_fields=name,slug,count`, {
+    const res = await fetch(`${wpRestBase()}wp/v2/gcalls_hub?per_page=100&_fields=id,name,slug,count`, {
       signal,
       headers: { Accept: 'application/json' },
     })

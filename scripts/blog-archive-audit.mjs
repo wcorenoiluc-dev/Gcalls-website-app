@@ -53,8 +53,8 @@ function check(name, pass, detail) {
 /* ---- deterministic fixture ------------------------------------------- */
 
 const HUB_DEFS = [
-  { name: 'Tổng đài và Call Center', slug: 'tong-dai-va-call-center' },
-  { name: 'CRM, Helpdesk và tích hợp', slug: 'crm-helpdesk-va-tich-hop' },
+  { id: 11, name: 'Tổng đài và Call Center', slug: 'tong-dai-va-call-center' },
+  { id: 12, name: 'CRM, Helpdesk và tích hợp', slug: 'crm-helpdesk-va-tich-hop' },
 ]
 const TOTAL = 12
 function makePost(i) {
@@ -91,13 +91,20 @@ const HUBS = HUB_DEFS.map((h) => ({
   count: ALL.filter((p) => p._embedded['wp:term'][2][0].slug === h.slug).length,
 }))
 const CRM_COUNT = HUBS.find((h) => h.slug === 'crm-helpdesk-va-tich-hop').count
+const HUB_BY_SLUG = Object.fromEntries(HUB_DEFS.map((h) => [h.slug, h.id]))
 
 function postsResponse(url) {
   const u = new URL(url)
   const perPage = Number(u.searchParams.get('per_page') || 10)
   const page = Number(u.searchParams.get('page') || 1)
   const hub = u.searchParams.get('gcalls_hub')
-  const pool = hub ? ALL.filter((p) => p._embedded['wp:term'][2][0].slug === hub) : ALL
+  // WordPress rejects a slug here with a 400; the stub must do the same or the
+  // guard would pass against an API contract that does not exist.
+  if (hub !== null && !/^\d+$/.test(hub)) {
+    return { status: 400, headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ code: 'rest_invalid_param', message: 'gcalls_hub must be a term ID' }) }
+  }
+  const pool = hub ? ALL.filter((p) => String(HUB_BY_SLUG[p._embedded['wp:term'][2][0].slug]) === hub) : ALL
   const slice = pool.slice((page - 1) * perPage, page * perPage)
   return {
     status: 200,
