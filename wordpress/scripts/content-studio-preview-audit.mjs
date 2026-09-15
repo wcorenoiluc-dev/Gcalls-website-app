@@ -98,8 +98,18 @@ page.on('pageerror', (e) => {
  * assertion below is what catches that.
  */
 const PREVIEW_DOC = `<!doctype html><html><head><meta charset="utf-8"><title>preview</title>
-<style>body{margin:0} section{min-height:100vh;border-bottom:1px solid #ccc}</style></head>
-<body>${'<section>section</section>'.repeat(6)}</body></html>`
+<style>
+  body{margin:0;font:16px/1.6 system-ui}
+  /* Full-viewport sections make the height depend on the viewport HEIGHT, which
+     is what exposes a measurement fed back into itself. */
+  section{min-height:100vh;border-bottom:1px solid #ccc}
+  /* Reflowing prose makes it depend on the viewport WIDTH too, which is what
+     exposes measuring before the new width has been applied. */
+  p{margin:0;padding:8px}
+</style></head>
+<body>${'<section>section</section>'.repeat(6)}
+${`<p>${'Nội dung dài để đoạn văn xuống dòng theo chiều rộng khung nhìn. '.repeat(120)}</p>`}
+</body></html>`
 
 const html = fixtureHtml()
 // The admin fixture lives at /admin; EVERY other path is the preview document.
@@ -252,6 +262,27 @@ for (const vp of VIEWPORTS) {
   check('preview height never pins to the 30000px clamp',
     heights.every((h) => h < 30000), `heights ${JSON.stringify(heights)}`)
   report.heightSamples = heights
+}
+
+/*
+ * Viewport-switch height independence — the second regression live verification
+ * caught. Content height depends on the width it is laid out at, so the new
+ * width must be applied BEFORE measuring. Measuring first reads the previous
+ * viewport: mobile -> desktop measured the 390px layout and pinned the desktop
+ * frame at the clamp.
+ */
+{
+  await page.click('.gcs-preview__viewports [data-viewport="desktop"]')
+  await page.waitForTimeout(400)
+  const direct = await page.evaluate(() => parseFloat(document.querySelector('.gcs-preview__frame').style.height))
+  await page.click('.gcs-preview__viewports [data-viewport="mobile"]')
+  await page.waitForTimeout(400)
+  await page.click('.gcs-preview__viewports [data-viewport="desktop"]')
+  await page.waitForTimeout(400)
+  const viaMobile = await page.evaluate(() => parseFloat(document.querySelector('.gcs-preview__frame').style.height))
+  check('desktop height is the same whether reached directly or via mobile',
+    Math.abs(direct - viaMobile) < 2, `direct ${direct} vs via-mobile ${viaMobile}`)
+  report.heightViaSwitch = { direct, viaMobile }
 }
 
 /* The headline acceptance: at Desktop 1440 in Fit, the whole 1440 width is on screen. */

@@ -1,5 +1,5 @@
 /**
- * Gcalls Content Studio 0.2.4 — Website editor screen.
+ * Gcalls Content Studio 0.2.5 — Website editor screen.
  *
  * Plain browser JS, no build step. Implements docs/content-studio/CONTRACT-0.2.0.md
  * §5 (REST) and §7 (admin). One `state` object; small functions; no native
@@ -1350,10 +1350,15 @@
 		}
 		var logical = logicalSize();
 		var scale = currentScale();
-		var height = measuredHeight();
 
-		// Iframe keeps LOGICAL pixels; only the painted result is scaled.
+		// WIDTH FIRST, THEN MEASURE.
+		//
+		// Content height depends on the width it is laid out at, so measuring
+		// before applying the new width reads the OLD viewport. Switching
+		// mobile -> desktop measured the 390px layout (very tall) and pinned the
+		// desktop frame at the 30000px clamp instead of its real 18730px.
 		frame.style.width = logical.w + 'px';
+		var height = measuredHeight();
 		frame.style.height = height + 'px';
 		frame.style.transform = 'scale(' + scale + ')';
 		frame.style.transformOrigin = 'top left';
