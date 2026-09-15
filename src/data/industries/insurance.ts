@@ -36,7 +36,7 @@ export const INSURANCE: IndustryContent = {
     h1: 'Giữ ngữ cảnh khách hàng xuyên suốt vòng đời hợp đồng',
     description:
       'Một hợp đồng bảo hiểm kéo theo nhiều lần liên hệ trong nhiều năm: tư vấn, xác nhận, nhắc đóng phí, tái tục và xử lý quyền lợi. Gcalls giúp mỗi lần liên hệ đó diễn ra với đầy đủ ngữ cảnh của những lần trước.',
-    primaryCta: { label: 'Đăng ký tư vấn cho doanh nghiệp bảo hiểm' },
+    primaryCta: { label: 'Tư vấn cho doanh nghiệp bảo hiểm' },
     secondaryCta: {
       label: 'Xem Gcalls hỗ trợ những gì',
       href: '#gcalls-ho-tro-bao-hiem',
@@ -139,6 +139,52 @@ export const INSURANCE: IndustryContent = {
      * `src/data/gcallsCx.ts`), so the mechanism is not named here.
      */
     note: 'Cách tổ chức hoạt động gọi ra ở tần suất cao — số lượng đầu số, cách phân bổ và trình tự gọi — được khảo sát theo quy trình và quy định thực tế của từng doanh nghiệp, không áp dụng một cấu hình mặc định.',
+  },
+
+  activities: {
+    eyebrow: 'PHẠM VI HỖ TRỢ',
+    h2: 'Gcalls hỗ trợ hoạt động nào?',
+    description:
+      'Các hoạt động tư vấn và chăm sóc mà đội ngũ thực hiện theo vòng đời hợp đồng.',
+    items: [
+      {
+        label: 'Tư vấn khách hàng tiềm năng',
+        detail:
+          'Danh sách khách hàng cần tư vấn được tập hợp để đội ngũ liên hệ theo thứ tự ưu tiên.',
+      },
+      {
+        label: 'Nhắc phí và tái tục',
+        detail:
+          'Các mốc đến hạn được ghi nhận để tư vấn viên chủ động liên hệ trước kỳ hạn.',
+        needsVerification: true,
+      },
+      {
+        label: 'Chăm sóc trong vòng đời hợp đồng',
+        detail:
+          'Các lần liên hệ từ lúc tư vấn đến khi tái tục nằm trên cùng một dòng lịch sử.',
+      },
+      {
+        label: 'Tra cứu ngữ cảnh trước cuộc gọi',
+        detail:
+          'Thông tin hợp đồng và lần trao đổi gần nhất hiển thị trước khi bắt máy, theo phạm vi tích hợp.',
+      },
+      {
+        label: 'Ghi âm và kiểm tra chất lượng',
+        detail:
+          'Bản ghi được dùng để rà soát nội dung tư vấn theo tiêu chí nội bộ.',
+      },
+      {
+        label: 'Phân công khách hàng cho tư vấn viên',
+        detail:
+          'Mỗi khách hàng có người phụ trách rõ ràng, thuận tiện khi bàn giao.',
+      },
+      {
+        label: 'Theo dõi lịch hẹn gọi lại',
+        detail:
+          'Các cuộc hẹn gọi lại được ghi nhận để không bỏ sót trong kỳ chăm sóc.',
+      },
+    ],
+    note: 'Các hoạt động phụ thuộc hệ thống hiện tại và phạm vi tích hợp được xác nhận trong quá trình khảo sát.',
   },
 
   workflow: {
@@ -265,7 +311,7 @@ export const INSURANCE: IndustryContent = {
     description:
       'Chia sẻ cách đội ngũ đang liên hệ khách hàng qua từng giai đoạn hợp đồng để Gcalls đề xuất cấu hình phù hợp.',
     primaryCta: {
-      label: 'Đăng ký tư vấn cho doanh nghiệp bảo hiểm',
+      label: 'Tư vấn cho doanh nghiệp bảo hiểm',
       path: ROUTES.contact,
     },
   },

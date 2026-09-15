@@ -30,7 +30,7 @@ export const EDUCATION: IndustryContent = {
     h1: 'Giữ liên lạc xuyên suốt hành trình tuyển sinh và chăm sóc người học',
     description:
       'Một người quan tâm hiếm khi ra quyết định sau cuộc gọi đầu tiên. Gcalls giúp tổ chức giáo dục thực hiện, ghi nhận và theo dõi toàn bộ những lần trao đổi đó trên một hệ thống, để tư vấn viên biết đã nói gì với ai và cần quay lại vào lúc nào.',
-    primaryCta: { label: 'Đăng ký tư vấn cho tổ chức giáo dục' },
+    primaryCta: { label: 'Tư vấn cho tổ chức giáo dục' },
     secondaryCta: {
       label: 'Xem Gcalls hỗ trợ những gì',
       href: '#gcalls-ho-tro-giao-duc',
@@ -136,6 +136,52 @@ export const EDUCATION: IndustryContent = {
      * product confirms the capability, add it here as a fifth card.
      */
     note: 'Cách tổ chức hoạt động gọi ra ở quy mô lớn — số lượng đầu số, cách phân bổ và trình tự gọi — được khảo sát theo quy trình và quy định thực tế của từng tổ chức trong quá trình tư vấn, không áp dụng một cấu hình mặc định.',
+  },
+
+  activities: {
+    eyebrow: 'PHẠM VI HỖ TRỢ',
+    h2: 'Gcalls hỗ trợ hoạt động nào?',
+    description:
+      'Danh sách dưới đây là các hoạt động đội tư vấn tuyển sinh thực hiện hằng ngày. Phần cơ chế kỹ thuật được mô tả ở mục phía trên.',
+    items: [
+      {
+        label: 'Tiếp nhận và quản lý lead tuyển sinh',
+        detail:
+          'Danh sách người quan tâm từ các nguồn được tập hợp về một chỗ để đội ngũ biết ai cần liên hệ trước.',
+      },
+      {
+        label: 'Click-to-call từ danh sách hoặc CRM',
+        detail:
+          'Gọi trực tiếp từ màn hình đang làm việc thay vì bấm số thủ công. Phạm vi phụ thuộc hệ thống đang dùng.',
+      },
+      {
+        label: 'Theo dõi lịch sử tư vấn',
+        detail:
+          'Các lần trao đổi trước được lưu cùng hồ sơ, nên người tiếp theo không hỏi lại từ đầu.',
+      },
+      {
+        label: 'Nhắc lịch tư vấn, lịch học hoặc lịch kiểm tra',
+        detail:
+          'Các mốc cần gọi lại được ghi nhận để đội ngũ không bỏ sót.',
+        needsVerification: true,
+      },
+      {
+        label: 'Phân công người phụ trách',
+        detail:
+          'Mỗi người quan tâm có một người phụ trách rõ ràng, thuận tiện khi bàn giao giữa các đợt tuyển sinh.',
+      },
+      {
+        label: 'Ghi âm và đánh giá chất lượng tư vấn',
+        detail:
+          'Cuộc gọi được ghi âm để quản lý nghe lại và góp ý cho tư vấn viên theo tiêu chí nội bộ.',
+      },
+      {
+        label: 'Chăm sóc người học trong suốt hành trình',
+        detail:
+          'Từ lúc quan tâm đến khi nhập học và trong quá trình học, các lần liên hệ nằm trên cùng một dòng lịch sử.',
+      },
+    ],
+    note: 'Các hoạt động phụ thuộc hệ thống hiện tại và phạm vi tích hợp được xác nhận trong quá trình khảo sát.',
   },
 
   workflow: {
@@ -263,7 +309,7 @@ export const EDUCATION: IndustryContent = {
     description:
       'Chia sẻ cách đội tư vấn đang làm việc, nguồn dữ liệu người quan tâm và hệ thống đang dùng để Gcalls đề xuất cấu hình phù hợp.',
     primaryCta: {
-      label: 'Đăng ký tư vấn cho tổ chức giáo dục',
+      label: 'Tư vấn cho tổ chức giáo dục',
       path: ROUTES.contact,
     },
   },

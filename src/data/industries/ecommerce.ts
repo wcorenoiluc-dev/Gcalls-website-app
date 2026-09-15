@@ -59,7 +59,7 @@ export const ECOMMERCE: IndustryContent = {
     h1: 'Gọi cho khách hàng của chính mình mà vẫn được nhận ra',
     description:
       'Xác nhận đơn, xử lý đổi trả, khảo sát sau bán và các chiến dịch chăm sóc lại đều là cuộc gọi tới người đã mua hàng. Gcalls giúp hoạt động gọi ra đó diễn ra tập trung, có ngữ cảnh đơn hàng và gắn với nhận diện của doanh nghiệp.',
-    primaryCta: { label: 'Đăng ký tư vấn cho doanh nghiệp thương mại điện tử' },
+    primaryCta: { label: 'Tư vấn cho doanh nghiệp TMĐT' },
     secondaryCta: {
       label: 'Xem Gcalls hỗ trợ những gì',
       href: '#gcalls-ho-tro-thuong-mai-dien-tu',
@@ -169,6 +169,56 @@ export const ECOMMERCE: IndustryContent = {
       },
     ],
     note: 'Voice Brandname áp dụng cho đầu số trong nước và không phải là cam kết hiển thị trên mọi thiết bị hay mọi nhà mạng. Với cuộc gọi tới thị trường nước ngoài, quy định hiển thị số khác nhau theo từng quốc gia và được khảo sát riêng.',
+  },
+
+  activities: {
+    eyebrow: 'PHẠM VI HỖ TRỢ',
+    h2: 'Gcalls hỗ trợ hoạt động nào?',
+    description:
+      'Các hoạt động của đội xác nhận đơn và chăm sóc khách hàng sau bán.',
+    items: [
+      {
+        label: 'Xác nhận đơn hàng',
+        detail:
+          'Đội ngũ gọi xác nhận theo danh sách đơn cần xử lý trong ngày.',
+      },
+      {
+        label: 'Hỗ trợ giao nhận',
+        detail:
+          'Các cuộc gọi liên quan đến giao hàng được ghi nhận cùng mã đơn.',
+      },
+      {
+        label: 'Chăm sóc đổi trả',
+        detail:
+          'Yêu cầu đổi trả được theo dõi trạng thái cho tới khi xử lý xong.',
+      },
+      {
+        label: 'Tra cứu lịch sử khách hàng',
+        detail:
+          'Lịch sử mua hàng và các lần liên hệ trước hiển thị trước khi gọi, theo phạm vi tích hợp.',
+      },
+      {
+        label: 'Gọi ra từ dữ liệu đơn hàng',
+        detail:
+          'Gọi trực tiếp từ màn hình đơn hàng thay vì tra số thủ công.',
+      },
+      {
+        label: 'Kết nối POS hoặc CRM theo phạm vi kỹ thuật',
+        detail:
+          'Phạm vi đồng bộ phụ thuộc khả năng kết nối của hệ thống doanh nghiệp đang dùng.',
+      },
+      {
+        label: 'Chăm sóc lại khách hàng cũ',
+        detail:
+          'Danh sách khách đã mua được dùng cho các đợt chăm sóc tiếp theo.',
+      },
+      {
+        label: 'Theo dõi chất lượng chăm sóc khách hàng',
+        detail:
+          'Cuộc gọi được ghi âm và chấm theo tiêu chí nội bộ.',
+      },
+    ],
+    note: 'Các hoạt động phụ thuộc hệ thống hiện tại và phạm vi tích hợp được xác nhận trong quá trình khảo sát.',
   },
 
   workflow: {
@@ -297,7 +347,7 @@ export const ECOMMERCE: IndustryContent = {
     description:
       'Chia sẻ cách đội chăm sóc đang liên hệ khách hàng và nền tảng bán hàng đang dùng để Gcalls đề xuất phương án phù hợp.',
     primaryCta: {
-      label: 'Đăng ký tư vấn cho doanh nghiệp thương mại điện tử',
+      label: 'Tư vấn cho doanh nghiệp TMĐT',
       path: ROUTES.contact,
     },
   },

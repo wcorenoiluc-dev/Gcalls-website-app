@@ -84,6 +84,20 @@ export interface IndustryItem {
 }
 
 /**
+ * One row of the "Gcalls hỗ trợ hoạt động nào?" checklist.
+ *
+ * `needsVerification` marks an activity whose MECHANISM is not confirmed by
+ * any document in this repository. It is still listed, because the team really
+ * does do it, but it renders conditionally ("được xác nhận theo phạm vi triển
+ * khai") instead of as an available feature.
+ */
+export interface IndustryActivity {
+  label: string
+  detail: string
+  needsVerification?: true
+}
+
+/**
  * A capability card.
  *
  * `path` is optional on purpose: a capability that has its own page links to
@@ -143,6 +157,27 @@ export interface IndustryContent {
     /** Target of the hero's secondary CTA. */
     anchorId: string
     items: readonly IndustryCapability[]
+    note: string
+  }
+
+  /**
+   * 3b — "Gcalls hỗ trợ hoạt động nào?"
+   *
+   * The plain operational checklist a reader scans to decide whether this is
+   * about their job. `capability` explains the mechanism; this lists the
+   * ACTIVITIES the team carries out with Gcalls, in that team's own words.
+   *
+   * Claim guard still applies in full. An entry describes an activity the team
+   * performs, never a guaranteed mechanism or an outcome: anything whose
+   * mechanism is unconfirmed is qualified ("theo cấu hình", "tùy phạm vi
+   * triển khai") or carries `needsVerification` so it renders with the
+   * conditional marker rather than as a flat capability claim.
+   */
+  activities: {
+    eyebrow: string
+    h2: string
+    description: string
+    items: readonly IndustryActivity[]
     note: string
   }
 

@@ -41,7 +41,7 @@ export const BPO: IndustryContent = {
     h1: 'Vận hành nhiều nhóm agent với cùng một mức kiểm soát chất lượng',
     description:
       'Với doanh nghiệp BPO, chất lượng cuộc gọi chính là sản phẩm bàn giao cho khách hàng. Gcalls hỗ trợ tập trung hoạt động nghe gọi của nhiều nhóm dự án và đưa việc đánh giá chất lượng ra khỏi giới hạn của việc nghe lại thủ công.',
-    primaryCta: { label: 'Đăng ký tư vấn cho doanh nghiệp BPO' },
+    primaryCta: { label: 'Tư vấn cho doanh nghiệp BPO' },
     secondaryCta: {
       label: 'Xem Gcalls hỗ trợ những gì',
       href: '#gcalls-ho-tro-bpo',
@@ -149,6 +149,56 @@ export const BPO: IndustryContent = {
      * copy says "từng thị trường" and links to the page that owns the subject.
      */
     note: 'Phạm vi cuộc gọi được xử lý, bộ tiêu chí áp dụng và các chỉ số hiển thị trên báo cáo phụ thuộc vào cấu hình triển khai và dữ liệu được kết nối cho từng dự án. Với thị trường nước ngoài, loại đầu số và thủ tục đăng ký khác nhau tùy quốc gia.',
+  },
+
+  activities: {
+    eyebrow: 'PHẠM VI HỖ TRỢ',
+    h2: 'Gcalls hỗ trợ hoạt động nào?',
+    description:
+      'Các hoạt động vận hành khi một trung tâm dịch vụ chạy nhiều dự án song song.',
+    items: [
+      {
+        label: 'Quản lý nhiều nhóm agent',
+        detail:
+          'Mỗi dự án có nhóm agent riêng, tách bạch với các dự án khác.',
+      },
+      {
+        label: 'Phân luồng cuộc gọi',
+        detail:
+          'Cuộc gọi đến được định tuyến về đúng nhóm phụ trách theo cấu hình.',
+      },
+      {
+        label: 'Theo dõi trạng thái đội ngũ',
+        detail:
+          'Quản lý thấy được nhóm nào đang nhận cuộc và nhóm nào đang bận.',
+      },
+      {
+        label: 'Ghi âm và giám sát',
+        detail:
+          'Bản ghi phục vụ rà soát nội bộ và làm việc với khách hàng của dự án.',
+      },
+      {
+        label: 'QA theo bộ tiêu chí',
+        detail:
+          'Mỗi dự án có thể dùng bộ tiêu chí chấm riêng theo yêu cầu của khách hàng dự án đó.',
+      },
+      {
+        label: 'Báo cáo theo chiến dịch hoặc dự án',
+        detail:
+          'Số liệu hoạt động được tách theo từng dự án thay vì gộp chung.',
+      },
+      {
+        label: 'Phân quyền theo nhóm',
+        detail:
+          'Quyền xem dữ liệu và nghe lại cuộc gọi được giới hạn trong phạm vi từng dự án.',
+      },
+      {
+        label: 'Kết nối hệ thống của khách hàng dự án khi khả thi',
+        detail:
+          'Khả năng kết nối phụ thuộc hệ thống mà khách hàng của dự án đang sử dụng.',
+      },
+    ],
+    note: 'Các hoạt động phụ thuộc hệ thống hiện tại và phạm vi tích hợp được xác nhận trong quá trình khảo sát.',
   },
 
   workflow: {
@@ -278,7 +328,7 @@ export const BPO: IndustryContent = {
     description:
       'Chia sẻ số nhóm agent, khối lượng cuộc gọi và yêu cầu báo cáo của khách hàng để Gcalls đề xuất cấu hình triển khai phù hợp.',
     primaryCta: {
-      label: 'Đăng ký tư vấn cho doanh nghiệp BPO',
+      label: 'Tư vấn cho doanh nghiệp BPO',
       path: ROUTES.contact,
     },
   },

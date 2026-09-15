@@ -22,7 +22,16 @@
  * Plain unlayered rules beat Tailwind's layered utilities without !important.
  * ------------------------------------------------------------------------- */
 
-:is([data-page='tong-dai-quoc-te']) :is(h1, h2, h3).text-brand {
+:is(
+    [data-page='tong-dai-quoc-te'],
+    [data-page='nganh'],
+    [data-page='nganh-education'],
+    [data-page='nganh-finance'],
+    [data-page='nganh-insurance'],
+    [data-page='nganh-real-estate'],
+    [data-page='nganh-ecommerce'],
+    [data-page='nganh-bpo']
+  ) :is(h1, h2, h3).text-brand {
   overflow: visible;
   height: auto;
   max-height: none;
@@ -35,33 +44,78 @@
   box-decoration-break: clone;
 }
 
-:is([data-page='tong-dai-quoc-te']) h1.text-brand {
+:is(
+    [data-page='tong-dai-quoc-te'],
+    [data-page='nganh'],
+    [data-page='nganh-education'],
+    [data-page='nganh-finance'],
+    [data-page='nganh-insurance'],
+    [data-page='nganh-real-estate'],
+    [data-page='nganh-ecommerce'],
+    [data-page='nganh-bpo']
+  ) h1.text-brand {
   font-size: clamp(34px, 2.1vw + 25px, 52px);
   line-height: 1.24;
   padding-block: 0.08em;
   max-width: 20ch;
 }
 
-:is([data-page='tong-dai-quoc-te']) :is(h2, h3).text-brand {
+:is(
+    [data-page='tong-dai-quoc-te'],
+    [data-page='nganh'],
+    [data-page='nganh-education'],
+    [data-page='nganh-finance'],
+    [data-page='nganh-insurance'],
+    [data-page='nganh-real-estate'],
+    [data-page='nganh-ecommerce'],
+    [data-page='nganh-bpo']
+  ) :is(h2, h3).text-brand {
   font-size: clamp(27px, 1.1vw + 22.5px, 36px);
   line-height: 1.28;
   padding-block: 0.07em;
   max-width: 28ch;
 }
 
-:is([data-page='tong-dai-quoc-te']) .text-center :is(h1, h2).text-brand {
+:is(
+    [data-page='tong-dai-quoc-te'],
+    [data-page='nganh'],
+    [data-page='nganh-education'],
+    [data-page='nganh-finance'],
+    [data-page='nganh-insurance'],
+    [data-page='nganh-real-estate'],
+    [data-page='nganh-ecommerce'],
+    [data-page='nganh-bpo']
+  ) .text-center :is(h1, h2).text-brand {
   margin-inline: auto;
 }
 
 /* Heading → next paragraph: at least 20px. Solid CTA-band headings need this
  * as much as the gradient ones — the final CTA band shipped a 16px gap. */
-:is([data-page='tong-dai-quoc-te']) :is(h1, h2) + p {
+:is(
+    [data-page='tong-dai-quoc-te'],
+    [data-page='nganh'],
+    [data-page='nganh-education'],
+    [data-page='nganh-finance'],
+    [data-page='nganh-insurance'],
+    [data-page='nganh-real-estate'],
+    [data-page='nganh-ecommerce'],
+    [data-page='nganh-bpo']
+  ) :is(h1, h2) + p {
   margin-top: 1.375rem;
 }
 
 /* Solid (non-gradient) headings: same paint-headroom and spacing contract,
  * sizes untouched. The 22px compact definition heading is excluded by size. */
-:is([data-page='tong-dai-quoc-te']) :is(h2, h3):not(.text-brand):not(.text-\[22px\]) {
+:is(
+    [data-page='tong-dai-quoc-te'],
+    [data-page='nganh'],
+    [data-page='nganh-education'],
+    [data-page='nganh-finance'],
+    [data-page='nganh-insurance'],
+    [data-page='nganh-real-estate'],
+    [data-page='nganh-ecommerce'],
+    [data-page='nganh-bpo']
+  ) :is(h2, h3):not(.text-brand):not(.text-\[22px\]) {
   overflow: visible;
   height: auto;
   max-height: none;
@@ -74,13 +128,31 @@
 
 /* CTA labels stay on ONE line at every width — on mobile the ROW stacks
  * vertically instead, which is what gives a long label the room it needs. */
-:is([data-page='tong-dai-quoc-te']) [data-gcalls-button] {
+:is(
+    [data-page='tong-dai-quoc-te'],
+    [data-page='nganh'],
+    [data-page='nganh-education'],
+    [data-page='nganh-finance'],
+    [data-page='nganh-insurance'],
+    [data-page='nganh-real-estate'],
+    [data-page='nganh-ecommerce'],
+    [data-page='nganh-bpo']
+  ) [data-gcalls-button] {
   white-space: nowrap;
 }
 
 /* With nowrap labels, a two-button row must be allowed to wrap rather than
  * push a button past its container (seen at 1024 in the hero, where the grid
  * column is narrowest). The row wraps; the labels never do. */
-:is([data-page='tong-dai-quoc-te']) .flex:has(> [data-gcalls-button]) {
+:is(
+    [data-page='tong-dai-quoc-te'],
+    [data-page='nganh'],
+    [data-page='nganh-education'],
+    [data-page='nganh-finance'],
+    [data-page='nganh-insurance'],
+    [data-page='nganh-real-estate'],
+    [data-page='nganh-ecommerce'],
+    [data-page='nganh-bpo']
+  ) .flex:has(> [data-gcalls-button]) {
   flex-wrap: wrap;
 }

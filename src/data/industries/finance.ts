@@ -36,7 +36,7 @@ export const FINANCE: IndustryContent = {
     h1: 'Cuộc gọi và dữ liệu khách hàng trong cùng một luồng làm việc',
     description:
       'Doanh nghiệp tài chính thường đã có hệ thống quản lý khách hàng. Vấn đề nằm ở chỗ hoạt động nghe gọi diễn ra bên ngoài hệ thống đó, nên lịch sử tương tác không bao giờ đầy đủ. Gcalls kết nối hai lớp này lại với nhau.',
-    primaryCta: { label: 'Đăng ký tư vấn cho doanh nghiệp tài chính' },
+    primaryCta: { label: 'Tư vấn cho doanh nghiệp tài chính' },
     secondaryCta: {
       label: 'Xem Gcalls hỗ trợ những gì',
       href: '#gcalls-ho-tro-tai-chinh',
@@ -144,6 +144,52 @@ export const FINANCE: IndustryContent = {
      * published SDK with documented capability.
      */
     note: 'Khả năng tích hợp cụ thể phụ thuộc vào nền tảng, phiên bản và API mà hệ thống hiện tại cung cấp. Với ứng dụng nội bộ, phương án kết nối được khảo sát riêng theo từng trường hợp. Gcalls xác định phạm vi khả thi trước khi triển khai.',
+  },
+
+  activities: {
+    eyebrow: 'PHẠM VI HỖ TRỢ',
+    h2: 'Gcalls hỗ trợ hoạt động nào?',
+    description:
+      'Các hoạt động nghe gọi mà đội ngũ kinh doanh và chăm sóc khách hàng thực hiện hằng ngày.',
+    items: [
+      {
+        label: 'Gọi trực tiếp từ hệ thống quản lý khách hàng',
+        detail:
+          'Chuyên viên gọi ngay trên màn hình hồ sơ đang mở. Phạm vi phụ thuộc hệ thống hiện tại.',
+      },
+      {
+        label: 'Đồng bộ lịch sử tương tác',
+        detail:
+          'Cuộc gọi được ghi nhận về hồ sơ khách hàng theo phạm vi tích hợp đã thống nhất.',
+      },
+      {
+        label: 'Ghi âm và tra cứu cuộc gọi',
+        detail:
+          'Bản ghi được lưu và tra cứu lại theo hồ sơ hoặc theo người thực hiện.',
+      },
+      {
+        label: 'Phân quyền và quản lý nội bộ',
+        detail:
+          'Quyền nghe lại, xem lịch sử và quản lý cấu hình được cấp theo vai trò.',
+      },
+      {
+        label: 'QA cuộc gọi theo bộ tiêu chí',
+        detail:
+          'Quản lý chấm cuộc gọi theo tiêu chí nội bộ để chuẩn hóa cách trao đổi với khách hàng.',
+      },
+      {
+        label: 'Theo dõi trạng thái xử lý',
+        detail:
+          'Mỗi hồ sơ có trạng thái rõ ràng, nên tồn đọng được nhìn thấy sớm.',
+      },
+      {
+        label: 'Báo cáo hoạt động đội ngũ',
+        detail:
+          'Số liệu hoạt động nghe gọi được tổng hợp theo người và theo nhóm.',
+      },
+    ],
+    note:
+      'Trang này không nêu tuyên bố về mức độ đáp ứng pháp lý, bảo mật hay chứng nhận. Các yêu cầu đó được xác nhận bằng tài liệu trong quá trình khảo sát.',
   },
 
   workflow: {
@@ -271,7 +317,7 @@ export const FINANCE: IndustryContent = {
     description:
       'Chia sẻ nền tảng đang dùng, cách đội ngũ liên hệ khách hàng và yêu cầu quản lý nội bộ để Gcalls xác định phạm vi tích hợp phù hợp.',
     primaryCta: {
-      label: 'Đăng ký tư vấn cho doanh nghiệp tài chính',
+      label: 'Tư vấn cho doanh nghiệp tài chính',
       path: ROUTES.contact,
     },
   },

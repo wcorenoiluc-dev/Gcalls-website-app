@@ -145,6 +145,73 @@ export function IndustryHero({
   )
 }
 
+/* ── 03b "Gcalls hỗ trợ hoạt động nào?" ──────────────────────────────────── */
+
+/**
+ * The plain operational checklist.
+ *
+ * `IndustryCapabilities` explains the mechanism; this answers the question a
+ * reader actually arrives with — "is this about my job?" — as a scannable list
+ * of activities in that team's own words.
+ *
+ * An item flagged `needsVerification` renders with a conditional marker rather
+ * than as an available feature: the team really does perform the activity, but
+ * no document in this repository confirms the mechanism, so the page says so
+ * instead of quietly implying it.
+ */
+export function IndustryActivities({ content }: { content: IndustryContent }) {
+  const { activities } = content
+
+  return (
+    <Section tinted ariaLabelledBy={`${content.id}-activities`}>
+      <Container>
+        <SectionHeader
+          eyebrow={activities.eyebrow}
+          eyebrowIcon={<ListChecks size={14} aria-hidden="true" />}
+          title={activities.h2}
+          titleId={`${content.id}-activities`}
+          lead={activities.description}
+        />
+
+        <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {activities.items.map((item) => (
+            <li
+              key={item.label}
+              className="flex h-full items-start gap-3 rounded-[14px] border border-brand-border bg-white p-5"
+            >
+              <span
+                className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand"
+                aria-hidden="true"
+              >
+                <Check size={14} />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[15px] font-bold leading-snug text-foreground sm:text-base">
+                  {item.label}
+                </span>
+                <span className="mt-1 block text-[15px] leading-relaxed text-muted-foreground">
+                  {item.detail}
+                </span>
+                {item.needsVerification && (
+                  <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[12px] font-semibold text-amber-700">
+                    <Info size={12} aria-hidden="true" />
+                    Được xác nhận theo phạm vi triển khai
+                  </span>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-8 flex max-w-3xl items-start gap-2 text-[15px] leading-relaxed text-muted-foreground">
+          <Info size={15} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
+          {activities.note}
+        </p>
+      </Container>
+    </Section>
+  )
+}
+
 /* ── 02 Operational problem ──────────────────────────────────────────────── */
 
 export function IndustryProblem({ content }: { content: IndustryContent }) {

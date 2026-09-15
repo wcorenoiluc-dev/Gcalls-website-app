@@ -36,7 +36,7 @@ export const REAL_ESTATE: IndustryContent = {
     h1: 'Quản lý lượng lead lớn mà không mất dấu khách hàng nào',
     description:
       'Đội kinh doanh bất động sản làm việc với hàng nghìn lead và gọi ra với tần suất rất cao. Gcalls giúp toàn bộ hoạt động gọi đó diễn ra trên một hệ thống, để trạng thái của từng khách hàng luôn rõ ràng và không phụ thuộc vào máy cá nhân của agent.',
-    primaryCta: { label: 'Đăng ký tư vấn cho doanh nghiệp bất động sản' },
+    primaryCta: { label: 'Tư vấn cho doanh nghiệp bất động sản' },
     secondaryCta: {
       label: 'Xem Gcalls hỗ trợ những gì',
       href: '#gcalls-ho-tro-bat-dong-san',
@@ -142,6 +142,52 @@ export const REAL_ESTATE: IndustryContent = {
      * problems 01 and 02 directly.
      */
     note: 'Cách tổ chức hoạt động gọi ra ở tần suất cao — số lượng đầu số, cách phân bổ giữa các nhóm và trình tự gọi — phụ thuộc vào quy mô đội ngũ và quy định viễn thông hiện hành, nên được khảo sát riêng cho từng doanh nghiệp thay vì áp dụng một cấu hình mặc định.',
+  },
+
+  activities: {
+    eyebrow: 'PHẠM VI HỖ TRỢ',
+    h2: 'Gcalls hỗ trợ hoạt động nào?',
+    description:
+      'Các hoạt động đội sales thực hiện từ lúc nhận lead đến khi bàn giao khách hàng.',
+    items: [
+      {
+        label: 'Phân bổ lead cho đội sales',
+        detail:
+          'Lead mới được chia về người phụ trách để không có liên hệ nào bị bỏ quên.',
+      },
+      {
+        label: 'Click-to-call từ danh sách',
+        detail:
+          'Gọi ngay trên danh sách đang xem thay vì chuyển qua lại giữa các công cụ.',
+      },
+      {
+        label: 'Theo dõi trạng thái liên hệ',
+        detail:
+          'Mỗi lead có trạng thái rõ ràng: mới, đã liên hệ, hẹn gọi lại hay đang theo dõi.',
+      },
+      {
+        label: 'Lưu ghi chú và lịch sử gọi',
+        detail:
+          'Nội dung trao đổi được lưu cùng lead, nên việc bàn giao giữa các sales không mất ngữ cảnh.',
+      },
+      {
+        label: 'Nhắc lịch chăm sóc',
+        detail:
+          'Các mốc cần gọi lại được ghi nhận theo từng lead.',
+        needsVerification: true,
+      },
+      {
+        label: 'Giám sát hoạt động sales',
+        detail:
+          'Quản lý theo dõi hoạt động nghe gọi của đội ngũ theo người và theo nhóm.',
+      },
+      {
+        label: 'Kết nối CRM khi hệ thống hỗ trợ',
+        detail:
+          'Khi doanh nghiệp đã có CRM, phạm vi đồng bộ được xác định theo khả năng kỹ thuật của hệ thống đó.',
+      },
+    ],
+    note: 'Các hoạt động phụ thuộc hệ thống hiện tại và phạm vi tích hợp được xác nhận trong quá trình khảo sát.',
   },
 
   workflow: {
@@ -269,7 +315,7 @@ export const REAL_ESTATE: IndustryContent = {
     description:
       'Chia sẻ quy mô đội ngũ, nguồn lead và cách gọi ra hiện tại để Gcalls đề xuất cấu hình phù hợp.',
     primaryCta: {
-      label: 'Đăng ký tư vấn cho doanh nghiệp bất động sản',
+      label: 'Tư vấn cho doanh nghiệp bất động sản',
       path: ROUTES.contact,
     },
   },
