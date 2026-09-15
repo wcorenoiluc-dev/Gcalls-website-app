@@ -29,6 +29,17 @@ const SOURCE = `wordpress/wp-content/themes/${SLUG}`
 
 const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' })
 
+/*
+ * ROOT is derived from THIS FILE's location, so running a copy of the script
+ * from one checkout against a different worktree silently packages the wrong
+ * tree — the archive looks valid and carries the wrong contents. Refuse instead.
+ */
+if (path.resolve(process.cwd()) !== ROOT) {
+  console.error(`package-theme: run from the repository root (${ROOT}), not ${process.cwd()}`)
+  console.error('To package another revision, copy this script into that worktree and run it there.')
+  process.exit(1)
+}
+
 const head = git('rev-parse', 'HEAD').trim()
 const shortHead = head.slice(0, 7)
 const dirty = git('status', '--porcelain', '--', SOURCE).trim()
