@@ -38,7 +38,8 @@
     "release:react-shell": "npm run build:wordpress && npm run package:react-shell",
     "package:content-studio": "node wordpress/scripts/package-content-studio.mjs",
     "wp:test-leads": "php wordpress/tests/leads-test.php",
-    "content:manifest": "node wordpress/scripts/generate-content-manifest.mjs"
+    "content:manifest": "node wordpress/scripts/generate-content-manifest.mjs",
+    "test:cs-buttons": "node wordpress/scripts/content-studio-button-audit.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "1.2.3",

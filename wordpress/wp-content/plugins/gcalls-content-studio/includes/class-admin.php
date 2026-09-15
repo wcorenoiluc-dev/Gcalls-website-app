@@ -31,6 +31,7 @@ class Admin {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_notices', array( $this, 'dependency_notice' ) );
+		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
 	}
 
 	public function register_menu(): void {
@@ -89,6 +90,21 @@ class Admin {
 		}
 	}
 
+	/**
+	 * Tag <body> on Content Studio screens.
+	 *
+	 * The editor's modals are appended to <body>, outside #gcalls-cs-root, so the
+	 * plugin's design tokens and button primitive need a scope that reaches them.
+	 * This class is added ONLY on Content Studio screens — never site-wide admin.
+	 */
+	public function body_class( $classes ) {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( $screen && false !== strpos( (string) $screen->id, self::SLUG_WEBSITE ) ) {
+			$classes .= ' gcalls-cs-screen';
+		}
+		return $classes;
+	}
+
 	public function enqueue( string $hook ): void {
 		if ( $hook !== $this->website_hook ) {
 			return;
@@ -126,6 +142,7 @@ class Admin {
 				'i18n'          => array(
 					'saveDraft'      => 'Lưu bản nháp',
 					'publish'        => 'Cập nhật website',
+					'publishing'     => 'Đang cập nhật…',
 					'revert'         => 'Hoàn tác',
 					'confirmPublish' => 'Nội dung này sẽ được hiển thị ngay trên website.',
 					'unsaved'        => 'Bạn có thay đổi chưa lưu.',

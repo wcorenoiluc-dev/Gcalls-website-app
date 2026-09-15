@@ -1,7 +1,16 @@
-/* Gcalls Content Studio 0.2.0 — Website editor (wp-admin). */
+/* Gcalls Content Studio 0.2.2 — Website editor (wp-admin). */
 
 .gcalls-cs-wrap { margin-right: 20px; }
-.gcalls-cs-root { --gcs-brand: #673ab7; --gcs-brand-dark: #4a2391; --gcs-line: #e2ddf0; --gcs-muted: #5b5f6b; --gcs-bg: #faf9fc; font-size: 13px; }
+/* Design tokens.
+   `modal()` appends its backdrop to <body>, i.e. OUTSIDE #gcalls-cs-root, so
+   tokens declared only on the root did not resolve there: `background: var(--gcs-brand)`
+   became invalid-at-computed-value-time (-> transparent) and `border-color` fell back
+   to currentColor (#fff), rendering a white label on the white modal. Declaring the
+   same tokens on the Content Studio body scope class fixes the modal without leaking
+   into the rest of wp-admin; every var() below also carries a literal fallback. */
+.gcalls-cs-root,
+body.gcalls-cs-screen { --gcs-brand: #673ab7; --gcs-brand-dark: #4a2391; --gcs-brand-disabled: #6b5b95; --gcs-line: #e2ddf0; --gcs-muted: #5b5f6b; --gcs-bg: #faf9fc; }
+.gcalls-cs-root { font-size: 13px; }
 
 /* notices */
 .gcs-notices { margin: 12px 0; min-height: 0; }
@@ -89,8 +98,72 @@
 .gcs-actions { position: sticky; bottom: 0; display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--gcs-line); background: #fff; border-radius: 0 0 10px 10px; z-index: 2; flex-wrap: wrap; }
 .gcs-actions__spacer { flex: 1; }
 .gcs-actions__note { color: #6b4a00; }
-.gcs-btn-brand.button-primary { background: var(--gcs-brand); border-color: var(--gcs-brand); }
-.gcs-btn-brand.button-primary:hover, .gcs-btn-brand.button-primary:focus { background: var(--gcs-brand-dark); border-color: var(--gcs-brand-dark); }
+
+/* ── brand button primitive ────────────────────────────────────────────────
+   One rule set for every solid-purple control in the plugin (action bar,
+   modal actions, revision rows). The label is white in EVERY state, including
+   :visited, :hover, :focus-visible, :active, [aria-busy] and :disabled, and
+   the colour is pinned with -webkit-text-fill-color so a WP admin colour
+   scheme cannot repaint it. Scoped to Content Studio — never bare `button`. */
+.gcalls-cs-root .gcs-btn-brand,
+body.gcalls-cs-screen .gcs-btn-brand {
+	background: var(--gcs-brand, #673ab7);
+	border-color: var(--gcs-brand, #673ab7);
+	color: #fff;
+	-webkit-text-fill-color: #fff;
+	text-shadow: none;
+}
+.gcalls-cs-root .gcs-btn-brand:link, .gcalls-cs-root .gcs-btn-brand:visited,
+body.gcalls-cs-screen .gcs-btn-brand:link, body.gcalls-cs-screen .gcs-btn-brand:visited {
+	color: #fff;
+	-webkit-text-fill-color: #fff;
+}
+.gcalls-cs-root .gcs-btn-brand:hover, .gcalls-cs-root .gcs-btn-brand:focus, .gcalls-cs-root .gcs-btn-brand:active,
+body.gcalls-cs-screen .gcs-btn-brand:hover, body.gcalls-cs-screen .gcs-btn-brand:focus, body.gcalls-cs-screen .gcs-btn-brand:active {
+	background: var(--gcs-brand-dark, #4a2391);
+	border-color: var(--gcs-brand-dark, #4a2391);
+	color: #fff;
+	-webkit-text-fill-color: #fff;
+}
+/* `:focus` as well as `:focus-visible` — modal() auto-focuses the primary
+   button programmatically, which Chrome does not treat as :focus-visible, so
+   the opened dialog would otherwise show no ring at all. */
+.gcalls-cs-root .gcs-btn-brand:focus, .gcalls-cs-root .gcs-btn-brand:focus-visible,
+body.gcalls-cs-screen .gcs-btn-brand:focus, body.gcalls-cs-screen .gcs-btn-brand:focus-visible {
+	outline: 2px solid #1e2026;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 2px #fff;
+}
+/* Busy: the label stays (swapped to "Đang cập nhật…" by the editor), never an
+   empty purple slab. Disabled keeps a 5.9:1 white label rather than fading out. */
+.gcalls-cs-root .gcs-btn-brand[aria-busy="true"],
+body.gcalls-cs-screen .gcs-btn-brand[aria-busy="true"] { cursor: progress; }
+.gcalls-cs-root .gcs-btn-brand:disabled, .gcalls-cs-root .gcs-btn-brand[disabled], .gcalls-cs-root .gcs-btn-brand.disabled,
+body.gcalls-cs-screen .gcs-btn-brand:disabled, body.gcalls-cs-screen .gcs-btn-brand[disabled], body.gcalls-cs-screen .gcs-btn-brand.disabled {
+	background: var(--gcs-brand-disabled, #6b5b95) !important;
+	border-color: var(--gcs-brand-disabled, #6b5b95) !important;
+	color: #fff !important;
+	-webkit-text-fill-color: #fff !important;
+	opacity: 1 !important;
+	cursor: not-allowed;
+}
+
+/* Interaction target: >= 44px on the action surfaces. The inline repeater
+   micro-controls (gcs-move / row delete) stay WP-native — adjacent 44px hit
+   areas there would overlap and steal each other's clicks. */
+.gcs-actions .button, .gcs-actions .button-link,
+.gcs-modal__actions .button,
+.gcs-image__actions .button,
+.gcs-preview__bar .button,
+.gcs-revisions__btns .button {
+	min-height: 44px;
+	padding-top: 0;
+	padding-bottom: 0;
+	line-height: 42px;
+	white-space: nowrap;
+}
+.gcs-actions .button-link, .gcs-modal__actions .button { display: inline-flex; align-items: center; justify-content: center; }
+.gcs-modal__actions .button { min-width: 44px; padding-left: 16px; padding-right: 16px; }
 .gcs-link-danger { color: #b32d2e; }
 
 /* preview */
@@ -106,7 +179,7 @@
 .gcs-modal { background: #fff; border-radius: 12px; width: min(560px, 92vw); max-height: 86vh; overflow: auto; padding: 20px 22px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
 .gcs-modal h2 { margin: 0 0 10px; font-size: 16px; }
 .gcs-modal__warn { font-weight: 700; color: var(--gcs-brand-dark); }
-.gcs-modal__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.gcs-modal__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
 .gcs-revisions { list-style: none; margin: 0; padding: 0; }
 .gcs-revisions__row { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--gcs-line); }
 .gcs-revisions__row.is-published { background: #f6f3fc; }

@@ -1,5 +1,5 @@
 /**
- * Gcalls Content Studio 0.2.0 — Website editor screen.
+ * Gcalls Content Studio 0.2.2 — Website editor screen.
  *
  * Plain browser JS, no build step. Implements docs/content-studio/CONTRACT-0.2.0.md
  * §5 (REST) and §7 (admin). One `state` object; small functions; no native
@@ -238,10 +238,16 @@
 			}
 		}
 		( opts.buttons || [] ).forEach( function ( b ) {
+			// A modal button without a visible label is a bug, not a style: fall back
+			// to a real word rather than shipping an empty slab.
+			var label = ( b.label === undefined || b.label === null || '' === String( b.label ).trim() )
+				? ( b.primary ? 'Xác nhận' : 'Đóng' )
+				: String( b.label );
 			row.appendChild( h( 'button', {
 				type: 'button',
 				class: 'button' + ( b.primary ? ' button-primary gcs-btn-brand' : '' ),
-				text: b.label,
+				text: label,
+				'aria-label': label,
 				onClick: function () { b.onClick ? b.onClick( close ) : close(); },
 			} ) );
 		} );
@@ -891,7 +897,7 @@
 		}
 		bar.appendChild( h( 'button', { type: 'button', class: 'button', text: i18n( 'saveDraft', 'Lưu bản nháp' ), onClick: onSaveDraft } ) );
 		if ( cfg.canPublish ) {
-			bar.appendChild( h( 'button', { type: 'button', class: 'button button-primary gcs-btn-brand', text: i18n( 'publish', 'Cập nhật website' ), onClick: onPublish } ) );
+			bar.appendChild( h( 'button', { type: 'button', class: 'button button-primary gcs-btn-brand', 'data-gcs-action': 'publish', 'aria-busy': 'false', text: i18n( 'publish', 'Cập nhật website' ), onClick: onPublish } ) );
 			bar.appendChild( h( 'button', { type: 'button', class: 'button', text: i18n( 'revert', 'Hoàn tác' ), onClick: onRevert } ) );
 		}
 		bar.appendChild( h( 'button', { type: 'button', class: 'button-link gcs-link-danger', text: 'Huỷ bản nháp', onClick: onDiscard } ) );
@@ -900,9 +906,24 @@
 		return bar;
 	}
 
+	/**
+	 * Disable the action bar while a write is in flight.
+	 *
+	 * The publish button keeps a visible label throughout — it swaps to
+	 * "Đang cập nhật…" and carries aria-busy so screen readers announce the
+	 * state. It must never become an unlabelled purple rectangle.
+	 */
 	function setBusy( busy ) {
 		state.busy = busy;
 		midEl.querySelectorAll( '.gcs-actions button' ).forEach( function ( b ) { b.disabled = busy; } );
+		var pub = midEl.querySelector( '.gcs-actions [data-gcs-action="publish"]' );
+		if ( pub ) {
+			var idle = i18n( 'publish', 'Cập nhật website' );
+			var busyLabel = i18n( 'publishing', 'Đang cập nhật…' );
+			pub.textContent = busy ? busyLabel : idle;
+			pub.setAttribute( 'aria-label', busy ? busyLabel : idle );
+			pub.setAttribute( 'aria-busy', busy ? 'true' : 'false' );
+		}
 	}
 
 	function applyMeta( meta ) {
