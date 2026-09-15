@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import '@/styles/pages-intl-industries-resources.css'
 import { ArrowDownLeft, ArrowUpRight, FileText, Globe, Info } from 'lucide-react'
 import { Link } from 'react-router'
 import { CtaLink } from '@/components/common/Button'
@@ -76,7 +77,8 @@ export function InternationalCallingPage() {
   const leadHref = leadCtaHref(INTL_LEAD)
 
   return (
-    <>
+    /* Page-scoped heading + CTA polish — see src/styles/pages-intl-industries-resources.css. */
+    <div data-page="tong-dai-quoc-te">
       <JsonLd id="international-calling" data={jsonLd} />
 
       <div className="bg-brand-light/60 pt-16 pb-3">
@@ -498,7 +500,7 @@ export function InternationalCallingPage() {
           showPhone
         />
       </Section>
-    </>
+    </div>
   )
 }
 

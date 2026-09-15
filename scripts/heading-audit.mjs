@@ -39,8 +39,8 @@ const PORT = 4177
 const BASE = opt('--base', `http://localhost:${PORT}`).replace(/\/$/, '')
 const SHOTS = opt('--shots', 'docs/screenshots/heading-audit')
 const OUT = opt('--out', 'scripts/heading-audit-results.json')
-const WIDTHS = [1440, 1280, 1100, 1024, 900, 768, 390]
-const SHOT_WIDTHS = new Set([1440, 1024, 768, 390])
+const WIDTHS = [1440, 1280, 1100, 1024, 900, 768, 430, 390]
+const SHOT_WIDTHS = new Set([1440, 1024, 768, 430, 390])
 
 let server
 if (SERVE) {

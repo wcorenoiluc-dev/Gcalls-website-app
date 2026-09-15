@@ -137,7 +137,7 @@ export const INTL_HERO = {
   ],
   primaryCta: { label: 'Tư vấn tổng đài quốc tế' },
   secondaryCta: {
-    label: 'Khám phá cách triển khai',
+    label: 'Xem cách triển khai',
     href: '#cach-hoat-dong',
   },
 } as const
@@ -553,7 +553,7 @@ export const INTL_TRUST = {
   h2: 'Mỗi thị trường được khảo sát trước khi cam kết phạm vi triển khai',
   description:
     'Thay vì đưa ra một danh sách quốc gia chung, Gcalls kiểm tra điều kiện thực tế của từng thị trường doanh nghiệp cần: loại đầu số khả dụng, hồ sơ theo quy định hiện hành và cấu hình phù hợp với quy trình vận hành. Phạm vi và chi phí chỉ được xác nhận sau bước này.',
-  cta: { label: 'Trao đổi về thị trường doanh nghiệp cần' },
+  cta: { label: 'Trao đổi về thị trường cần mở' },
   links: [
     { label: 'Gcalls Plus Webphone', path: ROUTES.gcallsPlus },
     { label: 'Xem tất cả giải pháp', path: ROUTES.solutions },
@@ -615,7 +615,7 @@ export const INTL_FINAL_CTA = {
   h2: 'Cho Gcalls biết thị trường doanh nghiệp cần, phần thủ tục để Gcalls khảo sát',
   description:
     'Chia sẻ quốc gia cần hiện diện, mục đích sử dụng và quy mô đội ngũ để Gcalls xác định loại đầu số, hồ sơ cần chuẩn bị và phạm vi triển khai phù hợp.',
-  primaryCta: { label: 'Đăng ký tư vấn tổng đài quốc tế', path: ROUTES.contact },
+  primaryCta: { label: 'Tư vấn tổng đài quốc tế', path: ROUTES.contact },
   secondaryCta: { label: 'Ước tính cấu hình', path: INTL_ESTIMATOR_HREF },
 } as const
 
