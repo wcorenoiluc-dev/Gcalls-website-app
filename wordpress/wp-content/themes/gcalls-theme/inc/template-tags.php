@@ -530,16 +530,81 @@ function gcalls_article_contents( string $html, int $minimum = 3 ): array {
  * @param array<int, array{id: string, text: string, level: int}> $entries Headings.
  */
 function gcalls_article_toc_markup( array $entries ): string {
+	if ( array() === $entries ) {
+		return '';
+	}
+
+	$panel_id = 'gcalls-toc-panel';
+
+	/*
+	 * A real <button> with aria-expanded / aria-controls, not a clickable div:
+	 * that is what gives keyboard users Enter and Space for free and what makes
+	 * the state announceable. The panel ships with `hidden` so the list is
+	 * collapsed on every page load — no persisted state, by design; a reader
+	 * who opened it once should not find it open on the next article.
+	 *
+	 * Without JavaScript the toggle cannot work, so the <noscript> block below
+	 * un-hides the panel. The contents stay reachable; only the collapsing is
+	 * an enhancement.
+	 */
 	$toc = '<nav class="gcalls-toc" aria-labelledby="gcalls-toc-title">'
-		. '<p class="gcalls-toc__title" id="gcalls-toc-title">'
-		. esc_html__( 'Nội dung bài viết', 'gcalls-theme' ) . '</p><ol>';
+		. '<h2 class="gcalls-toc__title" id="gcalls-toc-title">'
+		. '<button type="button" class="gcalls-toc__toggle" aria-expanded="false" aria-controls="'
+		. esc_attr( $panel_id ) . '" data-gcalls-toc-toggle>'
+		. '<span class="gcalls-toc__label">' . esc_html__( 'Nội dung bài viết', 'gcalls-theme' ) . '</span>'
+		. '<span class="screen-reader-text" data-gcalls-toc-state>'
+		. esc_html__( 'Mở mục lục', 'gcalls-theme' ) . '</span>'
+		. '<svg class="gcalls-toc__chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">'
+		. '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+		. '</svg></button></h2>'
+		. '<div class="gcalls-toc__panel" id="' . esc_attr( $panel_id ) . '" hidden><ol>';
 
 	foreach ( $entries as $entry ) {
 		$toc .= '<li class="' . ( 3 === $entry['level'] ? 'li--sub' : '' ) . '">'
 			. '<a href="#' . esc_attr( $entry['id'] ) . '">' . esc_html( $entry['text'] ) . '</a></li>';
 	}
 
-	return $toc . '</ol></nav>';
+	$toc .= '</ol></div>'
+		. '<noscript><style>#' . esc_attr( $panel_id ) . '{display:block!important}'
+		. '.gcalls-toc__chevron{display:none}</style></noscript>'
+		. '</nav>';
+
+	return $toc;
+}
+
+/**
+ * Editorial hubs that actually have published posts.
+ *
+ * `gcalls_hub`, never `category`: every post on this install sits in
+ * `Uncategorized`, so a category list would be one meaningless row. Terms with
+ * no published post are dropped rather than rendered as empty links.
+ *
+ * @return array<int, WP_Term>
+ */
+function gcalls_hub_index(): array {
+	if ( ! taxonomy_exists( 'gcalls_hub' ) ) {
+		return array();
+	}
+
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'gcalls_hub',
+			'hide_empty' => true,
+			'orderby'    => 'count',
+			'order'      => 'DESC',
+		)
+	);
+
+	if ( is_wp_error( $terms ) || ! is_array( $terms ) ) {
+		return array();
+	}
+
+	return array_values(
+		array_filter(
+			$terms,
+			static fn( $term ) => $term instanceof WP_Term && $term->count > 0
+		)
+	);
 }
 
 /**

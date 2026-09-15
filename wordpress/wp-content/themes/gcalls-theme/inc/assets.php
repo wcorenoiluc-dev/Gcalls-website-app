@@ -88,6 +88,22 @@ function gcalls_theme_enqueue_assets(): void {
 		)
 	);
 
+	/*
+	 * Single-post reading behaviours. Loaded only on posts — the collapsible
+	 * contents list, the sticky-sidebar guard and the header-offset variable
+	 * exist nowhere else, and shipping them site-wide would be dead weight on
+	 * every page that has no article sidebar.
+	 */
+	if ( is_singular( 'post' ) ) {
+		wp_enqueue_script(
+			'gcalls-post-reading',
+			GCALLS_THEME_URI . 'assets/js/post-reading.js',
+			array(),
+			GCALLS_THEME_VERSION,
+			true
+		);
+	}
+
 	if ( is_singular() && comments_open() && (bool) get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}

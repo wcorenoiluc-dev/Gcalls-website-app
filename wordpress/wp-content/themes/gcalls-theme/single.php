@@ -22,7 +22,20 @@ while ( have_posts() ) :
 	<div class="gcalls-container gcalls-stack">
 		<?php gcalls_breadcrumbs(); ?>
 
-		<article id="post-<?php the_ID(); ?>" <?php post_class( 'gcalls-article' ); ?>>
+		<?php
+		/*
+		 * Two columns from 1100px up.
+		 *
+		 * The body is capped at --gcalls-measure for line length, which left
+		 * ~456px of the 1216px container empty at 1440. The sidebar occupies
+		 * that space; the prose measure is unchanged, because widening it would
+		 * trade a real readability property for a cosmetic one. Below the
+		 * breakpoint this is a single column and the article comes first — see
+		 * .gcalls-article-layout in theme.css.
+		 */
+		?>
+		<div class="gcalls-article-layout">
+		<article id="post-<?php the_ID(); ?>" <?php post_class( 'gcalls-article gcalls-article-layout__main' ); ?>>
 			<header class="gcalls-page-header">
 				<?php gcalls_post_terms(); ?>
 
@@ -63,7 +76,11 @@ while ( have_posts() ) :
 
 			$gcalls_article = gcalls_article_contents( $gcalls_rendered );
 
-			echo $gcalls_article['toc']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from esc_html/esc_attr above.
+			/*
+			 * The table of contents is NOT printed here any more. It is rendered
+			 * once, inside the sidebar, so the page has exactly one. Printing it
+			 * in both places is the duplicate the layout guard fails on.
+			 */
 			?>
 
 			<div class="gcalls-prose gcalls-article__body">
@@ -178,6 +195,17 @@ while ( have_posts() ) :
 				?>
 			</footer>
 		</article>
+
+		<?php
+		/*
+		 * Passed by name because the partial must render the SAME markup that
+		 * was built from this post's rendered body — get_template_part() shares
+		 * scope, so no globals are introduced.
+		 */
+		$gcalls_toc = $gcalls_article['toc'];
+		get_template_part( 'template-parts/post', 'sidebar', array( 'gcalls_toc' => $gcalls_toc ) );
+		?>
+		</div><!-- .gcalls-article-layout -->
 	</div>
 
 	<?php

@@ -2116,3 +2116,293 @@ body:not(.home) .gcalls-footer {
 .blog .gcalls-page-header__intro,
 .gcalls-page-header__intro { font-size: 0.9375rem; max-width: var(--gcalls-measure); }
 .blog .gcalls-page-header { margin-bottom: var(--gcalls-space-3); }
+
+/* ----------------------------------------------------------------------
+ * Single-post layout — article + reading sidebar.
+ *
+ * Measured before changing anything (3 posts, 3 hubs, live, 1440px):
+ *   .gcalls-container  1280px max-width, 32px gutters -> 1216px inner
+ *   .gcalls-prose      max-width 760px (--gcalls-measure), left aligned
+ *   <aside>            none existed at all
+ * so 1216 - 760 = 456px, 37.5% of the container, was dead space. That is the
+ * "content squeezed to half the page with an empty column", and it was never
+ * an empty aside, a broken grid, Elementor, or stray padding.
+ *
+ * The fix gives that space to a sidebar. The prose measure is deliberately NOT
+ * widened past a readable line length — `minmax(0, …)` on the main track is
+ * what keeps a wide table or pre from blowing the grid out instead.
+ * ---------------------------------------------------------------------- */
+
+.gcalls-article-layout {
+	display: block;
+}
+
+.gcalls-article-layout__main {
+	min-width: 0;
+}
+
+/* Full-bleed elements inside the main column: they may use the whole column,
+ * only the running text is held to the measure. */
+.gcalls-article-layout__main .gcalls-prose > figure,
+.gcalls-article-layout__main .gcalls-prose > table,
+.gcalls-article-layout__main .gcalls-prose > pre,
+.gcalls-article-layout__main .gcalls-prose > .wp-block-image,
+.gcalls-article-layout__main .gcalls-prose > .wp-block-table,
+.gcalls-article-layout__main .gcalls-prose > .wp-block-embed {
+	max-width: 100%;
+}
+
+/* Anchor targets must clear the sticky header, or a TOC link lands with the
+ * heading hidden underneath it. */
+.gcalls-prose :is(h2, h3)[id] {
+	scroll-margin-top: calc(var(--gcalls-header-offset, 72px) + 1rem);
+}
+
+@media (min-width: 1100px) {
+	.gcalls-article-layout {
+		display: grid;
+		/* minmax(0, …) so a wide table cannot force the track wider. */
+		grid-template-columns: minmax(0, 1fr) 320px;
+		gap: 40px;
+		align-items: start;
+	}
+
+	/* The article is capped a little above the prose measure so figures and
+	 * tables have room, while running text keeps its own max-width. */
+	.gcalls-article-layout__main {
+		max-width: 860px;
+	}
+
+	.gcalls-post-aside {
+		min-width: 0;
+	}
+
+	/* Sticky, but only when it actually fits — see the JS guard, which removes
+	 * the modifier when the sidebar is taller than the space available. */
+	.gcalls-post-aside.is-sticky .gcalls-post-aside__inner {
+		position: sticky;
+		top: calc(var(--gcalls-header-offset, 72px) + 16px);
+	}
+}
+
+.gcalls-post-aside__inner {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	min-width: 0;
+}
+
+/* Below the breakpoint the sidebar follows the article. `order` is not used:
+ * the DOM order is already article-then-sidebar, which is also the reading and
+ * tab order. */
+@media (max-width: 1099.98px) {
+	.gcalls-post-aside {
+		margin-top: var(--gcalls-space-4);
+	}
+}
+
+/* ── sidebar cards ───────────────────────────────────────────────────── */
+
+.gcalls-aside-card {
+	background: var(--gcalls-surface);
+	border: 1px solid var(--gcalls-border);
+	border-radius: var(--gcalls-radius);
+	padding: 1rem 1.25rem;
+	min-width: 0;
+}
+
+.gcalls-aside-card__title {
+	font-size: 0.8125rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	margin: 0 0 0.75rem;
+	text-transform: uppercase;
+	color: var(--gcalls-muted);
+}
+
+.gcalls-aside-posts {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.875rem;
+}
+
+.gcalls-aside-post__link {
+	display: grid;
+	grid-template-columns: 56px minmax(0, 1fr);
+	gap: 0.75rem;
+	align-items: start;
+	text-decoration: none;
+	color: var(--gcalls-foreground);
+}
+
+.gcalls-aside-post__link:hover .gcalls-aside-post__title,
+.gcalls-aside-post__link:focus-visible .gcalls-aside-post__title {
+	color: var(--gcalls-brand);
+	text-decoration: underline;
+}
+
+.gcalls-aside-post__thumb {
+	display: block;
+	width: 56px;
+	height: 56px;
+	border-radius: var(--gcalls-radius-sm);
+	overflow: hidden;
+	background: var(--gcalls-surface-alt);
+}
+
+.gcalls-aside-post__thumb :is(img, svg) {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.gcalls-aside-post__title {
+	display: block;
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.gcalls-aside-post__date {
+	display: block;
+	margin-top: 0.25rem;
+	font-size: 0.75rem;
+	color: var(--gcalls-muted);
+}
+
+.gcalls-aside-hubs {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+}
+
+.gcalls-aside-hub {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	padding: 0.5rem 0.625rem;
+	border-radius: var(--gcalls-radius-sm);
+	text-decoration: none;
+	color: var(--gcalls-foreground);
+	font-size: 0.875rem;
+	min-height: 44px;
+}
+
+.gcalls-aside-hub:hover,
+.gcalls-aside-hub:focus-visible {
+	background: var(--gcalls-surface-alt);
+	color: var(--gcalls-brand);
+}
+
+.gcalls-aside-hub.is-current {
+	background: var(--gcalls-surface-alt);
+	font-weight: 700;
+}
+
+.gcalls-aside-hub__name { min-width: 0; }
+
+.gcalls-aside-hub__count {
+	flex: none;
+	font-size: 0.75rem;
+	color: var(--gcalls-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+/* ── sidebar CTA ─────────────────────────────────────────────────────── */
+
+.gcalls-aside-cta {
+	background: var(--gcalls-surface-alt);
+}
+
+.gcalls-aside-cta .gcalls-aside-card__title {
+	text-transform: none;
+	font-size: 1rem;
+	letter-spacing: 0;
+	color: var(--gcalls-foreground);
+}
+
+.gcalls-aside-cta__desc {
+	margin: 0 0 0.875rem;
+	font-size: 0.875rem;
+	line-height: 1.55;
+	color: var(--gcalls-muted);
+}
+
+/* The CTA label stays on one line on desktop and never overflows on mobile.
+ * Colour is pinned across link/visited/hover/focus/active — a visited purple
+ * on a purple button is the failure this guards. */
+.gcalls-aside-cta .gcalls-cta,
+.gcalls-aside-cta .gcalls-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	width: 100%;
+	white-space: nowrap;
+}
+
+.gcalls-aside-cta :is(.gcalls-cta, .gcalls-button):is(:link, :visited, :hover, :focus, :focus-visible, :active) {
+	color: #fff;
+	-webkit-text-fill-color: #fff;
+}
+
+@media (max-width: 420px) {
+	.gcalls-aside-cta :is(.gcalls-cta, .gcalls-button) {
+		white-space: normal;
+	}
+}
+
+/* ── collapsible table of contents ───────────────────────────────────── */
+
+.gcalls-toc__title {
+	margin: 0;
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+.gcalls-toc__toggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	width: 100%;
+	min-height: 44px;
+	padding: 0;
+	background: none;
+	border: 0;
+	cursor: pointer;
+	font: inherit;
+	font-size: 0.8125rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--gcalls-muted);
+	text-align: left;
+}
+
+.gcalls-toc__toggle:hover { color: var(--gcalls-brand); }
+
+.gcalls-toc__toggle:focus-visible {
+	outline: 2px solid var(--gcalls-brand);
+	outline-offset: 2px;
+	border-radius: var(--gcalls-radius-sm);
+}
+
+.gcalls-toc__chevron {
+	flex: none;
+	transition: transform 150ms ease;
+}
+
+.gcalls-toc__toggle[aria-expanded="true"] .gcalls-toc__chevron {
+	transform: rotate(180deg);
+}
+
+.gcalls-toc__panel { padding-top: 0.5rem; }
