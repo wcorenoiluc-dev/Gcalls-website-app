@@ -39,7 +39,7 @@ export const BLOG: BlogContent = {
       href: '#chu-de-bien-tap',
     },
     microcopy:
-      'Blog đang ở giai đoạn xây dựng. Trang này mô tả phạm vi biên tập và dẫn tới những trang đã hoàn thiện — không hiển thị bài viết chưa tồn tại.',
+      'Bài viết được đọc trực tiếp từ hệ thống nội dung của Gcalls, kèm ngày đăng và chủ đề thật. Lọc theo chủ đề để xem đúng phần bạn đang quan tâm.',
   },
 
   purpose: {
@@ -167,30 +167,9 @@ export const BLOG: BlogContent = {
         links: [{ label: 'Giải pháp theo ngành', path: ROUTES.industries }],
       },
     ],
-    note: 'Danh mục là phạm vi biên tập đã xác định, không phải danh sách bài viết đã có. Khi một bài viết được duyệt đăng, bài đó sẽ xuất hiện trong danh mục tương ứng kèm thông tin tác giả và ngày đăng thật.',
+    note: 'Đây là phạm vi biên tập. Danh sách bài viết thực tế nằm ở phần đầu trang, đọc trực tiếp từ hệ thống nội dung và lọc được theo chủ đề.',
   },
 
-  status: {
-    eyebrow: 'TRẠNG THÁI NỘI DUNG',
-    h2: 'Hiện chưa có bài viết nào được đăng tải',
-    description:
-      'Gcalls chọn không hiển thị bài viết mẫu, tiêu đề giả hay thẻ bài viết trống để trang trông có nội dung. Dưới đây là tình trạng thật của blog tại thời điểm này.',
-    points: [
-      'Không có bài viết, tác giả hoặc ngày đăng nào được hiển thị, vì chưa có bài viết nào được duyệt đăng.',
-      'Sáu danh mục phía trên mô tả phạm vi biên tập đã được xác định, không phải nội dung đã hoàn thành.',
-      'Trang này không phát sinh dữ liệu có cấu trúc dạng bài viết, để công cụ tìm kiếm không ghi nhận nội dung không tồn tại.',
-    ],
-    linksHeading: 'Nội dung đã hoàn thiện, có thể đọc ngay',
-    links: [
-      { label: 'Gcalls Plus Webphone', path: ROUTES.gcallsPlus },
-      { label: 'Tổng đài tích hợp CRM', path: ROUTES.crmIntegration },
-      { label: 'Tổng đài quốc tế', path: ROUTES.internationalCalling },
-      { label: 'Guides — lộ trình triển khai', path: ROUTES.guides },
-      { label: 'Glossary — thuật ngữ', path: ROUTES.glossary },
-      { label: 'FAQ — câu hỏi thường gặp', path: ROUTES.faq },
-    ],
-    note: 'Nếu có chủ đề bạn muốn Gcalls viết trước, gửi câu hỏi qua trang liên hệ — câu hỏi được nhiều doanh nghiệp quan tâm sẽ được ưu tiên đưa vào kế hoạch biên tập.',
-  },
 
   routing: {
     eyebrow: 'BẮT ĐẦU TỪ BÀI TOÁN',

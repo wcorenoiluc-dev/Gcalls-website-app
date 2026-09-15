@@ -200,7 +200,14 @@ export interface BlogContent extends ResourcePageBase {
     items: readonly BlogCategory[]
     note: string
   }
-  status: ResourceStatus
+  /**
+   * Optional on the blog ONLY.
+   *
+   * `/blog/` reads published posts from WordPress at runtime, so it has no
+   * "here is why this page is empty" state to publish. The other resource
+   * routes still require one.
+   */
+  status?: ResourceStatus
 }
 
 /* ------------------------------------------------------------------ *

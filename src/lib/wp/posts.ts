@@ -1,0 +1,217 @@
+/**
+ * WordPress REST adapter for the blog archive.
+ *
+ * ---------------------------------------------------------------------------
+ * WHY THIS EXISTS
+ * ---------------------------------------------------------------------------
+ * `/blog/` used to render a static React list and, when no article was
+ * publishable, an explanation of why the blog was empty. That is not an
+ * archive. The live install has real published posts, so the archive reads
+ * them at runtime instead of describing its own absence.
+ *
+ * ---------------------------------------------------------------------------
+ * TAXONOMY
+ * ---------------------------------------------------------------------------
+ * Do NOT group by `category`: every post on the install sits in
+ * `Uncategorized`, so a category filter would render one meaningless bucket.
+ * The real editorial grouping is the custom `gcalls_hub` taxonomy — verified
+ * live: 7 terms (Tổng đài và Call Center, CRM/Helpdesk và tích hợp, QA/QC,
+ * Voicebot/AI, Tổng đài quốc tế, Gcalls CX, Gcalls Plus Webphone).
+ *
+ * ---------------------------------------------------------------------------
+ * HONESTY RULES
+ * ---------------------------------------------------------------------------
+ *  - An empty list is only ever rendered as "empty" when the API actually
+ *    returned zero posts. A failed request is an ERROR state, never an empty
+ *    one — silently showing "no articles" because a fetch failed would be a
+ *    lie about the archive's contents.
+ *  - Nothing here invents a post, a date, an excerpt or a count.
+ *  - `total` comes from the `X-WP-Total` header, so pagination reflects the
+ *    install rather than the length of the current page.
+ */
+
+/** One post, flattened to exactly what the archive renders. */
+export interface WpPost {
+  id: number
+  slug: string
+  /** Absolute permalink as WordPress reports it. Never reconstructed. */
+  link: string
+  title: string
+  excerpt: string
+  /** ISO 8601, as stored. Formatting is the component's job. */
+  date: string
+  hubs: readonly { name: string; slug: string }[]
+  image: { src: string; alt: string; width?: number; height?: number } | null
+}
+
+export interface WpPostsPage {
+  posts: readonly WpPost[]
+  total: number
+  totalPages: number
+}
+
+export interface WpHub {
+  name: string
+  slug: string
+  count: number
+}
+
+/**
+ * REST root.
+ *
+ * On WordPress, React Shell injects `restUrl`. Off it (local `vite preview`,
+ * the audits) `VITE_WP_BASE` can point at an install; otherwise we fall back to
+ * the same origin, which is correct whenever the bundle is actually served by
+ * WordPress.
+ */
+export function wpRestBase(): string {
+  const injected = window.__GCALLS_SHELL_CONFIG__ as unknown as
+    | { restUrl?: string }
+    | undefined
+  const fromShell = injected?.restUrl
+  const fromEnv = import.meta.env.VITE_WP_BASE as string | undefined
+  const base = fromShell || fromEnv || '/wp-json/'
+  return base.endsWith('/') ? base : `${base}/`
+}
+
+/** Strip WordPress's rendered HTML down to plain text for an excerpt. */
+function toText(html: string): string {
+  const el = document.createElement('div')
+  el.innerHTML = html
+  return (el.textContent || '').replace(/\s+/g, ' ').trim()
+}
+
+type EmbeddedMedia = {
+  source_url?: string
+  alt_text?: string
+  media_details?: {
+    sizes?: Record<string, { source_url?: string; width?: number; height?: number }>
+  }
+}
+
+type EmbeddedTerm = { name?: string; slug?: string; taxonomy?: string }
+
+type RawPost = {
+  id: number
+  slug: string
+  link: string
+  date: string
+  title?: { rendered?: string }
+  excerpt?: { rendered?: string }
+  _embedded?: {
+    'wp:featuredmedia'?: EmbeddedMedia[]
+    'wp:term'?: EmbeddedTerm[][]
+  }
+}
+
+/**
+ * Pick a listing-sized image.
+ *
+ * `medium_large` (768w) is the right weight for a card; `full` on these posts
+ * is a multi-hundred-KB PNG. Falls back down the chain rather than assuming a
+ * size exists — WordPress only generates sizes larger than the original.
+ */
+function pickImage(media: EmbeddedMedia | undefined): WpPost['image'] {
+  if (!media?.source_url) return null
+  const sizes = media.media_details?.sizes || {}
+  const chosen =
+    sizes.medium_large || sizes.large || sizes.medium || sizes.full || null
+  return {
+    src: chosen?.source_url || media.source_url,
+    // An empty alt is legitimate (decorative); the component decides.
+    alt: media.alt_text || '',
+    width: chosen?.width,
+    height: chosen?.height,
+  }
+}
+
+function normalise(raw: RawPost): WpPost {
+  const termGroups = raw._embedded?.['wp:term'] || []
+  const hubs = termGroups
+    .flat()
+    .filter((t): t is Required<EmbeddedTerm> =>
+      Boolean(t && t.taxonomy === 'gcalls_hub' && t.name && t.slug),
+    )
+    .map((t) => ({ name: t.name, slug: t.slug }))
+
+  return {
+    id: raw.id,
+    slug: raw.slug,
+    link: raw.link,
+    title: toText(raw.title?.rendered || ''),
+    excerpt: toText(raw.excerpt?.rendered || ''),
+    date: raw.date,
+    hubs,
+    image: pickImage(raw._embedded?.['wp:featuredmedia']?.[0]),
+  }
+}
+
+export class WpRequestError extends Error {
+  constructor(
+    message: string,
+    readonly status?: number,
+  ) {
+    super(message)
+    this.name = 'WpRequestError'
+  }
+}
+
+/**
+ * One page of published posts, newest first.
+ *
+ * Throws `WpRequestError` on any failure. Callers MUST render an error state
+ * rather than an empty archive — see the honesty rules above.
+ */
+export async function fetchPosts(options: {
+  page?: number
+  perPage?: number
+  hub?: string | null
+  signal?: AbortSignal
+}): Promise<WpPostsPage> {
+  const { page = 1, perPage = 9, hub = null, signal } = options
+  const params = new URLSearchParams({
+    page: String(page),
+    per_page: String(perPage),
+    _embed: 'wp:featuredmedia,wp:term',
+    _fields: 'id,slug,link,date,title,excerpt,_links,_embedded',
+  })
+  if (hub) params.set('gcalls_hub', hub)
+
+  let res: Response
+  try {
+    res = await fetch(`${wpRestBase()}wp/v2/posts?${params}`, {
+      signal,
+      headers: { Accept: 'application/json' },
+    })
+  } catch (cause) {
+    if (cause instanceof DOMException && cause.name === 'AbortError') throw cause
+    throw new WpRequestError('Không kết nối được máy chủ nội dung.')
+  }
+
+  // A page beyond the last is a 400 from WordPress, not an empty archive.
+  if (!res.ok) {
+    throw new WpRequestError(`Máy chủ nội dung trả về lỗi ${res.status}.`, res.status)
+  }
+
+  const raw = (await res.json()) as RawPost[]
+  return {
+    posts: Array.isArray(raw) ? raw.map(normalise) : [],
+    total: Number(res.headers.get('X-WP-Total') || 0),
+    totalPages: Number(res.headers.get('X-WP-TotalPages') || 0),
+  }
+}
+
+/** Editorial hubs that actually have posts. Empty array on failure — the filter row simply does not render. */
+export async function fetchHubs(signal?: AbortSignal): Promise<readonly WpHub[]> {
+  try {
+    const res = await fetch(`${wpRestBase()}wp/v2/gcalls_hub?per_page=100&_fields=name,slug,count`, {
+      signal,
+      headers: { Accept: 'application/json' },
+    })
+    if (!res.ok) return []
+    const raw = (await res.json()) as WpHub[]
+    return Array.isArray(raw) ? raw.filter((h) => h.count > 0) : []
+  } catch {
+    return []
+  }
+}
