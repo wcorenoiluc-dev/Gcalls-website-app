@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-09-15T18:37:38.855Z",
+  "checks": 42,
+  "passed": 42,
+  "failed": 0,
+  "report": {
+    "viewports": {
+      "desktop": {
+        "available": 592,
+        "logicalWidth": 1440,
+        "logicalHeight": 900,
+        "scale": 0.411111,
+        "transformOrigin": "0px 0px",
+        "canvasWidth": 592,
+        "canvasHeight": 370,
+        "wrapScrollWidth": 612,
+        "wrapClientWidth": 612,
+        "activeViewport": "desktop",
+        "activeZoom": "fit"
+      },
+      "tablet": {
+        "available": 592,
+        "logicalWidth": 768,
+        "logicalHeight": 1024,
+        "scale": 0.770833,
+        "transformOrigin": "0px 0px",
+        "canvasWidth": 592,
+        "canvasHeight": 789,
+        "wrapScrollWidth": 612,
+        "wrapClientWidth": 612,
+        "activeViewport": "tablet",
+        "activeZoom": "fit"
+      },
+      "mobile": {
+        "available": 592,
+        "logicalWidth": 390,
+        "logicalHeight": 844,
+        "scale": 1,
+        "transformOrigin": "0px 0px",
+        "canvasWidth": 390,
+        "canvasHeight": 844,
+        "wrapScrollWidth": 612,
+        "wrapClientWidth": 612,
+        "activeViewport": "mobile",
+        "activeZoom": "1"
+      }
+    },
+    "zooms": {
+      "50%": {
+        "scale": 0.5,
+        "canvasWidth": 720
+      },
+      "75%": {
+        "scale": 0.75,
+        "canvasWidth": 1080
+      },
+      "100%": {
+        "scale": 1,
+        "canvasWidth": 1440
+      },
+      "Fit": {
+        "scale": 0.411111,
+        "canvasWidth": 592
+      }
+    },
+    "desktopFullWidthVisible": true,
+    "fullscreen": {
+      "entered": true,
+      "bodyLocked": true,
+      "exited": true,
+      "bodyUnlocked": true,
+      "focusOnToggle": true,
+      "sameIframeNode": true,
+      "scale": 0.984722
+    },
+    "security": {
+      "before": "Preview sẵn sàng.",
+      "afterBadSource": "Preview sẵn sàng.",
+      "afterBadOrigin": "Preview sẵn sàng.",
+      "afterBadWindow": "Preview sẵn sàng."
+    },
+    "e2": {
+      "hasPanel": true,
+      "saysNotConfigured": true,
+      "saysRendersFine": true,
+      "oldWording": false,
+      "oldEmptyEditor": false,
+      "hasViewPage": true,
+      "hasViewPreview": true
+    }
+  },
+  "failures": []
+}

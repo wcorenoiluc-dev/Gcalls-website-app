@@ -1,5 +1,5 @@
 /**
- * Gcalls Content Studio 0.2.2 — Website editor screen.
+ * Gcalls Content Studio 0.2.3 — Website editor screen.
  *
  * Plain browser JS, no build step. Implements docs/content-studio/CONTRACT-0.2.0.md
  * §5 (REST) and §7 (admin). One `state` object; small functions; no native
@@ -38,6 +38,8 @@
 		dirty: {},               // section -> true when unsaved
 		errors: {},              // section -> { field: message }
 		viewport: 'desktop',
+		zoom: 'fit',            // 'fit' | 0.5 | 0.75 | 1
+		fullscreen: false,
 		previewRevision: null,
 		previewTimer: null,
 		previewReady: false,
@@ -333,7 +335,7 @@
 				h( 'span', { class: 'gcs-page__label', text: page.label } ),
 				h( 'span', { class: 'gcs-page__path', text: page.path } ),
 				h( 'span', { class: 'gcs-page__badges' }, [
-					h( 'span', { class: 'gcs-badge gcs-badge--' + page.status, text: page.statusLabel || ( isEditable( page ) ? 'Có thể chỉnh sửa' : cfg.reviewLabel || 'Đang kiểm tra giao diện' ) } ),
+					h( 'span', { class: 'gcs-badge gcs-badge--' + page.status, text: isEditable( page ) ? ( page.statusLabel || 'Có thể chỉnh sửa' ) : statusLabelOf( page ) } ),
 					isEditable( page ) ? statusChip( page.key ) : null,
 				] ),
 			] );
@@ -435,7 +437,7 @@
 				h( 'h2', { class: 'gcs-editor__title', text: page.label } ),
 				h( 'div', { class: 'gcs-editor__meta' }, [ metaLine() ] ),
 			] ),
-			isEditable( page ) ? statusChip( page.key ) : h( 'span', { class: 'gcs-badge gcs-badge--review', text: page.statusLabel || cfg.reviewLabel || 'Đang kiểm tra giao diện' } ),
+			isEditable( page ) ? statusChip( page.key ) : h( 'span', { class: 'gcs-badge gcs-badge--review', text: statusLabelOf( page ) } ),
 		] );
 		midEl.appendChild( head );
 
@@ -487,15 +489,106 @@
 		return h( 'span', { text: parts.join( '   |   ' ) } );
 	}
 
+	/**
+	 * State 2 — the page renders in public but is not wired to the editor.
+	 *
+	 * The old UI showed a yellow "read-only" strip over an empty field area,
+	 * which reads as a broken or permission-denied editor. It is neither: the
+	 * route simply has no content schema, section definitions, editable fields
+	 * or preview selectors declared. This panel says exactly that and offers
+	 * the two things that DO work — view the live page, and preview it.
+	 */
+	function renderNotConfigured( container ) {
+		var page = state.page;
+		var panel = h( 'div', { class: 'gcs-notconfigured' } );
+
+		panel.appendChild( h( 'h3', { class: 'gcs-notconfigured__title', text: label_notConfigured() } ) );
+		panel.appendChild( h( 'p', {
+			class: 'gcs-notconfigured__lead',
+			text: 'Trang này đang hiển thị bình thường trên website nhưng chưa được kết nối với trình chỉnh sửa nội dung.',
+		} ) );
+		panel.appendChild( h( 'p', {
+			class: 'gcs-notconfigured__detail',
+			text: 'Đây không phải lỗi quyền truy cập hay lỗi hiển thị. Trang chưa khai báo section, trường nội dung và vùng preview, nên Content Studio chỉ mở ở chế độ xem.',
+		} ) );
+
+		var actions = h( 'div', { class: 'gcs-notconfigured__actions' } );
+		actions.appendChild( h( 'a', {
+			class: 'button', href: pageUrl( page ), target: '_blank', rel: 'noopener', text: 'Xem trang',
+		} ) );
+		actions.appendChild( h( 'button', {
+			type: 'button', class: 'button', text: 'Xem preview',
+			onClick: function () { loadPreview(); },
+		} ) );
+		// "Thiết lập từ template" belongs to the Template Builder, which is not
+		// shipped yet. Rendering a button that cannot do anything would be a
+		// worse lie than the label this panel replaces, so it appears only once
+		// the server advertises the capability.
+		if ( cfg.canManage && cfg.templateBuilder ) {
+			actions.appendChild( h( 'button', {
+				type: 'button', class: 'button button-primary gcs-btn-brand', text: 'Thiết lập từ template',
+				onClick: function () { openTemplateSetup( page ); },
+			} ) );
+		}
+		panel.appendChild( actions );
+		container.appendChild( panel );
+	}
+
+	/**
+	 * Entry point for the Template Builder.
+	 *
+	 * Only reachable when the server sets `templateBuilder`, which it does not
+	 * yet — the builder ships in its own release. Defined rather than left as a
+	 * dangling reference so the guarded branch cannot throw.
+	 */
+	function openTemplateSetup( page ) {
+		modal( {
+			title: 'Thiết lập từ template',
+			body: h( 'div', {}, [
+				h( 'p', { text: 'Trang: ' + page.label + ' (' + page.path + ')' } ),
+				h( 'p', { text: 'Chọn một template có sẵn để khai báo section và trường nội dung cho trang này. Thao tác tạo bản nháp, không thay đổi trang công khai.' } ),
+			] ),
+			buttons: [ { label: 'Đóng' } ],
+		} );
+	}
+
+	/**
+	 * Legacy label from an older manifest.
+	 *
+	 * `statusLabel` is authored in React Shell's content-manifest.json, so an
+	 * install running an older shell still sends "Đang kiểm tra giao diện".
+	 * Content Studio normalises it here so the corrected wording appears as
+	 * soon as THIS plugin updates, without waiting for a shell release.
+	 * Remove once the minimum shell version ships the new label.
+	 */
+	var LEGACY_REVIEW_LABEL = 'Đang kiểm tra giao diện';
+
+	function statusLabelOf( page ) {
+		var label = page && page.statusLabel;
+		if ( ! label || label === LEGACY_REVIEW_LABEL ) {
+			return cfg.reviewLabel || 'Chưa cấu hình chỉnh sửa';
+		}
+		return label;
+	}
+
+	function label_notConfigured() {
+		return statusLabelOf( state.page );
+	}
+
 	function renderSections( container ) {
 		var page = state.page;
 		var readOnly = ! isEditable( page );
-		if ( readOnly ) {
-			container.appendChild( h( 'div', { class: 'gcs-review-note', text: ( page.statusLabel || cfg.reviewLabel || 'Đang kiểm tra giao diện' ) + ' — trang này chỉ xem, chưa cho phép chỉnh sửa.' } ) );
-		}
+
+		// No declared sections => state 2. Never an empty editor.
 		if ( ! page.sections || ! page.sections.length ) {
-			container.appendChild( h( 'p', { class: 'gcs-empty', text: 'Trang này chưa khai báo section nào.' } ) );
+			renderNotConfigured( container );
 			return;
+		}
+		if ( readOnly ) {
+			container.appendChild( h( 'div', {
+				class: 'gcs-review-note',
+				text: label_notConfigured() + ' — trang này chỉ xem, chưa cho phép chỉnh sửa.',
+			} ) );
 		}
 		var acc = h( 'div', { class: 'gcs-accordion' } );
 		page.sections.slice().sort( function ( a, b ) { return a.order - b.order; } ).forEach( function ( s ) {
@@ -892,7 +985,7 @@
 		var page = state.page;
 		var bar = h( 'div', { class: 'gcs-actions' } );
 		if ( ! isEditable( page ) ) {
-			bar.appendChild( h( 'span', { class: 'gcs-actions__note', text: page.statusLabel || cfg.reviewLabel || 'Đang kiểm tra giao diện' } ) );
+			bar.appendChild( h( 'span', { class: 'gcs-actions__note', text: statusLabelOf( page ) } ) );
 			return bar;
 		}
 		bar.appendChild( h( 'button', { type: 'button', class: 'button', text: i18n( 'saveDraft', 'Lưu bản nháp' ), onClick: onSaveDraft } ) );
@@ -1144,50 +1237,244 @@
 
 	/* ───────────────────────── right: preview ───────────────────────── */
 
-	var frame, previewStatus, viewportBtns = [];
+	/**
+	 * Preview canvas.
+	 *
+	 * The iframe ALWAYS keeps its logical viewport (1440 / 768 / 390 CSS px) so
+	 * the page inside answers the same media queries it would on a real device.
+	 * Fitting it into a narrower admin column is done with a CSS transform on
+	 * the iframe, never by shrinking the iframe's width — resizing the iframe
+	 * would change which breakpoints the page sees, so "Desktop 1440" would
+	 * stop being desktop 1440.
+	 *
+	 *   .gcs-preview__frame-wrap   scroll container; its width is what we fit into
+	 *     .gcs-preview__canvas     sized to logical × scale, so layout reserves
+	 *                              the SCALED box and no phantom gap appears
+	 *       iframe                 logical size + transform: scale(s)
+	 *
+	 *   scale = min( availableWidth / logicalWidth, 1 )   // never magnifies
+	 */
+
+	var frame, previewStatus, viewportBtns = [], zoomBtns = [], previewCanvas,
+		previewWrap, fullscreenBtn, previewObserver;
+
+	/** Logical device sizes. Height matters: the page inside sees it as the viewport. */
+	var LOGICAL = {
+		desktop: { w: 1440, h: 900 },
+		tablet: { w: 768, h: 1024 },
+		mobile: { w: 390, h: 844 },
+	};
+
+	function logicalSize() {
+		var base = LOGICAL[ state.viewport ] || LOGICAL.desktop;
+		// cfg.viewports is the authority on width; height stays a sane device height.
+		var w = ( cfg.viewports && cfg.viewports[ state.viewport ] ) || base.w;
+		return { w: w, h: base.h };
+	}
+
+	/** Usable width inside the scroll container, excluding its padding. */
+	function availableWidth() {
+		if ( ! previewWrap ) {
+			return 0;
+		}
+		var cs = window.getComputedStyle( previewWrap );
+		var pad = parseFloat( cs.paddingLeft || 0 ) + parseFloat( cs.paddingRight || 0 );
+		return Math.max( 0, previewWrap.clientWidth - pad );
+	}
+
+	/**
+	 * Default zoom when a viewport is selected.
+	 *
+	 * Numerically 'fit' already caps at 1, so a 390px frame in a wide column
+	 * renders at 100% either way — this only decides which toolbar button reads
+	 * as active, which is what a non-technical user goes by.
+	 */
+	function defaultZoomFor( viewport ) {
+		if ( 'mobile' === viewport ) {
+			return availableWidth() >= ( ( cfg.viewports && cfg.viewports.mobile ) || 390 ) ? 1 : 'fit';
+		}
+		return 'fit';
+	}
+
+	function currentScale() {
+		var logical = logicalSize();
+		if ( 'fit' === state.zoom ) {
+			var avail = availableWidth();
+			if ( ! avail ) {
+				return 1;
+			}
+			return Math.min( avail / logical.w, 1 );
+		}
+		return Number( state.zoom ) || 1;
+	}
+
+	/**
+	 * Measure the rendered document so the canvas reserves the right height.
+	 *
+	 * Same-origin, so this is readable; it is still wrapped because a preview
+	 * that has not finished loading throws. Clamped so a runaway page cannot
+	 * produce a multi-million-pixel canvas.
+	 */
+	function measuredHeight() {
+		var logical = logicalSize();
+		try {
+			var doc = frame && frame.contentDocument;
+			if ( doc && doc.body ) {
+				var h = Math.max( doc.body.scrollHeight, doc.documentElement.scrollHeight );
+				if ( h > 0 ) {
+					return Math.min( Math.max( h, logical.h ), 30000 );
+				}
+			}
+		} catch ( e ) { /* cross-origin or not ready — fall through */ }
+		return logical.h;
+	}
+
+	function applyViewport() {
+		if ( ! frame || ! previewCanvas ) {
+			return;
+		}
+		var logical = logicalSize();
+		var scale = currentScale();
+		var height = measuredHeight();
+
+		// Iframe keeps LOGICAL pixels; only the painted result is scaled.
+		frame.style.width = logical.w + 'px';
+		frame.style.height = height + 'px';
+		frame.style.transform = 'scale(' + scale + ')';
+		frame.style.transformOrigin = 'top left';
+
+		// Canvas takes the scaled box, so no phantom whitespace and no h-scroll.
+		previewCanvas.style.width = Math.round( logical.w * scale ) + 'px';
+		previewCanvas.style.height = Math.round( height * scale ) + 'px';
+
+		viewportBtns.forEach( function ( b ) {
+			var on = b.dataset.viewport === state.viewport;
+			b.classList.toggle( 'is-active', on );
+			b.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
+		} );
+		zoomBtns.forEach( function ( b ) {
+			var on = String( b.dataset.zoom ) === String( state.zoom );
+			b.classList.toggle( 'is-active', on );
+			b.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
+		} );
+
+		if ( previewCanvas ) {
+			previewCanvas.setAttribute( 'data-scale', String( Math.round( scale * 1000 ) / 1000 ) );
+			previewCanvas.setAttribute( 'data-logical-width', String( logical.w ) );
+		}
+	}
+
+	function setViewport( viewport ) {
+		state.viewport = viewport;
+		state.zoom = defaultZoomFor( viewport );
+		applyViewport();
+	}
+
+	function setZoom( zoom ) {
+		state.zoom = zoom;
+		applyViewport();
+	}
+
+	/**
+	 * Fullscreen.
+	 *
+	 * Implemented as a class on the EXISTING preview column rather than by
+	 * moving the iframe into a new container: re-parenting an iframe reloads
+	 * its document, which would drop the unsaved edits already pushed into the
+	 * preview. Nothing is saved or published here.
+	 */
+	function setFullscreen( on ) {
+		state.fullscreen = !! on;
+		rightEl.classList.toggle( 'is-fullscreen', state.fullscreen );
+		document.body.classList.toggle( 'gcs-preview-locked', state.fullscreen );
+		if ( fullscreenBtn ) {
+			fullscreenBtn.setAttribute( 'aria-pressed', state.fullscreen ? 'true' : 'false' );
+			fullscreenBtn.textContent = state.fullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình';
+		}
+		// The available width changed, so a Fit scale must be recomputed.
+		window.requestAnimationFrame( applyViewport );
+		if ( ! state.fullscreen && fullscreenBtn ) {
+			fullscreenBtn.focus();
+		}
+	}
 
 	function renderPreviewShell() {
 		clear( rightEl );
+		rightEl.classList.remove( 'is-fullscreen' );
+
 		var bar = h( 'div', { class: 'gcs-preview__bar' } );
+
 		var vp = h( 'div', { class: 'gcs-preview__viewports', role: 'group', 'aria-label': 'Kích thước xem trước' } );
 		viewportBtns = [];
 		[ [ 'desktop', 'Desktop' ], [ 'tablet', 'Tablet' ], [ 'mobile', 'Mobile' ] ].forEach( function ( v ) {
-			var b = h( 'button', { type: 'button', class: 'button button-small', 'aria-pressed': 'false', text: v[ 1 ] + ' ' + cfg.viewports[ v[ 0 ] ], dataset: { viewport: v[ 0 ] }, onClick: function () { state.viewport = v[ 0 ]; applyViewport(); } } );
+			var b = h( 'button', {
+				type: 'button', class: 'button button-small', 'aria-pressed': 'false',
+				text: v[ 1 ] + ' ' + ( ( cfg.viewports && cfg.viewports[ v[ 0 ] ] ) || LOGICAL[ v[ 0 ] ].w ),
+				dataset: { viewport: v[ 0 ] },
+				onClick: function () { setViewport( v[ 0 ] ); },
+			} );
 			viewportBtns.push( b );
 			vp.appendChild( b );
 		} );
 		bar.appendChild( vp );
+
+		var zoomRow = h( 'div', { class: 'gcs-preview__zoom', role: 'group', 'aria-label': 'Tỷ lệ hiển thị' } );
+		zoomBtns = [];
+		[ [ 'fit', 'Fit' ], [ 0.5, '50%' ], [ 0.75, '75%' ], [ 1, '100%' ] ].forEach( function ( z ) {
+			var b = h( 'button', {
+				type: 'button', class: 'button button-small', 'aria-pressed': 'false',
+				text: z[ 1 ], dataset: { zoom: String( z[ 0 ] ) },
+				onClick: function () { setZoom( z[ 0 ] ); },
+			} );
+			zoomBtns.push( b );
+			zoomRow.appendChild( b );
+		} );
+		bar.appendChild( zoomRow );
+
+		fullscreenBtn = h( 'button', {
+			type: 'button', class: 'button button-small', 'aria-pressed': 'false',
+			text: 'Toàn màn hình',
+			onClick: function () { setFullscreen( ! state.fullscreen ); },
+		} );
+
 		bar.appendChild( h( 'div', { class: 'gcs-preview__tools' }, [
+			fullscreenBtn,
 			h( 'button', { type: 'button', class: 'button button-small', text: 'Refresh Preview', onClick: function () { loadPreview(); } } ),
-			h( 'button', { type: 'button', class: 'button button-small', text: 'Open Preview in New Tab', onClick: function () { var u = previewUrl(); if ( u ) { window.open( u, '_blank', 'noopener' ); } } } ),
+			h( 'button', { type: 'button', class: 'button button-small', text: 'Mở tab mới', onClick: function () { var u = previewUrl(); if ( u ) { window.open( u, '_blank', 'noopener' ); } } } ),
 		] ) );
 		rightEl.appendChild( bar );
-		var wrap = h( 'div', { class: 'gcs-preview__frame-wrap' } );
+
+		previewWrap = h( 'div', { class: 'gcs-preview__frame-wrap' } );
+		previewCanvas = h( 'div', { class: 'gcs-preview__canvas' } );
 		frame = h( 'iframe', { class: 'gcs-preview__frame', title: 'Xem trước website', sandbox: 'allow-scripts allow-same-origin allow-forms allow-popups' } );
 		frame.addEventListener( 'load', function () {
 			if ( previewStatus ) {
 				previewStatus.textContent = 'Preview sẵn sàng.';
 			}
 			state.previewReady = false; // React announces readiness itself
+			applyViewport();
+			// The document keeps growing as lazy routes settle; re-measure a few times.
+			[ 150, 600, 1500 ].forEach( function ( ms ) { setTimeout( applyViewport, ms ); } );
 			setTimeout( function () { sendUpdate( state.section ); }, 50 );
 		} );
-		wrap.appendChild( frame );
-		rightEl.appendChild( wrap );
+		previewCanvas.appendChild( frame );
+		previewWrap.appendChild( previewCanvas );
+		rightEl.appendChild( previewWrap );
+
 		previewStatus = h( 'div', { class: 'gcs-preview__status', 'aria-live': 'polite', text: 'Chọn trang để xem trước.' } );
 		rightEl.appendChild( previewStatus );
-		applyViewport();
-	}
 
-	function applyViewport() {
-		var px = cfg.viewports[ state.viewport ] || 1440;
-		if ( frame ) {
-			frame.style.width = px + 'px';
+		// A Fit scale depends on the column width, so track it.
+		if ( previewObserver ) {
+			previewObserver.disconnect();
 		}
-		viewportBtns.forEach( function ( b ) {
-			var on = b.dataset.viewport === state.viewport;
-			b.classList.toggle( 'is-active', on );
-			b.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
-		} );
+		if ( window.ResizeObserver ) {
+			previewObserver = new window.ResizeObserver( function () { applyViewport(); } );
+			previewObserver.observe( previewWrap );
+		}
+
+		state.zoom = defaultZoomFor( state.viewport );
+		applyViewport();
 	}
 
 	function previewUrl() {
@@ -1264,6 +1551,15 @@
 			if ( state.section ) {
 				sendFocus( state.section );
 			}
+		}
+	} );
+
+	// Escape leaves fullscreen. Modals bind their own handler and close first,
+	// so this never fights them: it only acts when no modal is open.
+	document.addEventListener( 'keydown', function ( e ) {
+		if ( 'Escape' === e.key && state.fullscreen && ! document.querySelector( '.gcs-modal-backdrop' ) ) {
+			e.preventDefault();
+			setFullscreen( false );
 		}
 	} );
 

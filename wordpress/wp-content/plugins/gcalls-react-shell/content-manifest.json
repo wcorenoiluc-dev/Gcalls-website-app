@@ -8563,7 +8563,7 @@
       "label": "Tích hợp POS",
       "order": 9,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8572,7 +8572,7 @@
       "label": "Tổng đài quốc tế",
       "order": 10,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8581,7 +8581,7 @@
       "label": "Tổng quan tích hợp",
       "order": 11,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8590,7 +8590,7 @@
       "label": "HubSpot",
       "order": 12,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8599,7 +8599,7 @@
       "label": "Salesforce",
       "order": 13,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8608,7 +8608,7 @@
       "label": "Zoho CRM",
       "order": 14,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8617,7 +8617,7 @@
       "label": "Freshdesk",
       "order": 15,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8626,7 +8626,7 @@
       "label": "Zendesk",
       "order": 16,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8635,7 +8635,7 @@
       "label": "Giải pháp theo ngành",
       "order": 17,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8644,7 +8644,7 @@
       "label": "Giáo dục",
       "order": 18,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8653,7 +8653,7 @@
       "label": "Tài chính",
       "order": 19,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8662,7 +8662,7 @@
       "label": "Bảo hiểm",
       "order": 20,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8671,7 +8671,7 @@
       "label": "Bất động sản",
       "order": 21,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8680,7 +8680,7 @@
       "label": "Thương mại điện tử",
       "order": 22,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8689,7 +8689,7 @@
       "label": "BPO",
       "order": 23,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8698,7 +8698,7 @@
       "label": "Bảng giá Gcalls",
       "order": 24,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8707,7 +8707,7 @@
       "label": "Ước tính chi phí",
       "order": 25,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8716,7 +8716,7 @@
       "label": "Trung tâm tài nguyên",
       "order": 26,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8725,7 +8725,7 @@
       "label": "Blog",
       "order": 27,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8734,7 +8734,7 @@
       "label": "Guides",
       "order": 28,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8743,7 +8743,7 @@
       "label": "Case Studies",
       "order": 29,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8752,7 +8752,7 @@
       "label": "Ebook",
       "order": 30,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8761,7 +8761,7 @@
       "label": "Glossary",
       "order": 31,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8770,7 +8770,7 @@
       "label": "FAQ",
       "order": 32,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8779,7 +8779,7 @@
       "label": "Về Gcalls",
       "order": 33,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8788,7 +8788,7 @@
       "label": "Khách hàng",
       "order": 34,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8797,7 +8797,7 @@
       "label": "Đối tác",
       "order": 35,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8806,7 +8806,7 @@
       "label": "Liên hệ",
       "order": 36,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     },
     {
@@ -8815,7 +8815,7 @@
       "label": "Referral",
       "order": 37,
       "status": "review",
-      "statusLabel": "Đang kiểm tra giao diện",
+      "statusLabel": "Chưa cấu hình chỉnh sửa",
       "sections": []
     }
   ]

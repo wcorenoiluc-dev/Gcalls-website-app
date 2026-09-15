@@ -1,4 +1,4 @@
-/* Gcalls Content Studio 0.2.2 — Website editor (wp-admin). */
+/* Gcalls Content Studio 0.2.3 — Website editor (wp-admin). */
 
 .gcalls-cs-wrap { margin-right: 20px; }
 /* Design tokens.
@@ -58,6 +58,16 @@ body.gcalls-cs-screen { --gcs-brand: #673ab7; --gcs-brand-dark: #4a2391; --gcs-b
 .gcs-editor__body { padding: 12px 16px 16px; flex: 1; }
 .gcs-empty { color: var(--gcs-muted); }
 .gcs-review-note { background: #fff8e5; border: 1px solid #f3dd9a; color: #6b4a00; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; }
+
+/* State 2 — renders in public, not wired to the editor.
+   Informational, NOT a warning: nothing is broken, so this is not styled like
+   an error and never sits over an empty field area. */
+.gcs-notconfigured { border: 1px solid var(--gcs-line, #e2ddf0); background: var(--gcs-bg, #faf9fc); border-radius: 10px; padding: 18px 20px; }
+.gcs-notconfigured__title { margin: 0 0 8px; font-size: 15px; color: #1e2026; }
+.gcs-notconfigured__lead { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #1e2026; }
+.gcs-notconfigured__detail { margin: 0 0 16px; font-size: 13px; line-height: 1.6; color: var(--gcs-muted, #5b5f6b); }
+.gcs-notconfigured__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.gcs-notconfigured__actions .button { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; }
 
 /* accordion */
 .gcs-accordion__item { border: 1px solid var(--gcs-line); border-radius: 8px; margin-bottom: 8px; overflow: hidden; }
@@ -170,8 +180,34 @@ body.gcalls-cs-screen .gcs-btn-brand:disabled, body.gcalls-cs-screen .gcs-btn-br
 .gcs-preview__bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--gcs-line); flex-wrap: wrap; }
 .gcs-preview__viewports, .gcs-preview__tools { display: flex; gap: 4px; flex-wrap: wrap; }
 .gcs-preview__viewports .is-active { background: var(--gcs-brand); border-color: var(--gcs-brand); color: #fff; }
+.gcs-preview__zoom { display: flex; gap: 4px; flex-wrap: wrap; }
+.gcs-preview__zoom .is-active { background: var(--gcs-brand, #673ab7); border-color: var(--gcs-brand, #673ab7); color: #fff; }
+
+/* Preview canvas.
+   The iframe keeps its LOGICAL viewport (1440/768/390) and is scaled with a
+   transform; the canvas takes the SCALED box so layout reserves the right
+   height and nothing overflows horizontally in Fit mode. Shrinking the iframe
+   instead would change which breakpoints the page inside sees. */
 .gcs-preview__frame-wrap { flex: 1; overflow: auto; background: #ececf1; padding: 10px; min-height: 480px; }
-.gcs-preview__frame { display: block; height: calc(100vh - 220px); min-height: 460px; max-width: none; border: 0; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.12); margin: 0 auto; }
+.gcs-preview__canvas { position: relative; margin: 0 auto; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.12); overflow: hidden; }
+.gcs-preview__frame { display: block; border: 0; background: #fff; max-width: none; transform-origin: top left; }
+
+/* Fullscreen: a class on the EXISTING column, so the iframe is never
+   re-parented (that would reload it and drop unsaved edits already pushed
+   into the preview). */
+.gcs-col--preview.is-fullscreen {
+	position: fixed;
+	inset: 0;
+	z-index: 100001;
+	max-height: none;
+	max-width: none;
+	width: auto;
+	border-radius: 0;
+	margin: 0;
+	background: #fff;
+}
+.gcs-col--preview.is-fullscreen .gcs-preview__frame-wrap { min-height: 0; }
+body.gcs-preview-locked { overflow: hidden; }
 .gcs-preview__status { padding: 6px 10px; color: var(--gcs-muted); font-size: 11px; border-top: 1px solid var(--gcs-line); }
 
 /* modal */

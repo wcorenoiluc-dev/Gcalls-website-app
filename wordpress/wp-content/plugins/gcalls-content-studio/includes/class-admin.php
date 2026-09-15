@@ -135,7 +135,7 @@ class Admin {
 				'canManage'     => Capabilities::can_manage(),
 				'currentUser'   => array( 'id' => (int) $user->ID, 'name' => (string) $user->display_name ),
 				'viewports'     => array( 'desktop' => 1440, 'tablet' => 768, 'mobile' => 390 ),
-				'reviewLabel'   => 'Đang kiểm tra giao diện',
+				'reviewLabel'   => 'Chưa cấu hình chỉnh sửa',
 				'pilotMode'     => pilot_mode(),
 				'version'       => VERSION,
 				'dependencyError' => Preview::dependency_error(),
@@ -272,7 +272,7 @@ class Admin {
 			checked( 'pilot', $mode, false ),
 			checked( 'production', $mode, false )
 		);
-		echo '<p class="description">Trong cả hai chế độ, website công khai chỉ dùng nội dung đã "Cập nhật website"; trang "Đang kiểm tra giao diện" luôn chỉ xem.</p></td></tr>';
+		echo '<p class="description">Trong cả hai chế độ, website công khai chỉ dùng nội dung đã "Cập nhật website"; trang "Chưa cấu hình chỉnh sửa" luôn chỉ xem.</p></td></tr>';
 		echo '</table>';
 
 		echo '<h2>Gcalls React Shell</h2>';

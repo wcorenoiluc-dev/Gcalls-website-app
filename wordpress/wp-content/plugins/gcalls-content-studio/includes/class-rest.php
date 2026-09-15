@@ -108,7 +108,7 @@ class Rest {
 
 	private function editable_or_error( string $route ): ?\WP_Error {
 		if ( ! Manifest::route_editable( $route ) ) {
-			return new \WP_Error( 'gcalls_cs_read_only', 'This page is read-only (Đang kiểm tra giao diện).', array( 'status' => 403 ) );
+			return new \WP_Error( 'gcalls_cs_read_only', 'This page is read-only (Chưa cấu hình chỉnh sửa).', array( 'status' => 403 ) );
 		}
 		return null;
 	}

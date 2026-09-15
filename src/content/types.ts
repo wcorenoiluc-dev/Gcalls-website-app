@@ -98,5 +98,13 @@ export interface ContentManifest {
   pages: ManifestPage[]
 }
 
-export const REVIEW_STATUS_LABEL = 'Đang kiểm tra giao diện'
+/**
+ * Label for a route React Shell renders but Content Studio cannot edit yet.
+ *
+ * It was "Đang kiểm tra giao diện", which reads as "something is wrong with
+ * this page". Nothing is wrong: the page renders normally in public; it simply
+ * has no content schema, section definitions, editable fields or preview
+ * selectors declared. The label now says that.
+ */
+export const REVIEW_STATUS_LABEL = 'Chưa cấu hình chỉnh sửa'
 export const EDITABLE_STATUS_LABEL = 'Có thể chỉnh sửa'
