@@ -1,5 +1,5 @@
 /**
- * Gcalls Content Studio 0.2.5 — Website editor screen.
+ * Gcalls Content Studio 0.2.6 — Website editor screen.
  *
  * Plain browser JS, no build step. Implements docs/content-studio/CONTRACT-0.2.0.md
  * §5 (REST) and §7 (admin). One `state` object; small functions; no native
@@ -1258,6 +1258,17 @@
 	var frame, previewStatus, viewportBtns = [], zoomBtns = [], previewCanvas,
 		previewWrap, fullscreenBtn, previewObserver;
 
+	/**
+	 * Upper bound on the preview frame height.
+	 *
+	 * A safety net against a pathological document, not a display budget. It was
+	 * 30000, which truncated real pages: the home route is 37902px tall at the
+	 * 390px viewport, so Mobile showed only the first ~79% of it. Now that the
+	 * measurement no longer feeds back into itself, the bound only has to exceed
+	 * the tallest real page.
+	 */
+	var MAX_PREVIEW_HEIGHT = 80000;
+
 	/** Logical device sizes. Height matters: the page inside sees it as the viewport. */
 	var LOGICAL = {
 		desktop: { w: 1440, h: 900 },
@@ -1337,7 +1348,7 @@
 				var h = Math.max( doc.body.scrollHeight, doc.documentElement.scrollHeight );
 				frame.style.height = restore;
 				if ( h > 0 ) {
-					return Math.min( Math.max( h, logical.h ), 30000 );
+					return Math.min( Math.max( h, logical.h ), MAX_PREVIEW_HEIGHT );
 				}
 			}
 		} catch ( e ) { /* cross-origin or not ready — fall through */ }

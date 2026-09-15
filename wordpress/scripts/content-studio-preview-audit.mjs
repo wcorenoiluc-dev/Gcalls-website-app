@@ -259,8 +259,8 @@ for (const vp of VIEWPORTS) {
   const stable = heights.every((h) => Math.abs(h - heights[0]) < 2)
   check('preview height converges instead of growing on every measurement',
     stable, `heights ${JSON.stringify(heights)}`)
-  check('preview height never pins to the 30000px clamp',
-    heights.every((h) => h < 30000), `heights ${JSON.stringify(heights)}`)
+  check('preview height never pins to the safety clamp',
+    heights.every((h) => h < 80000), `heights ${JSON.stringify(heights)}`)
   report.heightSamples = heights
 }
 

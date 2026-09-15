@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-15T19:11:58.412Z",
+  "generatedAt": "2026-09-15T19:16:43.264Z",
   "checks": 45,
   "passed": 45,
   "failed": 0,
@@ -85,10 +85,10 @@
       "scale": 0.984722
     },
     "security": {
-      "before": "Preview cập nhật lúc 2:11:56 AM",
-      "afterBadSource": "Preview cập nhật lúc 2:11:56 AM",
-      "afterBadOrigin": "Preview cập nhật lúc 2:11:56 AM",
-      "afterBadWindow": "Preview cập nhật lúc 2:11:56 AM"
+      "before": "Preview cập nhật lúc 2:16:41 AM",
+      "afterBadSource": "Preview cập nhật lúc 2:16:41 AM",
+      "afterBadOrigin": "Preview cập nhật lúc 2:16:41 AM",
+      "afterBadWindow": "Preview cập nhật lúc 2:16:41 AM"
     },
     "e2": {
       "hasPanel": true,
