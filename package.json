@@ -40,7 +40,8 @@
     "wp:test-leads": "php wordpress/tests/leads-test.php",
     "content:manifest": "node wordpress/scripts/generate-content-manifest.mjs",
     "test:cs-buttons": "node wordpress/scripts/content-studio-button-audit.mjs",
-    "test:cs-preview": "node wordpress/scripts/content-studio-preview-audit.mjs"
+    "test:cs-preview": "node wordpress/scripts/content-studio-preview-audit.mjs",
+    "test:blog": "node scripts/blog-archive-audit.mjs --serve"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "1.2.3",
