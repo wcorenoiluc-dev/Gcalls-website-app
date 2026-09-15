@@ -34,6 +34,7 @@
  */
 
 import { chromium } from 'playwright-core'
+import { createServer } from 'node:http'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -85,14 +86,34 @@ page.on('pageerror', (e) => {
   check('no page errors', false, e.message)
 })
 
-// The preview iframe points at the configured home URL; serve it a stub so the
-// frame fires `load`. It stays cross-origin, which is realistic: measuredHeight
-// must fall back to the logical height rather than throwing.
-await page.route('**://preview.invalid/**', (r) =>
-  r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>preview</title><body style="margin:0;height:3000px">x</body>' }),
-)
+/*
+ * Served over real HTTP rather than page.setContent, so the preview iframe is
+ * SAME-ORIGIN. That matters: `measuredHeight()` reads the previewed document,
+ * and a cross-origin frame would silently skip that path — which is exactly how
+ * a height feedback loop reached production once already.
+ *
+ * The preview document deliberately mimics the real one: full-viewport sections
+ * sized in `vh`. Measuring such a page while the frame is already tall feeds the
+ * previous measurement back in, so the frame grows on every pass. The stability
+ * assertion below is what catches that.
+ */
+const PREVIEW_DOC = `<!doctype html><html><head><meta charset="utf-8"><title>preview</title>
+<style>body{margin:0} section{min-height:100vh;border-bottom:1px solid #ccc}</style></head>
+<body>${'<section>section</section>'.repeat(6)}</body></html>`
 
-await page.setContent(fixtureHtml(), { waitUntil: 'domcontentloaded' })
+const html = fixtureHtml()
+// The admin fixture lives at /admin; EVERY other path is the preview document.
+// Serving the fixture at "/" would hand it back to the preview iframe too —
+// previewUrl() builds "<homeUrl>/?gcalls_content_preview=1&…" for the home
+// route — and the height measurement would then be reading the admin page.
+const server = createServer((req, res) => {
+  res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
+  return res.end(req.url.startsWith('/admin') ? html : PREVIEW_DOC)
+})
+await new Promise((r) => server.listen(0, '127.0.0.1', r))
+const ORIGIN = `http://127.0.0.1:${server.address().port}`
+
+await page.goto(`${ORIGIN}/admin`, { waitUntil: 'domcontentloaded' })
 
 await page.addScriptTag({
   content: `
@@ -109,7 +130,7 @@ await page.addScriptTag({
   window.__REVIEW_KEY__   = (pages.filter(function(p){return p.status!=='editable';})[0]||{}).key || null;
   window.GcallsContentStudio = {
     restUrl: '/__stub__/', wpNonce: 'stub',
-    homeUrl: 'https://preview.invalid', publicBaseUrl: 'https://preview.invalid',
+    homeUrl: window.location.origin, publicBaseUrl: window.location.origin,
     canPublish: true, canManage: true, manifest: manifest, version: 'fixture', schemaVersion: 2,
     pilotMode: 'pilot', dependencyError: null, previewParam: 'gcs_preview', previewNonces: {},
     viewports: { desktop: 1440, tablet: 768, mobile: 390 },
@@ -201,6 +222,36 @@ for (const vp of VIEWPORTS) {
   check(`${vp.key}: canvas height === logicalHeight*scale (no phantom gap)`,
     near(g.canvasHeight, g.logicalHeight * g.scale, 2),
     `canvas ${g.canvasHeight} vs ${(g.logicalHeight * g.scale).toFixed(1)}`)
+}
+
+/*
+ * Height stability — the regression that live verification caught.
+ *
+ * `measuredHeight()` must be a function of the CONTENT, not of the frame's
+ * current height. If it measures in place, each pass re-reads a taller frame and
+ * the result runs away to the clamp. Live symptom: a document 18730px tall at a
+ * 900px viewport reported 47827px and pinned the frame at the 30000px ceiling.
+ */
+{
+  await page.click('.gcs-preview__viewports [data-viewport="desktop"]')
+  await page.waitForTimeout(300)
+  const heights = await page.evaluate(async () => {
+    const frame = document.querySelector('.gcs-preview__frame')
+    const seen = []
+    for (let i = 0; i < 5; i++) {
+      window.dispatchEvent(new Event('resize'))
+      document.querySelector('.gcs-preview__zoom [data-zoom="fit"]').click()
+      await new Promise((r) => setTimeout(r, 120))
+      seen.push(parseFloat(frame.style.height))
+    }
+    return seen
+  })
+  const stable = heights.every((h) => Math.abs(h - heights[0]) < 2)
+  check('preview height converges instead of growing on every measurement',
+    stable, `heights ${JSON.stringify(heights)}`)
+  check('preview height never pins to the 30000px clamp',
+    heights.every((h) => h < 30000), `heights ${JSON.stringify(heights)}`)
+  report.heightSamples = heights
 }
 
 /* The headline acceptance: at Desktop 1440 in Fit, the whole 1440 width is on screen. */
@@ -351,6 +402,7 @@ if (!e2.skipped) {
 }
 
 await browser.close()
+server.close()
 
 const summary = {
   generatedAt: new Date().toISOString(),

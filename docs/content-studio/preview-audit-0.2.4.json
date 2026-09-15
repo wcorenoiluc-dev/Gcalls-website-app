@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-09-15T18:37:38.855Z",
-  "checks": 42,
-  "passed": 42,
+  "generatedAt": "2026-09-15T19:07:27.739Z",
+  "checks": 44,
+  "passed": 44,
   "failed": 0,
   "report": {
     "viewports": {
       "desktop": {
         "available": 592,
         "logicalWidth": 1440,
-        "logicalHeight": 900,
+        "logicalHeight": 5406,
         "scale": 0.411111,
         "transformOrigin": "0px 0px",
         "canvasWidth": 592,
-        "canvasHeight": 370,
+        "canvasHeight": 2222,
         "wrapScrollWidth": 612,
         "wrapClientWidth": 612,
         "activeViewport": "desktop",
@@ -21,11 +21,11 @@
       "tablet": {
         "available": 592,
         "logicalWidth": 768,
-        "logicalHeight": 1024,
+        "logicalHeight": 6150,
         "scale": 0.770833,
         "transformOrigin": "0px 0px",
         "canvasWidth": 592,
-        "canvasHeight": 789,
+        "canvasHeight": 4741,
         "wrapScrollWidth": 612,
         "wrapClientWidth": 612,
         "activeViewport": "tablet",
@@ -34,11 +34,11 @@
       "mobile": {
         "available": 592,
         "logicalWidth": 390,
-        "logicalHeight": 844,
+        "logicalHeight": 5070,
         "scale": 1,
         "transformOrigin": "0px 0px",
         "canvasWidth": 390,
-        "canvasHeight": 844,
+        "canvasHeight": 5070,
         "wrapScrollWidth": 612,
         "wrapClientWidth": 612,
         "activeViewport": "mobile",
@@ -63,6 +63,13 @@
         "canvasWidth": 592
       }
     },
+    "heightSamples": [
+      5406,
+      5406,
+      5406,
+      5406,
+      5406
+    ],
     "desktopFullWidthVisible": true,
     "fullscreen": {
       "entered": true,
@@ -74,10 +81,10 @@
       "scale": 0.984722
     },
     "security": {
-      "before": "Preview sẵn sàng.",
-      "afterBadSource": "Preview sẵn sàng.",
-      "afterBadOrigin": "Preview sẵn sàng.",
-      "afterBadWindow": "Preview sẵn sàng."
+      "before": "Preview cập nhật lúc 2:07:25 AM",
+      "afterBadSource": "Preview cập nhật lúc 2:07:25 AM",
+      "afterBadOrigin": "Preview cập nhật lúc 2:07:25 AM",
+      "afterBadWindow": "Preview cập nhật lúc 2:07:25 AM"
     },
     "e2": {
       "hasPanel": true,

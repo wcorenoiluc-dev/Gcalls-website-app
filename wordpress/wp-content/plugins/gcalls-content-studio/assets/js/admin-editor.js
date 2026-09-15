@@ -1,5 +1,5 @@
 /**
- * Gcalls Content Studio 0.2.3 — Website editor screen.
+ * Gcalls Content Studio 0.2.4 — Website editor screen.
  *
  * Plain browser JS, no build step. Implements docs/content-studio/CONTRACT-0.2.0.md
  * §5 (REST) and §7 (admin). One `state` object; small functions; no native
@@ -1320,7 +1320,22 @@
 		try {
 			var doc = frame && frame.contentDocument;
 			if ( doc && doc.body ) {
+				// MEASURE AT THE LOGICAL VIEWPORT HEIGHT.
+				//
+				// The frame is already as tall as the LAST measurement, and the
+				// previewed page has full-height sections, so measuring it in
+				// place feeds the previous result back in and the frame grows on
+				// every pass until it hits the clamp. Observed live: a document
+				// that is 18730px at a 900px viewport reported 47827px once the
+				// frame had grown to 30000px.
+				//
+				// Resetting to the logical height first costs one forced reflow
+				// and makes the measurement a function of the CONTENT only, so
+				// repeated calls converge instead of running away.
+				var restore = frame.style.height;
+				frame.style.height = logical.h + 'px';
 				var h = Math.max( doc.body.scrollHeight, doc.documentElement.scrollHeight );
+				frame.style.height = restore;
 				if ( h > 0 ) {
 					return Math.min( Math.max( h, logical.h ), 30000 );
 				}
