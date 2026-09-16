@@ -32,7 +32,16 @@ defined( 'ABSPATH' ) || exit;
 	<div class="gcalls-container gcalls-header__inner">
 		<?php gcalls_site_branding(); ?>
 
-		<?php if ( has_nav_menu( 'primary' ) ) : ?>
+		<?php
+		/*
+		 * Navigation comes from canonical data first — see
+		 * gcalls_navigation_data(). The WordPress menu is the fallback for a
+		 * partial install, not the source of truth: it had drifted to seven
+		 * top-level items against the canonical six.
+		 */
+		$gcalls_has_nav = ! empty( gcalls_navigation_data()['navGroups'] ) || has_nav_menu( 'primary' );
+		?>
+		<?php if ( $gcalls_has_nav ) : ?>
 			<button
 				class="gcalls-header__toggle"
 				type="button"
@@ -50,15 +59,17 @@ defined( 'ABSPATH' ) || exit;
 				aria-label="<?php esc_attr_e( 'Menu chính', 'gcalls-theme' ); ?>"
 			>
 				<?php
-				wp_nav_menu(
-					array(
-						'theme_location' => 'primary',
-						'container'      => false,
-						'menu_class'     => 'gcalls-nav__list',
-						'depth'          => 2,
-						'fallback_cb'    => false,
-					)
-				);
+				if ( ! gcalls_primary_navigation() ) {
+					wp_nav_menu(
+						array(
+							'theme_location' => 'primary',
+							'container'      => false,
+							'menu_class'     => 'gcalls-nav__list',
+							'depth'          => 2,
+							'fallback_cb'    => false,
+						)
+					);
+				}
 				?>
 
 				<?php

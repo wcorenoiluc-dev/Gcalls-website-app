@@ -2000,20 +2000,54 @@ body:not(.home) .gcalls-footer {
 	text-transform: uppercase;
 }
 
-.gcalls-toc ol { list-style: none; margin: 0; padding: 0; counter-reset: gcalls-toc; }
-.gcalls-toc li { counter-increment: gcalls-toc; padding: 0.2rem 0 0.2rem 1.75rem; position: relative; }
-.gcalls-toc li::before {
-	color: var(--gcalls-brand);
-	content: counter(gcalls-toc, decimal-leading-zero);
-	font-family: var(--gcalls-font-mono);
-	font-size: 0.75rem;
-	left: 0;
-	position: absolute;
-	top: 0.3rem;
+/* Contents tree.
+ *
+ * Real nested <ol>s, so depth is structural and a screen reader announces it —
+ * indentation alone would only look hierarchical. No generated numbering: these
+ * articles do not number their own headings, and a counter here would invent an
+ * ordering the body does not have. */
+.gcalls-toc__list { list-style: none; margin: 0; padding: 0; }
+.gcalls-toc__list .gcalls-toc__list { margin-top: 0.125rem; }
+
+/* Each nested level steps in once, and carries a light rule so the run of
+ * children under a heading reads as one group. */
+.gcalls-toc__list .gcalls-toc__list {
+	margin-left: 0.5rem;
+	padding-left: 0.625rem;
+	border-left: 1px solid var(--gcalls-border);
 }
-.gcalls-toc li--sub { padding-left: 3rem; }
-.gcalls-toc a { color: var(--gcalls-foreground); text-decoration: none; }
-.gcalls-toc a:hover { color: var(--gcalls-brand); text-decoration: underline; }
+
+.gcalls-toc__item { margin: 0; }
+
+.gcalls-toc__link {
+	display: block;
+	padding: 0.4rem 0.25rem;
+	color: var(--gcalls-foreground);
+	text-decoration: none;
+	font-size: 0.875rem;   /* 14px floor */
+	line-height: 1.45;
+	/* Long headings wrap; they are never truncated with an ellipsis. */
+	overflow-wrap: anywhere;
+	word-break: normal;
+	border-radius: var(--gcalls-radius-sm);
+}
+
+.gcalls-toc__item--h2 > .gcalls-toc__link { font-weight: 700; }
+.gcalls-toc__item--h3 > .gcalls-toc__link { font-weight: 500; color: var(--gcalls-muted); }
+.gcalls-toc__item--h4 > .gcalls-toc__link { font-weight: 400; color: var(--gcalls-muted); font-size: 0.8125rem; }
+
+.gcalls-toc__link:hover { color: var(--gcalls-brand); text-decoration: underline; }
+.gcalls-toc__link:focus-visible {
+	outline: 2px solid var(--gcalls-brand);
+	outline-offset: 2px;
+	color: var(--gcalls-brand);
+}
+
+/* Comfortable touch targets where the pointer is a finger. Applied by input
+ * type rather than width so a small laptop keeps the tighter list. */
+@media (pointer: coarse) {
+	.gcalls-toc__link { min-height: 44px; display: flex; align-items: center; }
+}
 
 /* Related articles and prev/next. */
 .gcalls-related { margin-top: var(--gcalls-space-5); }
@@ -2406,3 +2440,116 @@ body:not(.home) .gcalls-footer {
 }
 
 .gcalls-toc__panel { padding-top: 0.5rem; }
+
+/* ----------------------------------------------------------------------
+ * Header / footer visual parity with React Shell.
+ *
+ * Measured live at 1440 before this change (React Shell vs a theme-rendered
+ * single post):
+ *   logo          <img> 143x47 official PNG   vs  <svg> 15x15 glyph + "gcalls"
+ *   header height 65px                        vs  73px
+ *   background    rgba(255,255,255,.85)       vs  rgb(255,255,255)
+ *   border-bottom 1px rgba(103,58,183,.1)     vs  1px rgb(232,229,239)
+ *   footer bg     rgb(250,249,252)            vs  transparent
+ *
+ * `position: sticky` is kept rather than React's `fixed`: both keep the bar
+ * pinned and look identical, but `fixed` removes the header from flow and would
+ * need a compensating body offset on every theme-rendered template — a layout
+ * risk taken for no visual gain.
+ * ---------------------------------------------------------------------- */
+
+.gcalls-header {
+	background: rgba(255, 255, 255, 0.85);
+	-webkit-backdrop-filter: saturate(180%) blur(12px);
+	backdrop-filter: saturate(180%) blur(12px);
+	border-bottom: 1px solid rgba(103, 58, 183, 0.1);
+	z-index: 50;
+}
+
+.gcalls-header__inner {
+	min-height: 65px;
+	padding-block: 0;
+}
+
+/* The official logo, scaled to the same box React renders it in. */
+.gcalls-branding { margin: 0; display: flex; align-items: center; }
+.gcalls-branding__link { display: inline-flex; align-items: center; text-decoration: none; }
+.gcalls-branding__logo {
+	display: block;
+	width: auto;
+	height: 47px;
+	max-width: 143px;
+	object-fit: contain;
+}
+
+@media (max-width: 767px) {
+	.gcalls-branding__logo { height: 38px; }
+	.gcalls-header__inner { min-height: 56px; }
+}
+
+.gcalls-footer { background: var(--gcalls-surface-alt, #faf9fc); }
+
+/* ── mega menu panels ────────────────────────────────────────────────── */
+
+.gcalls-nav__item--has-panel { position: relative; }
+
+.gcalls-nav__toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	background: none;
+	border: 0;
+	cursor: pointer;
+	font: inherit;
+	color: inherit;
+	padding: 0.5rem 0.25rem;
+	min-height: 44px;
+}
+
+.gcalls-nav__chevron { transition: transform 150ms ease; flex: none; }
+.gcalls-nav__toggle[aria-expanded="true"] .gcalls-nav__chevron { transform: rotate(180deg); }
+
+.gcalls-nav__toggle:focus-visible,
+.gcalls-nav__link:focus-visible {
+	outline: 2px solid var(--gcalls-brand);
+	outline-offset: 2px;
+	border-radius: var(--gcalls-radius-sm);
+}
+
+@media (min-width: 1024px) {
+	.gcalls-nav__panel {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		min-width: 260px;
+		background: var(--gcalls-surface);
+		border: 1px solid var(--gcalls-border);
+		border-radius: var(--gcalls-radius);
+		box-shadow: 0 18px 44px rgba(30, 32, 38, 0.14);
+		padding: 0.5rem;
+		z-index: 60;
+	}
+}
+
+.gcalls-nav__panel ul { list-style: none; margin: 0; padding: 0; }
+
+.gcalls-nav__panel-link {
+	display: block;
+	padding: 0.55rem 0.75rem;
+	min-height: 44px;
+	color: var(--gcalls-foreground);
+	text-decoration: none;
+	border-radius: var(--gcalls-radius-sm);
+	font-size: 0.9375rem;
+}
+
+.gcalls-nav__panel-link:hover,
+.gcalls-nav__panel-link:focus-visible { background: var(--gcalls-surface-alt); color: var(--gcalls-brand); }
+.gcalls-nav__panel-link--overview { font-weight: 700; }
+
+/* Below the mega-menu breakpoint the panels are plain nested lists inside the
+   drawer — no absolute positioning, so nothing can overflow the viewport. */
+@media (max-width: 1023.98px) {
+	.gcalls-nav__panel { padding-left: 0.75rem; }
+	.gcalls-nav__list { display: block; }
+}

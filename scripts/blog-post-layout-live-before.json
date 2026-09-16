@@ -1,0 +1,381 @@
+{
+  "generatedAt": "2026-09-16T01:22:11.686Z",
+  "base": "https://ashernguyenxuanthuy.com",
+  "breakCase": null,
+  "posts": 2,
+  "viewports": [
+    1440,
+    1280,
+    1100,
+    1024,
+    900,
+    768,
+    430,
+    390
+  ],
+  "checks": 808,
+  "passed": 543,
+  "failed": 265,
+  "failures": [
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "1 logo",
+      "detail": "0"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "1 aside",
+      "detail": "0"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "aside is labelled",
+      "detail": "null"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "sidebar is not empty",
+      "detail": "text length 0"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "sidebar has its modules",
+      "detail": "tocExpected=true toc=false related=0 hubs=0 cta=false"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "TOC toggle is a real button",
+      "detail": "null"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "TOC collapsed on load",
+      "detail": "hidden=null"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "aria-expanded=false on load",
+      "detail": "null"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "aria-controls resolves to one panel",
+      "detail": "resolves=false count=0"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "TOC covers the body headings in document order",
+      "detail": "toc  vs body 22323333222333332333322"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "uses real nested lists when the body is nested",
+      "detail": "nested <ol> = 0"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "header uses the official logo image",
+      "detail": "img=false loaded=false"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "header top level matches canonical navigation",
+      "detail": "[\"Sản phẩm\",\"Giải pháp\",\"Tích hợp\",\"Theo ngành\",\"Tài nguyên\",\"Bảng giá\",\"Blog\"] vs [\"Sản phẩm\",\"Giải pháp\",\"Tích hợp\",\"Theo ngành\",\"Tài nguyên\",\"Bảng giá\"]"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "headings clear the sticky header",
+      "detail": "scroll-margin 0 < header 73"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "two columns on desktop",
+      "detail": "grid=false"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "main column is not squeezed",
+      "detail": "main nullpx of container 1280px (0%)"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "main column within 820–880px",
+      "detail": "nullpx"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "sidebar within 300–340px",
+      "detail": "nullpx"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "gutter within 32–48px",
+      "detail": "nullpx"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "end CTA intact",
+      "detail": "missing"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "no console errors",
+      "detail": "Failed to load resource: the server responded with a status of 404 ()"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "TOC toggle exists to be operated",
+      "detail": "no [data-gcalls-toc-toggle] on an article that should have one"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "1 logo",
+      "detail": "0"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "1 aside",
+      "detail": "0"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "aside is labelled",
+      "detail": "null"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "sidebar is not empty",
+      "detail": "text length 0"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "sidebar has its modules",
+      "detail": "tocExpected=true toc=false related=0 hubs=0 cta=false"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "TOC toggle is a real button",
+      "detail": "null"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "TOC collapsed on load",
+      "detail": "hidden=null"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "aria-expanded=false on load",
+      "detail": "null"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "aria-controls resolves to one panel",
+      "detail": "resolves=false count=0"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "TOC covers the body headings in document order",
+      "detail": "toc  vs body 22323333222333332333322"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "uses real nested lists when the body is nested",
+      "detail": "nested <ol> = 0"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "header uses the official logo image",
+      "detail": "img=false loaded=false"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "header top level matches canonical navigation",
+      "detail": "[\"Sản phẩm\",\"Giải pháp\",\"Tích hợp\",\"Theo ngành\",\"Tài nguyên\",\"Bảng giá\",\"Blog\"] vs [\"Sản phẩm\",\"Giải pháp\",\"Tích hợp\",\"Theo ngành\",\"Tài nguyên\",\"Bảng giá\"]"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "headings clear the sticky header",
+      "detail": "scroll-margin 0 < header 73"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "two columns on desktop",
+      "detail": "grid=false"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "main column is not squeezed",
+      "detail": "main nullpx of container 1280px (0%)"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "main column within 820–880px",
+      "detail": "nullpx"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "sidebar within 300–340px",
+      "detail": "nullpx"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "gutter within 32–48px",
+      "detail": "nullpx"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1280,
+      "name": "end CTA intact",
+      "detail": "missing"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1100,
+      "name": "1 logo",
+      "detail": "0"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1100,
+      "name": "1 aside",
+      "detail": "0"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1100,
+      "name": "aside is labelled",
+      "detail": "null"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1100,
+      "name": "sidebar is not empty",
+      "detail": "text length 0"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1100,
+      "name": "sidebar has its modules",
+      "detail": "tocExpected=true toc=false related=0 hubs=0 cta=false"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1100,
+      "name": "TOC toggle is a real button",
+      "detail": "null"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1100,
+      "name": "TOC collapsed on load",
+      "detail": "hidden=null"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1100,
+      "name": "aria-expanded=false on load",
+      "detail": "null"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1100,
+      "name": "aria-controls resolves to one panel",
+      "detail": "resolves=false count=0"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1100,
+      "name": "TOC covers the body headings in document order",
+      "detail": "toc  vs body 22323333222333332333322"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1100,
+      "name": "uses real nested lists when the body is nested",
+      "detail": "nested <ol> = 0"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1100,
+      "name": "header uses the official logo image",
+      "detail": "img=false loaded=false"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1100,
+      "name": "header top level matches canonical navigation",
+      "detail": "[\"Sản phẩm\",\"Giải pháp\",\"Tích hợp\",\"Theo ngành\",\"Tài nguyên\",\"Bảng giá\",\"Blog\"] vs [\"Sản phẩm\",\"Giải pháp\",\"Tích hợp\",\"Theo ngành\",\"Tài nguyên\",\"Bảng giá\"]"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1100,
+      "name": "headings clear the sticky header",
+      "detail": "scroll-margin 0 < header 73"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1100,
+      "name": "two columns on desktop",
+      "detail": "grid=false"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1100,
+      "name": "main column is not squeezed",
+      "detail": "main nullpx of container 1100px (0%)"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1100,
+      "name": "sidebar within 300–340px",
+      "detail": "nullpx"
+    },
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1100,
+      "name": "gutter within 32–48px",
+      "detail": "nullpx"
+    }
+  ]
+}

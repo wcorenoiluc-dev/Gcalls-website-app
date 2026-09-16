@@ -21,6 +21,149 @@ defined( 'ABSPATH' ) || exit;
  * on an inner page the site name is a link, not a heading, so the article title
  * stays the single h1.
  */
+/**
+ * Canonical navigation data, generated from the React app's own source.
+ *
+ * `wordpress/scripts/generate-theme-navigation.mjs` parses
+ * `src/config/navigation.ts` into assets/data/navigation.json. The theme reads
+ * that instead of `wp_nav_menu('primary')` so the header it renders on posts,
+ * archives and 404s cannot drift from the header React Shell renders elsewhere.
+ *
+ * The drift this replaced was real and visible: the WordPress menu carried
+ * "Blog" as a seventh top-level item, which the canonical header groups under
+ * Tài nguyên.
+ *
+ * Returns an empty array when the file is missing or unreadable; callers fall
+ * back to the WordPress menu so a partial install still renders navigation.
+ *
+ * @return array<string, mixed>
+ */
+function gcalls_navigation_data(): array {
+	static $data = null;
+
+	if ( null !== $data ) {
+		return $data;
+	}
+
+	$file = get_template_directory() . '/assets/data/navigation.json';
+
+	if ( ! is_readable( $file ) ) {
+		$data = array();
+		return $data;
+	}
+
+	$decoded = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local theme asset, not a remote request.
+
+	$data = ( is_array( $decoded ) && ! empty( $decoded['navGroups'] ) ) ? $decoded : array();
+
+	return $data;
+}
+
+/**
+ * The primary navigation, rendered from canonical data.
+ *
+ * Each top-level group is a real <button> that owns its panel, so the mega menu
+ * is operable by keyboard as well as pointer; the group's own overview link is
+ * the first entry inside the panel rather than a separate control, which is how
+ * the React header behaves.
+ *
+ * @return bool True when canonical data rendered; false to fall back.
+ */
+function gcalls_primary_navigation(): bool {
+	$data = gcalls_navigation_data();
+
+	if ( empty( $data['navGroups'] ) ) {
+		return false;
+	}
+
+	echo '<ul class="gcalls-nav__list">';
+
+	foreach ( $data['navGroups'] as $index => $group ) {
+		$label = isset( $group['label'] ) ? (string) $group['label'] : '';
+		$path  = isset( $group['path'] ) ? (string) $group['path'] : '';
+
+		if ( '' === $label || '' === $path ) {
+			continue;
+		}
+
+		$children = isset( $group['children'] ) && is_array( $group['children'] ) ? $group['children'] : array();
+		$panel_id = 'gcalls-nav-panel-' . (int) $index;
+
+		echo '<li class="gcalls-nav__item' . ( $children ? ' gcalls-nav__item--has-panel' : '' ) . '">';
+
+		if ( $children ) {
+			printf(
+				'<button type="button" class="gcalls-nav__link gcalls-nav__toggle" aria-expanded="false" aria-controls="%1$s" data-gcalls-menu-toggle>%2$s'
+					. '<svg class="gcalls-nav__chevron" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">'
+					. '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+					. '</svg></button>',
+				esc_attr( $panel_id ),
+				esc_html( $label )
+			);
+
+			echo '<div class="gcalls-nav__panel" id="' . esc_attr( $panel_id ) . '" hidden><ul>';
+
+			printf(
+				'<li><a class="gcalls-nav__panel-link gcalls-nav__panel-link--overview" href="%1$s">%2$s</a></li>',
+				esc_url( home_url( $path ) ),
+				esc_html( $label )
+			);
+
+			foreach ( $children as $child ) {
+				$child_path = isset( $child['path'] ) ? (string) $child['path'] : '';
+
+				if ( '' === $child_path ) {
+					continue;
+				}
+
+				/*
+				 * The generator only carries an explicit label when the React
+				 * source overrode one; otherwise the route's own page title is
+				 * the correct name, and WordPress knows it.
+				 */
+				$child_label = isset( $child['label'] ) && $child['label'] ? (string) $child['label'] : gcalls_path_title( $child_path );
+
+				printf(
+					'<li><a class="gcalls-nav__panel-link" href="%1$s">%2$s</a></li>',
+					esc_url( home_url( $child_path ) ),
+					esc_html( $child_label )
+				);
+			}
+
+			echo '</ul></div>';
+		} else {
+			printf(
+				'<a class="gcalls-nav__link" href="%1$s">%2$s</a>',
+				esc_url( home_url( $path ) ),
+				esc_html( $label )
+			);
+		}
+
+		echo '</li>';
+	}
+
+	echo '</ul>';
+
+	return true;
+}
+
+/**
+ * Human title for a route path, for menu entries the canonical source does not
+ * name explicitly. Falls back to the slug turned into words rather than
+ * printing a raw path.
+ */
+function gcalls_path_title( string $path ): string {
+	$page = get_page_by_path( trim( $path, '/' ) );
+
+	if ( $page instanceof WP_Post ) {
+		return get_the_title( $page );
+	}
+
+	$slug = trim( (string) preg_replace( '#.*/([^/]+)/?$#', '$1', $path ), '/' );
+
+	return '' === $slug ? $path : ucfirst( str_replace( '-', ' ', $slug ) );
+}
+
 function gcalls_site_branding(): void {
 	/*
 	 * ALWAYS A PARAGRAPH, NEVER AN H1.
@@ -41,29 +184,32 @@ function gcalls_site_branding(): void {
 		the_custom_logo();
 	} else {
 		/*
-		 * The reference mark, not the site title.
+		 * THE OFFICIAL LOGO ASSET, not a drawn approximation.
 		 *
-		 * React's <Logo> is a 32px brand tile carrying a phone glyph, followed
-		 * by the wordmark with "g" in ink and "calls" in brand. The port
-		 * printed get_bloginfo('name') instead, which rendered as the single
-		 * word "Gcalls" in one colour — recognisably not the same logo, on
-		 * every page of the site.
+		 * This used to render an inline SVG phone glyph plus a two-tone "gcalls"
+		 * wordmark, on the reasoning that React's <Logo> was a 32px brand tile.
+		 * React Shell now ships `dist/brand/gcalls-logo-primary.png` and renders
+		 * it at 143x47, so the drawn mark had become a visible mismatch: a 15x15
+		 * glyph beside the word "gcalls" on theme-rendered pages, against the
+		 * real logo everywhere else. Measured on the live site before this fix.
 		 *
-		 * The glyph is inline SVG rather than an uploaded image on purpose: an
-		 * attachment id would not survive a migration to another site, and this
-		 * has to render identically on a fresh install with no media library.
-		 * aria-label carries the accessible name, so the SVG is decorative.
+		 * The file is shipped INSIDE the theme rather than read from the React
+		 * Shell plugin's dist directory: the theme has to render correctly with
+		 * that plugin deactivated, and a cross-plugin asset path would break the
+		 * moment the shell is updated or removed. `gcalls-logo-primary.png` in
+		 * both places comes from the same source file in the repository.
+		 *
+		 * Width and height are declared so the header does not reflow while the
+		 * image loads; the intrinsic file is larger and is scaled by CSS.
 		 */
 		printf(
 			'<a class="gcalls-branding__link" href="%1$s" rel="home" aria-label="%2$s">'
-				. '<span class="gcalls-branding__mark" aria-hidden="true">'
-				. '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">'
-				. '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>'
-				. '</svg></span>'
-				. '<span class="gcalls-branding__text">g<span>calls</span></span>'
+				. '<img class="gcalls-branding__logo" src="%3$s" alt="%4$s" width="143" height="47" decoding="async" fetchpriority="high">'
 				. '</a>',
 			esc_url( home_url( '/' ) ),
-			esc_attr__( 'Gcalls — về trang chủ', 'gcalls-theme' )
+			esc_attr__( 'Gcalls — về trang chủ', 'gcalls-theme' ),
+			esc_url( GCALLS_THEME_URI . 'assets/brand/gcalls-logo-primary.png' ),
+			esc_attr__( 'Gcalls', 'gcalls-theme' )
 		);
 	}
 
@@ -211,6 +357,53 @@ function gcalls_pagination(): void {
  * is five items deep by two; fetching it and rendering it is clearer.
  */
 function gcalls_footer_columns(): void {
+	/*
+	 * Canonical data first, for the same reason as the header: the footer the
+	 * theme renders on posts must be the footer React Shell renders elsewhere,
+	 * and keeping two lists in step by hand is how they drift.
+	 */
+	$data = gcalls_navigation_data();
+
+	if ( ! empty( $data['footerColumns'] ) ) {
+		foreach ( $data['footerColumns'] as $column ) {
+			$label = isset( $column['label'] ) ? (string) $column['label'] : '';
+			$items = isset( $column['items'] ) && is_array( $column['items'] ) ? $column['items'] : array();
+
+			if ( '' === $label || array() === $items ) {
+				continue;
+			}
+
+			printf(
+				'<nav class="gcalls-footer__column" aria-label="%s">',
+				esc_attr( $label )
+			);
+			printf(
+				'<h2 class="gcalls-footer__column-title">%s</h2><ul class="gcalls-footer__column-list">',
+				esc_html( $label )
+			);
+
+			foreach ( $items as $item ) {
+				$path = isset( $item['path'] ) ? (string) $item['path'] : '';
+
+				if ( '' === $path ) {
+					continue;
+				}
+
+				$item_label = isset( $item['label'] ) && $item['label'] ? (string) $item['label'] : gcalls_path_title( $path );
+
+				printf(
+					'<li><a href="%1$s">%2$s</a></li>',
+					esc_url( home_url( $path ) ),
+					esc_html( $item_label )
+				);
+			}
+
+			echo '</ul></nav>';
+		}
+
+		return;
+	}
+
 	$location = 'footer-nav';
 	$locations = get_nav_menu_locations();
 
@@ -470,7 +663,7 @@ function gcalls_article_contents( string $html, int $minimum = 3 ): array {
 	foreach ( $root->getElementsByTagName( '*' ) as $node ) {
 		$tag = strtolower( $node->nodeName );
 
-		if ( 'h2' === $tag || 'h3' === $tag ) {
+		if ( 'h2' === $tag || 'h3' === $tag || 'h4' === $tag ) {
 			$headings[] = $node;
 		}
 	}
@@ -484,7 +677,26 @@ function gcalls_article_contents( string $html, int $minimum = 3 ): array {
 
 		$id = $node->getAttribute( 'id' );
 
+		/*
+		 * An id authored in the body is kept as-is, because existing links and
+		 * shared #hashes point at it. The ONE exception is a repeat: two
+		 * elements with the same id make every anchor to it ambiguous, so the
+		 * FIRST occurrence keeps the id (old links still land where they did)
+		 * and later ones are suffixed.
+		 */
+		if ( '' !== $id && in_array( $id, $used, true ) ) {
+			$base = $id;
+			$n    = 2;
+			while ( in_array( $id, $used, true ) ) {
+				$id = $base . '-' . $n;
+				++$n;
+			}
+			$node->setAttribute( 'id', $id );
+		}
+
 		if ( '' === $id ) {
+			// sanitize_title() runs remove_accents(), so Vietnamese headings
+			// become stable ASCII slugs rather than percent-encoded anchors.
 			$id = sanitize_title( $text );
 			$id = '' === $id ? 'muc' : $id;
 
@@ -499,11 +711,13 @@ function gcalls_article_contents( string $html, int $minimum = 3 ): array {
 			$node->setAttribute( 'id', $id );
 		}
 
+		$level = (int) substr( strtolower( $node->nodeName ), 1 );
+
 		$used[]    = $id;
 		$entries[] = array(
 			'id'    => $id,
 			'text'  => $text,
-			'level' => 'h3' === strtolower( $node->nodeName ) ? 3 : 2,
+			'level' => ( $level >= 2 && $level <= 4 ) ? $level : 2,
 		);
 	}
 
@@ -529,26 +743,147 @@ function gcalls_article_contents( string $html, int $minimum = 3 ): array {
  *
  * @param array<int, array{id: string, text: string, level: int}> $entries Headings.
  */
+/**
+ * Turn a flat, document-ordered heading list into a tree.
+ *
+ * Rule: a heading becomes a child of the nearest PRECEDING heading with a
+ * smaller level. Implemented with a stack rather than by assuming H2/H3/H4 are
+ * always well nested, because real articles are not.
+ *
+ * Two cases that must not lose a heading:
+ *  - A level jump (H2 -> H4) does NOT get a fabricated H3. The H4 attaches to
+ *    the nearest shallower heading, which is that H2.
+ *  - An article starting at H3 or H4 with no H2 above it puts that heading at
+ *    the top level instead of dropping it.
+ *
+ * Document order is preserved throughout.
+ *
+ * @param array<int, array{id:string,text:string,level:int}> $entries
+ * @return array<int, array{id:string,text:string,level:int,children:array}>
+ */
+function gcalls_article_toc_tree( array $entries ): array {
+	$roots = array();
+
+	/*
+	 * Stack of OPEN ancestors, each holding its own node by value.
+	 *
+	 * Deliberately reference-free. An earlier version walked into the tree with
+	 * `$target = &$target['children'][ $i ]`, which re-seats a reference from a
+	 * value derived from itself — PHP does not build the structure you expect,
+	 * and the symptom was silent: articles containing an H4 produced no
+	 * contents list at all while flat ones looked fine.
+	 *
+	 * Here a node is only attached to its parent when it is CLOSED, so children
+	 * are complete before they are copied, and document order is preserved
+	 * because a sibling always closes before the next one opens.
+	 */
+	$stack = array();
+
+	$close_one = static function () use ( &$stack, &$roots ): void {
+		$done = array_pop( $stack );
+
+		if ( empty( $stack ) ) {
+			$roots[] = $done['node'];
+			return;
+		}
+
+		$parent                       = array_pop( $stack );
+		$parent['node']['children'][] = $done['node'];
+		$stack[]                      = $parent;
+	};
+
+	foreach ( $entries as $entry ) {
+		$level = (int) $entry['level'];
+
+		$node = array(
+			'id'       => $entry['id'],
+			'text'     => $entry['text'],
+			'level'    => $level,
+			'children' => array(),
+		);
+
+		/*
+		 * Close every open ancestor that is not shallower than this heading.
+		 * What remains on the stack is the nearest preceding heading with a
+		 * SMALLER level, which is this node's parent.
+		 *
+		 * A jump (H2 -> H4) therefore attaches the H4 to that H2: no
+		 * intermediate H3 is fabricated. An article opening at H3 or H4 empties
+		 * the stack and the heading becomes a root rather than being dropped.
+		 */
+		while ( ! empty( $stack ) && $stack[ count( $stack ) - 1 ]['level'] >= $level ) {
+			$close_one();
+		}
+
+		$stack[] = array(
+			'level' => $level,
+			'node'  => $node,
+		);
+	}
+
+	while ( ! empty( $stack ) ) {
+		$close_one();
+	}
+
+	return $roots;
+}
+
+/**
+ * Render one level of the contents tree as a real nested <ol>.
+ *
+ * Nesting is structural, not simulated with padding on a flat list: a screen
+ * reader announces list depth, and "H3 under H2" has to be true in the markup
+ * for that to mean anything.
+ *
+ * @param array<int, array> $nodes
+ */
+function gcalls_article_toc_list( array $nodes ): string {
+	if ( array() === $nodes ) {
+		return '';
+	}
+
+	$out = '<ol class="gcalls-toc__list">';
+
+	foreach ( $nodes as $node ) {
+		$out .= '<li class="gcalls-toc__item gcalls-toc__item--h' . (int) $node['level'] . '">'
+			. '<a class="gcalls-toc__link" href="#' . esc_attr( $node['id'] ) . '">'
+			. esc_html( $node['text'] ) . '</a>'
+			. gcalls_article_toc_list( $node['children'] )
+			. '</li>';
+	}
+
+	return $out . '</ol>';
+}
+
+/**
+ * The collapsible table of contents.
+ *
+ * The heading list comes from the ARTICLE BODY only — gcalls_article_contents()
+ * is handed the output of the_content(), so sidebar, related-posts, CTA and
+ * footer headings are structurally out of reach rather than filtered out.
+ *
+ * @param array<int, array{id:string,text:string,level:int}> $entries
+ */
 function gcalls_article_toc_markup( array $entries ): string {
 	if ( array() === $entries ) {
 		return '';
 	}
 
 	$panel_id = 'gcalls-toc-panel';
+	$tree     = gcalls_article_toc_tree( $entries );
 
 	/*
 	 * A real <button> with aria-expanded / aria-controls, not a clickable div:
 	 * that is what gives keyboard users Enter and Space for free and what makes
 	 * the state announceable. The panel ships with `hidden` so the list is
-	 * collapsed on every page load — no persisted state, by design; a reader
-	 * who opened it once should not find it open on the next article.
+	 * collapsed on every page load — no persisted state, by design.
 	 *
 	 * Without JavaScript the toggle cannot work, so the <noscript> block below
 	 * un-hides the panel. The contents stay reachable; only the collapsing is
 	 * an enhancement.
 	 */
-	$toc = '<nav class="gcalls-toc" aria-labelledby="gcalls-toc-title">'
-		. '<h2 class="gcalls-toc__title" id="gcalls-toc-title">'
+	return '<nav class="gcalls-toc" aria-label="' . esc_attr__( 'Mục lục bài viết', 'gcalls-theme' ) . '">'
+		. '<h2 class="gcalls-toc__title">'
 		. '<button type="button" class="gcalls-toc__toggle" aria-expanded="false" aria-controls="'
 		. esc_attr( $panel_id ) . '" data-gcalls-toc-toggle>'
 		. '<span class="gcalls-toc__label">' . esc_html__( 'Nội dung bài viết', 'gcalls-theme' ) . '</span>'
@@ -557,19 +892,12 @@ function gcalls_article_toc_markup( array $entries ): string {
 		. '<svg class="gcalls-toc__chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">'
 		. '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
 		. '</svg></button></h2>'
-		. '<div class="gcalls-toc__panel" id="' . esc_attr( $panel_id ) . '" hidden><ol>';
-
-	foreach ( $entries as $entry ) {
-		$toc .= '<li class="' . ( 3 === $entry['level'] ? 'li--sub' : '' ) . '">'
-			. '<a href="#' . esc_attr( $entry['id'] ) . '">' . esc_html( $entry['text'] ) . '</a></li>';
-	}
-
-	$toc .= '</ol></div>'
+		. '<div class="gcalls-toc__panel" id="' . esc_attr( $panel_id ) . '" hidden>'
+		. gcalls_article_toc_list( $tree )
+		. '</div>'
 		. '<noscript><style>#' . esc_attr( $panel_id ) . '{display:block!important}'
 		. '.gcalls-toc__chevron{display:none}</style></noscript>'
 		. '</nav>';
-
-	return $toc;
 }
 
 /**
@@ -627,7 +955,7 @@ function gcalls_article_contents_fallback( string $html, int $minimum = 3 ): arr
 	$used    = array();
 
 	$body = (string) preg_replace_callback(
-		'#<(h[23])((?:\s+[a-zA-Z-]+="[^"]*")*)\s*>(.*?)</\1\s*>#is',
+		'#<(h[234])((?:\s+[a-zA-Z-]+="[^"]*")*)\s*>(.*?)</\1\s*>#is',
 		static function ( array $match ) use ( &$entries, &$used ): string {
 			list( , $tag, $attributes, $inner ) = $match;
 
@@ -637,7 +965,8 @@ function gcalls_article_contents_fallback( string $html, int $minimum = 3 ): arr
 				return $match[0];
 			}
 
-			if ( preg_match( '/\bid="([^"]*)"/i', $attributes, $found ) && '' !== $found[1] ) {
+			if ( preg_match( '/\bid="([^"]*)"/i', $attributes, $found ) && '' !== $found[1] && ! in_array( $found[1], $used, true ) ) {
+				// Authored id kept, except when it repeats — see the DOM path.
 				$id = $found[1];
 			} else {
 				$id   = sanitize_title( $text );
@@ -650,14 +979,17 @@ function gcalls_article_contents_fallback( string $html, int $minimum = 3 ): arr
 					++$n;
 				}
 
+				$attributes  = (string) preg_replace( '/\s*\bid="[^"]*"/i', '', $attributes );
 				$attributes .= ' id="' . esc_attr( $id ) . '"';
 			}
+
+			$level = (int) substr( strtolower( $tag ), 1 );
 
 			$used[]    = $id;
 			$entries[] = array(
 				'id'    => $id,
 				'text'  => $text,
-				'level' => 'h3' === strtolower( $tag ) ? 3 : 2,
+				'level' => ( $level >= 2 && $level <= 4 ) ? $level : 2,
 			);
 
 			return '<' . $tag . $attributes . '>' . $inner . '</' . $tag . '>';

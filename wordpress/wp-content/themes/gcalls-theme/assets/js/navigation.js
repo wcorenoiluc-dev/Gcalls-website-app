@@ -198,3 +198,109 @@
 		} );
 	} );
 }() );
+
+/**
+ * Mega-menu panels in the primary navigation.
+ *
+ * Separate IIFE from the drawer toggle above so one failing cannot take the
+ * other down. Deliberately not a hover-only menu: a pointer opens it, but the
+ * control is a real <button>, so click, Enter and Space all work and the panel
+ * is reachable without a mouse.
+ *
+ * The trap avoided here is hover and click fighting each other — pointer-enter
+ * opening a panel that a click then immediately closes. Hover is only wired up
+ * where a hover pointer actually exists, and it sets state rather than toggling
+ * it.
+ */
+( function () {
+	'use strict';
+
+	var DESKTOP = '(min-width: 1024px)';
+
+	function setup( toggle ) {
+		var panel = document.getElementById( toggle.getAttribute( 'aria-controls' ) );
+
+		if ( ! panel ) {
+			return null;
+		}
+
+		var item = toggle.closest( '.gcalls-nav__item' ) || toggle.parentNode;
+
+		function setOpen( open ) {
+			panel.hidden = ! open;
+			toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+			if ( item && item.classList ) {
+				item.classList.toggle( 'is-open', open );
+			}
+		}
+
+		setOpen( false );
+
+		toggle.addEventListener( 'click', function () {
+			setOpen( 'true' !== toggle.getAttribute( 'aria-expanded' ) );
+		} );
+
+		// Hover is an enhancement for pointer users only. `setOpen(true)` rather
+		// than a toggle, so moving the mouse never closes what a click opened.
+		if ( window.matchMedia && window.matchMedia( '(hover: hover)' ).matches ) {
+			item.addEventListener( 'pointerenter', function () {
+				if ( window.matchMedia( DESKTOP ).matches ) {
+					setOpen( true );
+				}
+			} );
+			item.addEventListener( 'pointerleave', function () {
+				if ( window.matchMedia( DESKTOP ).matches ) {
+					setOpen( false );
+				}
+			} );
+		}
+
+		// Leaving the group by keyboard closes it; staying inside does not.
+		item.addEventListener( 'focusout', function ( event ) {
+			if ( ! item.contains( event.relatedTarget ) ) {
+				setOpen( false );
+			}
+		} );
+
+		return { setOpen: setOpen, toggle: toggle };
+	}
+
+	var panels = [];
+
+	Array.prototype.forEach.call(
+		document.querySelectorAll( '[data-gcalls-menu-toggle]' ),
+		function ( toggle ) {
+			var made = setup( toggle );
+			if ( made ) {
+				panels.push( made );
+			}
+		}
+	);
+
+	if ( ! panels.length ) {
+		return;
+	}
+
+	document.addEventListener( 'keydown', function ( event ) {
+		if ( 'Escape' !== event.key ) {
+			return;
+		}
+
+		panels.forEach( function ( p ) {
+			if ( 'true' === p.toggle.getAttribute( 'aria-expanded' ) ) {
+				p.setOpen( false );
+				p.toggle.focus();
+			}
+		} );
+	} );
+
+	// A click elsewhere closes any open panel.
+	document.addEventListener( 'click', function ( event ) {
+		panels.forEach( function ( p ) {
+			var item = p.toggle.closest( '.gcalls-nav__item' );
+			if ( item && ! item.contains( event.target ) ) {
+				p.setOpen( false );
+			}
+		} );
+	} );
+} )();

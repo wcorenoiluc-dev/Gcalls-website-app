@@ -36,6 +36,18 @@ import { chromium } from 'playwright-core'
 import fs from 'node:fs'
 import path from 'node:path'
 
+/*
+ * Canonical navigation, generated from src/config/navigation.ts by
+ * wordpress/scripts/generate-theme-navigation.mjs. The header and footer the
+ * theme renders are compared against THIS, not against a list retyped here —
+ * a hardcoded expectation in a test drifts exactly like the menu it guards.
+ */
+const CANONICAL = JSON.parse(
+  fs.readFileSync('wordpress/wp-content/themes/gcalls-theme/assets/data/navigation.json', 'utf8'),
+)
+const CANONICAL_TOP = CANONICAL.navGroups.map((g) => g.label)
+const CANONICAL_FOOTER = CANONICAL.footerColumns.map((c) => c.label)
+
 const args = process.argv.slice(2)
 const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d }
 
@@ -43,6 +55,8 @@ const BASE = opt('--base', 'http://127.0.0.1:9413').replace(/\/$/, '')
 const LIMIT = Number(opt('--limit', '0')) || 0
 const OUT = opt('--out', 'scripts/blog-post-layout-results.json')
 const BREAK = opt('--break', null)
+/** Restrict to one post by slug — used to aim a negative control at a body shape that can actually exhibit the fault. */
+const ONLY = opt('--only', null)
 
 const WIDTHS = [1440, 1280, 1100, 1024, 900, 768, 430, 390]
 const TWO_COL_MIN = 1100          // must be two columns at/above this
@@ -60,7 +74,8 @@ async function fetchPosts() {
   const res = await fetch(`${BASE}/wp-json/wp/v2/posts?per_page=100&_fields=id,slug,link&status=publish`)
   if (!res.ok) throw new Error(`Cannot list posts: HTTP ${res.status}`)
   const list = await res.json()
-  const posts = list.map((p) => p.link).filter(Boolean)
+  let posts = list.map((p) => p.link).filter(Boolean)
+  if (ONLY) posts = posts.filter((u) => u.includes(ONLY))
   return LIMIT ? posts.slice(0, LIMIT) : posts
 }
 
@@ -80,6 +95,54 @@ const BREAKERS = {
     const footer = document.getElementById('gcalls-footer')
     if (inner && footer) { const fr = footer.getBoundingClientRect()
       inner.style.position = 'fixed'; inner.style.top = (fr.top + 10) + 'px'; inner.style.left = '10px'; inner.style.zIndex = '999' }
+  },
+  // 11 — flatten every level into one list.
+  'toc-flat': () => {
+    const panel = document.getElementById('gcalls-toc-panel')
+    if (!panel) return
+    const links = [...panel.querySelectorAll('a')]
+    panel.innerHTML = '<ol class="gcalls-toc__list">' +
+      links.map((a) => `<li class="gcalls-toc__item gcalls-toc__item--h2"><a class="gcalls-toc__link" href="${a.getAttribute('href')}">${a.textContent}</a></li>`).join('') + '</ol>'
+  },
+  // 12 — detach a nested entry so it sits at the wrong level: an H3 hoisted to
+  // the root even though an H2 precedes it.
+  'toc-wrong-parent': () => {
+    const panel = document.getElementById('gcalls-toc-panel')
+    const top = panel && panel.querySelector(':scope > ol')
+    const deep = panel && panel.querySelector('.gcalls-toc__item--h3, .gcalls-toc__item--h4')
+    if (top && deep && deep.parentElement !== top) top.appendChild(deep)
+  },
+  // 13 — two headings sharing one id.
+  'duplicate-heading-ids': () => {
+    const hs = [...document.querySelectorAll('.gcalls-prose [id]')]
+    if (hs.length >= 2) hs[1].id = hs[0].id
+  },
+  // 14 — contents built from headings outside the article body.
+  'toc-from-sidebar': () => {
+    const panel = document.getElementById('gcalls-toc-panel')
+    const aside = document.querySelector('.gcalls-post-aside')
+    if (!panel || !aside) return
+    const stray = aside.querySelector('.gcalls-aside-card__title')
+    if (!stray) return
+    stray.id = 'stray-sidebar-heading'
+    const ol = panel.querySelector('ol')
+    if (ol) ol.insertAdjacentHTML('beforeend',
+      '<li class="gcalls-toc__item gcalls-toc__item--h2"><a class="gcalls-toc__link" href="#stray-sidebar-heading">Sidebar</a></li>')
+  },
+  // 15 — the old drawn logo instead of the official asset.
+  'old-logo': () => {
+    const logo = document.querySelector('#gcalls-header .gcalls-branding__logo')
+    if (logo) logo.outerHTML = '<span class="gcalls-branding__text">gcalls</span>'
+  },
+  // 16 — Blog promoted to a seventh top-level item.
+  'blog-top-level': () => {
+    const list = document.querySelector('#gcalls-header .gcalls-nav__list')
+    if (list) list.insertAdjacentHTML('beforeend',
+      '<li class="gcalls-nav__item"><a class="gcalls-nav__link" href="/blog/">Blog</a></li>')
+  },
+  // 17 — drop a canonical footer group.
+  'footer-missing-group': () => {
+    document.querySelector('#gcalls-footer .gcalls-footer__column')?.remove()
   },
   'fake-data': () => {
     const list = document.querySelector('.gcalls-aside-posts')
@@ -136,7 +199,9 @@ for (const url of posts) {
 
       return {
         siteHeaders: document.querySelectorAll('#gcalls-header').length,
-        logos: document.querySelectorAll('#gcalls-header .gcalls-branding, #gcalls-header .gcalls-branding__logo').length,
+        // The official logo image itself. Counting `.gcalls-branding` too would
+        // count its own wrapper and always report two.
+        logos: document.querySelectorAll('#gcalls-header .gcalls-branding__logo, #gcalls-header .custom-logo').length,
         siteFooters: document.querySelectorAll('#gcalls-footer').length,
         h1: document.querySelectorAll('h1').length,
         mains: document.querySelectorAll('main').length,
@@ -164,6 +229,54 @@ for (const url of posts) {
         ariaControlsResolves: !!panel,
         ariaControlsUnique: toggle ? document.querySelectorAll('#' + CSS.escape(toggle.getAttribute('aria-controls'))).length : 0,
         tocLinks: panel ? panel.querySelectorAll('a').length : 0,
+
+        /* ---- contents tree, read from real DOM nesting ---- */
+        // Every entry with its depth and the level class it was rendered with,
+        // plus the level of its nearest ancestor entry. That is what makes
+        // "H3 under the nearest H2" checkable rather than assumed.
+        tocTree: panel ? (() => {
+          const out = []
+          const walk = (ol, depth, parentLevel) => {
+            for (const li of [...ol.children].filter((n) => n.tagName === 'LI')) {
+              const cls = [...li.classList].find((c) => c.startsWith('gcalls-toc__item--h'))
+              const level = cls ? Number(cls.slice(-1)) : null
+              const a = li.querySelector(':scope > a')
+              out.push({ level, depth, parentLevel, href: a ? a.getAttribute('href') : null })
+              const sub = li.querySelector(':scope > ol')
+              if (sub) walk(sub, depth + 1, level)
+            }
+          }
+          const top = panel.querySelector(':scope > ol')
+          if (top) walk(top, 0, null)
+          return out
+        })() : [],
+        // Uses real nested <ol>, not indentation on a flat list.
+        tocNestedLists: panel ? panel.querySelectorAll('ol ol').length : 0,
+        // Document order of headings in the body, to compare against the tree.
+        bodyHeadingLevels: [...document.querySelectorAll('.gcalls-prose :is(h2,h3,h4)')]
+          .map((h) => Number(h.tagName.slice(1))),
+        // Ids inside the article body only.
+        bodyHeadingIds: [...document.querySelectorAll('.gcalls-prose :is(h2,h3,h4)[id]')].map((h) => h.id),
+        // Every TOC href must resolve to exactly one element, anywhere.
+        anchorResolution: panel ? [...panel.querySelectorAll('a[href^="#"]')].map((a) => {
+          const id = decodeURIComponent(a.getAttribute('href').slice(1))
+          let n = 0
+          try { n = document.querySelectorAll(`[id="${CSS.escape(id)}"]`).length } catch { n = -1 }
+          return { id, n, inProse: !!document.querySelector('.gcalls-prose')?.querySelector(`[id="${CSS.escape(id)}"]`) }
+        }) : [],
+
+        /* ---- header / footer contract ---- */
+        headerTopLabels: [...document.querySelectorAll('#gcalls-header .gcalls-nav__list > li')]
+          .map((li) => (li.querySelector(':scope > button, :scope > a')?.textContent || '').trim())
+          .filter(Boolean),
+        headerLogoIsImage: !!document.querySelector('#gcalls-header .gcalls-branding__logo'),
+        headerLogoLoaded: (() => {
+          const l = document.querySelector('#gcalls-header .gcalls-branding__logo')
+          return l ? (l.complete && l.naturalWidth > 0) : false
+        })(),
+        headerCtaLabel: (document.querySelector('#gcalls-header .gcalls-nav__cta a')?.textContent || '').trim(),
+        footerGroupLabels: [...document.querySelectorAll('#gcalls-footer .gcalls-footer__column-title')]
+          .map((h) => h.textContent.trim()),
         anchorsValid: panel ? [...panel.querySelectorAll('a[href^="#"]')]
           .every((a) => !!document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)))) : null,
         minScrollMargin: scrollMargins.length ? Math.min(...scrollMargins) : null,
@@ -234,7 +347,61 @@ for (const url of posts) {
       check(label, width, 'aria-controls resolves to one panel',
         m.ariaControlsResolves && m.ariaControlsUnique === 1, `resolves=${m.ariaControlsResolves} count=${m.ariaControlsUnique}`)
       check(label, width, 'every TOC anchor has a target', m.anchorsValid !== false, 'a TOC link points at no heading')
+
+      /* ---- hierarchy ---- */
+      const bodyLevels = m.bodyHeadingLevels
+      const treeLevels = m.tocTree.map((n) => n.level)
+      check(label, width, 'TOC covers the body headings in document order',
+        treeLevels.length === bodyLevels.length && treeLevels.every((l, i) => l === bodyLevels[i]),
+        `toc ${treeLevels.join('')} vs body ${bodyLevels.join('')}`)
+
+      // Real nesting, not padding on a flat list.
+      const needsNesting = bodyLevels.some((l, i) => i > 0 && l > bodyLevels[0])
+      check(label, width, 'uses real nested lists when the body is nested',
+        !needsNesting || m.tocNestedLists > 0, `nested <ol> = ${m.tocNestedLists}`)
+
+      // Each node sits under the nearest PRECEDING shallower heading — and a
+      // level jump must not invent an intermediate node.
+      const nestingProblems = []
+      m.tocTree.forEach((node, i) => {
+        if (node.parentLevel === null) {
+          // A root is only legitimate when nothing shallower precedes it.
+          const earlier = m.tocTree.slice(0, i).filter((n) => n.level < node.level)
+          if (earlier.length) nestingProblems.push(`h${node.level} at root despite an earlier h${earlier[earlier.length - 1].level}`)
+        } else if (node.parentLevel >= node.level) {
+          nestingProblems.push(`h${node.level} nested under h${node.parentLevel}`)
+        }
+      })
+      check(label, width, 'every entry sits under the nearest shallower heading',
+        nestingProblems.length === 0, nestingProblems.slice(0, 3).join('; '))
+
+      check(label, width, 'no fabricated TOC nodes',
+        m.tocTree.every((n) => n.href && n.href.startsWith('#')), 'a TOC node has no anchor')
+
+      /* ---- anchors and ids ---- */
+      const dupIds = m.bodyHeadingIds.filter((v, i, a) => a.indexOf(v) !== i)
+      check(label, width, 'no duplicate heading ids', dupIds.length === 0, dupIds.join(','))
+      check(label, width, 'each anchor resolves to exactly one element',
+        m.anchorResolution.every((r) => r.n === 1),
+        m.anchorResolution.filter((r) => r.n !== 1).map((r) => `${r.id}:${r.n}`).slice(0, 3).join(','))
+      check(label, width, 'TOC entries come from the article body only',
+        m.anchorResolution.every((r) => r.inProse),
+        m.anchorResolution.filter((r) => !r.inProse).map((r) => r.id).slice(0, 3).join(','))
     }
+
+    /* ---- header / footer contract against canonical navigation ---- */
+    check(label, width, 'header uses the official logo image',
+      m.headerLogoIsImage && m.headerLogoLoaded,
+      `img=${m.headerLogoIsImage} loaded=${m.headerLogoLoaded}`)
+    check(label, width, 'header top level matches canonical navigation',
+      JSON.stringify(m.headerTopLabels) === JSON.stringify(CANONICAL_TOP),
+      `${JSON.stringify(m.headerTopLabels)} vs ${JSON.stringify(CANONICAL_TOP)}`)
+    check(label, width, 'header CTA matches canonical',
+      m.headerCtaLabel === CANONICAL.primaryCta.label,
+      `${m.headerCtaLabel} vs ${CANONICAL.primaryCta.label}`)
+    check(label, width, 'footer groups match canonical navigation',
+      JSON.stringify(m.footerGroupLabels) === JSON.stringify(CANONICAL_FOOTER),
+      `${JSON.stringify(m.footerGroupLabels)} vs ${JSON.stringify(CANONICAL_FOOTER)}`)
     check(label, width, 'headings clear the sticky header',
       m.minScrollMargin === null || m.minScrollMargin >= m.headerHeight,
       `scroll-margin ${m.minScrollMargin} < header ${m.headerHeight}`)
@@ -333,10 +500,29 @@ for (const url of posts) {
           drawer.skipped || (drawer.open && drawer.closed), JSON.stringify(drawer))
       } else {
         const menu = await page.evaluate(() => {
-          const items = [...document.querySelectorAll('#gcalls-header .gcalls-nav__list > li > a')]
-          return { count: items.length, labels: items.map((a) => a.textContent.trim()).slice(0, 8) }
+          // Top-level entries are <button>s that own a mega-menu panel; only a
+          // group without children renders as a bare <a>.
+          const items = [...document.querySelectorAll('#gcalls-header .gcalls-nav__list > li')]
+          return {
+            count: items.length,
+            labels: items.map((li) => (li.querySelector(':scope > button, :scope > a')?.textContent || '').trim()),
+          }
         })
-        check(label, width, 'header menu renders items', menu.count >= 5, JSON.stringify(menu))
+        check(label, width, 'header menu renders every canonical group',
+          menu.count === CANONICAL_TOP.length, JSON.stringify(menu))
+
+        // The mega menu must open by pointer and close with Escape.
+        const mega = await page.evaluate(async () => {
+          const t = document.querySelector('#gcalls-header [data-gcalls-menu-toggle]')
+          if (!t) return { skipped: true }
+          t.click(); await new Promise((r) => setTimeout(r, 150))
+          const opened = t.getAttribute('aria-expanded') === 'true'
+          document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+          await new Promise((r) => setTimeout(r, 150))
+          return { opened, closed: t.getAttribute('aria-expanded') === 'false' }
+        })
+        check(label, width, 'mega menu opens and closes',
+          mega.skipped || (mega.opened && mega.closed), JSON.stringify(mega))
       }
       } catch (err) {
         check(label, width, 'TOC / menu interactions complete', false,

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-09-15T20:20:38.968Z",
-  "base": "http://127.0.0.1:9413",
+  "generatedAt": "2026-09-16T01:16:58.382Z",
+  "base": "http://127.0.0.1:9421",
   "breakCase": null,
   "posts": 7,
   "viewports": [
@@ -13,8 +13,8 @@
     430,
     390
   ],
-  "checks": 2150,
-  "passed": 2150,
+  "checks": 2604,
+  "passed": 2604,
   "failed": 0,
   "failures": []
 }
