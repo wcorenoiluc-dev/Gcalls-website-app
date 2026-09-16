@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-09-16T02:12:25.834Z",
+  "mode": "industries",
+  "base": "http://localhost:4206",
+  "breakCase": null,
+  "routes": 7,
+  "viewports": [
+    1440,
+    1280,
+    1024,
+    768,
+    430,
+    390
+  ],
+  "checks": 780,
+  "passed": 780,
+  "failed": 0,
+  "visualSignatures": {
+    "/nganh/giao-duc/": "5300:52",
+    "/nganh/tai-chinh/": "2370:23",
+    "/nganh/bao-hiem/": "3147:33",
+    "/nganh/bat-dong-san/": "2763:28",
+    "/nganh/thuong-mai-dien-tu/": "1961:21",
+    "/nganh/bpo/": "2864:31"
+  },
+  "failures": []
+}

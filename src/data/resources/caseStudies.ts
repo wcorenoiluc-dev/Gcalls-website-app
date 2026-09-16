@@ -72,6 +72,11 @@ export const CASE_STUDIES: CaseStudiesContent = {
         detail:
           'Cần biết trước Gcalls sẽ hỏi những gì, công bố những gì và doanh nghiệp giữ quyền quyết định tới đâu.',
       },
+      {
+        title: 'Người rà soát trước khi công bố nội dung',
+        detail:
+          'Cần biết một câu chuyện triển khai phải đạt điều kiện nào trước khi được đăng, và điều gì không được nêu khi thiếu bằng chứng.',
+      },
     ],
     note: 'Tiêu chuẩn dưới đây áp dụng cho mọi nội dung Gcalls công bố, không chỉ cho case study.',
   },

@@ -1,9 +1,7 @@
 import { useMemo } from 'react'
-import { BadgeCheck } from 'lucide-react'
 import { SITE_ORIGIN } from '@/config/seo'
 import { EBOOK, buildResourceJsonLd } from '@/data/resources'
 import {
-  ResourceItemGrid,
   ResourcePageLayout,
   ResourceStatusSection,
 } from '@/components/resources/sections'
@@ -26,17 +24,6 @@ export function EbookPage() {
   return (
     <ResourcePageLayout content={EBOOK} jsonLd={jsonLd} routingTinted faqTinted={false}>
       <EbookTopicSection content={EBOOK} />
-      <ResourceItemGrid
-        id={`${EBOOK.id}-standard`}
-        eyebrow={EBOOK.standard.eyebrow}
-        eyebrowIcon={<BadgeCheck size={14} aria-hidden="true" />}
-        h2={EBOOK.standard.h2}
-        description={EBOOK.standard.description}
-        items={EBOOK.standard.items}
-        note={EBOOK.standard.note}
-        columns={3}
-        tinted
-      />
       <ResourceStatusSection id={EBOOK.id} status={EBOOK.status} tinted={false} />
     </ResourcePageLayout>
   )

@@ -826,9 +826,9 @@ export const SITEMAP: SitemapEntry[] = [
     title: 'Ebook Gcalls | Chủ đề tài liệu chuyên sâu đang chuẩn bị',
     exactTitle: true,
     description:
-      'Năm nhóm chủ đề tài liệu chuyên sâu Gcalls đang chuẩn bị và tiêu chuẩn nội dung áp dụng cho chúng. Chưa có tài liệu nào được phát hành, nên trang không có nút tải.',
+      'Năm nhóm chủ đề chuyên sâu của Gcalls và nơi đọc nội dung tương ứng trên website.',
     intro:
-      'Năm nhóm chủ đề chuyên sâu và tiêu chuẩn nội dung áp dụng khi phát hành.',
+      'Năm nhóm chủ đề chuyên sâu và nơi đọc nội dung tương ứng.',
     summary: 'Chủ đề chuyên sâu đang chuẩn bị.',
   },
   {

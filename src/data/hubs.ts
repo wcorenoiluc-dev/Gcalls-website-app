@@ -664,7 +664,7 @@ export const RESOURCES_HUB: HubContent = {
         title: 'Blog',
         detail:
           'Sáu danh mục biên tập về vận hành Call Center, tích hợp hệ thống và chăm sóc khách hàng.',
-        points: ['Chưa có bài viết'],
+        points: ['Bài viết theo chủ đề vận hành'],
         path: ROUTES.blog,
         cta: 'Xem Blog',
       },
@@ -687,8 +687,8 @@ export const RESOURCES_HUB: HubContent = {
       {
         title: 'Ebook',
         detail:
-          'Năm nhóm chủ đề chuyên sâu đang chuẩn bị, kèm tiêu chuẩn nội dung khi phát hành.',
-        points: ['Chưa phát hành tài liệu'],
+          'Năm nhóm chủ đề chuyên sâu và nơi đọc nội dung tương ứng trên website.',
+        points: ['Năm nhóm chủ đề chuyên sâu'],
         path: ROUTES.ebook,
         cta: 'Xem Ebook',
       },

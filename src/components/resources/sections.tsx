@@ -1,3 +1,4 @@
+import '@/styles/pages-intl-industries-resources.css'
 import type { ReactNode } from 'react'
 import {
   ArrowRight,
@@ -519,7 +520,11 @@ export function ResourcePageLayout({
   faqTinted?: boolean
 }) {
   return (
-    <>
+    /* Page-scoped heading polish for every resource route — see
+     * src/styles/pages-intl-industries-resources.css. Scoping here rather than
+     * in six page components is what stops a new resource page shipping without
+     * it, which is exactly how the hub and guides ended up clipping. */
+    <div data-page={`tai-nguyen-${content.id}`}>
       <JsonLd id={`resource-${content.id}`} data={jsonLd} />
 
       <div className="bg-brand-light/60 pt-16 pb-3">
@@ -559,6 +564,6 @@ export function ResourcePageLayout({
           showPhone
         />
       </Section>
-    </>
+    </div>
   )
 }

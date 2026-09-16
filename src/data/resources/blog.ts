@@ -224,12 +224,12 @@ export const BLOG: BlogContent = {
 
   faq: [
     {
-      q: 'Vì sao blog chưa có bài viết nào?',
-      a: 'Gcalls đang xây dựng nội dung theo sáu danh mục đã xác định và chỉ đăng bài khi nội dung được duyệt. Trang này hiển thị đúng tình trạng đó thay vì tạo bài viết mẫu hoặc thẻ bài viết trống để lấp chỗ.',
+      q: 'Bài viết trên trang này lấy từ đâu?',
+      a: 'Danh sách bài viết được đọc trực tiếp từ hệ thống nội dung của Gcalls mỗi lần mở trang, kèm ngày đăng và chủ đề thật. Trang không giữ một bản sao riêng, nên bài vừa đăng sẽ xuất hiện ở đây mà không cần cập nhật giao diện.',
     },
     {
-      q: 'Trong lúc chờ bài viết, có thể đọc gì?',
-      a: 'Các trang sản phẩm, giải pháp và theo ngành đã hoàn thiện đều trình bày chi tiết bài toán vận hành tương ứng. Trang Guides mô tả lộ trình đánh giá theo từng nhu cầu, trang Glossary giải thích thuật ngữ và trang FAQ tổng hợp câu hỏi thường gặp.',
+      q: 'Có thể lọc bài viết theo chủ đề không?',
+      a: 'Có. Phần đầu trang liệt kê các chủ đề đang có bài, kèm số lượng bài của từng chủ đề. Chọn một chủ đề để chỉ xem bài thuộc nhóm đó, hoặc chọn "Tất cả" để quay lại danh sách đầy đủ.',
       link: { label: 'Xem Guides', path: ROUTES.guides },
     },
     {

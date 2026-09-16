@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-09-16T02:11:02.718Z",
+  "mode": "resources",
+  "base": "http://localhost:4205",
+  "breakCase": null,
+  "routes": 7,
+  "viewports": [
+    1440,
+    1280,
+    1024,
+    768,
+    430,
+    390
+  ],
+  "checks": 700,
+  "passed": 700,
+  "failed": 0,
+  "visualSignatures": {},
+  "failures": []
+}

@@ -324,13 +324,6 @@ export interface EbookContent extends ResourcePageBase {
     items: readonly EbookTopic[]
     note: string
   }
-  standard: {
-    eyebrow: string
-    h2: string
-    description: string
-    items: readonly ResourceItem[]
-    note: string
-  }
   status: ResourceStatus
 }
 

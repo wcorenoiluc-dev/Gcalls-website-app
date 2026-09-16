@@ -34,7 +34,7 @@ export const EBOOK: EbookContent = {
     eyebrow: 'EBOOK GCALLS',
     h1: 'Tài liệu chuyên sâu về tổ chức hoạt động liên lạc với khách hàng',
     description:
-      'Có những chủ đề không trình bày hết được trong một trang web hay một bài viết: chúng cần bối cảnh, ví dụ và các bước kiểm tra đi kèm. Trang này mô tả năm nhóm chủ đề Gcalls đang chuẩn bị ở dạng tài liệu dài, và tiêu chuẩn nội dung áp dụng cho chúng.',
+      'Có những chủ đề không trình bày hết được trong một trang web hay một bài viết: chúng cần bối cảnh, ví dụ và các bước kiểm tra đi kèm. Trang này trình bày năm nhóm chủ đề chuyên sâu và nơi đọc nội dung tương ứng đang có trên website.',
     primaryCta: { label: 'Đăng ký tư vấn chuyên sâu' },
     secondaryCta: { label: 'Xem năm nhóm chủ đề', href: '#nhom-chu-de' },
     microcopy:
@@ -61,6 +61,11 @@ export const EBOOK: EbookContent = {
         title: 'Người phụ trách chất lượng và tuân thủ',
         detail:
           'Cần nắm cách thiết lập tiêu chí, cách lưu vết hội thoại và ranh giới khi dùng kết quả phân tích tự động để đánh giá con người.',
+      },
+      {
+        title: 'Người cần tài liệu tham chiếu khi làm việc với nhà cung cấp',
+        detail:
+          'Cần khung câu hỏi và danh mục kiểm tra để đánh giá phương án, kể cả khi doanh nghiệp chưa chọn nhà cung cấp nào.',
       },
     ],
     note: 'Nếu bạn chỉ cần trả lời một câu hỏi cụ thể, trang FAQ và trang Guides thường nhanh hơn tài liệu dài.',
@@ -148,45 +153,6 @@ export const EBOOK: EbookContent = {
     note: 'Đây là nhóm chủ đề và câu hỏi cần trả lời, không phải tên tài liệu đã xuất bản. Chưa có tài liệu nào trong số này được phát hành.',
   },
 
-  standard: {
-    eyebrow: 'TIÊU CHUẨN NỘI DUNG',
-    h2: 'Một tài liệu chuyên sâu của Gcalls cần có gì',
-    description:
-      'Tiêu chuẩn dưới đây quyết định tài liệu nào được phát hành. Nó cũng là lý do thư viện hiện còn trống: viết một tài liệu đạt các điều kiện này mất nhiều thời gian hơn viết một tài liệu tiếp thị.',
-    items: [
-      {
-        title: 'Trả lời được một câu hỏi vận hành cụ thể',
-        detail:
-          'Tài liệu bắt đầu từ một quyết định người đọc đang phải đưa ra, không bắt đầu từ danh sách tính năng của sản phẩm.',
-      },
-      {
-        title: 'Nêu rõ điều gì phụ thuộc vào từng doanh nghiệp',
-        detail:
-          'Mọi nội dung phụ thuộc vào hệ thống hiện có, quy mô hoặc quy định đều được nêu rõ là cần khảo sát riêng, thay vì trình bày như một công thức chung.',
-      },
-      {
-        title: 'Không công bố số liệu không nêu được cách đo',
-        detail:
-          'Nếu một con số không kèm phạm vi, kỳ đo và cách tính thì con số đó không xuất hiện trong tài liệu.',
-      },
-      {
-        title: 'Dùng được kể cả khi doanh nghiệp chọn nhà cung cấp khác',
-        detail:
-          'Phần khung tham chiếu, danh mục kiểm tra và cách đặt câu hỏi phải có giá trị độc lập với việc doanh nghiệp có dùng Gcalls hay không.',
-      },
-      {
-        title: 'Nêu rõ giới hạn của công cụ',
-        detail:
-          'Tài liệu nói rõ những gì hệ thống không giải quyết được và những gì vẫn phụ thuộc vào con người và quy trình.',
-      },
-      {
-        title: 'Có thể đọc mà không cần để lại thông tin',
-        detail:
-          'Khi tài liệu được phát hành, phần nội dung chính có thể tiếp cận trực tiếp. Việc để lại thông tin liên hệ là lựa chọn, không phải điều kiện.',
-      },
-    ],
-    note: 'Tiêu chuẩn này áp dụng cho toàn bộ nội dung Gcalls công bố, và là cùng một tiêu chuẩn dùng cho blog, guides và case studies.',
-  },
 
   status: {
     eyebrow: 'TRẠNG THÁI THƯ VIỆN',

@@ -60,6 +60,11 @@ export const GUIDES: GuidesContent = {
         detail:
           'Cần xác định phạm vi kết nối kỹ thuật khả thi với hệ thống hiện có và những gì phụ thuộc vào nền tảng bên thứ ba.',
       },
+      {
+        title: 'Người chuẩn bị bàn giao cho đội kế nhiệm',
+        detail:
+          'Cần một khung mô tả lại cách hệ thống đang được cấu hình và vận hành, để người tiếp nhận không phải dựng lại bối cảnh từ đầu.',
+      },
     ],
     note: 'Các lộ trình này giúp chuẩn bị câu hỏi đúng. Kết luận cuối cùng — phạm vi, cấu hình và thời gian triển khai — chỉ có sau bước khảo sát hệ thống thực tế của doanh nghiệp.',
   },
@@ -198,9 +203,9 @@ export const GUIDES: GuidesContent = {
 
   status: {
     eyebrow: 'ĐỊNH DẠNG NỘI DUNG',
-    h2: 'Hướng dẫn nằm trên trang, chưa có bản tải về',
+    h2: 'Hướng dẫn đọc trực tiếp trên trang, không cần để lại thông tin',
     description:
-      'Gcalls chưa phát hành tài liệu hướng dẫn dạng tệp tải về. Trang này không có nút tải, không có biểu mẫu đổi lấy tài liệu, và không hiển thị tên tài liệu chưa tồn tại.',
+      'Toàn bộ nội dung hướng dẫn hiển thị ngay trên trang này. Gcalls không phát hành bản tệp tải về, nên trang không có nút tải và không có biểu mẫu đổi thông tin lấy tài liệu.',
     points: [
       'Toàn bộ nội dung hướng dẫn hiển thị trực tiếp trên trang, không yêu cầu để lại thông tin để đọc.',
       'Khi một tài liệu được biên soạn và duyệt phát hành, đường dẫn tải sẽ được bổ sung tại đây kèm mô tả nội dung thật.',

@@ -72,6 +72,11 @@ export const FAQ: FaqContent = {
         detail:
           'Cần biết những gì thay đổi khi tăng số người dùng, thêm kênh, thêm thị trường hoặc thêm yêu cầu kiểm soát chất lượng.',
       },
+      {
+        title: 'Đội ngũ vận hành cần tra cứu nhanh',
+        detail:
+          'Cần kiểm tra nhanh thông tin về cấu hình, phạm vi triển khai, dữ liệu và quy trình hỗ trợ trước khi trao đổi hoặc xử lý yêu cầu nội bộ.',
+      },
     ],
     note: 'Nếu câu hỏi của bạn không có ở đây, hoặc phụ thuộc vào hệ thống cụ thể doanh nghiệp đang dùng, hãy gửi trực tiếp cho đội ngũ Gcalls.',
   },

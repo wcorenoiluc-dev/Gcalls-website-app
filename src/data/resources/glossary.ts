@@ -71,6 +71,11 @@ export const GLOSSARY: GlossaryContent = {
         detail:
           'Cần cùng một cách hiểu về API, SDK, đồng bộ dữ liệu và cam kết dịch vụ để trao đổi không lệch nhau.',
       },
+      {
+        title: 'Người viết tài liệu và yêu cầu nội bộ',
+        detail:
+          'Cần dùng đúng một thuật ngữ xuyên suốt tài liệu mô tả yêu cầu, để các bộ phận đọc cùng một từ theo cùng một nghĩa.',
+      },
     ],
     note: 'Nếu một thuật ngữ xuất hiện trong báo giá bạn đang đọc mà không có ở đây, hãy hỏi nhà cung cấp mô tả chính xác phạm vi của nó trước khi so sánh giá.',
   },

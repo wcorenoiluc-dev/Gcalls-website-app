@@ -45,7 +45,9 @@
     "test:blog-post-layout": "node scripts/blog-post-layout-audit.mjs",
     "package:theme": "node wordpress/scripts/package-theme.mjs",
     "theme:navigation": "node wordpress/scripts/generate-theme-navigation.mjs",
-    "blog:inventory": "node scripts/blog-post-inventory.mjs"
+    "blog:inventory": "node scripts/blog-post-inventory.mjs",
+    "test:resources": "node scripts/resource-industry-audit.mjs --mode resources --serve",
+    "test:industries": "node scripts/resource-industry-audit.mjs --mode industries --serve"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "1.2.3",
