@@ -62,6 +62,15 @@ export interface GcallsContentBootstrap {
   previewMode: boolean;
   previewSection?: string;
   previewRevision?: number;
+  /**
+   * Identity of the iframe load this document was served for, and of the page
+   * it belongs to. Both are echoed on `preview-ready` so the editor can reject
+   * a reply from a superseded load — `event.source === iframe.contentWindow`
+   * cannot do that on its own, because a same-origin navigation reuses the
+   * WindowProxy and the previous document passes that check.
+   */
+  previewFrameId?: string;
+  pageId?: string;
 }
 
 /** The bootstrap object Gcalls React Shell sets on every route it renders. `routePath` is React Shell's own key, reused here instead of duplicating it inside `gcallsContent`. */
@@ -71,18 +80,26 @@ export interface GcallsShellConfig {
   gcallsContent?: GcallsContentBootstrap;
 }
 
-export interface PreviewUpdateMessage {
+/** Fields every Content Studio message carries (contract §4). */
+export interface PreviewEnvelope {
   source: 'gcalls-content-studio';
-  type: 'preview-update';
+  protocolVersion: number;
+  /** Route KEY, e.g. `gcallsPlus`. */
+  pageId: string;
+  /** Route PATH, e.g. `/gcalls-plus-webphone/`. */
   route: string;
+  frameInstanceId?: string;
+  version?: number;
+}
+
+export interface PreviewUpdateMessage extends PreviewEnvelope {
+  type: 'preview-update';
   section: string;
   fields: Record<string, unknown>;
 }
 
-export interface PreviewFocusMessage {
-  source: 'gcalls-content-studio';
+export interface PreviewFocusMessage extends PreviewEnvelope {
   type: 'preview-focus';
-  route: string;
   section: string;
   /** CSS selector from the manifest (`previewSelector`); the admin sends it so the bundle need not embed the manifest. */
   selector?: string;
@@ -91,7 +108,13 @@ export interface PreviewFocusMessage {
 export interface PreviewReadyMessage {
   source: 'gcalls-react-shell';
   type: 'preview-ready';
+  protocolVersion: number;
+  /** Route PATH, as the editor's `route`. */
   route: string;
+  /** Route KEY, echoed from the bootstrap. */
+  pageId?: string;
+  /** Echoed from the bootstrap; absent when the editor sent none. */
+  frameInstanceId?: string;
 }
 
 declare global {

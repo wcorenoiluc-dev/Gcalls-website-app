@@ -1,4 +1,4 @@
-/* Gcalls Content Studio 0.2.6 — Website editor (wp-admin). */
+/* Gcalls Content Studio 0.2.7 — Website editor (wp-admin). */
 
 .gcalls-cs-wrap { margin-right: 20px; }
 /* Design tokens.
@@ -208,7 +208,12 @@ body.gcalls-cs-screen .gcs-btn-brand:disabled, body.gcalls-cs-screen .gcs-btn-br
 }
 .gcs-col--preview.is-fullscreen .gcs-preview__frame-wrap { min-height: 0; }
 body.gcs-preview-locked { overflow: hidden; }
-.gcs-preview__status { padding: 6px 10px; color: var(--gcs-muted); font-size: 11px; border-top: 1px solid var(--gcs-line); }
+.gcs-preview__status { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 10px; color: var(--gcs-muted); font-size: 11px; border-top: 1px solid var(--gcs-line); }
+/* The error state carries actions, so the row needs to read as a row rather
+ * than as a sentence with buttons wedged into it. */
+.gcs-preview__status strong { color: var(--gcs-danger, #b32d2e); font-size: 11px; }
+.gcs-preview__code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; opacity: 0.85; }
+.gcs-preview__status .button { margin: 0; }
 
 /* modal */
 .gcs-modal-backdrop { position: fixed; inset: 0; background: rgba(30,32,38,.45); display: flex; align-items: center; justify-content: center; z-index: 100000; }

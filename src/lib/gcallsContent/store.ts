@@ -2,6 +2,9 @@ import type { PreviewFocusMessage, PreviewReadyMessage, PreviewUpdateMessage } f
 
 type Listener = () => void;
 
+/** Contract §4. Must match Content Studio's `PROTOCOL_VERSION`. */
+const PROTOCOL_VERSION = 1;
+
 /**
  * Module-level store for live preview overrides received from the Content
  * Studio admin screen via postMessage. Deliberately not a React context —
@@ -65,11 +68,27 @@ class PreviewStore {
     }, 1200);
   }
 
-  /** Tells the admin screen the route has mounted so it can push the current draft. */
+  /**
+   * Tells the admin screen the route has mounted so it can push the current draft.
+   *
+   * The frame id and page id are echoed straight back from the bootstrap the
+   * editor itself caused to be rendered. That is what lets the editor tell a
+   * reply from THIS load apart from one sent by the document that used to
+   * occupy the same iframe — `event.source` cannot, because a same-origin
+   * navigation reuses the WindowProxy.
+   */
   private announceReady(): void {
     if (!this.inPreviewFrame()) return;
-    const route = window.__GCALLS_SHELL_CONFIG__?.routePath ?? window.location.pathname;
-    const message: PreviewReadyMessage = { source: 'gcalls-react-shell', type: 'preview-ready', route };
+    const cfg = window.__GCALLS_SHELL_CONFIG__;
+    const route = cfg?.routePath ?? window.location.pathname;
+    const message: PreviewReadyMessage = {
+      source: 'gcalls-react-shell',
+      type: 'preview-ready',
+      protocolVersion: PROTOCOL_VERSION,
+      route,
+      pageId: cfg?.gcallsContent?.pageId ?? cfg?.routeKey,
+      frameInstanceId: cfg?.gcallsContent?.previewFrameId,
+    };
     window.parent.postMessage(message, window.location.origin);
   }
 
@@ -102,6 +121,20 @@ class PreviewStore {
       if (typeof data.route !== 'string' || typeof data.section !== 'string' || typeof data.fields !== 'object' || data.fields === null) {
         return;
       }
+      /*
+       * An update addressed to a different page, or sent under a protocol this
+       * build does not speak, is dropped rather than applied. The editor blanks
+       * its iframe on every route change, so in practice this only fires when
+       * something is genuinely out of step — but "apply whatever arrives" is
+       * how one page's content ends up rendered under another's name.
+       *
+       * Both checks tolerate absence: an editor older than the envelope sends
+       * neither field, and refusing it would break preview entirely instead of
+       * degrading to the behaviour it had before.
+       */
+      if (typeof data.protocolVersion === 'number' && data.protocolVersion !== PROTOCOL_VERSION) return;
+      const ownPath = window.__GCALLS_SHELL_CONFIG__?.routePath;
+      if (ownPath && data.route !== ownPath) return;
       this.set(data.route, data.section, data.fields as Record<string, unknown>);
     });
 

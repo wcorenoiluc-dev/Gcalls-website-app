@@ -1,5 +1,5 @@
 /**
- * Gcalls Content Studio 0.2.6 — Website editor screen.
+ * Gcalls Content Studio 0.2.7 — Website editor screen.
  *
  * Plain browser JS, no build step. Implements docs/content-studio/CONTRACT-0.2.0.md
  * §5 (REST) and §7 (admin). One `state` object; small functions; no native
@@ -18,6 +18,9 @@
 
 	var PREVIEW_DEBOUNCE_MS = 200;
 	var TEXTAREA_ROWS = 4;
+	/* Contract §4. Bumped only when the message shape changes incompatibly. */
+	var PROTOCOL_VERSION = 1;
+	var PREVIEW_TIMEOUT_MS = 20000;
 
 	/* ───────────────────────── state ───────────────────────── */
 
@@ -43,6 +46,31 @@
 		previewRevision: null,
 		previewTimer: null,
 		previewReady: false,
+		frameInstanceId: null,
+		desiredSrc: null,
+		previewRoute: null,
+		previewTimeout: null,
+		previewState: 'idle',   // 'idle' | 'loading' | 'ready' | 'error' | 'review'
+		/*
+		 * B2/B3 — WHICH ROUTE THE DATA BELOW ACTUALLY DESCRIBES.
+		 *
+		 * `route` is what the reader has SELECTED; `stateRoute` is what
+		 * `values`/`published`/`draft`/`seo`/`version`/`meta` were loaded for.
+		 * They differ for exactly as long as a load is in flight, and that gap
+		 * is the bug: every editable page opens on a section called `hero`, and
+		 * all nine of them share that key, so a response arriving late used to
+		 * drop its own hero content into the page now on screen. Measured on
+		 * 7 of 9 route pairs (wordpress/scripts/content-studio-race-probe.mjs).
+		 */
+		stateRoute: null,
+		/*
+		 * Monotonic, and NOT replaceable by the AbortController alone: aborting
+		 * rejects the fetch, but a response that already resolved is sitting in
+		 * the microtask queue where no abort can reach it. The id is what makes
+		 * the write conditional; the controller is what stops the transfer.
+		 */
+		requestId: 0,
+		loadController: null,
 		search: '',
 		busy: false,
 	};
@@ -132,12 +160,22 @@
 			credentials: 'same-origin',
 			headers: { 'X-WP-Nonce': cfg.wpNonce, Accept: 'application/json' },
 		};
+		if ( options.signal ) {
+			init.signal = options.signal;
+		}
 		if ( options.body !== undefined ) {
 			init.headers[ 'Content-Type' ] = 'application/json';
 			init.body = JSON.stringify( options.body );
 		}
 		return fetch( cfg.restUrl.replace( /\/$/, '' ) + '/' + path.replace( /^\//, '' ), init )
-			.catch( function () {
+			.catch( function ( cause ) {
+				// An abort is this screen cancelling its own request, not a
+				// network fault, and must never surface as "check your network".
+				if ( cause && 'AbortError' === cause.name ) {
+					var abort = new Error( 'aborted' );
+					abort.aborted = true;
+					throw abort;
+				}
 				var err = new Error( 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.' );
 				err.network = true;
 				throw err;
@@ -330,6 +368,9 @@
 				type: 'button',
 				class: 'gcs-page' + ( page.key === state.route ? ' is-active' : '' ) + ( isEditable( page ) ? '' : ' is-review' ),
 				'aria-current': page.key === state.route ? 'page' : null,
+				// Addressable, so the list can be updated in place instead of
+				// being rebuilt — see markActivePage() and refreshPageChips().
+				dataset: { route: page.key },
 				onClick: function () { selectPage( page.key ); },
 			}, [
 				h( 'span', { class: 'gcs-page__label', text: page.label } ),
@@ -343,11 +384,55 @@
 		} );
 	}
 
-	function refreshPageChips() {
-		var list = leftEl.querySelector( '.gcs-pages' );
-		if ( list ) {
-			renderPageList( list );
+	/**
+	 * Moves the "current page" marker WITHOUT rebuilding the list.
+	 *
+	 * Rebuilding it on every load destroyed the button the reader was about to
+	 * click: a click landing between the re-render and the next paint hit a
+	 * detached node and did nothing. Measured while sweeping the 38 routes,
+	 * which lost five clicks out of thirty-eight chains — a person clicking
+	 * quickly down the list loses them the same way.
+	 */
+	function markActivePage() {
+		if ( ! leftEl ) {
+			return;
 		}
+		Array.prototype.forEach.call( leftEl.querySelectorAll( '.gcs-page' ), function ( btn ) {
+			var isCurrent = btn.dataset.route === state.route;
+			btn.classList.toggle( 'is-active', isCurrent );
+			if ( isCurrent ) {
+				btn.setAttribute( 'aria-current', 'page' );
+			} else {
+				btn.removeAttribute( 'aria-current' );
+			}
+		} );
+	}
+
+	/** Refreshes the draft/unsaved chips in place, for the same reason. */
+	function refreshPageChips() {
+		if ( ! leftEl ) {
+			return;
+		}
+		var list = leftEl.querySelector( '.gcs-pages' );
+		if ( ! list ) {
+			return;
+		}
+		Array.prototype.forEach.call( list.querySelectorAll( '.gcs-page' ), function ( btn ) {
+			var page = state.pages.filter( function ( p ) { return p.key === btn.dataset.route; } )[ 0 ];
+			var badges = btn.querySelector( '.gcs-page__badges' );
+			if ( ! page || ! badges || ! isEditable( page ) ) {
+				return;
+			}
+			var existing = badges.querySelector( '.gcs-chip' );
+			if ( existing ) {
+				existing.remove();
+			}
+			var chip = statusChip( page.key );
+			if ( chip ) {
+				badges.appendChild( chip );
+			}
+		} );
+		markActivePage();
 	}
 
 	/* ───────────────────────── page selection & loading ───────────────────────── */
@@ -377,6 +462,62 @@
 		state.meta = null;
 		state.previewRevision = null;
 		state.tab = 'content';
+		// Nothing loaded describes any route until a response is accepted.
+		state.stateRoute = null;
+	}
+
+	/**
+	 * Opens a new request epoch for `key` and cancels the previous one.
+	 *
+	 * Returns a token every asynchronous writer must present to `owns()` before
+	 * touching state. Two guards, because they fail differently:
+	 *
+	 *   the AbortController stops a transfer still on the wire;
+	 *   the id rejects a response that ALREADY resolved and is queued as a
+	 *   microtask, which abort cannot reach.
+	 *
+	 * EITHER ONE closes the observed bug on its own — measured, by removing
+	 * each from the shipped file in turn and failing to reproduce the race
+	 * either time. They are kept together because they fail in different
+	 * places: a request can resolve before the abort lands (nothing left to
+	 * cancel), and a browser without AbortController has no abort at all. The
+	 * negative controls therefore have to remove BOTH to see the defect, which
+	 * is what `race-probe --break no-guards` does.
+	 */
+	function beginRequest( key ) {
+		if ( state.loadController ) {
+			state.loadController.abort();
+		}
+		state.loadController = window.AbortController ? new window.AbortController() : null;
+		state.requestId += 1;
+		return { id: state.requestId, route: key, signal: state.loadController ? state.loadController.signal : undefined };
+	}
+
+	/** True only while `token` is still the newest request for the SELECTED page. */
+	function owns( token ) {
+		return !! token && token.id === state.requestId && token.route === state.route;
+	}
+
+	/** True when the loaded data actually describes the page on screen. */
+	function stateIsCurrent() {
+		return null !== state.stateRoute && state.stateRoute === state.route;
+	}
+
+	/**
+	 * The ONLY way the editor may read a section's working copy.
+	 *
+	 * Belt to the request guard's braces. `hero` is declared by all nine
+	 * editable pages, `finalCta` by eight, `faq` by six — so a bare
+	 * `state.values[key]` lookup cannot tell whose content it is returning.
+	 * Keying the read on the route means that even if some future writer slips
+	 * past `owns()`, the worst case is an empty field, not another page's copy
+	 * presented as this page's.
+	 */
+	function sectionValues( key ) {
+		if ( ! stateIsCurrent() ) {
+			return {};
+		}
+		return state.values[ key ] || {};
 	}
 
 	function loadPage( key ) {
@@ -388,11 +529,26 @@
 		state.route = key;
 		state.page = page;
 		state.section = page.sections && page.sections.length ? page.sections[ 0 ].key : null;
-		renderPages();
+		markActivePage();
 		renderEditor( true );
 		notice( null );
+		// Blank the preview immediately: the frame still holds the PREVIOUS
+		// route's document, and leaving it on screen under the new page's name
+		// is the same lie as leaving the previous page's fields there.
+		resetPreviewForRoute();
 
-		api( 'content/' + key + '?context=edit' ).then( function ( body ) {
+		var token = beginRequest( key );
+
+		api( 'content/' + key + '?context=edit', { signal: token.signal } ).then( function ( body ) {
+			/*
+			 * THE GUARD. Nothing above this line writes state; nothing below it
+			 * runs for a superseded request. Without it, `loadPage()` wrote
+			 * version/meta/published/draft/seo and every shared section key from
+			 * whichever response happened to resolve last.
+			 */
+			if ( ! owns( token ) ) {
+				return;
+			}
 			state.version = body.version || 0;
 			state.meta = body.meta || null;
 			state.published = body.sections || {};
@@ -404,6 +560,8 @@
 				var dr = state.draft[ s.key ] || {};
 				state.values[ s.key ] = Object.assign( base, pub, dr );
 			} );
+			// Claim the data for this route only once it is fully written.
+			state.stateRoute = key;
 			if ( state.meta ) {
 				state.listMeta[ key ] = state.meta;
 			}
@@ -411,6 +569,14 @@
 			refreshPageChips();
 			loadPreview();
 		} ).catch( function ( err ) {
+			// A cancelled request is this screen's own doing; the page that
+			// superseded it owns the screen now and must not be interrupted.
+			if ( err && err.aborted ) {
+				return;
+			}
+			if ( ! owns( token ) ) {
+				return;
+			}
 			renderEditor( false );
 			notice( 'error', describeError( err ), [ { label: 'Thử lại', onClick: function () { loadPage( key ); } } ] );
 		} );
@@ -620,7 +786,7 @@
 		var panel = h( 'div', { id: panelId, class: 'gcs-accordion__panel', hidden: ! open } );
 		if ( open ) {
 			var fields = s.fields || {};
-			var values = state.values[ s.key ] || {};
+			var values = sectionValues( s.key );
 			Object.keys( fields ).forEach( function ( name ) {
 				panel.appendChild( renderField( s.key, name, fields[ name ], values, readOnly, [ s.key, name ] ) );
 			} );
@@ -631,6 +797,12 @@
 	/* ───────────────────────── fields ───────────────────────── */
 
 	function setSectionValue( section, name, value ) {
+		// The form only renders current-route values, so this cannot normally
+		// fire for another page — but an edit landing on stale state would be
+		// silent data corruption, so it is refused rather than trusted.
+		if ( ! stateIsCurrent() ) {
+			return;
+		}
 		state.values[ section ] = state.values[ section ] || {};
 		state.values[ section ][ name ] = value;
 		state.dirty[ section ] = true;
@@ -938,12 +1110,23 @@
 	];
 
 	function loadSeo() {
+		// Same epoch as the content load: switching pages while the SEO tab is
+		// fetching used to drop the previous page's metadata onto the new one.
+		var token = { id: state.requestId, route: state.route };
 		api( 'content/' + state.route + '/seo' ).then( function ( body ) {
+			if ( ! owns( token ) ) {
+				return;
+			}
 			state.seo = body || {};
 			if ( 'seo' === state.tab ) {
 				renderEditor( false );
 			}
-		} ).catch( function ( err ) { notice( 'error', describeError( err ) ); } );
+		} ).catch( function ( err ) {
+			if ( ( err && err.aborted ) || ! owns( token ) ) {
+				return;
+			}
+			notice( 'error', describeError( err ) );
+		} );
 	}
 
 	function renderSeo( container ) {
@@ -1190,7 +1373,11 @@
 		if ( state.busy ) {
 			return;
 		}
+		var revToken = { id: state.requestId, route: state.route };
 		api( 'content/' + state.route + '/revisions' ).then( function ( revisions ) {
+			if ( ! owns( revToken ) ) {
+				return;
+			}
 			var list = h( 'ul', { class: 'gcs-revisions', role: 'list' } );
 			if ( ! revisions || ! revisions.length ) {
 				list.appendChild( h( 'li', { text: 'Chưa có phiên bản nào.' } ) );
@@ -1202,7 +1389,13 @@
 						h( 'div', { text: formatDate( r.date ) + ' · ' + ( r.author || '—' ) + ( r.summary ? ' · ' + r.summary : '' ) } ),
 					] ),
 					h( 'div', { class: 'gcs-revisions__btns' }, [
-						h( 'button', { type: 'button', class: 'button button-small', text: 'Xem trước', onClick: function () { state.previewRevision = r.id; loadPreview(); rightEl.querySelector( '.gcs-preview__status' ).textContent = 'Đang xem phiên bản #' + r.id + ' (chỉ đọc).'; } } ),
+						h( 'button', { type: 'button', class: 'button button-small', text: 'Xem trước', onClick: function () {
+							state.previewRevision = r.id;
+							loadPreview();
+							// Queued behind loadPreview()'s own 'loading' state,
+							// which would otherwise overwrite this line.
+							setTimeout( function () { setPreviewState( 'loading' ); previewStatus.appendChild( h( 'span', { text: ' Đang xem phiên bản #' + r.id + ' (chỉ đọc).' } ) ); }, 0 );
+						} } ),
 						r.isPublished ? null : h( 'button', { type: 'button', class: 'button button-small button-primary gcs-btn-brand', text: 'Khôi phục bản này', onClick: function () { confirmRestore( r.id ); } } ),
 					] ),
 				] );
@@ -1470,7 +1663,19 @@
 
 		bar.appendChild( h( 'div', { class: 'gcs-preview__tools' }, [
 			fullscreenBtn,
-			h( 'button', { type: 'button', class: 'button button-small', text: 'Refresh Preview', onClick: function () { loadPreview(); } } ),
+			/*
+			 * B6 — Refresh reloads the CURRENT route and mints a fresh frame
+			 * instance, so the reply is attributable to this load. Unsaved
+			 * edits survive: they live in `state.values` and are pushed again
+			 * on the new handshake, never read back from the frame.
+			 */
+			h( 'button', { type: 'button', class: 'button button-small', text: 'Refresh Preview', onClick: function () {
+				if ( ! state.route ) {
+					return;
+				}
+				resetPreviewForRoute();
+				loadPreview();
+			} } ),
 			h( 'button', { type: 'button', class: 'button button-small', text: 'Mở tab mới', onClick: function () { var u = previewUrl(); if ( u ) { window.open( u, '_blank', 'noopener' ); } } } ),
 		] ) );
 		rightEl.appendChild( bar );
@@ -1479,14 +1684,68 @@
 		previewCanvas = h( 'div', { class: 'gcs-preview__canvas' } );
 		frame = h( 'iframe', { class: 'gcs-preview__frame', title: 'Xem trước website', sandbox: 'allow-scripts allow-same-origin allow-forms allow-popups' } );
 		frame.addEventListener( 'load', function () {
-			if ( previewStatus ) {
-				previewStatus.textContent = 'Preview sẵn sàng.';
-			}
-			state.previewReady = false; // React announces readiness itself
+			/*
+			 * `load` means the DOCUMENT arrived. It says nothing about whether
+			 * the page RENDERED — a header above an empty body fires this event
+			 * exactly as happily, which is why the previous "Preview sẵn sàng."
+			 * here was the bug rather than a report of it. Readiness is decided
+			 * in the message handler, against the document itself.
+			 */
 			applyViewport();
 			// The document keeps growing as lazy routes settle; re-measure a few times.
 			[ 150, 600, 1500 ].forEach( function ( ms ) { setTimeout( applyViewport, ms ); } );
-			setTimeout( function () { sendUpdate( state.section ); }, 50 );
+
+			if ( ! state.desiredSrc || 'about:blank' === state.desiredSrc ) {
+				return;
+			}
+			/*
+			 * Compare the DOCUMENT's address, not the `src` attribute: the
+			 * attribute already reads as the new URL while the frame is still
+			 * showing about:blank, so an attribute comparison always agrees
+			 * with itself and detects nothing. What is being checked is whether
+			 * the navigation that just finished actually delivered the document
+			 * that was asked for — if not, the assignment was lost to a racing
+			 * navigation and is re-asserted.
+			 */
+			var landed = '';
+			try {
+				landed = frame.contentWindow.location.href;
+			} catch ( e ) {
+				landed = '';
+			}
+			if ( 'about:blank' === landed ) {
+				frame.setAttribute( 'src', state.desiredSrc );
+				return;
+			}
+
+			/*
+			 * A shell too old to announce itself would otherwise leave the
+			 * column on "Đang tải…" for ever. Give it a moment to speak, then
+			 * fall back to inspecting the document directly — same verdict,
+			 * reached without the handshake.
+			 */
+			setTimeout( function () {
+				if ( state.previewReady || state.previewRoute !== state.route ) {
+					return;
+				}
+				var seen = inspectPreviewDocument();
+				if ( seen.ok ) {
+					state.previewReady = true;
+					if ( state.previewTimeout ) {
+						clearTimeout( state.previewTimeout );
+						state.previewTimeout = null;
+					}
+					setPreviewState( isEditable( state.page ) ? 'ready' : 'review' );
+					Object.keys( state.values ).forEach( function ( key ) {
+						post( { type: 'preview-update', section: key, fields: sectionValues( key ) } );
+					} );
+					if ( state.section ) {
+						sendFocus( state.section );
+					}
+				} else {
+					setPreviewState( 'error', seen.code, seen.detail );
+				}
+			}, 2500 );
 		} );
 		previewCanvas.appendChild( frame );
 		previewWrap.appendChild( previewCanvas );
@@ -1513,7 +1772,21 @@
 			return '';
 		}
 		var nonce = cfg.previewNonces && cfg.previewNonces[ state.route ];
-		var params = new URLSearchParams( { gcalls_content_preview: '1', route: state.route, section: state.section || ( state.page.sections[ 0 ] && state.page.sections[ 0 ].key ) || '', _wpnonce: nonce || '' } );
+		var params = new URLSearchParams( {
+			gcalls_content_preview: '1',
+			route: state.route,
+			section: state.section || ( state.page.sections[ 0 ] && state.page.sections[ 0 ].key ) || '',
+			_wpnonce: nonce || '',
+			/*
+			 * B4 — the frame instance this document belongs to. `event.source
+			 * === frame.contentWindow` is NOT sufficient on its own: a
+			 * same-origin navigation reuses the WindowProxy, so the previous
+			 * DOCUMENT in the same iframe passes that check and its
+			 * `preview-ready` would be accepted for the new route. The id is
+			 * minted per load, travels in the URL, and must come back.
+			 */
+			frame: state.frameInstanceId || '',
+		} );
 		if ( state.previewRevision ) {
 			params.set( 'revision', String( state.previewRevision ) );
 		}
@@ -1523,12 +1796,65 @@
 		return ( cfg.homeUrl || '/' ).replace( /\/$/, '' ) + routePath + '?' + params.toString();
 	}
 
+	/**
+	 * Clears the preview so no route is ever shown under another route's name.
+	 *
+	 * Called the moment a different page is selected, before its content has
+	 * arrived: until then the frame still holds the PREVIOUS route's document,
+	 * and leaving it visible is the same lie as leaving the previous page's
+	 * fields in the editor.
+	 */
+	function resetPreviewForRoute() {
+		state.previewReady = false;
+		state.frameInstanceId = null;
+		if ( state.previewTimeout ) {
+			clearTimeout( state.previewTimeout );
+			state.previewTimeout = null;
+		}
+		setFrameSrc( 'about:blank' );
+		setPreviewState( 'loading' );
+	}
+
+	/**
+	 * The ONE place the preview iframe's `src` is assigned.
+	 *
+	 * Blanking the frame on a route change and then assigning the real URL a
+	 * task later is two navigations racing each other, and the second one can
+	 * be lost: measured on `/gcalls-plus-webphone/`, where the frame stayed on
+	 * about:blank and the column sat on "Đang tải bản xem trước…" until the
+	 * 20-second timeout. Recording the INTENDED url and re-asserting it when a
+	 * load lands on the wrong document makes the sequence converge rather than
+	 * depend on which navigation wins.
+	 */
+	function setFrameSrc( url ) {
+		state.desiredSrc = url;
+		if ( frame ) {
+			frame.setAttribute( 'src', url );
+		}
+	}
+
 	function loadPreview() {
 		if ( ! frame || ! state.route ) {
 			return;
 		}
-		previewStatus.textContent = 'Đang tải preview…';
-		frame.src = previewUrl();
+		state.previewReady = false;
+		state.frameInstanceId = uid( 'frame' );
+		state.previewRoute = state.route;
+		if ( state.previewTimeout ) {
+			clearTimeout( state.previewTimeout );
+		}
+		/*
+		 * A preview that never announces itself must not sit on "Đang tải…"
+		 * for ever. On expiry the reader is told, and offered the two things
+		 * that actually help: try again, or open the public page.
+		 */
+		state.previewTimeout = setTimeout( function () {
+			if ( ! state.previewReady ) {
+				setPreviewState( 'error', 'CS-PRV-TIMEOUT' );
+			}
+		}, PREVIEW_TIMEOUT_MS );
+		setPreviewState( 'loading' );
+		setFrameSrc( previewUrl() );
 	}
 
 	function schedulePreview( section ) {
@@ -1538,19 +1864,41 @@
 		state.previewTimer = setTimeout( function () { sendUpdate( section ); }, PREVIEW_DEBOUNCE_MS );
 	}
 
+	/**
+	 * Every outgoing message carries its full identity (contract §4).
+	 *
+	 * `pageId` is the route KEY and `route` the route PATH — both, because the
+	 * receiver indexes overrides by path while the editor reasons in keys, and
+	 * a mismatch between the two is exactly the kind of drift worth failing on
+	 * rather than papering over.
+	 */
 	function post( message ) {
-		if ( ! frame || ! frame.contentWindow || state.previewRevision ) {
+		if ( ! frame || ! frame.contentWindow || state.previewRevision || ! state.page ) {
 			return;
 		}
-		frame.contentWindow.postMessage( message, window.location.origin );
+		var envelope = {
+			source: 'gcalls-content-studio',
+			protocolVersion: PROTOCOL_VERSION,
+			pageId: state.route,
+			route: state.page.path,
+			frameInstanceId: state.frameInstanceId,
+			version: state.version,
+		};
+		Object.keys( message ).forEach( function ( k ) { envelope[ k ] = message[ k ]; } );
+		frame.contentWindow.postMessage( envelope, window.location.origin );
 	}
 
 	function sendUpdate( section ) {
 		if ( ! section || ! state.page ) {
 			return;
 		}
-		post( { source: 'gcalls-content-studio', type: 'preview-update', route: state.page.path, section: section, fields: state.values[ section ] || {} } );
-		previewStatus.textContent = 'Preview cập nhật lúc ' + new Date().toLocaleTimeString();
+		post( { type: 'preview-update', section: section, fields: sectionValues( section ) } );
+		// Only annotate a preview that is genuinely showing something; saying
+		// "updated at 19:42" over a blank frame is how the old status line hid
+		// the failure it was supposed to report.
+		if ( state.previewReady ) {
+			setPreviewState( isEditable( state.page ) ? 'ready' : 'review', null, 'cập nhật lúc ' + new Date().toLocaleTimeString() );
+		}
 	}
 
 	function sendFocus( section ) {
@@ -1558,7 +1906,90 @@
 			return;
 		}
 		var focusDef = ( state.page.sections || [] ).filter( function ( s ) { return s.key === section; } )[ 0 ];
-		post( { source: 'gcalls-content-studio', type: 'preview-focus', route: state.page.path, section: section, selector: focusDef ? focusDef.previewSelector : undefined } );
+		post( { type: 'preview-focus', section: section, selector: focusDef ? focusDef.previewSelector : undefined } );
+	}
+
+	/**
+	 * Is the preview document actually SHOWING the page, or merely loaded?
+	 *
+	 * This is the whole of B5. The old code declared readiness from the
+	 * iframe's `load` event, which fires just as happily for a document with a
+	 * header and an empty body — the reported failure exactly. The preview is
+	 * same-origin, so instead of taking the frame's word for it, look:
+	 * header, main, footer, and real content inside main.
+	 *
+	 * A cross-origin document (misconfigured public URL) throws here; that is
+	 * reported as its own error code rather than silently counted as ready.
+	 */
+	function inspectPreviewDocument() {
+		if ( ! frame ) {
+			return { ok: false, code: 'CS-PRV-NOFRAME' };
+		}
+		var doc;
+		try {
+			doc = frame.contentDocument;
+		} catch ( e ) {
+			return { ok: false, code: 'CS-PRV-XORIGIN' };
+		}
+		if ( ! doc || ! doc.body ) {
+			return { ok: false, code: 'CS-PRV-NODOC' };
+		}
+		var path = '';
+		try {
+			path = frame.contentWindow.location.pathname;
+		} catch ( e ) {
+			return { ok: false, code: 'CS-PRV-XORIGIN' };
+		}
+		var expected = ( state.page && state.page.path ) || '/';
+		if ( path !== expected ) {
+			return { ok: false, code: 'CS-PRV-ROUTE', detail: path + ' ≠ ' + expected };
+		}
+		var main = doc.querySelector( 'main, [role="main"]' );
+		var hasHeader = !! doc.querySelector( 'header, [role="banner"]' );
+		var hasFooter = !! doc.querySelector( 'footer, [role="contentinfo"]' );
+		if ( ! hasHeader || ! main || ! hasFooter ) {
+			return { ok: false, code: 'CS-PRV-SHELL', detail: 'header ' + hasHeader + ', main ' + !! main + ', footer ' + hasFooter };
+		}
+		var sections = main.querySelectorAll( 'section, article, [data-section]' ).length;
+		var text = ( main.innerText || main.textContent || '' ).trim().length;
+		if ( sections < 1 && text < 120 ) {
+			return { ok: false, code: 'CS-PRV-EMPTY', detail: sections + ' section(s), ' + text + ' chars' };
+		}
+		return { ok: true, sections: sections, chars: text };
+	}
+
+	/** Renders the preview column's status line and its recovery actions. */
+	function setPreviewState( kind, code, detail ) {
+		state.previewState = kind;
+		if ( ! previewStatus ) {
+			return;
+		}
+		clear( previewStatus );
+		if ( 'loading' === kind ) {
+			previewStatus.appendChild( h( 'span', { text: 'Đang tải bản xem trước…' } ) );
+			return;
+		}
+		if ( 'ready' === kind ) {
+			previewStatus.appendChild( h( 'span', { text: 'Bản xem trước đã sẵn sàng' + ( detail ? ' — ' + detail : '' ) + '.' } ) );
+			return;
+		}
+		if ( 'review' === kind ) {
+			previewStatus.appendChild( h( 'span', { text: 'Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.' } ) );
+			return;
+		}
+		// error
+		previewStatus.appendChild( h( 'strong', { text: 'Không thể tải bản xem trước' } ) );
+		if ( code ) {
+			previewStatus.appendChild( h( 'span', { class: 'gcs-preview__code', text: ' (' + code + ( detail ? ': ' + detail : '' ) + ')' } ) );
+		}
+		previewStatus.appendChild( h( 'button', {
+			type: 'button', class: 'button button-small', text: 'Thử lại',
+			onClick: function () { loadPreview(); },
+		} ) );
+		previewStatus.appendChild( h( 'button', {
+			type: 'button', class: 'button button-small', text: 'Mở trang công khai',
+			onClick: function () { var u = previewUrl(); if ( u ) { window.open( u, '_blank', 'noopener' ); } },
+		} ) );
 	}
 
 	window.addEventListener( 'message', function ( event ) {
@@ -1572,16 +2003,56 @@
 		if ( ! d || 'gcalls-react-shell' !== d.source ) {
 			return;
 		}
-		if ( 'preview-ready' === d.type ) {
-			state.previewReady = true;
-			previewStatus.textContent = 'Preview sẵn sàng (' + ( d.route || '' ) + ').';
-			// Push every section's working copy so the whole page reflects unsaved edits.
-			Object.keys( state.values ).forEach( function ( key ) {
-				post( { source: 'gcalls-content-studio', type: 'preview-update', route: state.page.path, section: key, fields: state.values[ key ] } );
-			} );
-			if ( state.section ) {
-				sendFocus( state.section );
-			}
+		if ( 'preview-ready' !== d.type ) {
+			return;
+		}
+		/*
+		 * B4 — five things must line up before a readiness claim is believed.
+		 * A message failing any of them comes from a frame or a route that is
+		 * no longer on screen, and acting on it is how the editor ends up
+		 * declaring one page ready while showing another.
+		 *
+		 * `protocolVersion` is checked loosely on purpose: a shell that predates
+		 * the envelope sends none, and refusing it outright would turn a version
+		 * skew into a dead preview rather than a diagnosable one.
+		 */
+		if ( undefined !== d.protocolVersion && d.protocolVersion !== PROTOCOL_VERSION ) {
+			setPreviewState( 'error', 'CS-PRV-PROTOCOL', 'v' + d.protocolVersion + ' ≠ v' + PROTOCOL_VERSION );
+			return;
+		}
+		if ( d.frameInstanceId && d.frameInstanceId !== state.frameInstanceId ) {
+			return; // a document from a superseded load in the same iframe
+		}
+		if ( d.pageId && d.pageId !== state.route ) {
+			return;
+		}
+		if ( d.route && state.page && d.route !== state.page.path ) {
+			return;
+		}
+		if ( state.previewRoute !== state.route ) {
+			return; // the frame was pointed at a route that is no longer selected
+		}
+
+		var seen = inspectPreviewDocument();
+		if ( ! seen.ok ) {
+			state.previewReady = false;
+			setPreviewState( 'error', seen.code, seen.detail );
+			return;
+		}
+
+		if ( state.previewTimeout ) {
+			clearTimeout( state.previewTimeout );
+			state.previewTimeout = null;
+		}
+		state.previewReady = true;
+		setPreviewState( isEditable( state.page ) ? 'ready' : 'review' );
+
+		// Push every section's working copy so the whole page reflects unsaved edits.
+		Object.keys( state.values ).forEach( function ( key ) {
+			post( { type: 'preview-update', section: key, fields: sectionValues( key ) } );
+		} );
+		if ( state.section ) {
+			sendFocus( state.section );
 		}
 	} );
 

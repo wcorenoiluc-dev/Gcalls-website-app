@@ -83,6 +83,7 @@ class Preview {
 		header( 'X-Robots-Tag: noindex, nofollow' );
 		header( 'Content-Type: text/html; charset=UTF-8' );
 
+		$frame    = isset( $_GET['frame'] ) ? sanitize_key( wp_unslash( (string) $_GET['frame'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 		$route    = isset( $_GET['route'] ) ? sanitize_content_key( wp_unslash( (string) $_GET['route'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$section  = isset( $_GET['section'] ) ? sanitize_content_key( wp_unslash( (string) $_GET['section'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$nonce    = isset( $_GET['_wpnonce'] ) ? (string) wp_unslash( $_GET['_wpnonce'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -112,11 +113,11 @@ class Preview {
 			exit;
 		}
 
-		echo $this->render( $route, $section, $revision ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- delegates to React Shell's own escaped template.
+		echo $this->render( $route, $section, $revision, $frame ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- delegates to React Shell's own escaped template.
 		exit;
 	}
 
-	private function render( string $route, string $section, int $revision ): string {
+	private function render( string $route, string $section, int $revision, string $frame = '' ): string {
 		$store = new Store();
 		$meta  = $store->meta( $route );
 
@@ -140,6 +141,15 @@ class Preview {
 			'version'          => (int) $meta['version'],
 			'publishedContent' => array( 'sections' => $sections ),
 			'previewMode'      => true,
+			/*
+			 * The editor's identity for THIS document, echoed back on
+			 * `preview-ready`. `event.source === frame.contentWindow` cannot
+			 * stand in for it: a same-origin navigation reuses the WindowProxy,
+			 * so the previous document in the same iframe passes that check and
+			 * its readiness would be accepted for the route now on screen.
+			 */
+			'previewFrameId'   => $frame,
+			'pageId'           => $route,
 		);
 		if ( '' !== $section ) {
 			$content['previewSection'] = $section;

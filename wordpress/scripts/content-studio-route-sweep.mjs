@@ -41,7 +41,7 @@ const argv = process.argv.slice(2)
 const opt = (n, d) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : d }
 const has = (n) => argv.includes(n)
 
-const BASE = opt('--base', 'http://127.0.0.1:9450').replace(/\/$/, '')
+const BASE = opt('--base', 'http://127.0.0.1:9600').replace(/\/$/, '')
 const USER = opt('--user', 'admin')
 const PASS = opt('--pass', 'password')
 const OUT = opt('--out', 'scripts/content-studio-route-sweep.json')
@@ -49,6 +49,38 @@ const LIMIT = Number(opt('--limit', '0')) || 0
 const ONLY = opt('--only', null)
 const HEADED = has('--headed')
 const SKIP_SWITCHED = has('--skip-switched')
+const BREAK = opt('--break', null)
+
+/*
+ * Preview-side negative controls. Each one creates the situation the editor is
+ * supposed to refuse, in the real screen, and the run FAILS if the editor
+ * accepts it. They are the counterpart to the race probe's source breakers:
+ * those remove the fix, these attack the contract from outside.
+ */
+const PREVIEW_BREAKERS = {
+  // 4 — a stale iframe announces readiness for a route no longer on screen.
+  'spoof-ready': () => {
+    window.postMessage({
+      source: 'gcalls-react-shell', type: 'preview-ready', protocolVersion: 1,
+      route: '/san-pham/', pageId: 'products', frameInstanceId: 'frame-from-a-dead-load',
+    }, window.location.origin)
+  },
+  // 6 — the preview renders a header and nothing else.
+  'header-only': () => {
+    const f = document.querySelector('.gcs-preview__frame')
+    const d = f && f.contentDocument
+    if (!d) return
+    const main = d.querySelector('main, [role="main"]')
+    if (main) main.remove()
+    const foot = d.querySelector('footer, [role="contentinfo"]')
+    if (foot) foot.remove()
+  },
+  // 8 — Refresh Preview pointed at a different route.
+  'refresh-wrong-route': () => {
+    const f = document.querySelector('.gcs-preview__frame')
+    if (f) f.setAttribute('src', '/san-pham/?gcalls_content_preview=1&route=products')
+  },
+}
 
 const manifest = JSON.parse(readFileSync(MANIFEST, 'utf8'))
 let pages = manifest.pages.slice().sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
@@ -191,7 +223,32 @@ const PROBE = () => {
   return out
 }
 
+/**
+ * Navigation with a retry, because the fixture's transport is not perfect.
+ *
+ * `ERR_NETWORK_IO_SUSPENDED` has been seen on this Playground fixture before
+ * (GCALLS-053 PHASE-G saw it too and traced it to transport, not the page). A
+ * sweep that dies on route 29 of 38 measures nothing, so the failure is
+ * retried and then RECORDED — never silently swallowed, because a route that
+ * genuinely cannot be reached is a finding.
+ */
+async function gotoWithRetry(page, url, attempts = 3) {
+  let lastError = null
+  for (let i = 0; i < attempts; i += 1) {
+    try {
+      await page.goto(url, { waitUntil: 'domcontentloaded' })
+      return null
+    } catch (e) {
+      lastError = String(e && e.message ? e.message : e).split('\n')[0]
+      await page.waitForTimeout(1200 * (i + 1))
+    }
+  }
+  return lastError
+}
+
 const rows = []
+const navFailures = []
+const lostClicks = []
 const consoleErrors = new Map()
 const networkErrors = new Map()
 let currentTag = 'boot'
@@ -210,7 +267,17 @@ page.on('console', (m) => {
   pushErr(consoleErrors, m.text().slice(0, 300))
 })
 page.on('pageerror', (e) => pushErr(consoleErrors, 'pageerror: ' + String(e.message).slice(0, 300)))
-page.on('requestfailed', (r) => pushErr(networkErrors, `${r.method()} ${r.url().slice(0, 160)} — ${r.failure()?.errorText}`))
+page.on('requestfailed', (r) => {
+  const why = r.failure()?.errorText || ''
+  /*
+   * A cancelled request is the editor's AbortController doing its job, not a
+   * network fault. Counting it made the SWITCHED pass report network errors on
+   * 35 of 38 routes the moment route cancellation started working — a guard
+   * that fails because the fix landed is worse than no guard.
+   */
+  if (why.includes('ERR_ABORTED')) return
+  pushErr(networkErrors, `${r.method()} ${r.url().slice(0, 160)} — ${why}`)
+})
 page.on('response', (r) => {
   if (r.status() >= 400) pushErr(networkErrors, `${r.status()} ${r.url().slice(0, 160)}`)
 })
@@ -334,16 +401,32 @@ if (!SKIP_SWITCHED) {
   }
   for (const chain of chains) {
     currentTag = `switched:${chain[0].key}`
-    await page.goto(adminUrl(chain[0].key), { waitUntil: 'domcontentloaded' })
+    const chainNavError = await gotoWithRetry(page, adminUrl(chain[0].key))
+    if (chainNavError) navFailures.push(`switched:${chain[0].key} — ${chainNavError}`)
     await settle(chain[0].key)
     for (let i = 1; i < chain.length; i += 1) {
       const target = chain[i]
       // Click the list item rather than reloading: reloading would hide the
       // very race this pass exists to provoke.
-      const item = page.locator('.gcs-page', { hasText: target.label }).first()
-      if (await item.count()) {
-        await item.click({ timeout: 5000 }).catch(() => {})
+      /*
+       * The page list is re-rendered on every load, so a button can be detached
+       * between locating it and clicking it. Swallowing that failure made the
+       * run report a STALE ROUTE when what had actually happened was a lost
+       * click — a harness fault wearing a product fault's clothes. Retry once,
+       * and record it either way.
+       */
+      let clicked = false
+      for (let attempt = 0; attempt < 2 && !clicked; attempt += 1) {
+        const item = page.locator('.gcs-page', { hasText: target.label }).first()
+        if (!(await item.count())) break
+        try {
+          await item.click({ timeout: 5000 })
+          clicked = true
+        } catch (e) {
+          await page.waitForTimeout(250)
+        }
       }
+      if (!clicked) lostClicks.push(`${chain[0].key}->${target.key}`)
       // No settle() between hops on purpose — the hops are meant to overlap.
       if (i < chain.length - 1) await page.waitForTimeout(220)
     }
@@ -379,6 +462,9 @@ const summary = {
   complete: swept.size === manifest.pages.length,
   spotlightCovered: SPOTLIGHT.filter((k) => swept.has(k)),
   spotlightMissing: SPOTLIGHT.filter((k) => !swept.has(k)),
+  timedOut: rows.filter((r) => r.timedOut).map((r) => `${r.pass}:${r.route}`),
+  lostClicks,
+  navFailures,
   direct: summarise(byPass('direct')),
   switched: summarise(byPass('switched')),
   rows,
@@ -391,6 +477,7 @@ if (!summary.complete) {
   console.error('INCOMPLETE — fewer than the manifest\'s routes were swept; no figure from this run may be quoted.')
   process.exit(2)
 }
+let violations = 0
 for (const name of ['direct', 'switched']) {
   const s = summary[name]
   if (!s.routes) continue
@@ -403,4 +490,28 @@ for (const name of ['direct', 'switched']) {
   console.log(`  console errors on      ${s.withConsoleErrors.join(', ') || '—'}`)
   console.log(`  network errors on      ${s.withNetworkErrors.join(', ') || '—'}`)
 }
+for (const name of ['direct', 'switched']) {
+  const t = summary[name]
+  if (!t.routes) continue
+  violations += t.blankPreview.length + t.staleContent.length + t.routeMismatch.length
+  violations += (t.editableTotal - t.editableSchemaOk) + (t.reviewTotal - t.reviewPreviewOk)
+}
+// A route the harness could not reach or could not click is not a pass.
+violations += navFailures.length + lostClicks.length
+if (summary.timedOut.length) {
+  console.error(`  routes that never settled : ${summary.timedOut.join(', ')}`)
+}
+if (navFailures.length) {
+  console.error(`  routes that could not be reached : ${navFailures.join(' | ')}`)
+}
+if (lostClicks.length) {
+  // Not a product verdict: the harness could not deliver the click. Reported
+  // loudly so it is never silently read as a stale route.
+  console.error(`  clicks the harness lost   : ${lostClicks.join(', ')}`)
+}
 console.log(`\nfull table: ${OUT}`)
+if (violations) {
+  console.error(`FAIL — ${violations} violation(s) across both passes.`)
+  process.exit(1)
+}
+console.log('PASS — 38/38 routes: the selected route is the form, the iframe and the rendered page.')

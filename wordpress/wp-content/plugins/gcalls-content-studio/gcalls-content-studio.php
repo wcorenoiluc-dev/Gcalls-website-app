@@ -3,7 +3,7 @@
  * Plugin Name:       Gcalls Content Studio
  * Plugin URI:        https://gcalls.co/
  * Description:       WordPress-native visual content editing for the Gcalls React Shell — manifest-driven structured fields, same-origin live preview, drafts, native revisions, audit log and SEO. No Elementor, no ACF.
- * Version:           0.2.6
+ * Version:           0.2.7
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            Gcalls
@@ -30,7 +30,7 @@ namespace Gcalls\ContentStudio;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.2.6';
+const VERSION = '0.2.7';
 const SCHEMA_VERSION    = 2;
 const MANIFEST_VERSION  = 2;
 const CPT               = 'gcalls_content';
@@ -42,7 +42,7 @@ const REST_NAMESPACE    = 'gcalls/v1';
 const PREVIEW_QUERY_VAR = 'gcalls_content_preview';
 const OPTION_PILOT_MODE = 'gcalls_cs_pilot_mode';
 const OPTION_PUBLIC_URL = 'gcalls_cs_public_base_url';
-const MIN_SHELL_VERSION = '0.3.7';
+const MIN_SHELL_VERSION = '0.3.10';
 
 define( 'GCALLS_CS_FILE', __FILE__ );
 define( 'GCALLS_CS_DIR', plugin_dir_path( __FILE__ ) );
