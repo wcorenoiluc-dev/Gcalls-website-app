@@ -220,7 +220,22 @@ for (const url of posts) {
         asides: document.querySelectorAll('aside').length,
         asideLabel: aside ? aside.getAttribute('aria-label') : null,
         asideTextLen: aside ? aside.innerText.trim().length : 0,
-        modToc: !!aside?.querySelector('nav.gcalls-toc'),
+        // The contents list lives in the ARTICLE now, not the sidebar.
+        modToc: !!document.querySelector('article.gcalls-article > nav.gcalls-toc'),
+        tocInSidebar: !!aside?.querySelector('nav.gcalls-toc'),
+        // Required order: cover (or article header when there is none) -> TOC -> body.
+        tocAfterBanner: (() => {
+          const art = document.querySelector('article.gcalls-article')
+          const toc = art?.querySelector(':scope > nav.gcalls-toc')
+          if (!toc) return null
+          const cover = art.querySelector(':scope > .gcalls-article__cover')
+          const head = art.querySelector(':scope > .gcalls-page-header')
+          const body = art.querySelector(':scope > .gcalls-article__body')
+          // compareDocumentPosition returns a BITMASK; coerce, or `&&` yields the number.
+          const after = (a, b) => Boolean(a && b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING))
+          const anchor = cover || head
+          return after(anchor, toc) && after(toc, body)
+        })(),
         // gcalls_article_contents() only builds a contents list once an article
         // has enough headings to need one; below that a TOC would be an empty
         // box. So the TOC module is REQUIRED only when the body qualifies.
@@ -349,9 +364,15 @@ for (const url of posts) {
     /* ---- sidebar content ---- */
     check(label, width, 'sidebar is not empty', m.asideTextLen > 80, `text length ${m.asideTextLen}`)
     const tocExpected = m.proseHeadings >= 3
-    check(label, width, 'sidebar has its modules',
-      (tocExpected ? m.modToc : true) && m.modRelated >= 3 && m.modHubs >= 1 && m.modCta,
-      `tocExpected=${tocExpected} toc=${m.modToc} related=${m.modRelated} hubs=${m.modHubs} cta=${m.modCta}`)
+    check(label, width, 'sidebar has its three modules',
+      m.modRelated >= 3 && m.modHubs >= 1 && m.modCta,
+      `related=${m.modRelated} hubs=${m.modHubs} cta=${m.modCta}`)
+    check(label, width, 'contents list is NOT in the sidebar', !m.tocInSidebar, 'TOC still rendered in the aside')
+    if (tocExpected) {
+      check(label, width, 'contents list is in the article', m.modToc, 'no TOC inside article.gcalls-article')
+      check(label, width, 'contents list sits after the banner and before the body',
+        m.tocAfterBanner === true, `order check returned ${m.tocAfterBanner}`)
+    }
     check(label, width, 'no empty TOC box on a short article',
       tocExpected || !m.modToc, 'a TOC rendered for an article with too few headings')
     check(label, width, 'related posts use real permalinks', m.relatedHrefsReal, 'a related link is not a real URL')

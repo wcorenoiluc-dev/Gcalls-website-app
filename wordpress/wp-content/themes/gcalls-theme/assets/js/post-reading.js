@@ -82,11 +82,16 @@
 	}
 
 	/**
-	 * Stick the sidebar only when it actually fits.
+	 * Sticky is CSS. This only handles the one case CSS cannot decide.
 	 *
-	 * A sidebar taller than the viewport would otherwise scroll to its own end
-	 * and then sit there covering the footer, or grow a nested scrollbar. Both
-	 * are worse than not sticking at all.
+	 * The column sticks via `position: sticky` on the inner wrapper, inside an
+	 * aside stretched to the article's height — no scroll listener, no fixed
+	 * positioning, no measured offsets. The single thing script decides is
+	 * whether the column is TALLER THAN THE VIEWPORT, in which case sticking
+	 * would pin its top and leave the last module permanently out of reach.
+	 * There it is switched off and the column simply scrolls with the article.
+	 *
+	 * Measured once per resize, not per scroll frame.
 	 */
 	function setupStickyAside() {
 		var aside = document.querySelector( '.gcalls-post-aside' );
@@ -103,7 +108,8 @@
 
 		function evaluate() {
 			if ( window.innerWidth < MOBILE_BREAKPOINT ) {
-				aside.classList.remove( 'is-sticky' );
+				// One column below the breakpoint; CSS already made it static.
+				aside.classList.remove( 'is-too-tall' );
 				return;
 			}
 
@@ -111,9 +117,15 @@
 				getComputedStyle( document.documentElement ).getPropertyValue( '--gcalls-header-offset' ),
 				10
 			) || 0;
-			var available = window.innerHeight - headerOffset - 32;
+			/*
+			 * Reserve the sticky `top` offset (20px) plus a little clearance, so
+			 * the bottom of the column is not flush against the viewport edge.
+			 * Reserving more than that needlessly disabled sticking on a 900px
+			 * laptop, where the column measures 806px.
+			 */
+			var available = window.innerHeight - headerOffset - 24;
 
-			aside.classList.toggle( 'is-sticky', inner.scrollHeight <= available );
+			aside.classList.toggle( 'is-too-tall', inner.scrollHeight > available );
 		}
 
 		evaluate();

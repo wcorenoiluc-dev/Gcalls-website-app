@@ -77,10 +77,21 @@ while ( have_posts() ) :
 			$gcalls_article = gcalls_article_contents( $gcalls_rendered );
 
 			/*
-			 * The table of contents is NOT printed here any more. It is rendered
-			 * once, inside the sidebar, so the page has exactly one. Printing it
-			 * in both places is the duplicate the layout guard fails on.
+			 * THE CONTENTS LIST BELONGS HERE — after the banner, before the body.
+			 *
+			 * It used to live in the sidebar. Two reasons it moved: a reader
+			 * looking for "what is in this article" looks at the article, not
+			 * beside it; and a contents list in the sidebar made that column
+			 * taller than the viewport, which is what stopped the sidebar from
+			 * sticking at all.
+			 *
+			 * Printed from PHP at the right place rather than moved by script
+			 * after load — a DOM move would reflow the page under the reader and
+			 * would not exist at all if the script failed.
+			 *
+			 * Rendered ONCE. The sidebar no longer receives it.
 			 */
+			echo $gcalls_article['toc']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built with esc_html/esc_attr in gcalls_article_toc_markup().
 			?>
 
 			<div class="gcalls-prose gcalls-article__body">
@@ -198,12 +209,10 @@ while ( have_posts() ) :
 
 		<?php
 		/*
-		 * Passed by name because the partial must render the SAME markup that
-		 * was built from this post's rendered body — get_template_part() shares
-		 * scope, so no globals are introduced.
+		 * The sidebar carries three modules now; the contents list is rendered
+		 * in the article above. Keeping it short is what lets the sidebar stick.
 		 */
-		$gcalls_toc = $gcalls_article['toc'];
-		get_template_part( 'template-parts/post', 'sidebar', array( 'gcalls_toc' => $gcalls_toc ) );
+		get_template_part( 'template-parts/post', 'sidebar' );
 		?>
 		</div><!-- .gcalls-article-layout -->
 	</div>

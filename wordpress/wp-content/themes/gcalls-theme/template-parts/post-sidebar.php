@@ -14,16 +14,13 @@
  * Every module is driven by real WordPress data. There is no placeholder
  * content here: a module with nothing to show does not render at all.
  *
- * Order is fixed: contents, same-hub reading, hub index, consultation CTA.
+ * Order is fixed: same-hub reading, hub index, consultation CTA.
  *
  * @package Gcalls
  *
- * @var array $args {
- *     @type string $gcalls_toc Table-of-contents markup built from the rendered
- *                              body by gcalls_article_contents(). Rendered HERE
- *                              and nowhere else, so exactly one TOC exists per
- *                              page.
- * }
+ * The contents list is NOT here. It is rendered in the article, immediately
+ * after the banner — see single.php. Keeping this column short is what allows
+ * it to stick while the reader scrolls.
  */
 
 declare( strict_types = 1 );
@@ -31,13 +28,10 @@ declare( strict_types = 1 );
 defined( 'ABSPATH' ) || exit;
 
 /*
- * get_template_part() exposes its third argument as $args — it does NOT extract
- * the caller's locals, so reading $gcalls_toc directly would silently render an
- * empty sidebar module.
+ * Three, not four. The column only sticks while it fits the viewport, and with
+ * seven hubs listed below, a fourth card pushed it past a 900px-tall screen.
  */
-$gcalls_args     = isset( $args ) && is_array( $args ) ? $args : array();
-$gcalls_toc      = isset( $gcalls_args['gcalls_toc'] ) ? (string) $gcalls_args['gcalls_toc'] : '';
-$gcalls_related  = gcalls_related_articles( 4 );
+$gcalls_related  = gcalls_related_articles( 3 );
 $gcalls_hubs     = gcalls_hub_index();
 $gcalls_this_hub = null;
 
@@ -50,13 +44,6 @@ if ( taxonomy_exists( 'gcalls_hub' ) ) {
 ?>
 <aside class="gcalls-post-aside" aria-label="<?php esc_attr_e( 'Hỗ trợ đọc bài viết', 'gcalls-theme' ); ?>">
 	<div class="gcalls-post-aside__inner">
-
-		<?php
-		/* 1 — Contents. Collapsed by default; see gcalls_article_toc_markup(). */
-		if ( '' !== $gcalls_toc ) {
-			echo $gcalls_toc; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built with esc_html/esc_attr in gcalls_article_toc_markup().
-		}
-		?>
 
 		<?php if ( array() !== $gcalls_related ) : ?>
 			<section class="gcalls-aside-card" aria-labelledby="gcalls-aside-related">
@@ -128,7 +115,7 @@ if ( taxonomy_exists( 'gcalls_hub' ) ) {
 				<?php esc_html_e( 'Cần tư vấn giải pháp phù hợp?', 'gcalls-theme' ); ?>
 			</h2>
 			<p class="gcalls-aside-cta__desc">
-				<?php esc_html_e( 'Gcalls trao đổi về quy mô đội ngũ và hệ thống đang dùng trước khi đề xuất cấu hình.', 'gcalls-theme' ); ?>
+				<?php esc_html_e( 'Gcalls khảo sát quy mô đội ngũ và hệ thống đang dùng trước khi đề xuất cấu hình.', 'gcalls-theme' ); ?>
 			</p>
 			<?php
 			/*

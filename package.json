@@ -43,6 +43,7 @@
     "test:cs-preview": "node wordpress/scripts/content-studio-preview-audit.mjs",
     "test:blog": "node scripts/blog-archive-audit.mjs --serve",
     "test:blog-post-layout": "node scripts/blog-post-layout-audit.mjs",
+    "test:blog-sticky-sidebar": "node scripts/blog-sticky-sidebar-audit.mjs",
     "package:theme": "node wordpress/scripts/package-theme.mjs",
     "theme:navigation": "node wordpress/scripts/generate-theme-navigation.mjs",
     "blog:inventory": "node scripts/blog-post-inventory.mjs",
