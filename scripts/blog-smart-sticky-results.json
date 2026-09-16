@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-09-16T12:52:04.273Z",
+  "base": "http://127.0.0.1:9445",
+  "breakCase": null,
+  "adminBar": false,
+  "posts": 19,
+  "viewports": [
+    "1440x1080",
+    "1440x900",
+    "1440x800",
+    "1280x1024",
+    "1280x900",
+    "1280x800",
+    "1100x900",
+    "1024x768",
+    "900x900",
+    "768x1024",
+    "430x932",
+    "390x844"
+  ],
+  "scrollPoints": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9
+  ],
+  "modeCases": {
+    "short": 38,
+    "tall": 95,
+    "oneColumn": 95
+  },
+  "checks": 3536,
+  "passed": 3536,
+  "failed": 0,
+  "failures": []
+}

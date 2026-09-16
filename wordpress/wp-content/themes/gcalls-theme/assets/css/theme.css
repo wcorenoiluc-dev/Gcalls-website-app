@@ -2241,21 +2241,47 @@ body:not(.home) .gcalls-footer {
 	}
 
 	/*
-	 * Sticky by default now, not behind a class.
+	 * Sticky in BOTH modes now. 0.8.7 switched a too-tall column back to
+	 * `static`, which is exactly the case a reader notices: the sidebar scrolls
+	 * away and its CTA never comes back. 0.8.8 keeps sticky and moves the
+	 * anchor instead.
 	 *
+	 * MODE 1 — the column fits. It is pinned by its TOP, below the header.
 	 * `--gcalls-header-offset` is measured at runtime and already includes the
-	 * WordPress admin bar when one is present, so the column clears both. The
-	 * JS guard now only steps in for the genuinely pathological case — a
-	 * sidebar taller than the viewport, where sticking would hide a module.
+	 * WordPress admin bar when one is present, so the column clears both.
+	 *
+	 * MODE 2 — the column is taller than the viewport (`.is-tall`). Pinning the
+	 * top would put the last module permanently out of reach, so it is pinned
+	 * by its BOTTOM instead: `--gcalls-aside-sticky-top` is a NEGATIVE value,
+	 * viewportHeight - bottomGap - columnHeight, published by script. The column
+	 * then scrolls naturally with the article until its last module reaches
+	 * ~24px above the viewport floor, and sticks from there on. No scroll
+	 * listener, no `fixed`, no nested scrollbar — the same `position: sticky`,
+	 * a different anchor.
+	 *
+	 * Both modes are contained by `.gcalls-article-layout`, which ends with the
+	 * article, so neither can reach `#gcalls-footer`.
 	 */
 	.gcalls-post-aside__inner {
 		position: sticky;
 		top: calc(var(--gcalls-header-offset, 72px) + 20px);
 	}
 
-	/* The one case JS disables it: the column cannot fit on screen. */
-	.gcalls-post-aside.is-too-tall .gcalls-post-aside__inner {
-		position: static;
+	.gcalls-post-aside.is-tall .gcalls-post-aside__inner {
+		/* Negative; falls back to the top anchor if script never ran. */
+		top: var(--gcalls-aside-sticky-top, calc(var(--gcalls-header-offset, 72px) + 20px));
+	}
+
+	/*
+	 * Touch devices keep the column static even when the viewport is wide
+	 * enough for two columns: momentum scrolling plus a sticky column reads as
+	 * a stuck page, and there is no hover affordance to explain it.
+	 */
+	@media (hover: none) and (pointer: coarse) {
+		.gcalls-post-aside__inner,
+		.gcalls-post-aside.is-tall .gcalls-post-aside__inner {
+			position: static;
+		}
 	}
 }
 

@@ -82,16 +82,23 @@
 	}
 
 	/**
-	 * Sticky is CSS. This only handles the one case CSS cannot decide.
+	 * Sticky is CSS. Script only measures, and publishes what CSS cannot know.
 	 *
 	 * The column sticks via `position: sticky` on the inner wrapper, inside an
 	 * aside stretched to the article's height — no scroll listener, no fixed
-	 * positioning, no measured offsets. The single thing script decides is
-	 * whether the column is TALLER THAN THE VIEWPORT, in which case sticking
-	 * would pin its top and leave the last module permanently out of reach.
-	 * There it is switched off and the column simply scrolls with the article.
+	 * positioning. What script decides is WHICH ANCHOR the column sticks by:
 	 *
-	 * Measured once per resize, not per scroll frame.
+	 *   fits    → CSS default, pinned by its top under the header.
+	 *   is-tall → pinned by its bottom, via a negative `top` equal to
+	 *             viewportHeight - BOTTOM_GAP - columnHeight.
+	 *
+	 * 0.8.7 turned the tall case OFF (`position: static`) and the sidebar
+	 * scrolled away for good; a tall column is the common case on a 800px-high
+	 * laptop, so that was most readers. The bottom anchor keeps the column with
+	 * the reader without ever hiding its last module.
+	 *
+	 * Measured on resize, not per scroll frame: a ResizeObserver on the column
+	 * (its own height) and on the document element (viewport changes).
 	 */
 	function setupStickyAside() {
 		var aside = document.querySelector( '.gcalls-post-aside' );
@@ -106,10 +113,20 @@
 			return;
 		}
 
+		// Matches the CSS: 20px below the header, 24px above the viewport floor.
+		var TOP_GAP = 20;
+		var BOTTOM_GAP = 24;
+
+		function clear() {
+			aside.classList.remove( 'is-tall' );
+			aside.style.removeProperty( '--gcalls-aside-sticky-top' );
+		}
+
 		function evaluate() {
+			// One column below the breakpoint; CSS already made it static. Same for
+			// touch, where the CSS media query wins regardless of the class.
 			if ( window.innerWidth < MOBILE_BREAKPOINT ) {
-				// One column below the breakpoint; CSS already made it static.
-				aside.classList.remove( 'is-too-tall' );
+				clear();
 				return;
 			}
 
@@ -117,31 +134,76 @@
 				getComputedStyle( document.documentElement ).getPropertyValue( '--gcalls-header-offset' ),
 				10
 			) || 0;
-			/*
-			 * Reserve the sticky `top` offset (20px) plus a little clearance, so
-			 * the bottom of the column is not flush against the viewport edge.
-			 * Reserving more than that needlessly disabled sticking on a 900px
-			 * laptop, where the column measures 806px.
-			 */
-			var available = window.innerHeight - headerOffset - 24;
 
-			aside.classList.toggle( 'is-too-tall', inner.scrollHeight > available );
+			// `offsetHeight` and not `scrollHeight`: the column never scrolls
+			// internally, and scrollHeight ignores the wrapper's own border box.
+			var columnHeight = inner.getBoundingClientRect().height || inner.offsetHeight;
+			var available = window.innerHeight - headerOffset - TOP_GAP - BOTTOM_GAP;
+
+			if ( columnHeight <= available ) {
+				clear();
+				return;
+			}
+
+			/*
+			 * Bottom anchor. Negative by construction here (columnHeight is larger
+			 * than the space available), which is what makes the column scroll with
+			 * the article until its END reaches the viewport floor and stick there.
+			 */
+			var bottomAnchor = Math.round( window.innerHeight - BOTTOM_GAP - columnHeight );
+
+			aside.classList.add( 'is-tall' );
+			aside.style.setProperty( '--gcalls-aside-sticky-top', bottomAnchor + 'px' );
 		}
 
 		evaluate();
 
 		if ( window.ResizeObserver ) {
-			new window.ResizeObserver( evaluate ).observe( inner );
+			/*
+			 * One observer, two targets: the column (content or font load changes
+			 * its height) and the document element (viewport resize, including the
+			 * mobile URL bar). Callbacks are coalesced into an animation frame so a
+			 * resize drag cannot write a style per observation — and because writing
+			 * a custom property inside the callback would otherwise risk re-entering
+			 * the observer.
+			 */
+			var frame = 0;
+			var observer = new window.ResizeObserver( function () {
+				if ( frame ) {
+					return;
+				}
+				frame = window.requestAnimationFrame( function () {
+					frame = 0;
+					evaluate();
+				} );
+			} );
+
+			observer.observe( inner );
+			observer.observe( document.documentElement );
+
+			// Nothing here outlives the page, but a listener that cannot be removed
+			// is a habit worth not forming.
+			window.addEventListener( 'pagehide', function () {
+				if ( frame ) {
+					window.cancelAnimationFrame( frame );
+				}
+				observer.disconnect();
+			}, { once: true } );
 		}
 
-		window.addEventListener( 'resize', evaluate );
+		// Fallback for the no-ResizeObserver case, and belt-and-braces for
+		// viewport changes that do not resize the documentElement box.
+		window.addEventListener( 'resize', evaluate, { passive: true } );
 	}
 
 	function init() {
 		publishHeaderOffset();
+		// Registered BEFORE the sidebar's own resize handler: the sticky anchor
+		// is derived from `--gcalls-header-offset`, so the offset has to be
+		// republished first or the first frame after a resize uses a stale one.
+		window.addEventListener( 'resize', publishHeaderOffset, { passive: true } );
 		setupToc();
 		setupStickyAside();
-		window.addEventListener( 'resize', publishHeaderOffset );
 	}
 
 	if ( 'loading' === document.readyState ) {
