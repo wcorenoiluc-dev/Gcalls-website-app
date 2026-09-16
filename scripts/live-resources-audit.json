@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-09-16T03:26:21.162Z",
+  "mode": "resources",
+  "base": "https://ashernguyenxuanthuy.com",
+  "breakCase": null,
+  "routes": 7,
+  "viewports": [
+    1440,
+    1280,
+    1024,
+    768,
+    430,
+    390
+  ],
+  "checks": 700,
+  "passed": 694,
+  "failed": 6,
+  "visualSignatures": {},
+  "failures": [
+    {
+      "route": "/tai-nguyen/ebook/",
+      "width": 1440,
+      "name": "no placeholder copy",
+      "detail": "đang được chuẩn bị ở dạng tài liệu"
+    },
+    {
+      "route": "/tai-nguyen/ebook/",
+      "width": 1280,
+      "name": "no placeholder copy",
+      "detail": "đang được chuẩn bị ở dạng tài liệu"
+    },
+    {
+      "route": "/tai-nguyen/ebook/",
+      "width": 1024,
+      "name": "no placeholder copy",
+      "detail": "đang được chuẩn bị ở dạng tài liệu"
+    },
+    {
+      "route": "/tai-nguyen/ebook/",
+      "width": 768,
+      "name": "no placeholder copy",
+      "detail": "đang được chuẩn bị ở dạng tài liệu"
+    },
+    {
+      "route": "/tai-nguyen/ebook/",
+      "width": 430,
+      "name": "no placeholder copy",
+      "detail": "đang được chuẩn bị ở dạng tài liệu"
+    },
+    {
+      "route": "/tai-nguyen/ebook/",
+      "width": 390,
+      "name": "no placeholder copy",
+      "detail": "đang được chuẩn bị ở dạng tài liệu"
+    }
+  ]
+}

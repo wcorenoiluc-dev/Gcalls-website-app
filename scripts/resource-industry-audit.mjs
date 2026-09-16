@@ -60,7 +60,7 @@ const ROUTES = ALL.map((r) => r.path).filter((p) =>
  */
 const NEVER_OK = /đang cập nhật|sẽ bổ sung|coming soon|nội dung đang được xây dựng/i
 const HEADING_ONLY =
-  /(nội dung|tài liệu|bài viết|thư viện|case study|ebook|hướng dẫn|danh mục)[^.\n]{0,40}(đang chuẩn bị|chưa phát hành|chưa có)|(đang chuẩn bị|chưa phát hành|chưa có)[^.\n]{0,40}(nội dung|tài liệu|bài viết|thư viện)/i
+  /(nội dung|tài liệu|bài viết|thư viện|case study|ebook|hướng dẫn|danh mục)[^.\n]{0,40}(đang (được )?chuẩn bị|chưa phát hành|chưa có)|(đang (được )?chuẩn bị|chưa phát hành|chưa có)[^.\n]{0,40}(nội dung|tài liệu|bài viết|thư viện)/i
 const REMOVED_SECTION = /TIÊU CHUẨN NỘI DUNG/i
 
 const BREAKERS = {
@@ -115,7 +115,17 @@ for (const route of ROUTES) {
     const httpErrors = []
     page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/i.test(m.text())) consoleErrors.push(m.text().slice(0, 120)) })
     page.on('pageerror', (e) => consoleErrors.push('pageerror: ' + e.message.slice(0, 120)))
-    page.on('response', (r) => { if (r.status() >= 400 && !/wp-json/.test(r.url())) httpErrors.push(`${r.status()} ${r.url().slice(-60)}`) })
+    /*
+     * Third-party requests this site does not own are excluded by URL shape:
+     *   /wp-json/  — absent off a WordPress origin (static preview), by design.
+     *   /_osh/     — the host's OneShield edge beacon. It is injected at the
+     *               edge, appears nowhere in our source or bundle, 404s when
+     *               requested directly, and returns 429 purely because this
+     *               audit issues requests faster than a human would.
+     * Everything the site actually ships is still asserted.
+     */
+    const THIRD_PARTY = /\/wp-json\/|\/_osh\//
+    page.on('response', (r) => { if (r.status() >= 400 && !THIRD_PARTY.test(r.url())) httpErrors.push(`${r.status()} ${r.url().slice(-60)}`) })
 
     const resp = await page.goto(BASE + route, { waitUntil: 'networkidle' })
     check(route, width, 'HTTP 200', resp && resp.status() === 200, `status ${resp && resp.status()}`)

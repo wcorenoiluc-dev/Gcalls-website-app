@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-09-16T03:52:47.726Z",
+  "base": "https://ashernguyenxuanthuy.com",
+  "breakCase": null,
+  "posts": 18,
+  "viewports": [
+    1440,
+    1280,
+    1100,
+    1024,
+    900,
+    768,
+    430,
+    390
+  ],
+  "checks": 7416,
+  "passed": 7415,
+  "failed": 1,
+  "failures": [
+    {
+      "post": "ho-so-yeu-cau-dang-ky-dau-so-quoc-te",
+      "width": 1440,
+      "name": "no console errors",
+      "detail": "Failed to load resource: the server responded with a status of 404 ()"
+    }
+  ]
+}
