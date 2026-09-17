@@ -101,10 +101,41 @@ class Store {
 
 		$current['sections'][ $section ] = $sanitized_fields;
 
-		update_post_meta( $post_id, Cpt::META_DRAFT, wp_json_encode( $current ) );
+		update_post_meta( $post_id, Cpt::META_DRAFT, $this->encode_for_db( $current ) );
 		$this->bump( $post_id, $user_id );
 		Audit::append( 'save_draft', $route, array( $section ), $user_id );
 		return array( true, array() );
+	}
+
+
+	/**
+	 * JSON for the database, slashed the way WordPress expects.
+	 *
+	 * `wp_update_post()` and `update_post_meta()` both call `wp_unslash()` on
+	 * what they are given — they are written for `$_POST` data, which arrives
+	 * slashed. `wp_json_encode()` escapes every non-ASCII character as `\uXXXX`,
+	 * so handing its output to either of them straight strips that backslash and
+	 * stores `u1ed5` where `\u1ed5` was meant. On read, `json_decode()` sees a
+	 * plain letter `u` followed by digits, and "Tổng Đài" comes back as
+	 * "Tu1ed5ng u0110u00e0i".
+	 *
+	 * That is precisely how the live homepage broke on 2026-09-17: the first
+	 * time anyone saved Vietnamese through Content Studio. Everything upstream —
+	 * the form, the request body, `get_json_params()`, `Schema::sanitize()` —
+	 * held the correct UTF-8; the loss happened on the way into the database and
+	 * nowhere else. Em dashes, curly quotes and emoji broke the same way, while
+	 * pure ASCII passed, which is what made it look like a font problem.
+	 *
+	 * `wp_slash()` cancels the `wp_unslash()` those functions apply. It is the
+	 * same fix gcalls-core already uses for `_elementor_data`.
+	 *
+	 * This is deliberately the ONLY place that encodes content for storage, so a
+	 * new write site cannot quietly reintroduce the bug.
+	 *
+	 * @param array<string, mixed> $data
+	 */
+	private function encode_for_db( array $data ): string {
+		return wp_slash( (string) wp_json_encode( $data ) );
 	}
 
 	/** @return array{0: bool, 1: array<int, string>} */
@@ -164,7 +195,7 @@ class Store {
 		$result = wp_update_post(
 			array(
 				'ID'           => $post_id,
-				'post_content' => wp_json_encode( $merged ),
+				'post_content' => $this->encode_for_db( $merged ),
 				'post_author'  => $user_id,
 			),
 			true
@@ -300,7 +331,7 @@ class Store {
 		wp_update_post(
 			array(
 				'ID'           => $post_id,
-				'post_content' => wp_json_encode( $merged ),
+				'post_content' => $this->encode_for_db( $merged ),
 				'post_author'  => $user_id,
 			)
 		);
@@ -315,7 +346,7 @@ class Store {
 			if ( empty( $draft['sections'] ) ) {
 				delete_post_meta( $post_id, Cpt::META_DRAFT );
 			} else {
-				update_post_meta( $post_id, Cpt::META_DRAFT, wp_json_encode( $draft ) );
+				update_post_meta( $post_id, Cpt::META_DRAFT, $this->encode_for_db( $draft ) );
 			}
 		}
 		$this->bump( $post_id, $user_id );

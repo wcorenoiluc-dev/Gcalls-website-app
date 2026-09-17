@@ -133,6 +133,49 @@ class Rest {
 		);
 	}
 
+	/**
+	 * Refuses a write whose text is already corrupted.
+	 *
+	 * 422 rather than 400: the request is well-formed, its CONTENT is not.
+	 * Nothing is written, so no revision is created and the public page does not
+	 * change — the editor keeps their screen and can fix the field.
+	 *
+	 * The log records which page, section and fields were rejected and NOT the
+	 * values. A rejected field is by definition text someone was editing, and a
+	 * log line is the wrong place for it; the field keys are enough to find the
+	 * problem, and the editor still sees the full reason in the response.
+	 *
+	 * @param array<int, string>    $errors  `mojibake:<key>` entries for the editor.
+	 * @param array<string, string> $reasons fieldKey => human reason.
+	 */
+	private function mojibake_error( string $route, string $section, array $errors, array $reasons = array() ): \WP_Error {
+		$keys = array_keys( $reasons );
+		if ( empty( $keys ) ) {
+			$keys = array_map(
+				static fn( string $e ): string => substr( $e, strlen( 'mojibake:' ) ),
+				$errors
+			);
+		}
+		error_log( // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			sprintf(
+				'[gcalls-content-studio] mojibake rejected — route=%s section=%s fields=%s',
+				$route,
+				$section,
+				implode( ',', $keys )
+			)
+		);
+		$detail = '';
+		foreach ( $reasons as $field => $reason ) {
+			$detail = sprintf( ' (%s: %s)', (string) $field, $reason );
+			break; // One example is enough for a notice; the rest light up per field.
+		}
+		return new \WP_Error(
+			'gcalls_cs_mojibake',
+			'Nội dung có dấu hiệu bị hỏng mã hoá nên chưa được lưu. Vui lòng dán lại văn bản gốc.' . $detail,
+			array( 'status' => 422, 'errors' => array_values( $errors ), 'fields' => $keys, 'section' => $section )
+		);
+	}
+
 	/** @param array<int, string> $errors */
 	private function validation( array $errors, string $message = 'Validation failed.' ): \WP_Error {
 		return new \WP_Error( 'gcalls_cs_validation', $message, array( 'status' => 422, 'errors' => array_values( $errors ) ) );
@@ -210,6 +253,20 @@ class Rest {
 			return new \WP_Error( 'gcalls_cs_unknown_section', 'Unknown route/section.', array( 'status' => 400 ) );
 		}
 
+		/*
+		 * Mojibake is refused BEFORE sanitization, not after.
+		 *
+		 * `Schema::sanitize()` is happy to clean "Tu1ed5ng u0110u00e0i" — it is
+		 * well-formed text as far as a sanitizer is concerned, which is exactly
+		 * why the 2026-09-17 corruption sailed through it. The question this
+		 * asks is not "is the string safe" but "is the string what a human
+		 * typed", and the answer has to be no before anything is stored.
+		 */
+		$broken = Mojibake::check_fields( $fields );
+		if ( ! empty( $broken ) ) {
+			return $this->mojibake_error( $route, $section, $broken, Mojibake::reasons( $fields ) );
+		}
+
 		[ $clean, $errors ] = Schema::sanitize( $route, $section, $fields );
 		// Draft saves tolerate "required" gaps (the editor is mid-edit) but
 		// never a rejected URL, blocked media, invalid option or oversize.
@@ -236,6 +293,39 @@ class Rest {
 		if ( $err = $this->editable_or_error( $route ) ) {
 			return $err;
 		}
+		/*
+		 * The draft is re-checked here, not trusted because save_draft checked
+		 * it. A draft can predate this guard — the corrupted homepage draft did
+		 * — and publish is the step that reaches the public, so it is the step
+		 * that must be certain. This is also why the check lives on the server:
+		 * anything holding a nonce can POST straight to this route.
+		 */
+		$draft = $this->store->draft( $route );
+		if ( is_array( $draft ) && isset( $draft['sections'] ) && is_array( $draft['sections'] ) ) {
+			foreach ( $draft['sections'] as $section_key => $section_fields ) {
+				if ( ! is_array( $section_fields ) ) {
+					continue;
+				}
+				$broken = Mojibake::check_fields( $section_fields );
+				if ( ! empty( $broken ) ) {
+					return $this->mojibake_error( $route, (string) $section_key, $broken, Mojibake::reasons( $section_fields ) );
+				}
+				$body      = $request->get_json_params();
+				$confirmed = is_array( $body ) && ! empty( $body['confirmQaText'] );
+				$qa        = Mojibake::qa_suffix_fields( $section_fields );
+				if ( ! empty( $qa ) && ! $confirmed ) {
+					return new \WP_Error(
+						'gcalls_cs_qa_text',
+						sprintf(
+							'Có vẻ đây là nội dung thử nghiệm còn sót lại (kết thúc bằng "test"): %s. Nếu đây đúng là nội dung thật, xác nhận để tiếp tục.',
+							implode( ', ', $qa )
+						),
+						array( 'status' => 422, 'fields' => $qa, 'section' => (string) $section_key, 'confirmable' => true )
+					);
+				}
+			}
+		}
+
 		[ $ok, $errors ] = $this->store->publish( $route, get_current_user_id(), $this->base_version( $request ) );
 		if ( ! $ok ) {
 			if ( in_array( Store::ERR_CONFLICT, $errors, true ) ) {

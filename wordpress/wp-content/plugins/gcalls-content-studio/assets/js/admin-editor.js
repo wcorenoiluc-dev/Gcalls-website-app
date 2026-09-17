@@ -1,5 +1,5 @@
 /**
- * Gcalls Content Studio 0.2.7 — Website editor screen.
+ * Gcalls Content Studio 0.2.8 — Website editor screen.
  *
  * Plain browser JS, no build step. Implements docs/content-studio/CONTRACT-0.2.0.md
  * §5 (REST) and §7 (admin). One `state` object; small functions; no native
@@ -1255,6 +1255,11 @@
 			invalid_option: 'Giá trị không nằm trong danh sách cho phép.',
 			too_many: 'Quá số mục cho phép.',
 			invalid_html: 'Nội dung định dạng không hợp lệ.',
+			// The server refused this field as already-corrupted text — see
+			// class-mojibake.php. It is deliberately not "repaired" for the
+			// editor: guessing which word a broken escape used to be is how
+			// wrong content gets published with confidence.
+			mojibake: 'Chữ bị hỏng mã hoá (ví dụ "u1ed5" thay vì "ổ"). Hãy dán lại văn bản gốc.',
 		}[ kind ] || ( 'Không hợp lệ: ' + kind.replace( /_/g, ' ' ) );
 	}
 
