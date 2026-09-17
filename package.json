@@ -51,7 +51,8 @@
     "test:blog-smart-sticky": "node scripts/blog-smart-sticky-audit.mjs",
     "test:cs-route-preview": "node wordpress/scripts/content-studio-route-sweep.mjs && node wordpress/scripts/content-studio-race-probe.mjs",
     "test:cs-unicode-roundtrip": "node scripts/cs-unicode-roundtrip.mjs",
-    "test:waiter-safety": "node scripts/waiter-safety-audit.mjs"
+    "test:waiter-safety": "node scripts/waiter-safety-audit.mjs",
+    "test:cs-preview-ui": "node wordpress/scripts/content-studio-preview-ui-audit.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "1.2.3",

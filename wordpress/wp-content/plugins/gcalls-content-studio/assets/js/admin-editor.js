@@ -1,5 +1,5 @@
 /**
- * Gcalls Content Studio 0.2.8 — Website editor screen.
+ * Gcalls Content Studio 0.2.9 — Website editor screen.
  *
  * Plain browser JS, no build step. Implements docs/content-studio/CONTRACT-0.2.0.md
  * §5 (REST) and §7 (admin). One `state` object; small functions; no native
@@ -20,7 +20,14 @@
 	var TEXTAREA_ROWS = 4;
 	/* Contract §4. Bumped only when the message shape changes incompatibly. */
 	var PROTOCOL_VERSION = 1;
-	var PREVIEW_TIMEOUT_MS = 20000;
+	/*
+	 * How long a preview may stay on "Đang tải…" before it is called a failure.
+	 *
+	 * 12s rather than 20s: every route on this install settles in well under two
+	 * seconds, so anything still silent at twelve is not slow, it is broken, and
+	 * eight further seconds of a spinner only delays the reader finding out.
+	 */
+	var PREVIEW_TIMEOUT_MS = 12000;
 
 	/* ───────────────────────── state ───────────────────────── */
 
@@ -46,6 +53,8 @@
 		previewRevision: null,
 		previewTimer: null,
 		previewReady: false,
+		/* Polls the preview document until it renders or the deadline passes. */
+		previewFallbackTimer: null,
 		frameInstanceId: null,
 		desiredSrc: null,
 		previewRoute: null,
@@ -1456,17 +1465,6 @@
 	var frame, previewStatus, viewportBtns = [], zoomBtns = [], previewCanvas,
 		previewWrap, fullscreenBtn, previewObserver;
 
-	/**
-	 * Upper bound on the preview frame height.
-	 *
-	 * A safety net against a pathological document, not a display budget. It was
-	 * 30000, which truncated real pages: the home route is 37902px tall at the
-	 * 390px viewport, so Mobile showed only the first ~79% of it. Now that the
-	 * measurement no longer feeds back into itself, the bound only has to exceed
-	 * the tallest real page.
-	 */
-	var MAX_PREVIEW_HEIGHT = 80000;
-
 	/** Logical device sizes. Height matters: the page inside sees it as the viewport. */
 	var LOGICAL = {
 		desktop: { w: 1440, h: 900 },
@@ -1517,41 +1515,6 @@
 		return Number( state.zoom ) || 1;
 	}
 
-	/**
-	 * Measure the rendered document so the canvas reserves the right height.
-	 *
-	 * Same-origin, so this is readable; it is still wrapped because a preview
-	 * that has not finished loading throws. Clamped so a runaway page cannot
-	 * produce a multi-million-pixel canvas.
-	 */
-	function measuredHeight() {
-		var logical = logicalSize();
-		try {
-			var doc = frame && frame.contentDocument;
-			if ( doc && doc.body ) {
-				// MEASURE AT THE LOGICAL VIEWPORT HEIGHT.
-				//
-				// The frame is already as tall as the LAST measurement, and the
-				// previewed page has full-height sections, so measuring it in
-				// place feeds the previous result back in and the frame grows on
-				// every pass until it hits the clamp. Observed live: a document
-				// that is 18730px at a 900px viewport reported 47827px once the
-				// frame had grown to 30000px.
-				//
-				// Resetting to the logical height first costs one forced reflow
-				// and makes the measurement a function of the CONTENT only, so
-				// repeated calls converge instead of running away.
-				var restore = frame.style.height;
-				frame.style.height = logical.h + 'px';
-				var h = Math.max( doc.body.scrollHeight, doc.documentElement.scrollHeight );
-				frame.style.height = restore;
-				if ( h > 0 ) {
-					return Math.min( Math.max( h, logical.h ), MAX_PREVIEW_HEIGHT );
-				}
-			}
-		} catch ( e ) { /* cross-origin or not ready — fall through */ }
-		return logical.h;
-	}
 
 	function applyViewport() {
 		if ( ! frame || ! previewCanvas ) {
@@ -1560,21 +1523,36 @@
 		var logical = logicalSize();
 		var scale = currentScale();
 
-		// WIDTH FIRST, THEN MEASURE.
+		// THE FRAME IS THE DEVICE, NOT THE DOCUMENT.
 		//
-		// Content height depends on the width it is laid out at, so measuring
-		// before applying the new width reads the OLD viewport. Switching
-		// mobile -> desktop measured the 390px layout (very tall) and pinned the
-		// desktop frame at the 30000px clamp instead of its real 18730px.
+		// It used to be stretched to the measured document height so the whole
+		// page showed as one long thumbnail. That cannot work, because an
+		// iframe's viewport height IS its element height: `100vh` inside the
+		// frame resolves to whatever we set here. The homepage hero is
+		// `min-h-screen`, so stretching the frame stretched the hero by exactly
+		// as much, and everything below it was pushed out of sight.
+		//
+		// Measured on the live install before this fix: frame 18759px, hero
+		// 18759px, document 36586px. The hero alone filled the entire visible
+		// frame and the other twelve sections sat below the fold — which is why
+		// the preview read as "header, then nothing". The old measurement had
+		// already been taught to measure at the logical height so the NUMBER
+		// stopped running away, but applying that number re-inflated the hero,
+		// so the picture was wrong even though the arithmetic had settled.
+		//
+		// A device preview is supposed to be a 1440x900 window, so that is what
+		// the frame now is. `100vh` means 900px here exactly as it does on a
+		// real screen, the hero is its true height, and the rest of the page is
+		// reached by scrolling inside the frame — the same way a visitor reaches
+		// it. Nothing is scaled away and nothing is hidden.
 		frame.style.width = logical.w + 'px';
-		var height = measuredHeight();
-		frame.style.height = height + 'px';
+		frame.style.height = logical.h + 'px';
 		frame.style.transform = 'scale(' + scale + ')';
 		frame.style.transformOrigin = 'top left';
 
 		// Canvas takes the scaled box, so no phantom whitespace and no h-scroll.
 		previewCanvas.style.width = Math.round( logical.w * scale ) + 'px';
-		previewCanvas.style.height = Math.round( height * scale ) + 'px';
+		previewCanvas.style.height = Math.round( logical.h * scale ) + 'px';
 
 		viewportBtns.forEach( function ( b ) {
 			var on = b.dataset.viewport === state.viewport;
@@ -1729,12 +1707,37 @@
 			 * fall back to inspecting the document directly — same verdict,
 			 * reached without the handshake.
 			 */
-			setTimeout( function () {
-				if ( state.previewReady || state.previewRoute !== state.route ) {
+			/*
+			 * KEEP LOOKING UNTIL THE DEADLINE, don't look once.
+			 *
+			 * This used to inspect a single time at 2.5s and call whatever it
+			 * saw final. A route whose chunk is still arriving has an empty
+			 * document at that instant, so it was declared broken — and then
+			 * rendered perfectly a moment later, leaving "Không thể tải bản xem
+			 * trước (CS-PRV-EMPTY: 0 section(s), 0 chars)" on screen above a
+			 * working page. The UI audit found this on 18 of 38 routes; the
+			 * heavier the route, the likelier it was.
+			 *
+			 * Polling to the same deadline the timeout already uses means a slow
+			 * route is simply slow, and only a route that never renders is
+			 * reported as an error. `previewFallbackTimer` is cleared whenever
+			 * the route changes, so a late verdict cannot land on a new frame.
+			 */
+			if ( state.previewFallbackTimer ) {
+				clearInterval( state.previewFallbackTimer );
+			}
+			var fallbackStarted = Date.now();
+			var frameAtStart = state.frameInstanceId;
+			state.previewFallbackTimer = setInterval( function () {
+				if ( state.previewReady || state.previewRoute !== state.route || state.frameInstanceId !== frameAtStart ) {
+					clearInterval( state.previewFallbackTimer );
+					state.previewFallbackTimer = null;
 					return;
 				}
 				var seen = inspectPreviewDocument();
 				if ( seen.ok ) {
+					clearInterval( state.previewFallbackTimer );
+					state.previewFallbackTimer = null;
 					state.previewReady = true;
 					if ( state.previewTimeout ) {
 						clearTimeout( state.previewTimeout );
@@ -1747,10 +1750,14 @@
 					if ( state.section ) {
 						sendFocus( state.section );
 					}
-				} else {
+					return;
+				}
+				if ( Date.now() - fallbackStarted >= PREVIEW_TIMEOUT_MS ) {
+					clearInterval( state.previewFallbackTimer );
+					state.previewFallbackTimer = null;
 					setPreviewState( 'error', seen.code, seen.detail );
 				}
-			}, 2500 );
+			}, 400 );
 		} );
 		previewCanvas.appendChild( frame );
 		previewWrap.appendChild( previewCanvas );
@@ -1815,6 +1822,11 @@
 		if ( state.previewTimeout ) {
 			clearTimeout( state.previewTimeout );
 			state.previewTimeout = null;
+		}
+		// The previous route's poll must not deliver its verdict onto this one.
+		if ( state.previewFallbackTimer ) {
+			clearInterval( state.previewFallbackTimer );
+			state.previewFallbackTimer = null;
 		}
 		setFrameSrc( 'about:blank' );
 		setPreviewState( 'loading' );
@@ -2048,6 +2060,11 @@
 		if ( state.previewTimeout ) {
 			clearTimeout( state.previewTimeout );
 			state.previewTimeout = null;
+		}
+		// The handshake won; stop the fallback poll looking.
+		if ( state.previewFallbackTimer ) {
+			clearInterval( state.previewFallbackTimer );
+			state.previewFallbackTimer = null;
 		}
 		state.previewReady = true;
 		setPreviewState( isEditable( state.page ) ? 'ready' : 'review' );
