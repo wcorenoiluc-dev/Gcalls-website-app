@@ -14714,9 +14714,180 @@
       "path": "/blog/",
       "label": "Blog",
       "order": 27,
-      "status": "review",
-      "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "status": "editable",
+      "statusLabel": "Có thể chỉnh sửa",
+      "sections": [
+        {
+          "key": "hero",
+          "label": "Hero",
+          "order": 0,
+          "previewSelector": "main > section:first-of-type",
+          "fields": {
+            "eyebrow": {
+              "type": "text",
+              "label": "Nhãn nhỏ (eyebrow)",
+              "maxLen": 240
+            },
+            "h1": {
+              "type": "text",
+              "label": "Tiêu đề chính (H1)",
+              "maxLen": 240
+            },
+            "description": {
+              "type": "text",
+              "label": "Mô tả",
+              "maxLen": 240
+            }
+          },
+          "defaults": {
+            "eyebrow": "BLOG GCALLS",
+            "h1": "Góc nhìn giúp doanh nghiệp nâng tầm trải nghiệm khách hàng",
+            "description": "Cập nhật xu hướng, kinh nghiệm và hướng dẫn thực tiễn về tổng đài, chăm sóc khách hàng, CRM, AI và tự động hóa."
+          }
+        },
+        {
+          "key": "archive",
+          "label": "Danh sách bài viết",
+          "order": 1,
+          "previewSelector": "section[aria-labelledby=\"blog-archive\"]",
+          "fields": {
+            "eyebrow": {
+              "type": "text",
+              "label": "Nhãn nhỏ (eyebrow)",
+              "maxLen": 240
+            },
+            "h2": {
+              "type": "text",
+              "label": "Tiêu đề (H2)",
+              "maxLen": 240
+            },
+            "allFilterLabel": {
+              "type": "ctaLabel",
+              "label": "All filter label",
+              "maxLen": 80
+            },
+            "emptyLabel": {
+              "type": "ctaLabel",
+              "label": "Empty label",
+              "maxLen": 80
+            }
+          },
+          "defaults": {
+            "eyebrow": "BÀI VIẾT",
+            "h2": "Mới nhất từ Gcalls",
+            "allFilterLabel": "Tất cả",
+            "emptyLabel": "Chưa có bài viết phù hợp với bộ lọc này."
+          },
+          "dynamic": [
+            "posts",
+            "hubs",
+            "terms",
+            "articles",
+            "cards"
+          ]
+        },
+        {
+          "key": "faq",
+          "label": "Câu hỏi thường gặp",
+          "order": 2,
+          "previewSelector": "section[aria-labelledby=\"blog-faq\"]",
+          "fields": {
+            "h2": {
+              "type": "text",
+              "label": "Tiêu đề (H2)",
+              "maxLen": 240
+            },
+            "items": {
+              "type": "cards",
+              "label": "Các câu hỏi",
+              "maxItems": 8,
+              "item": {
+                "q": {
+                  "type": "text",
+                  "label": "Q",
+                  "maxLen": 240
+                },
+                "a": {
+                  "type": "text",
+                  "label": "A",
+                  "maxLen": 240
+                }
+              }
+            }
+          },
+          "defaults": {
+            "h2": "Câu hỏi thường gặp",
+            "items": [
+              {
+                "q": "Bài viết trên trang này lấy từ đâu?",
+                "a": "Danh sách luôn hiển thị bài mới nhất, kèm ngày đăng và chủ đề. Bài vừa được đăng sẽ xuất hiện ngay trên trang này."
+              },
+              {
+                "q": "Có thể lọc bài viết theo chủ đề không?",
+                "a": "Có. Phần đầu trang liệt kê các chủ đề đang có bài, kèm số lượng bài của từng chủ đề. Chọn một chủ đề để chỉ xem bài thuộc nhóm đó, hoặc chọn \"Tất cả\" để quay lại danh sách đầy đủ.",
+                "link": {
+                  "label": "Xem Guides",
+                  "path": "/tai-nguyen/guides/"
+                }
+              },
+              {
+                "q": "Blog có nhận bài viết hoặc chủ đề đề xuất không?",
+                "a": "Có. Bạn có thể gửi chủ đề hoặc câu hỏi vận hành qua trang liên hệ. Câu hỏi được nhiều doanh nghiệp cùng quan tâm sẽ được ưu tiên trong kế hoạch biên tập.",
+                "link": {
+                  "label": "Gửi câu hỏi cho Gcalls",
+                  "path": "/lien-he/"
+                }
+              },
+              {
+                "q": "Nội dung blog có thay thế được bước tư vấn triển khai không?",
+                "a": "Không. Blog giúp người đọc hiểu vấn đề và biết cần đánh giá những gì, nhưng phạm vi triển khai thực tế phụ thuộc vào hệ thống hiện có, quy mô đội ngũ và quy định áp dụng cho từng doanh nghiệp, nên vẫn cần một bước khảo sát riêng."
+              }
+            ]
+          }
+        },
+        {
+          "key": "finalCta",
+          "label": "CTA cuối trang",
+          "order": 3,
+          "previewSelector": "section[aria-labelledby=\"blog-cta\"]",
+          "fields": {
+            "eyebrow": {
+              "type": "text",
+              "label": "Nhãn nhỏ (eyebrow)",
+              "maxLen": 240
+            },
+            "h2": {
+              "type": "text",
+              "label": "Tiêu đề (H2)",
+              "maxLen": 240
+            },
+            "description": {
+              "type": "text",
+              "label": "Mô tả",
+              "maxLen": 240
+            },
+            "primaryCta.label": {
+              "type": "ctaLabel",
+              "label": "Nút chính · Nhãn nút",
+              "maxLen": 80
+            },
+            "primaryCta.path": {
+              "type": "url",
+              "label": "Nút chính · Path",
+              "maxLen": 500
+            }
+          },
+          "defaults": {
+            "eyebrow": "BLOG",
+            "h2": "Biến mỗi cuộc trò chuyện thành một trải nghiệm tốt hơn",
+            "description": "Khám phá cách Gcalls hỗ trợ doanh nghiệp kết nối, chăm sóc khách hàng và theo dõi hiệu quả tương tác trên một hệ thống.",
+            "primaryCta": {
+              "label": "Đăng ký tư vấn",
+              "path": "/lien-he/"
+            }
+          }
+        }
+      ]
     },
     {
       "key": "guides",

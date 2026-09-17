@@ -55,7 +55,8 @@
     "test:cs-preview-ui": "node wordpress/scripts/content-studio-preview-ui-audit.mjs",
     "test:content-schema": "node scripts/content-schema-audit.mjs",
     "content:inventory": "node scripts/content-route-inventory.mjs",
-    "test:route-roundtrip": "node wordpress/scripts/content-route-roundtrip.mjs"
+    "test:route-roundtrip": "node wordpress/scripts/content-route-roundtrip.mjs",
+    "test:blog-loading": "node scripts/blog-loading-ui-audit.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "1.2.3",

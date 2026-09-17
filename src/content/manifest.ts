@@ -28,6 +28,7 @@ import { ZOHO_SECTIONS } from './sections/zohoCrm'
 import { FRESHDESK_SECTIONS } from './sections/freshdesk'
 import { ZENDESK_SECTIONS } from './sections/zendesk'
 import { POS_SECTIONS } from './sections/posIntegration'
+import { BLOG_SECTIONS } from './sections/blog'
 import {
   EDITABLE_STATUS_LABEL,
   MANIFEST_VERSION,
@@ -61,6 +62,7 @@ const EDITABLE: Record<string, SectionDef[]> = {
   freshdesk: FRESHDESK_SECTIONS,
   zendesk: ZENDESK_SECTIONS,
   posIntegration: POS_SECTIONS,
+  blog: BLOG_SECTIONS,
 }
 
 /** Deep-clones plain data so `as const`/readonly objects serialise as fresh JSON. */
@@ -106,6 +108,7 @@ function buildSection(def: SectionDef, order: number, where: string): ManifestSe
     previewSelector: def.previewSelector,
     fields,
     defaults: plain(editableDefaults) as Record<string, unknown>,
+    ...(def.dynamic ? { dynamic: [...def.dynamic] } : {}),
   }
 }
 

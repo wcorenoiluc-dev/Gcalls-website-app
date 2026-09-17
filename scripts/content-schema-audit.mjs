@@ -170,7 +170,10 @@ for (const page of editable) {
   if (BREAK === 'duplicate-key') sections.push({ ...sections[0] })
   if (BREAK === 'dead-selector') sections[0] = { ...sections[0], previewSelector: 'section[aria-labelledby="no-such-id-anywhere"]' }
   if (BREAK === 'unsafe-field') sections[0] = { ...sections[0], fields: { ...sections[0].fields, className: { type: 'text', label: 'x' } } }
-  if (BREAK === 'frozen-dynamic') sections[0] = { ...sections[0], fields: { ...sections[0].fields, posts: { type: 'repeater', label: 'Bài viết' } } }
+  if (BREAK === 'frozen-dynamic') {
+    const i = sections.findIndex((s) => Array.isArray(s.dynamic) && s.dynamic.length)
+    if (i >= 0) sections[i] = { ...sections[i], fields: { ...sections[i].fields, posts: { type: 'repeater', label: 'Bài viết' } } }
+  }
 
   check(`${tag} has at least one section`, sections.length > 0, `${sections.length} sections`)
 
@@ -273,14 +276,24 @@ for (const page of editable) {
    * A route that reads WordPress at runtime must not also carry that data as a
    * static schema field — publishing it once would freeze a live list.
    */
-  if (DYNAMIC_ROUTES.has(page.key)) {
+  /*
+   * Sections that declare WordPress-owned data must not also STORE it.
+   *
+   * Driven by the section's own `dynamic` list rather than by the route name
+   * plus a guess at field names. The guess flagged `faq.items` on /blog/ — an
+   * authored list of questions that has nothing to do with WordPress — because
+   * it was a repeater called "items" on a route that happens to read the REST
+   * API. A rule that cannot tell authored content from live data is not a rule.
+   */
+  const dynamicSections = sections.filter((s) => Array.isArray(s.dynamic) && s.dynamic.length)
+  if (dynamicSections.length) {
     dynamicRoutesChecked += 1
     const frozen = []
-    for (const s of sections) {
+    for (const s of dynamicSections) {
+      const owned = new Set(s.dynamic)
       for (const fk of Object.keys(s.fields || {})) {
-        if (/^(posts|articles|cards|items)$/.test(fk) && /repeater|cards/.test(String(s.fields[fk]?.type))) {
-          frozen.push(`${s.key}.${fk}`)
-        }
+        // A field named after data this section declared as WordPress's.
+        if (owned.has(fk)) frozen.push(`${s.key}.${fk}`)
       }
     }
     check(`${tag} live WordPress data is not frozen into the schema`, frozen.length === 0,

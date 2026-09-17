@@ -2,6 +2,8 @@ import { ArrowRight, Calendar } from 'lucide-react'
 import { Container } from '@/components/common/primitives'
 import { CtaLink } from '@/components/common/Button'
 import { GradientHeading, Eyebrow } from '@/components/common/primitives'
+import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
+import { BLOG_HERO_DEFAULTS, BLOG_ROUTE } from '@/content/sections/blog'
 import { PostVisual } from './PostVisual'
 import type { WpPost } from '@/lib/wp/posts'
 
@@ -30,6 +32,13 @@ export function BlogHero({
   featured: WpPost | null
   status: 'loading' | 'ready' | 'error'
 }) {
+  /*
+   * Hero copy comes from Content Studio, falling back to the source defaults.
+   * The words used to be written out here a second time, so an edit in the
+   * editor and the string in this file could disagree.
+   */
+  const hero = useGcallsContent(BLOG_ROUTE, 'hero', BLOG_HERO_DEFAULTS)
+
   return (
     <section
       className="w-full pt-24 pb-14 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24"
@@ -46,15 +55,14 @@ export function BlogHero({
            * order.
            */}
           <div className="min-w-0">
-            <Eyebrow>BLOG GCALLS</Eyebrow>
+            <Eyebrow>{hero.eyebrow}</Eyebrow>
 
             <GradientHeading as="h1" className="mt-5">
-              Góc nhìn giúp doanh nghiệp nâng tầm trải nghiệm khách hàng
+              {hero.h1}
             </GradientHeading>
 
             <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Cập nhật xu hướng, kinh nghiệm và hướng dẫn thực tiễn về tổng đài, chăm sóc
-              khách hàng, CRM, AI và tự động hóa.
+              {hero.description}
             </p>
           </div>
 

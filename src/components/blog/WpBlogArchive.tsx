@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AlertCircle, ArrowRight, Calendar, RefreshCw, Search } from 'lucide-react'
 import { CtaButton } from '@/components/common/Button'
 import { Container, Section, SectionHeader } from '@/components/common/primitives'
@@ -10,6 +10,12 @@ import {
   type WpPost,
   type WpPostsPage,
 } from '@/lib/wp/posts'
+import { isFailed, isPending, useWpResource } from '@/lib/wp/useWpResource'
+import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
+import { BLOG_ARCHIVE_DEFAULTS, BLOG_ROUTE } from '@/content/sections/blog'
+
+/** Stable identity so an empty hub list does not re-render the filter row. */
+const EMPTY_HUBS: readonly WpHub[] = []
 
 /**
  * `/blog/` — the live archive.
@@ -33,11 +39,6 @@ import {
  */
 
 const PER_PAGE = 9
-
-type State =
-  | { status: 'loading' }
-  | { status: 'error'; message: string }
-  | { status: 'ready'; data: WpPostsPage }
 
 function formatDate(iso: string): string {
   const d = new Date(iso)
@@ -115,25 +116,39 @@ function Skeleton() {
 
 export function WpBlogArchive({
   excludeId = null,
-  ready = true,
+  onFirstPost,
 }: {
+  /**
+   * The post the hero is already showing, hidden from this list.
+   *
+   * Arrives late — and that is fine. The list does not wait for it, does not
+   * refetch when it changes, and simply stops repeating that one card once it
+   * knows which it is. There is no `ready` gate any more: the version that had
+   * one let a stalled featured request stop the article list from loading at
+   * all.
+   */
   excludeId?: number | null
   /**
-   * False while the page is still deciding which post the hero will take.
+   * Reports the newest post the list received.
    *
-   * The list stays on its skeleton rather than being unmounted: an unmounted
-   * list is a tall white gap, and rendering one page of posts and then
-   * re-rendering it a moment later without the featured one is a visible
-   * reshuffle. Waiting costs one request's latency and avoids both.
+   * The hero uses it as a stand-in when its own request fails or is still out —
+   * one article is better than a grey box, and this one has already arrived.
    */
-  ready?: boolean
+  onFirstPost?: (post: WpPost) => void
 }) {
-  const [state, setState] = useState<State>({ status: 'loading' })
+  /*
+   * The writing around the list is editable; the list is not. `copy` covers the
+   * heading and the two neutral labels — the hub buttons themselves are built
+   * from WordPress terms and never from this object.
+   */
+  const copy = useGcallsContent(BLOG_ROUTE, 'archive', BLOG_ARCHIVE_DEFAULTS)
+
+  const onFirstPostRef = useRef(onFirstPost)
+  onFirstPostRef.current = onFirstPost
+
   const [page, setPage] = useState(1)
   // Term ID, not slug — the REST taxonomy filter rejects slugs with a 400.
   const [hub, setHub] = useState<number | null>(null)
-  const [hubs, setHubs] = useState<readonly WpHub[]>([])
-  const [reloadKey, setReloadKey] = useState(0)
   /*
    * `query` is what the reader is typing; `search` is what has been sent. They
    * are separate so a keystroke does not fire a request, and so the "no
@@ -143,31 +158,38 @@ export function WpBlogArchive({
   const [search, setSearch] = useState('')
   const [order, setOrder] = useState<'desc' | 'asc'>('desc')
 
-  useEffect(() => {
-    const ac = new AbortController()
-    fetchHubs(ac.signal).then(setHubs).catch(() => setHubs([]))
-    return () => ac.abort()
-  }, [])
+  /*
+   * Hubs and posts are fetched INDEPENDENTLY, and neither waits for the other.
+   *
+   * The list used to be gated on `ready`, a flag derived from the featured
+   * post's request. A featured request that never answered therefore stopped
+   * the article list from being requested at all — seven skeletons, zero cards,
+   * and no posts call in the network log. Nothing about the list depends on the
+   * hero, so nothing about it waits for the hero any more.
+   */
+  const hubsResource = useWpResource<readonly WpHub[]>(
+    (signal) => fetchHubs(signal),
+    [],
+  )
+  const hubs = hubsResource.state.status === 'success' ? hubsResource.state.data : EMPTY_HUBS
 
-  useEffect(() => {
-    if (!ready) {
-      setState({ status: 'loading' })
-      return
-    }
-    const ac = new AbortController()
-    setState({ status: 'loading' })
-    fetchPosts({ page, perPage: PER_PAGE, hub, search, order, exclude: excludeId, signal: ac.signal })
-      .then((data) => setState({ status: 'ready', data }))
-      .catch((err: unknown) => {
-        if (err instanceof DOMException && err.name === 'AbortError') return
-        setState({
-          status: 'error',
-          message:
-            err instanceof Error ? err.message : 'Không tải được danh sách bài viết.',
-        })
-      })
-    return () => ac.abort()
-  }, [ready, page, hub, search, order, excludeId, reloadKey])
+  /*
+   * The query key deliberately does NOT include the featured post's id.
+   *
+   * It used to: the list asked WordPress to `exclude` the hero's post, so when
+   * the featured request resolved the id changed and the effect ran a SECOND
+   * time. Under a slow connection that doubled the wait for the first article —
+   * two six-second requests where one would do.
+   *
+   * The hero's post is removed from the list here instead, once, from data that
+   * has already arrived. Page one then shows eight cards beside the hero rather
+   * than nine, which is the honest arithmetic: the ninth is the hero.
+   */
+  const postsResource = useWpResource<WpPostsPage>(
+    (signal) => fetchPosts({ page, perPage: PER_PAGE, hub, search, order, signal }),
+    [page, hub, search, order],
+    { isEmpty: (d) => d.posts.length === 0 },
+  )
 
   const selectHub = useCallback((id: number | null) => {
     setHub(id)
@@ -184,6 +206,44 @@ export function WpBlogArchive({
 
   const filtered = hub !== null || search !== '' || order !== 'desc'
 
+  /*
+   * The hero's post, removed from the list it is already above.
+   *
+   * Done here rather than by the server so the request does not depend on the
+   * featured id. `total` deliberately keeps counting it: the post is still
+   * published and still reachable — through the hero — so subtracting it would
+   * under-report how much of the blog a reader can get to.
+   */
+  const posts = postsResource.state.status === 'success'
+    ? postsResource.state.data.posts.filter((p) => p.id !== excludeId)
+    : []
+  const totalPages = postsResource.state.status === 'success'
+    ? postsResource.state.data.totalPages
+    : 0
+
+  /*
+   * Hand the newest post up as a possible hero.
+   *
+   * Effect rather than render-time so the parent is not updated during this
+   * component's render, and keyed on the id so a re-render with the same data
+   * does not fire again.
+   */
+  const firstPostId = posts[0]?.id ?? null
+  useEffect(() => {
+    if (posts[0]) onFirstPostRef.current?.(posts[0])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [firstPostId])
+
+  const postsPending = isPending(postsResource.state)
+  const postsFailed = isFailed(postsResource.state)
+  /*
+   * A successful response carrying zero posts. NOT the same as a request that
+   * never answered — "Chưa có bài viết" is a statement about the blog, and
+   * saying it because a socket stalled would be a lie.
+   */
+  const postsEmpty = postsResource.state.status === 'empty' ||
+    (postsResource.state.status === 'success' && posts.length === 0)
+
   return (
     <Section ariaLabelledBy="blog-archive">
       <Container>
@@ -192,7 +252,7 @@ export function WpBlogArchive({
           * reader nothing they wanted and hardcoded a number the moment the
           * 19th post was published.
           */}
-        <SectionHeader eyebrow="BÀI VIẾT" title="Mới nhất từ Gcalls" titleId="blog-archive" />
+        <SectionHeader eyebrow={copy.eyebrow} title={copy.h2} titleId="blog-archive" />
 
         <form
           className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
@@ -251,7 +311,7 @@ export function WpBlogArchive({
                   : 'border-brand-border bg-white text-foreground hover:border-brand'
               }`}
             >
-              Tất cả
+              {copy.allFilterLabel}
             </button>
             {hubs.map((h) => (
               <button
@@ -273,22 +333,26 @@ export function WpBlogArchive({
 
         {/* Announce list changes without stealing focus. */}
         <div aria-live="polite" aria-atomic="true" className="sr-only">
-          {state.status === 'loading' && 'Đang tải danh sách bài viết.'}
-          {state.status === 'ready' && `${state.data.posts.length} bài viết được hiển thị.`}
-          {state.status === 'error' && 'Không tải được danh sách bài viết.'}
+          {postsPending && 'Đang tải danh sách bài viết.'}
+          {!postsPending && !postsFailed && `${posts.length} bài viết được hiển thị.`}
+          {postsFailed && 'Không tải được danh sách bài viết.'}
         </div>
 
-        {state.status === 'loading' && <Skeleton />}
+        {/* A skeleton is a promise that something is coming; it shows only while
+          * something still is. */}
+        {postsPending && <Skeleton />}
 
-        {state.status === 'error' && (
+        {postsFailed && (
           <div className="mt-10 flex flex-col items-start gap-3 rounded-[16px] border border-amber-200 bg-amber-50 p-6">
             <p className="flex items-start gap-2 text-[15px] font-semibold text-amber-900">
               <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
               Không tải được danh sách bài viết.
             </p>
             <p className="text-[15px] leading-relaxed text-amber-900/80">
-              {state.message} Danh sách bài viết vẫn tồn tại — đây là lỗi kết nối, không
-              phải blog trống.
+              {postsResource.state.status === 'timeout' || postsResource.state.status === 'error'
+                ? postsResource.state.message
+                : ''}{' '}
+              Danh sách bài viết vẫn tồn tại — đây là lỗi kết nối, không phải blog trống.
             </p>
             {/*
               * The shared CTA primitive, not a hand-rolled purple button: it is
@@ -296,17 +360,17 @@ export function WpBlogArchive({
               * contrast guard checks, and what keeps the label white under
               * WordPress's own link cascade.
               */}
-            <CtaButton variant="primary" onClick={() => setReloadKey((k) => k + 1)}>
+            <CtaButton variant="primary" onClick={postsResource.retry}>
               <RefreshCw size={15} aria-hidden="true" />
               Thử lại
             </CtaButton>
           </div>
         )}
 
-        {state.status === 'ready' && state.data.posts.length === 0 && (
+        {postsEmpty && (
           <div className="mt-10 flex flex-col items-start gap-4 rounded-[16px] border border-brand-border bg-white p-6">
             <p className="text-[15px] leading-relaxed text-muted-foreground">
-              Chưa có bài viết phù hợp với bộ lọc này.
+              {copy.emptyLabel}
             </p>
             {filtered && (
               <CtaButton variant="outline" onClick={clearFilters}>
@@ -316,15 +380,15 @@ export function WpBlogArchive({
           </div>
         )}
 
-        {state.status === 'ready' && state.data.posts.length > 0 && (
+        {!postsPending && !postsFailed && posts.length > 0 && (
           <>
             <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {state.data.posts.map((post) => (
+              {posts.map((post) => (
                 <PostCard key={post.id} post={post} />
               ))}
             </ul>
 
-            {state.data.totalPages > 1 && (
+            {totalPages > 1 && (
               <nav
                 className="mt-10 flex flex-wrap items-center justify-center gap-2"
                 aria-label="Phân trang bài viết"
@@ -338,11 +402,11 @@ export function WpBlogArchive({
                   Trang trước
                 </button>
                 <span className="px-3 text-[14px] text-muted-foreground">
-                  Trang {page}/{state.data.totalPages}
+                  Trang {page}/{totalPages}
                 </span>
                 <button
                   type="button"
-                  disabled={page >= state.data.totalPages}
+                  disabled={page >= totalPages}
                   onClick={() => setPage((p) => p + 1)}
                   className="min-h-[44px] rounded-[10px] border border-brand-border bg-white px-4 font-semibold text-foreground disabled:cursor-not-allowed disabled:opacity-50"
                 >

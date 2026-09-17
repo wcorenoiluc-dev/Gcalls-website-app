@@ -94,7 +94,21 @@ if (!routeInfo) { console.error(`Route ${ROUTE} is not in the manifest.`); await
 
 const publicPage = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
 async function publicText() {
-  await publicPage.goto(`${BASE}${routeInfo.path}?cb=${Date.now()}`, { waitUntil: 'networkidle', timeout: 60000 })
+  /*
+   * `domcontentloaded`, not `networkidle`.
+   *
+   * The Playground fixture is PHP compiled to WASM and serves a heavy route in
+   * ~11s, with requests still trickling afterwards — `networkidle` wants 500ms
+   * of complete silence and simply never gets it, so the harness timed out on a
+   * page that had rendered correctly. Waiting for the document and then for the
+   * content to appear measures what this test is actually about.
+   */
+  await publicPage.goto(`${BASE}${routeInfo.path}?cb=${Date.now()}`, { waitUntil: 'domcontentloaded', timeout: 60000 })
+  await publicPage.waitForFunction(
+    () => (document.querySelector('main')?.innerText || '').trim().length > 200,
+    undefined,
+    { timeout: 30000 },
+  ).catch(() => { /* measured below either way */ })
   await publicPage.waitForTimeout(900)
   return publicPage.evaluate(() => (document.querySelector('main')?.innerText || '').replace(/\s+/g, ' ').trim())
 }

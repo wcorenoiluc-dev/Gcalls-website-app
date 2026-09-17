@@ -68,6 +68,16 @@ export interface SectionDef<T extends object = object> {
   defaults: T
   /** Optional inference overrides (labels, richtext, help, select options). */
   fields?: FieldOverrides
+  /**
+   * WordPress-owned data this section RENDERS but must never STORE.
+   *
+   * `/blog/` shows posts and hub terms that live in WordPress and change when
+   * an editor publishes a post — copying them into a published override would
+   * freeze the archive at whatever it happened to contain that afternoon.
+   * Naming them here lets the schema audit fail if a field with one of these
+   * names ever appears, instead of that rule living only in a comment.
+   */
+  dynamic?: readonly string[]
 }
 
 export interface ManifestSection {
@@ -77,6 +87,8 @@ export interface ManifestSection {
   previewSelector: string
   fields: FieldMap
   defaults: Record<string, unknown>
+  /** Runtime WordPress data this section renders; never editable. See SectionDef. */
+  dynamic?: readonly string[]
 }
 
 export type PageStatus = 'editable' | 'review'

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { SITE_ORIGIN } from '@/config/seo'
 import { BLOG, buildResourceJsonLd } from '@/data/resources'
 import '@/styles/pages-intl-industries-resources.css'
@@ -6,6 +6,9 @@ import { ResourcePageLayout } from '@/components/resources/sections'
 import { WpBlogArchive } from '@/components/blog/WpBlogArchive'
 import { BlogHero } from '@/components/blog/BlogHero'
 import { fetchFeaturedPost, type WpPost } from '@/lib/wp/posts'
+import { useWpResource } from '@/lib/wp/useWpResource'
+import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
+import { BLOG_FAQ_DEFAULTS, BLOG_ROUTE } from '@/content/sections/blog'
 
 /**
  * `/blog/` — the public archive.
@@ -35,40 +38,89 @@ import { fetchFeaturedPost, type WpPost } from '@/lib/wp/posts'
  * Exactly one H1, in the hero.
  */
 export function BlogPage() {
-  const jsonLd = useMemo(() => buildResourceJsonLd(BLOG, SITE_ORIGIN), [])
-  const [featured, setFeatured] = useState<WpPost | null>(null)
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
+  /*
+   * FAQ and the closing CTA are editable; the structured data is built from the
+   * SAME object the accordion renders.
+   *
+   * That is the condition for exposing an FAQ at all. `buildResourceJsonLd`
+   * emits a FAQPage node from these questions, so reading the published
+   * override in one place and the source default in the other would let the
+   * answer on screen and the answer in the markup drift apart silently. Merging
+   * first, then deriving both, makes that impossible rather than merely
+   * unlikely.
+   */
+  const faq = useGcallsContent(BLOG_ROUTE, 'faq', BLOG_FAQ_DEFAULTS)
+  const finalCta = useGcallsContent(BLOG_ROUTE, 'finalCta', BLOG.finalCta)
 
-  useEffect(() => {
-    const ac = new AbortController()
-    fetchFeaturedPost(ac.signal)
-      .then((post) => {
-        setFeatured(post)
-        setStatus('ready')
-      })
-      .catch((err: unknown) => {
-        if (err instanceof DOMException && err.name === 'AbortError') return
-        // The list below renders its own error state; the hero simply falls
-        // back to one column rather than showing an empty frame.
-        setStatus('error')
-      })
-    return () => ac.abort()
-  }, [])
+  const content = useMemo(
+    () => ({ ...BLOG, faq: faq.items, finalCta }),
+    [faq.items, finalCta],
+  )
+  const jsonLd = useMemo(() => buildResourceJsonLd(content, SITE_ORIGIN), [content])
+
+  /*
+   * The featured post is its own resource, on its own clock.
+   *
+   * It used to drive a page-wide `status` that the article list waited on, so a
+   * featured request that never answered stopped the list being requested at
+   * all. Now it can stall, fail or come back empty and the archive below is
+   * unaffected — it starts at the same moment and finishes on its own terms.
+   */
+  const featuredResource = useWpResource<WpPost | null>(
+    (signal) => fetchFeaturedPost(signal),
+    [],
+    { isEmpty: (p) => p === null },
+  )
+
+  const ownFeatured =
+    featuredResource.state.status === 'success' ? featuredResource.state.data : null
+
+  /*
+   * A stand-in from the list, for when the hero's own request does not arrive.
+   *
+   * WordPress's answer to "which post should lead" is a sticky post, and asking
+   * for it is right — but a request that stalls must not leave a grey box at the
+   * top of the page for twelve seconds while nine real articles sit below it.
+   * The newest post the list already received is a sound second answer, and it
+   * costs no extra request.
+   *
+   * It is only USED when the hero has nothing of its own, so a successful
+   * featured post always wins.
+   */
+  const [fallbackPost, setFallbackPost] = useState<WpPost | null>(null)
+  const featured = ownFeatured ?? fallbackPost
+
+  /*
+   * What the hero shows while, or instead of, waiting.
+   *
+   * `loading` only while the request is genuinely outstanding. A timeout or an
+   * error becomes `error`, which the hero renders as its one-column form rather
+   * than an empty frame — and `empty` (the install has no sticky post and no
+   * posts at all) is the same thing to look at, so it maps there too.
+   */
+  /*
+   * `loading` only while there is genuinely nothing to show. Once a stand-in
+   * has arrived the hero is ready, whatever its own request is still doing.
+   */
+  const heroStatus: 'loading' | 'ready' | 'error' = featured
+    ? 'ready'
+    : featuredResource.state.status === 'loading' || featuredResource.state.status === 'idle'
+      ? 'loading'
+      : 'error'
 
   return (
     <div data-page="blog">
       <ResourcePageLayout
-        content={BLOG}
+        content={content}
         jsonLd={jsonLd}
-        hero={<BlogHero featured={featured} status={status} />}
+        hero={<BlogHero featured={featured} status={heroStatus} />}
         showPurpose={false}
       >
         {/*
-          * The list waits for the featured post before it runs, so the exclusion
-          * is applied on the FIRST request rather than after a visible reshuffle.
-          * It stays mounted while it waits, showing its skeleton.
+          * Started immediately, independently of the hero. `excludeId` arrives
+          * late and only hides a duplicate card; it never delays the request.
           */}
-        <WpBlogArchive excludeId={featured?.id ?? null} ready={status !== 'loading'} />
+        <WpBlogArchive excludeId={featured?.id ?? null} onFirstPost={setFallbackPost} />
       </ResourcePageLayout>
     </div>
   )
