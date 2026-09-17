@@ -15,6 +15,8 @@ import { FaqAccordion } from '@/components/common/FaqAccordion'
 import { FinalCtaBand } from '@/components/common/FinalCtaBand'
 import { ProductVisual } from '@/components/common/ProductVisual'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
+import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
+import { SALESFORCE_ROUTE } from '@/content/sections/salesforce'
 import { SITE_ORIGIN } from '@/config/seo'
 import { leadCtaHref } from '@/lib/leads/ctaLink'
 import { CallTimelineMockup, CustomerPopupMockup } from '@/components/product-ui'
@@ -79,6 +81,31 @@ import {
  * Exactly one H1, in IntegrationHero.
  */
 export function SalesforceIntegrationPage() {
+  /*
+   * Content Studio overrides, merged over the source defaults per field.
+   *
+   * Each call returns the default untouched until someone publishes an
+   * override for that section, so configuring this route does not change
+   * what the page renders. A published override replaces only the fields it
+   * carries; anything absent still comes from the data module.
+   */
+  const hero = useGcallsContent(SALESFORCE_ROUTE, 'hero', SF_HERO)
+  const directAnswer = useGcallsContent(SALESFORCE_ROUTE, 'directAnswer', SF_DIRECT_ANSWER)
+  const problems = useGcallsContent(SALESFORCE_ROUTE, 'problems', SF_PROBLEMS)
+  const overview = useGcallsContent(SALESFORCE_ROUTE, 'overview', SF_OVERVIEW)
+  const capabilities = useGcallsContent(SALESFORCE_ROUTE, 'capabilities', SF_CAPABILITIES)
+  const workflow = useGcallsContent(SALESFORCE_ROUTE, 'workflow', SF_WORKFLOW)
+  const beforeAfter = useGcallsContent(SALESFORCE_ROUTE, 'beforeAfter', SF_BEFORE_AFTER)
+  const benefits = useGcallsContent(SALESFORCE_ROUTE, 'benefits', SF_BENEFITS)
+  const useCases = useGcallsContent(SALESFORCE_ROUTE, 'useCases', SF_USE_CASES)
+  const setup = useGcallsContent(SALESFORCE_ROUTE, 'setup', SF_SETUP)
+  const uiPreview = useGcallsContent(SALESFORCE_ROUTE, 'uiPreview', SF_UI_PREVIEW)
+  const vsCrm = useGcallsContent(SALESFORCE_ROUTE, 'vsCrm', SF_VS_CRM)
+  const related = useGcallsContent(SALESFORCE_ROUTE, 'related', SF_RELATED)
+  const relationships = useGcallsContent(SALESFORCE_ROUTE, 'relationships', SF_RELATIONSHIPS)
+  const trust = useGcallsContent(SALESFORCE_ROUTE, 'trust', SF_TRUST)
+  const links = useGcallsContent(SALESFORCE_ROUTE, 'links', SF_LINKS)
+  const finalCta = useGcallsContent(SALESFORCE_ROUTE, 'finalCta', SF_FINAL_CTA)
   const jsonLd = useMemo(() => buildSalesforceJsonLd(SITE_ORIGIN), [])
   const demoHref = leadCtaHref(SALESFORCE_DEMO_LEAD)
   const consultHref = leadCtaHref(SALESFORCE_CONSULT_LEAD)
@@ -100,12 +127,12 @@ export function SalesforceIntegrationPage() {
         secondary CTA is an in-page anchor to the workflow section.
       */}
       <IntegrationHero
-        eyebrow={SF_HERO.eyebrow}
-        title={SF_HERO.h1}
-        description={SF_HERO.description}
-        keyPoints={SF_HERO.valuePoints.map((v) => `${v.title} — ${v.detail}`)}
-        primaryCta={{ label: SF_HERO.primaryCta.label, path: demoHref }}
-        secondaryCta={SF_HERO.secondaryCta}
+        eyebrow={hero.eyebrow}
+        title={hero.h1}
+        description={hero.description}
+        keyPoints={hero.valuePoints.map((v) => `${v.title} — ${v.detail}`)}
+        primaryCta={{ label: hero.primaryCta.label, path: demoHref }}
+        secondaryCta={hero.secondaryCta}
         visual={
           <ProductVisual maxWidth="380px">
             <CrmRecordClickToCallMockup />
@@ -120,11 +147,11 @@ export function SalesforceIntegrationPage() {
             <Eyebrow>Định nghĩa</Eyebrow>
 
             <GradientHeading id="salesforce-la-gi" className="mt-4">
-              {SF_DIRECT_ANSWER.question}
+              {directAnswer.question}
             </GradientHeading>
 
             <p className="mt-5 rounded-[14px] border border-brand-border bg-background px-5 py-4 text-base leading-relaxed text-muted-foreground">
-              {SF_DIRECT_ANSWER.answer}
+              {directAnswer.answer}
             </p>
           </div>
         </Container>
@@ -132,19 +159,19 @@ export function SalesforceIntegrationPage() {
 
       {/* 03 — Business problems. No productivity percentage on any pain point. */}
       <IntegrationProblems
-        eyebrow={SF_PROBLEMS.eyebrow}
-        title={SF_PROBLEMS.h2}
+        eyebrow={problems.eyebrow}
+        title={problems.h2}
         titleId="bai-toan-salesforce"
-        items={SF_PROBLEMS.items}
+        items={problems.items}
       />
 
       {/* 04 — Overview + core flow, under a single approved H2. */}
       <IntegrationWorkflow
-        eyebrow={SF_OVERVIEW.eyebrow}
-        title={SF_OVERVIEW.h2}
+        eyebrow={overview.eyebrow}
+        title={overview.h2}
         titleId="tong-quan-salesforce"
-        lead={SF_OVERVIEW.description}
-        steps={SF_OVERVIEW.flow}
+        lead={overview.description}
+        steps={overview.flow}
       />
 
       {/*
@@ -154,13 +181,13 @@ export function SalesforceIntegrationPage() {
       <Section tinted ariaLabelledBy="nang-luc-salesforce">
         <Container>
           <SectionHeader
-            eyebrow={SF_CAPABILITIES.eyebrow}
-            title={SF_CAPABILITIES.h2}
+            eyebrow={capabilities.eyebrow}
+            title={capabilities.h2}
             titleId="nang-luc-salesforce"
           />
 
           <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {SF_CAPABILITIES.items.map((item) => (
+            {capabilities.items.map((item) => (
               <Card as="li" key={item.n} className="flex h-full flex-col p-6 sm:p-7">
                 <span
                   className="flex h-9 w-9 items-center justify-center rounded-[9px] bg-brand-light text-sm font-extrabold text-brand"
@@ -183,16 +210,16 @@ export function SalesforceIntegrationPage() {
       {/* 06 — Workflow. Hero's secondary CTA anchors here. */}
       <Section ariaLabelledBy="quy-trinh-salesforce" className="scroll-mt-20">
         <Container>
-          <div id={SF_WORKFLOW.anchorId} className="scroll-mt-24" />
+          <div id={workflow.anchorId} className="scroll-mt-24" />
 
           <SectionHeader
-            eyebrow={SF_WORKFLOW.eyebrow}
-            title={SF_WORKFLOW.h2}
+            eyebrow={workflow.eyebrow}
+            title={workflow.h2}
             titleId="quy-trinh-salesforce"
           />
 
           <ol className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {SF_WORKFLOW.steps.map((step) => (
+            {workflow.steps.map((step) => (
               <Card as="li" key={step.n} className="flex h-full flex-col p-6">
                 <span
                   className="flex h-9 w-9 items-center justify-center rounded-[9px] bg-brand-light text-sm font-extrabold text-brand"
@@ -215,19 +242,19 @@ export function SalesforceIntegrationPage() {
       {/* 07 — Before / after. A workflow illustration; no ROI percentage. */}
       <IntegrationBeforeAfter
         tinted
-        eyebrow={SF_BEFORE_AFTER.eyebrow}
-        title={SF_BEFORE_AFTER.h2}
+        eyebrow={beforeAfter.eyebrow}
+        title={beforeAfter.h2}
         titleId="truoc-sau-salesforce"
-        before={SF_BEFORE_AFTER.before}
-        after={SF_BEFORE_AFTER.after}
+        before={beforeAfter.before}
+        after={beforeAfter.after}
       />
 
       {/* 08 — Benefits. Conservative statements only, no number anywhere. */}
       <IntegrationBenefits
-        eyebrow={SF_BENEFITS.eyebrow}
-        title={SF_BENEFITS.h2}
+        eyebrow={benefits.eyebrow}
+        title={benefits.h2}
         titleId="gia-tri-salesforce"
-        items={SF_BENEFITS.items}
+        items={benefits.items}
       />
 
       {/*
@@ -237,22 +264,22 @@ export function SalesforceIntegrationPage() {
       */}
       <IntegrationUseCases
         tinted
-        eyebrow={SF_USE_CASES.eyebrow}
-        title={SF_USE_CASES.h2}
+        eyebrow={useCases.eyebrow}
+        title={useCases.h2}
         titleId="use-case-salesforce"
-        items={SF_USE_CASES.items}
+        items={useCases.items}
       />
 
       <Section tinted className="!pt-0">
         <Container>
           <p className="mt-8 flex max-w-3xl flex-wrap items-center gap-x-2 gap-y-1 text-[15px] leading-relaxed text-muted-foreground">
             <Info size={15} className="shrink-0 text-brand" aria-hidden="true" />
-            {SF_USE_CASES.qaNote.lead}
+            {useCases.qaNote.lead}
             <Link
-              to={SF_USE_CASES.qaNote.link.path}
+              to={useCases.qaNote.link.path}
               className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand underline-offset-4 transition-colors duration-150 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
-              {SF_USE_CASES.qaNote.link.label}
+              {useCases.qaNote.link.label}
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </p>
@@ -261,15 +288,15 @@ export function SalesforceIntegrationPage() {
 
       {/* 10 — Setup. No duration on any step or in total; no edition claim. */}
       <IntegrationSteps
-        eyebrow={SF_SETUP.eyebrow}
-        title={SF_SETUP.h2}
+        eyebrow={setup.eyebrow}
+        title={setup.h2}
         titleId="thiet-lap-salesforce"
-        steps={SF_SETUP.steps}
+        steps={setup.steps}
       />
 
       <Section className="!pt-0">
         <Container>
-          <Note>{SF_SETUP.note}</Note>
+          <Note>{setup.note}</Note>
         </Container>
       </Section>
 
@@ -281,10 +308,10 @@ export function SalesforceIntegrationPage() {
       <Section tinted ariaLabelledBy="giao-dien-salesforce">
         <Container>
           <SectionHeader
-            eyebrow={SF_UI_PREVIEW.eyebrow}
-            title={SF_UI_PREVIEW.h2}
+            eyebrow={uiPreview.eyebrow}
+            title={uiPreview.h2}
             titleId="giao-dien-salesforce"
-            lead={SF_UI_PREVIEW.description}
+            lead={uiPreview.description}
           />
 
           {/*
@@ -309,7 +336,7 @@ export function SalesforceIntegrationPage() {
             </ProductVisual>
           </div>
 
-          <Note>{SF_UI_PREVIEW.note}</Note>
+          <Note>{uiPreview.note}</Note>
         </Container>
       </Section>
 
@@ -318,21 +345,21 @@ export function SalesforceIntegrationPage() {
         <Container>
           <div className="mx-auto max-w-3xl text-center">
             <Eyebrow icon={<Compass size={14} aria-hidden="true" />}>
-              {SF_VS_CRM.eyebrow}
+              {vsCrm.eyebrow}
             </Eyebrow>
             <GradientHeading id="salesforce-vs-crm" className="mt-4">
-              {SF_VS_CRM.h2}
+              {vsCrm.h2}
             </GradientHeading>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              {SF_VS_CRM.description}
+              {vsCrm.description}
             </p>
 
             <div className="mt-8">
               <Link
-                to={SF_VS_CRM.cta.path}
+                to={vsCrm.cta.path}
                 className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[10px] border border-brand-border bg-background px-7 text-base font-semibold text-brand transition-colors duration-150 hover:bg-brand-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
-                {SF_VS_CRM.cta.label}
+                {vsCrm.cta.label}
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
@@ -347,14 +374,14 @@ export function SalesforceIntegrationPage() {
             id="crm-khac"
             className="text-[26px] font-extrabold tracking-tight text-foreground sm:text-[30px]"
           >
-            {SF_RELATED.h2}
+            {related.h2}
           </h2>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground">
-            {SF_RELATED.description}
+            {related.description}
           </p>
 
           <ul className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
-            {SF_RELATED.items.map((item) => (
+            {related.items.map((item) => (
               <Card as="li" key={item.path} className="flex h-full flex-col p-6">
                 <h3 className="text-lg font-extrabold tracking-tight text-foreground">
                   {item.name}
@@ -382,29 +409,29 @@ export function SalesforceIntegrationPage() {
         separates the calling layer, the generic CRM solution, this page and QA.
       */}
       <IntegrationBoundaries
-        eyebrow={SF_RELATIONSHIPS.eyebrow}
-        title={SF_RELATIONSHIPS.h2}
+        eyebrow={relationships.eyebrow}
+        title={relationships.h2}
         titleId="quan-he-san-pham-salesforce"
-        items={SF_RELATIONSHIPS.items}
+        items={relationships.items}
       />
 
       {/* 15 — Trust. Neutral: no partner status, certification or figure. */}
       <Section tinted ariaLabelledBy="pham-vi-salesforce">
         <Container>
           <div className="mx-auto max-w-3xl text-center">
-            <Eyebrow>{SF_TRUST.eyebrow}</Eyebrow>
+            <Eyebrow>{trust.eyebrow}</Eyebrow>
             <GradientHeading id="pham-vi-salesforce" className="mt-4">
-              {SF_TRUST.h2}
+              {trust.h2}
             </GradientHeading>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              {SF_TRUST.description}
+              {trust.description}
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <CtaLink variant="primary" fullWidth to={consultHref}>
-                {SF_TRUST.cta.label}
+                {trust.cta.label}
               </CtaLink>
-              {SF_TRUST.links.map((link) => (
+              {trust.links.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
@@ -439,11 +466,11 @@ export function SalesforceIntegrationPage() {
             id="lien-ket-salesforce"
             className="text-[22px] font-extrabold tracking-tight text-foreground sm:text-2xl"
           >
-            {SF_LINKS.h2}
+            {links.h2}
           </h2>
 
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1">
-            {SF_LINKS.items.map((link) => (
+            {links.items.map((link) => (
               <li key={link.path}>
                 <Link
                   to={link.path}
@@ -466,13 +493,13 @@ export function SalesforceIntegrationPage() {
       */}
       <Section ariaLabelledBy="cta-salesforce">
         <FinalCtaBand
-          eyebrow={SF_FINAL_CTA.eyebrow}
-          title={SF_FINAL_CTA.h2}
+          eyebrow={finalCta.eyebrow}
+          title={finalCta.h2}
           titleId="cta-salesforce"
-          description={SF_FINAL_CTA.description}
-          primary={{ label: SF_FINAL_CTA.primaryCta.label, path: demoHref }}
+          description={finalCta.description}
+          primary={{ label: finalCta.primaryCta.label, path: demoHref }}
           lead={SALESFORCE_DEMO_LEAD}
-          secondary={{ label: SF_FINAL_CTA.secondaryCta.label, path: consultHref }}
+          secondary={{ label: finalCta.secondaryCta.label, path: consultHref }}
           showPhone
         />
       </Section>

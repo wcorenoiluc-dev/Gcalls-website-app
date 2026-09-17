@@ -15,6 +15,8 @@ import { FaqAccordion } from '@/components/common/FaqAccordion'
 import { FinalCtaBand } from '@/components/common/FinalCtaBand'
 import { ProductVisual } from '@/components/common/ProductVisual'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
+import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
+import { FRESHDESK_ROUTE } from '@/content/sections/freshdesk'
 import { SITE_ORIGIN } from '@/config/seo'
 import { leadCtaHref } from '@/lib/leads/ctaLink'
 import {
@@ -88,6 +90,32 @@ import {
  * Exactly one H1, in IntegrationHero.
  */
 export function FreshdeskIntegrationPage() {
+  /*
+   * Content Studio overrides, merged over the source defaults per field.
+   *
+   * Each call returns the default untouched until someone publishes an
+   * override for that section, so configuring this route does not change
+   * what the page renders. A published override replaces only the fields it
+   * carries; anything absent still comes from the data module.
+   */
+  const hero = useGcallsContent(FRESHDESK_ROUTE, 'hero', FD_HERO)
+  const directAnswer = useGcallsContent(FRESHDESK_ROUTE, 'directAnswer', FD_DIRECT_ANSWER)
+  const problems = useGcallsContent(FRESHDESK_ROUTE, 'problems', FD_PROBLEMS)
+  const overview = useGcallsContent(FRESHDESK_ROUTE, 'overview', FD_OVERVIEW)
+  const capabilities = useGcallsContent(FRESHDESK_ROUTE, 'capabilities', FD_CAPABILITIES)
+  const workflow = useGcallsContent(FRESHDESK_ROUTE, 'workflow', FD_WORKFLOW)
+  const beforeAfter = useGcallsContent(FRESHDESK_ROUTE, 'beforeAfter', FD_BEFORE_AFTER)
+  const supportContext = useGcallsContent(FRESHDESK_ROUTE, 'supportContext', FD_SUPPORT_CONTEXT)
+  const benefits = useGcallsContent(FRESHDESK_ROUTE, 'benefits', FD_BENEFITS)
+  const useCases = useGcallsContent(FRESHDESK_ROUTE, 'useCases', FD_USE_CASES)
+  const setup = useGcallsContent(FRESHDESK_ROUTE, 'setup', FD_SETUP)
+  const uiPreview = useGcallsContent(FRESHDESK_ROUTE, 'uiPreview', FD_UI_PREVIEW)
+  const vsHelpdesk = useGcallsContent(FRESHDESK_ROUTE, 'vsHelpdesk', FD_VS_HELPDESK)
+  const related = useGcallsContent(FRESHDESK_ROUTE, 'related', FD_RELATED)
+  const boundary = useGcallsContent(FRESHDESK_ROUTE, 'boundary', FD_BOUNDARY)
+  const trust = useGcallsContent(FRESHDESK_ROUTE, 'trust', FD_TRUST)
+  const links = useGcallsContent(FRESHDESK_ROUTE, 'links', FD_LINKS)
+  const finalCta = useGcallsContent(FRESHDESK_ROUTE, 'finalCta', FD_FINAL_CTA)
   const jsonLd = useMemo(() => buildFreshdeskJsonLd(SITE_ORIGIN), [])
   const demoHref = leadCtaHref(FRESHDESK_DEMO_LEAD)
   const consultHref = leadCtaHref(FRESHDESK_CONSULT_LEAD)
@@ -109,12 +137,12 @@ export function FreshdeskIntegrationPage() {
         secondary CTA is an in-page anchor to the workflow section.
       */}
       <IntegrationHero
-        eyebrow={FD_HERO.eyebrow}
-        title={FD_HERO.h1}
-        description={FD_HERO.description}
-        keyPoints={FD_HERO.valuePoints.map((v) => `${v.title} — ${v.detail}`)}
-        primaryCta={{ label: FD_HERO.primaryCta.label, path: demoHref }}
-        secondaryCta={FD_HERO.secondaryCta}
+        eyebrow={hero.eyebrow}
+        title={hero.h1}
+        description={hero.description}
+        keyPoints={hero.valuePoints.map((v) => `${v.title} — ${v.detail}`)}
+        primaryCta={{ label: hero.primaryCta.label, path: demoHref }}
+        secondaryCta={hero.secondaryCta}
         visual={
           <ProductVisual maxWidth="360px">
             <HelpdeskFlowMockup />
@@ -129,11 +157,11 @@ export function FreshdeskIntegrationPage() {
             <Eyebrow>Định nghĩa</Eyebrow>
 
             <GradientHeading id="freshdesk-la-gi" className="mt-4">
-              {FD_DIRECT_ANSWER.question}
+              {directAnswer.question}
             </GradientHeading>
 
             <p className="mt-5 rounded-[14px] border border-brand-border bg-background px-5 py-4 text-base leading-relaxed text-muted-foreground">
-              {FD_DIRECT_ANSWER.answer}
+              {directAnswer.answer}
             </p>
           </div>
         </Container>
@@ -141,19 +169,19 @@ export function FreshdeskIntegrationPage() {
 
       {/* 03 — Business problems. No productivity figure anywhere. */}
       <IntegrationProblems
-        eyebrow={FD_PROBLEMS.eyebrow}
-        title={FD_PROBLEMS.h2}
+        eyebrow={problems.eyebrow}
+        title={problems.h2}
         titleId="bai-toan-freshdesk"
-        items={FD_PROBLEMS.items}
+        items={problems.items}
       />
 
       {/* 04 — Overview + core flow, under a single approved H2. */}
       <IntegrationWorkflow
-        eyebrow={FD_OVERVIEW.eyebrow}
-        title={FD_OVERVIEW.h2}
+        eyebrow={overview.eyebrow}
+        title={overview.h2}
         titleId="tong-quan-freshdesk"
-        lead={FD_OVERVIEW.description}
-        steps={FD_OVERVIEW.flow}
+        lead={overview.description}
+        steps={overview.flow}
       />
 
       {/*
@@ -163,13 +191,13 @@ export function FreshdeskIntegrationPage() {
       <Section tinted ariaLabelledBy="nang-luc-freshdesk">
         <Container>
           <SectionHeader
-            eyebrow={FD_CAPABILITIES.eyebrow}
-            title={FD_CAPABILITIES.h2}
+            eyebrow={capabilities.eyebrow}
+            title={capabilities.h2}
             titleId="nang-luc-freshdesk"
           />
 
           <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {FD_CAPABILITIES.items.map((item) => (
+            {capabilities.items.map((item) => (
               <Card as="li" key={item.n} className="flex h-full flex-col p-6 sm:p-7">
                 <span
                   className="flex h-9 w-9 items-center justify-center rounded-[9px] bg-brand-light text-sm font-extrabold text-brand"
@@ -192,16 +220,16 @@ export function FreshdeskIntegrationPage() {
       {/* 06 — Workflow. Hero's secondary CTA anchors here. */}
       <Section ariaLabelledBy="quy-trinh-freshdesk" className="scroll-mt-20">
         <Container>
-          <div id={FD_WORKFLOW.anchorId} className="scroll-mt-24" />
+          <div id={workflow.anchorId} className="scroll-mt-24" />
 
           <SectionHeader
-            eyebrow={FD_WORKFLOW.eyebrow}
-            title={FD_WORKFLOW.h2}
+            eyebrow={workflow.eyebrow}
+            title={workflow.h2}
             titleId="quy-trinh-freshdesk"
           />
 
           <ol className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FD_WORKFLOW.steps.map((step) => (
+            {workflow.steps.map((step) => (
               <Card as="li" key={step.n} className="flex h-full flex-col p-6">
                 <span
                   className="flex h-9 w-9 items-center justify-center rounded-[9px] bg-brand-light text-sm font-extrabold text-brand"
@@ -224,11 +252,11 @@ export function FreshdeskIntegrationPage() {
       {/* 07 — Before / after. Illustrative only; no ROI percentage. */}
       <IntegrationBeforeAfter
         tinted
-        eyebrow={FD_BEFORE_AFTER.eyebrow}
-        title={FD_BEFORE_AFTER.h2}
+        eyebrow={beforeAfter.eyebrow}
+        title={beforeAfter.h2}
         titleId="truoc-sau-freshdesk"
-        before={FD_BEFORE_AFTER.before}
-        after={FD_BEFORE_AFTER.after}
+        before={beforeAfter.before}
+        after={beforeAfter.after}
       />
 
       {/*
@@ -241,18 +269,18 @@ export function FreshdeskIntegrationPage() {
         <Container>
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
             <div>
-              <Eyebrow>{FD_SUPPORT_CONTEXT.eyebrow}</Eyebrow>
+              <Eyebrow>{supportContext.eyebrow}</Eyebrow>
 
               <GradientHeading id="context-freshdesk" className="mt-4">
-                {FD_SUPPORT_CONTEXT.h2}
+                {supportContext.h2}
               </GradientHeading>
 
               <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-                {FD_SUPPORT_CONTEXT.description}
+                {supportContext.description}
               </p>
 
               <ul className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {FD_SUPPORT_CONTEXT.points.map((point) => (
+                {supportContext.points.map((point) => (
                   <li key={point} className="flex items-start gap-2.5">
                     <span
                       className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-light"
@@ -267,7 +295,7 @@ export function FreshdeskIntegrationPage() {
                 ))}
               </ul>
 
-              <Note>{FD_SUPPORT_CONTEXT.scopeNote}</Note>
+              <Note>{supportContext.scopeNote}</Note>
             </div>
 
             <ProductVisual maxWidth="380px" note={false}>
@@ -279,19 +307,19 @@ export function FreshdeskIntegrationPage() {
 
       {/* 09 — Benefits. Conservative statements only, no number anywhere. */}
       <IntegrationBenefits
-        eyebrow={FD_BENEFITS.eyebrow}
-        title={FD_BENEFITS.h2}
+        eyebrow={benefits.eyebrow}
+        title={benefits.h2}
         titleId="gia-tri-freshdesk"
-        items={FD_BENEFITS.items}
+        items={benefits.items}
       />
 
       {/* 10 — Use cases. No result claim. */}
       <IntegrationUseCases
         tinted
-        eyebrow={FD_USE_CASES.eyebrow}
-        title={FD_USE_CASES.h2}
+        eyebrow={useCases.eyebrow}
+        title={useCases.h2}
         titleId="use-case-freshdesk"
-        items={FD_USE_CASES.items}
+        items={useCases.items}
       />
 
       {/*
@@ -299,15 +327,15 @@ export function FreshdeskIntegrationPage() {
         extension named as the current or universal method.
       */}
       <IntegrationSteps
-        eyebrow={FD_SETUP.eyebrow}
-        title={FD_SETUP.h2}
+        eyebrow={setup.eyebrow}
+        title={setup.h2}
         titleId="thiet-lap-freshdesk"
-        steps={FD_SETUP.steps}
+        steps={setup.steps}
       />
 
       <Section className="!pt-0">
         <Container>
-          <Note>{FD_SETUP.note}</Note>
+          <Note>{setup.note}</Note>
         </Container>
       </Section>
 
@@ -320,10 +348,10 @@ export function FreshdeskIntegrationPage() {
       <Section tinted ariaLabelledBy="giao-dien-freshdesk">
         <Container>
           <SectionHeader
-            eyebrow={FD_UI_PREVIEW.eyebrow}
-            title={FD_UI_PREVIEW.h2}
+            eyebrow={uiPreview.eyebrow}
+            title={uiPreview.h2}
             titleId="giao-dien-freshdesk"
-            lead={FD_UI_PREVIEW.description}
+            lead={uiPreview.description}
           />
 
           <div className="mt-10">
@@ -332,7 +360,7 @@ export function FreshdeskIntegrationPage() {
             </ProductVisual>
           </div>
 
-          <Note>{FD_UI_PREVIEW.note}</Note>
+          <Note>{uiPreview.note}</Note>
         </Container>
       </Section>
 
@@ -341,21 +369,21 @@ export function FreshdeskIntegrationPage() {
         <Container>
           <div className="mx-auto max-w-3xl text-center">
             <Eyebrow icon={<Compass size={14} aria-hidden="true" />}>
-              {FD_VS_HELPDESK.eyebrow}
+              {vsHelpdesk.eyebrow}
             </Eyebrow>
             <GradientHeading id="freshdesk-vs-helpdesk" className="mt-4">
-              {FD_VS_HELPDESK.h2}
+              {vsHelpdesk.h2}
             </GradientHeading>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              {FD_VS_HELPDESK.description}
+              {vsHelpdesk.description}
             </p>
 
             <div className="mt-8">
               <Link
-                to={FD_VS_HELPDESK.cta.path}
+                to={vsHelpdesk.cta.path}
                 className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[10px] border border-brand-border bg-background px-7 text-base font-semibold text-brand transition-colors duration-150 hover:bg-brand-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
-                {FD_VS_HELPDESK.cta.label}
+                {vsHelpdesk.cta.label}
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
@@ -370,14 +398,14 @@ export function FreshdeskIntegrationPage() {
             id="helpdesk-khac"
             className="text-[26px] font-extrabold tracking-tight text-foreground sm:text-[30px]"
           >
-            {FD_RELATED.h2}
+            {related.h2}
           </h2>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground">
-            {FD_RELATED.description}
+            {related.description}
           </p>
 
           <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {FD_RELATED.items.map((item) => (
+            {related.items.map((item) => (
               <Card as="li" key={item.path} className="flex h-full flex-col p-6">
                 <h3 className="text-lg font-extrabold tracking-tight text-foreground">
                   {item.name}
@@ -406,29 +434,29 @@ export function FreshdeskIntegrationPage() {
         the omnichannel product and QA.
       */}
       <IntegrationBoundaries
-        eyebrow={FD_BOUNDARY.eyebrow}
-        title={FD_BOUNDARY.h2}
+        eyebrow={boundary.eyebrow}
+        title={boundary.h2}
         titleId="ranh-gioi-freshdesk"
-        items={FD_BOUNDARY.items}
+        items={boundary.items}
       />
 
       {/* 16 — Trust. Neutral: no partner status, certification, SLA or figure. */}
       <Section tinted ariaLabelledBy="pham-vi-freshdesk">
         <Container>
           <div className="mx-auto max-w-3xl text-center">
-            <Eyebrow>{FD_TRUST.eyebrow}</Eyebrow>
+            <Eyebrow>{trust.eyebrow}</Eyebrow>
             <GradientHeading id="pham-vi-freshdesk" className="mt-4">
-              {FD_TRUST.h2}
+              {trust.h2}
             </GradientHeading>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              {FD_TRUST.description}
+              {trust.description}
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <CtaLink variant="primary" fullWidth to={consultHref}>
-                {FD_TRUST.cta.label}
+                {trust.cta.label}
               </CtaLink>
-              {FD_TRUST.links.map((link) => (
+              {trust.links.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
@@ -467,11 +495,11 @@ export function FreshdeskIntegrationPage() {
             id="lien-ket-freshdesk"
             className="text-[22px] font-extrabold tracking-tight text-foreground sm:text-2xl"
           >
-            {FD_LINKS.h2}
+            {links.h2}
           </h2>
 
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1">
-            {FD_LINKS.items.map((link) => (
+            {links.items.map((link) => (
               <li key={link.path}>
                 <Link
                   to={link.path}
@@ -494,13 +522,13 @@ export function FreshdeskIntegrationPage() {
       */}
       <Section ariaLabelledBy="cta-freshdesk">
         <FinalCtaBand
-          eyebrow={FD_FINAL_CTA.eyebrow}
-          title={FD_FINAL_CTA.h2}
+          eyebrow={finalCta.eyebrow}
+          title={finalCta.h2}
           titleId="cta-freshdesk"
-          description={FD_FINAL_CTA.description}
-          primary={{ label: FD_FINAL_CTA.primaryCta.label, path: demoHref }}
+          description={finalCta.description}
+          primary={{ label: finalCta.primaryCta.label, path: demoHref }}
           lead={FRESHDESK_DEMO_LEAD}
-          secondary={{ label: FD_FINAL_CTA.secondaryCta.label, path: consultHref }}
+          secondary={{ label: finalCta.secondaryCta.label, path: consultHref }}
           showPhone
         />
       </Section>

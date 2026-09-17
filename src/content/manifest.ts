@@ -22,6 +22,12 @@ import { VOICEBOT_SECTIONS } from './sections/voicebotAi'
 import { SOLUTIONS_SECTIONS } from './sections/solutions'
 import { CRM_SECTIONS } from './sections/crmIntegration'
 import { HELPDESK_SECTIONS } from './sections/helpdeskIntegration'
+import { HUBSPOT_SECTIONS } from './sections/hubspot'
+import { SALESFORCE_SECTIONS } from './sections/salesforce'
+import { ZOHO_SECTIONS } from './sections/zohoCrm'
+import { FRESHDESK_SECTIONS } from './sections/freshdesk'
+import { ZENDESK_SECTIONS } from './sections/zendesk'
+import { POS_SECTIONS } from './sections/posIntegration'
 import {
   EDITABLE_STATUS_LABEL,
   MANIFEST_VERSION,
@@ -49,6 +55,12 @@ const EDITABLE: Record<string, SectionDef[]> = {
   solutions: SOLUTIONS_SECTIONS,
   crmIntegration: CRM_SECTIONS,
   helpdeskIntegration: HELPDESK_SECTIONS,
+  hubspot: HUBSPOT_SECTIONS,
+  salesforce: SALESFORCE_SECTIONS,
+  zohoCrm: ZOHO_SECTIONS,
+  freshdesk: FRESHDESK_SECTIONS,
+  zendesk: ZENDESK_SECTIONS,
+  posIntegration: POS_SECTIONS,
 }
 
 /** Deep-clones plain data so `as const`/readonly objects serialise as fresh JSON. */
@@ -56,9 +68,34 @@ function plain<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T
 }
 
+/**
+ * Keys that describe STRUCTURE, never content, and so are never editable.
+ *
+ * `anchorId` is the id a section renders into the DOM for in-page links to jump
+ * to. It is a string, so type inference happily offered it as a text field —
+ * and an editor who changed it would silently break every link pointing at that
+ * section while the page still looked fine. Seven routes were exposing it
+ * before the schema audit named it.
+ *
+ * Stripping it HERE rather than in each section file means a new route cannot
+ * reintroduce it by forgetting: there is one list, and the manifest is the only
+ * way into the editor. The page keeps reading the source constant directly, so
+ * nothing about rendering changes.
+ */
+const STRUCTURAL_KEYS = new Set(['anchorId'])
+
+function withoutStructuralKeys<T extends object>(defaults: T): T {
+  const out: Record<string, unknown> = {}
+  for (const [k, v] of Object.entries(defaults as Record<string, unknown>)) {
+    if (!STRUCTURAL_KEYS.has(k)) out[k] = v
+  }
+  return out as T
+}
+
 function buildSection(def: SectionDef, order: number, where: string): ManifestSection {
-  const fields = inferFields(def.defaults, def.fields)
-  const problems = validateDefaults(fields, def.defaults)
+  const editableDefaults = withoutStructuralKeys(def.defaults)
+  const fields = inferFields(editableDefaults, def.fields)
+  const problems = validateDefaults(fields, editableDefaults)
   if (problems.length) {
     throw new Error(`content manifest: ${where}/${def.key}: ${problems.join('; ')}`)
   }
@@ -68,7 +105,7 @@ function buildSection(def: SectionDef, order: number, where: string): ManifestSe
     order,
     previewSelector: def.previewSelector,
     fields,
-    defaults: plain(def.defaults) as Record<string, unknown>,
+    defaults: plain(editableDefaults) as Record<string, unknown>,
   }
 }
 

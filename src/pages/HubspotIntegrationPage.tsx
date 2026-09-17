@@ -15,6 +15,8 @@ import { FaqAccordion } from '@/components/common/FaqAccordion'
 import { FinalCtaBand } from '@/components/common/FinalCtaBand'
 import { ProductVisual, ProductVisualWithSupport } from '@/components/common/ProductVisual'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
+import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
+import { HUBSPOT_ROUTE } from '@/content/sections/hubspot'
 import { SITE_ORIGIN } from '@/config/seo'
 import { leadCtaHref } from '@/lib/leads/ctaLink'
 import {
@@ -73,6 +75,30 @@ import {
  */
 export function HubspotIntegrationPage() {
   const jsonLd = useMemo(() => buildHubspotJsonLd(SITE_ORIGIN), [])
+
+  /*
+   * Content Studio overrides, merged over the source defaults per field.
+   *
+   * `useGcallsContent` returns the default untouched until someone publishes an
+   * override for that section, so configuring this route does not change what
+   * the page renders. A published override replaces only the fields it carries;
+   * anything absent still comes from `@/data/hubspotIntegration`.
+   */
+  const hero = useGcallsContent(HUBSPOT_ROUTE, 'hero', HS_HERO)
+  const directAnswer = useGcallsContent(HUBSPOT_ROUTE, 'directAnswer', HS_DIRECT_ANSWER)
+  const problems = useGcallsContent(HUBSPOT_ROUTE, 'problems', HS_PROBLEMS)
+  const overview = useGcallsContent(HUBSPOT_ROUTE, 'overview', HS_OVERVIEW)
+  const capabilities = useGcallsContent(HUBSPOT_ROUTE, 'capabilities', HS_CAPABILITIES)
+  const workflow = useGcallsContent(HUBSPOT_ROUTE, 'workflow', HS_WORKFLOW)
+  const benefits = useGcallsContent(HUBSPOT_ROUTE, 'benefits', HS_BENEFITS)
+  const useCases = useGcallsContent(HUBSPOT_ROUTE, 'useCases', HS_USE_CASES)
+  const setup = useGcallsContent(HUBSPOT_ROUTE, 'setup', HS_SETUP)
+  const uiPreview = useGcallsContent(HUBSPOT_ROUTE, 'uiPreview', HS_UI_PREVIEW)
+  const vsCrm = useGcallsContent(HUBSPOT_ROUTE, 'vsCrm', HS_VS_CRM)
+  const related = useGcallsContent(HUBSPOT_ROUTE, 'related', HS_RELATED)
+  const trust = useGcallsContent(HUBSPOT_ROUTE, 'trust', HS_TRUST)
+  const links = useGcallsContent(HUBSPOT_ROUTE, 'links', HS_LINKS)
+  const finalCta = useGcallsContent(HUBSPOT_ROUTE, 'finalCta', HS_FINAL_CTA)
   const demoHref = leadCtaHref(HUBSPOT_DEMO_LEAD)
   const consultHref = leadCtaHref(HUBSPOT_CONSULT_LEAD)
 
@@ -90,12 +116,12 @@ export function HubspotIntegrationPage() {
 
       {/* 01 — Hero. Primary CTA carries intent=demo through the shared form. */}
       <IntegrationHero
-        eyebrow={HS_HERO.eyebrow}
-        title={HS_HERO.h1}
-        description={HS_HERO.description}
-        keyPoints={HS_HERO.valuePoints.map((v) => `${v.title} — ${v.detail}`)}
-        primaryCta={{ label: HS_HERO.primaryCta.label, path: demoHref }}
-        secondaryCta={HS_HERO.secondaryCta}
+        eyebrow={hero.eyebrow}
+        title={hero.h1}
+        description={hero.description}
+        keyPoints={hero.valuePoints.map((v) => `${v.title} — ${v.detail}`)}
+        primaryCta={{ label: hero.primaryCta.label, path: demoHref }}
+        secondaryCta={hero.secondaryCta}
         visual={
           <ProductVisual maxWidth="380px">
             <CrmRecordClickToCallMockup />
@@ -110,11 +136,11 @@ export function HubspotIntegrationPage() {
             <Eyebrow>Định nghĩa</Eyebrow>
 
             <GradientHeading id="hubspot-la-gi" className="mt-4">
-              {HS_DIRECT_ANSWER.question}
+              {directAnswer.question}
             </GradientHeading>
 
             <p className="mt-5 rounded-[14px] border border-brand-border bg-background px-5 py-4 text-base leading-relaxed text-muted-foreground">
-              {HS_DIRECT_ANSWER.answer}
+              {directAnswer.answer}
             </p>
           </div>
         </Container>
@@ -122,31 +148,31 @@ export function HubspotIntegrationPage() {
 
       {/* 03 — Business problems */}
       <IntegrationProblems
-        eyebrow={HS_PROBLEMS.eyebrow}
-        title={HS_PROBLEMS.h2}
+        eyebrow={problems.eyebrow}
+        title={problems.h2}
         titleId="bai-toan-hubspot"
-        items={HS_PROBLEMS.items}
+        items={problems.items}
       />
 
       {/* 04 — Overview + core flow */}
       <IntegrationWorkflow
-        eyebrow={HS_OVERVIEW.eyebrow}
-        title={HS_OVERVIEW.h2}
+        eyebrow={overview.eyebrow}
+        title={overview.h2}
         titleId="tong-quan-hubspot"
-        steps={HS_OVERVIEW.flow}
+        steps={overview.flow}
       />
 
       {/* 05 — Verified capabilities. Exactly four; see the evidence gates. */}
       <Section tinted ariaLabelledBy="nang-luc-hubspot">
         <Container>
           <SectionHeader
-            eyebrow={HS_CAPABILITIES.eyebrow}
-            title={HS_CAPABILITIES.h2}
+            eyebrow={capabilities.eyebrow}
+            title={capabilities.h2}
             titleId="nang-luc-hubspot"
           />
 
           <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {HS_CAPABILITIES.items.map((item) => (
+            {capabilities.items.map((item) => (
               <Card as="li" key={item.n} className="flex h-full flex-col p-6 sm:p-7">
                 <span
                   className="flex h-9 w-9 items-center justify-center rounded-[9px] bg-brand-light text-sm font-extrabold text-brand"
@@ -169,16 +195,16 @@ export function HubspotIntegrationPage() {
       {/* 06 — Workflow. Hero's secondary CTA anchors here. */}
       <Section ariaLabelledBy="quy-trinh-hubspot" className="scroll-mt-20">
         <Container>
-          <div id={HS_WORKFLOW.anchorId} className="scroll-mt-24" />
+          <div id={workflow.anchorId} className="scroll-mt-24" />
 
           <SectionHeader
-            eyebrow={HS_WORKFLOW.eyebrow}
-            title={HS_WORKFLOW.h2}
+            eyebrow={workflow.eyebrow}
+            title={workflow.h2}
             titleId="quy-trinh-hubspot"
           />
 
           <ol className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {HS_WORKFLOW.steps.map((step) => (
+            {workflow.steps.map((step) => (
               <Card as="li" key={step.n} className="flex h-full flex-col p-6">
                 <span
                   className="flex h-9 w-9 items-center justify-center rounded-[9px] bg-brand-light text-sm font-extrabold text-brand"
@@ -202,13 +228,13 @@ export function HubspotIntegrationPage() {
       <Section tinted ariaLabelledBy="gia-tri-hubspot">
         <Container>
           <SectionHeader
-            eyebrow={HS_BENEFITS.eyebrow}
-            title={HS_BENEFITS.h2}
+            eyebrow={benefits.eyebrow}
+            title={benefits.h2}
             titleId="gia-tri-hubspot"
           />
 
           <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {HS_BENEFITS.items.map((item) => (
+            {benefits.items.map((item) => (
               <Card as="li" key={item.n} className="flex h-full flex-col p-6">
                 <span
                   className="flex h-9 w-9 items-center justify-center rounded-[9px] bg-brand-light text-sm font-extrabold text-brand"
@@ -230,24 +256,24 @@ export function HubspotIntegrationPage() {
 
       {/* 08 — Use cases */}
       <IntegrationUseCases
-        eyebrow={HS_USE_CASES.eyebrow}
-        title={HS_USE_CASES.h2}
+        eyebrow={useCases.eyebrow}
+        title={useCases.h2}
         titleId="use-case-hubspot"
-        items={HS_USE_CASES.items}
+        items={useCases.items}
       />
 
       {/* 09 — Setup. No duration on any step or in total. */}
       <IntegrationSteps
         tinted
-        eyebrow={HS_SETUP.eyebrow}
-        title={HS_SETUP.h2}
+        eyebrow={setup.eyebrow}
+        title={setup.h2}
         titleId="thiet-lap-hubspot"
-        steps={HS_SETUP.steps}
+        steps={setup.steps}
       />
 
       <Section tinted className="!pt-0">
         <Container>
-          <Note>{HS_SETUP.note}</Note>
+          <Note>{setup.note}</Note>
         </Container>
       </Section>
 
@@ -259,10 +285,10 @@ export function HubspotIntegrationPage() {
       <Section ariaLabelledBy="giao-dien-hubspot">
         <Container>
           <SectionHeader
-            eyebrow={HS_UI_PREVIEW.eyebrow}
-            title={HS_UI_PREVIEW.h2}
+            eyebrow={uiPreview.eyebrow}
+            title={uiPreview.h2}
             titleId="giao-dien-hubspot"
-            lead={HS_UI_PREVIEW.description}
+            lead={uiPreview.description}
           />
 
           <div className="mt-10">
@@ -274,7 +300,7 @@ export function HubspotIntegrationPage() {
             />
           </div>
 
-          <Note>{HS_UI_PREVIEW.note}</Note>
+          <Note>{uiPreview.note}</Note>
         </Container>
       </Section>
 
@@ -283,21 +309,21 @@ export function HubspotIntegrationPage() {
         <Container>
           <div className="mx-auto max-w-3xl text-center">
             <Eyebrow icon={<Compass size={14} aria-hidden="true" />}>
-              {HS_VS_CRM.eyebrow}
+              {vsCrm.eyebrow}
             </Eyebrow>
             <GradientHeading id="hubspot-vs-crm" className="mt-4">
-              {HS_VS_CRM.h2}
+              {vsCrm.h2}
             </GradientHeading>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              {HS_VS_CRM.description}
+              {vsCrm.description}
             </p>
 
             <div className="mt-8">
               <Link
-                to={HS_VS_CRM.cta.path}
+                to={vsCrm.cta.path}
                 className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[10px] border border-brand-border bg-background px-7 text-base font-semibold text-brand transition-colors duration-150 hover:bg-brand-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
-                {HS_VS_CRM.cta.label}
+                {vsCrm.cta.label}
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
@@ -312,14 +338,14 @@ export function HubspotIntegrationPage() {
             id="crm-khac"
             className="text-[26px] font-extrabold tracking-tight text-foreground sm:text-[30px]"
           >
-            {HS_RELATED.h2}
+            {related.h2}
           </h2>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground">
-            {HS_RELATED.description}
+            {related.description}
           </p>
 
           <ul className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
-            {HS_RELATED.items.map((item) => (
+            {related.items.map((item) => (
               <Card as="li" key={item.path} className="flex h-full flex-col p-6">
                 <h3 className="text-lg font-extrabold tracking-tight text-foreground">
                   {item.name}
@@ -346,19 +372,19 @@ export function HubspotIntegrationPage() {
       <Section tinted ariaLabelledBy="pham-vi-hubspot">
         <Container>
           <div className="mx-auto max-w-3xl text-center">
-            <Eyebrow>{HS_TRUST.eyebrow}</Eyebrow>
+            <Eyebrow>{trust.eyebrow}</Eyebrow>
             <GradientHeading id="pham-vi-hubspot" className="mt-4">
-              {HS_TRUST.h2}
+              {trust.h2}
             </GradientHeading>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              {HS_TRUST.description}
+              {trust.description}
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <CtaLink variant="primary" fullWidth to={consultHref}>
-                {HS_TRUST.cta.label}
+                {trust.cta.label}
               </CtaLink>
-              {HS_TRUST.links.map((link) => (
+              {trust.links.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
@@ -393,11 +419,11 @@ export function HubspotIntegrationPage() {
             id="lien-ket-hubspot"
             className="text-[22px] font-extrabold tracking-tight text-foreground sm:text-2xl"
           >
-            {HS_LINKS.h2}
+            {links.h2}
           </h2>
 
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1">
-            {HS_LINKS.items.map((link) => (
+            {links.items.map((link) => (
               <li key={link.path}>
                 <Link
                   to={link.path}
@@ -420,13 +446,13 @@ export function HubspotIntegrationPage() {
       */}
       <Section ariaLabelledBy="cta-hubspot">
         <FinalCtaBand
-          eyebrow={HS_FINAL_CTA.eyebrow}
-          title={HS_FINAL_CTA.h2}
+          eyebrow={finalCta.eyebrow}
+          title={finalCta.h2}
           titleId="cta-hubspot"
-          description={HS_FINAL_CTA.description}
-          primary={{ label: HS_FINAL_CTA.primaryCta.label, path: demoHref }}
+          description={finalCta.description}
+          primary={{ label: finalCta.primaryCta.label, path: demoHref }}
           lead={HUBSPOT_DEMO_LEAD}
-          secondary={{ label: HS_FINAL_CTA.secondaryCta.label, path: consultHref }}
+          secondary={{ label: finalCta.secondaryCta.label, path: consultHref }}
           showPhone
         />
       </Section>

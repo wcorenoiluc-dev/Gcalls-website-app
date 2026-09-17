@@ -15,6 +15,8 @@ import { FaqAccordion } from '@/components/common/FaqAccordion'
 import { FinalCtaBand } from '@/components/common/FinalCtaBand'
 import { ProductVisual } from '@/components/common/ProductVisual'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
+import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
+import { ZENDESK_ROUTE } from '@/content/sections/zendesk'
 import { SITE_ORIGIN } from '@/config/seo'
 import { leadCtaHref } from '@/lib/leads/ctaLink'
 import { SupportHandoverMockup } from '@/components/zendesk/visuals'
@@ -88,6 +90,32 @@ import {
  * Exactly one H1, in IntegrationHero.
  */
 export function ZendeskIntegrationPage() {
+  /*
+   * Content Studio overrides, merged over the source defaults per field.
+   *
+   * Each call returns the default untouched until someone publishes an
+   * override for that section, so configuring this route does not change
+   * what the page renders. A published override replaces only the fields it
+   * carries; anything absent still comes from the data module.
+   */
+  const hero = useGcallsContent(ZENDESK_ROUTE, 'hero', ZD_HERO)
+  const directAnswer = useGcallsContent(ZENDESK_ROUTE, 'directAnswer', ZD_DIRECT_ANSWER)
+  const problems = useGcallsContent(ZENDESK_ROUTE, 'problems', ZD_PROBLEMS)
+  const overview = useGcallsContent(ZENDESK_ROUTE, 'overview', ZD_OVERVIEW)
+  const capabilities = useGcallsContent(ZENDESK_ROUTE, 'capabilities', ZD_CAPABILITIES)
+  const workflow = useGcallsContent(ZENDESK_ROUTE, 'workflow', ZD_WORKFLOW)
+  const beforeAfter = useGcallsContent(ZENDESK_ROUTE, 'beforeAfter', ZD_BEFORE_AFTER)
+  const supportContext = useGcallsContent(ZENDESK_ROUTE, 'supportContext', ZD_SUPPORT_CONTEXT)
+  const benefits = useGcallsContent(ZENDESK_ROUTE, 'benefits', ZD_BENEFITS)
+  const useCases = useGcallsContent(ZENDESK_ROUTE, 'useCases', ZD_USE_CASES)
+  const setup = useGcallsContent(ZENDESK_ROUTE, 'setup', ZD_SETUP)
+  const uiPreview = useGcallsContent(ZENDESK_ROUTE, 'uiPreview', ZD_UI_PREVIEW)
+  const vsHelpdesk = useGcallsContent(ZENDESK_ROUTE, 'vsHelpdesk', ZD_VS_HELPDESK)
+  const related = useGcallsContent(ZENDESK_ROUTE, 'related', ZD_RELATED)
+  const boundary = useGcallsContent(ZENDESK_ROUTE, 'boundary', ZD_BOUNDARY)
+  const trust = useGcallsContent(ZENDESK_ROUTE, 'trust', ZD_TRUST)
+  const links = useGcallsContent(ZENDESK_ROUTE, 'links', ZD_LINKS)
+  const finalCta = useGcallsContent(ZENDESK_ROUTE, 'finalCta', ZD_FINAL_CTA)
   const jsonLd = useMemo(() => buildZendeskJsonLd(SITE_ORIGIN), [])
   const demoHref = leadCtaHref(ZENDESK_DEMO_LEAD)
   const consultHref = leadCtaHref(ZENDESK_CONSULT_LEAD)
@@ -110,14 +138,14 @@ export function ZendeskIntegrationPage() {
         caption is the §19-required clarification for gate B.
       */}
       <IntegrationHero
-        eyebrow={ZD_HERO.eyebrow}
-        title={ZD_HERO.h1}
-        description={ZD_HERO.description}
-        keyPoints={ZD_HERO.valuePoints.map((v) => `${v.title} — ${v.detail}`)}
-        primaryCta={{ label: ZD_HERO.primaryCta.label, path: demoHref }}
-        secondaryCta={ZD_HERO.secondaryCta}
+        eyebrow={hero.eyebrow}
+        title={hero.h1}
+        description={hero.description}
+        keyPoints={hero.valuePoints.map((v) => `${v.title} — ${v.detail}`)}
+        primaryCta={{ label: hero.primaryCta.label, path: demoHref }}
+        secondaryCta={hero.secondaryCta}
         visual={
-          <ProductVisual maxWidth="360px" note={ZD_UI_PREVIEW.layerNote}>
+          <ProductVisual maxWidth="360px" note={uiPreview.layerNote}>
             <SupportHandoverMockup />
           </ProductVisual>
         }
@@ -130,11 +158,11 @@ export function ZendeskIntegrationPage() {
             <Eyebrow>Định nghĩa</Eyebrow>
 
             <GradientHeading id="zendesk-la-gi" className="mt-4">
-              {ZD_DIRECT_ANSWER.question}
+              {directAnswer.question}
             </GradientHeading>
 
             <p className="mt-5 rounded-[14px] border border-brand-border bg-background px-5 py-4 text-base leading-relaxed text-muted-foreground">
-              {ZD_DIRECT_ANSWER.answer}
+              {directAnswer.answer}
             </p>
           </div>
         </Container>
@@ -142,19 +170,19 @@ export function ZendeskIntegrationPage() {
 
       {/* 03 — Business problems. No numeric productivity claim anywhere. */}
       <IntegrationProblems
-        eyebrow={ZD_PROBLEMS.eyebrow}
-        title={ZD_PROBLEMS.h2}
+        eyebrow={problems.eyebrow}
+        title={problems.h2}
         titleId="bai-toan-zendesk"
-        items={ZD_PROBLEMS.items}
+        items={problems.items}
       />
 
       {/* 04 — Overview + core flow, under a single approved H2. */}
       <IntegrationWorkflow
-        eyebrow={ZD_OVERVIEW.eyebrow}
-        title={ZD_OVERVIEW.h2}
+        eyebrow={overview.eyebrow}
+        title={overview.h2}
         titleId="tong-quan-zendesk"
-        lead={ZD_OVERVIEW.description}
-        steps={ZD_OVERVIEW.flow}
+        lead={overview.description}
+        steps={overview.flow}
       />
 
       {/*
@@ -164,13 +192,13 @@ export function ZendeskIntegrationPage() {
       <Section tinted ariaLabelledBy="nang-luc-zendesk">
         <Container>
           <SectionHeader
-            eyebrow={ZD_CAPABILITIES.eyebrow}
-            title={ZD_CAPABILITIES.h2}
+            eyebrow={capabilities.eyebrow}
+            title={capabilities.h2}
             titleId="nang-luc-zendesk"
           />
 
           <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {ZD_CAPABILITIES.items.map((item) => (
+            {capabilities.items.map((item) => (
               <Card as="li" key={item.n} className="flex h-full flex-col p-6 sm:p-7">
                 <span
                   className="flex h-9 w-9 items-center justify-center rounded-[9px] bg-brand-light text-sm font-extrabold text-brand"
@@ -193,16 +221,16 @@ export function ZendeskIntegrationPage() {
       {/* 06 — Workflow. Hero's secondary CTA anchors here. */}
       <Section ariaLabelledBy="quy-trinh-zendesk" className="scroll-mt-20">
         <Container>
-          <div id={ZD_WORKFLOW.anchorId} className="scroll-mt-24" />
+          <div id={workflow.anchorId} className="scroll-mt-24" />
 
           <SectionHeader
-            eyebrow={ZD_WORKFLOW.eyebrow}
-            title={ZD_WORKFLOW.h2}
+            eyebrow={workflow.eyebrow}
+            title={workflow.h2}
             titleId="quy-trinh-zendesk"
           />
 
           <ol className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {ZD_WORKFLOW.steps.map((step) => (
+            {workflow.steps.map((step) => (
               <Card as="li" key={step.n} className="flex h-full flex-col p-6">
                 <span
                   className="flex h-9 w-9 items-center justify-center rounded-[9px] bg-brand-light text-sm font-extrabold text-brand"
@@ -225,11 +253,11 @@ export function ZendeskIntegrationPage() {
       {/* 07 — Before / after. Illustrative only; no ROI percentage. */}
       <IntegrationBeforeAfter
         tinted
-        eyebrow={ZD_BEFORE_AFTER.eyebrow}
-        title={ZD_BEFORE_AFTER.h2}
+        eyebrow={beforeAfter.eyebrow}
+        title={beforeAfter.h2}
         titleId="truoc-sau-zendesk"
-        before={ZD_BEFORE_AFTER.before}
-        after={ZD_BEFORE_AFTER.after}
+        before={beforeAfter.before}
+        after={beforeAfter.after}
       />
 
       {/*
@@ -244,14 +272,14 @@ export function ZendeskIntegrationPage() {
         <Container>
           <div className="mx-auto max-w-3xl">
             <SectionHeader
-              eyebrow={ZD_SUPPORT_CONTEXT.eyebrow}
-              title={ZD_SUPPORT_CONTEXT.h2}
+              eyebrow={supportContext.eyebrow}
+              title={supportContext.h2}
               titleId="context-zendesk"
-              lead={ZD_SUPPORT_CONTEXT.description}
+              lead={supportContext.description}
             />
 
             <ul className="mx-auto mt-9 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {ZD_SUPPORT_CONTEXT.points.map((point) => (
+              {supportContext.points.map((point) => (
                 <li
                   key={point}
                   className="flex items-start gap-2.5 rounded-[12px] border border-brand-border bg-background px-4 py-3"
@@ -269,26 +297,26 @@ export function ZendeskIntegrationPage() {
               ))}
             </ul>
 
-            <Note>{ZD_SUPPORT_CONTEXT.scopeNote}</Note>
+            <Note>{supportContext.scopeNote}</Note>
           </div>
         </Container>
       </Section>
 
       {/* 09 — Benefits. Conservative statements only, no number anywhere. */}
       <IntegrationBenefits
-        eyebrow={ZD_BENEFITS.eyebrow}
-        title={ZD_BENEFITS.h2}
+        eyebrow={benefits.eyebrow}
+        title={benefits.h2}
         titleId="gia-tri-zendesk"
-        items={ZD_BENEFITS.items}
+        items={benefits.items}
       />
 
       {/* 10 — Use cases. No claimed result. */}
       <IntegrationUseCases
         tinted
-        eyebrow={ZD_USE_CASES.eyebrow}
-        title={ZD_USE_CASES.h2}
+        eyebrow={useCases.eyebrow}
+        title={useCases.h2}
         titleId="use-case-zendesk"
-        items={ZD_USE_CASES.items}
+        items={useCases.items}
       />
 
       {/*
@@ -296,15 +324,15 @@ export function ZendeskIntegrationPage() {
         connection method named as the current or universal one.
       */}
       <IntegrationSteps
-        eyebrow={ZD_SETUP.eyebrow}
-        title={ZD_SETUP.h2}
+        eyebrow={setup.eyebrow}
+        title={setup.h2}
         titleId="thiet-lap-zendesk"
-        steps={ZD_SETUP.steps}
+        steps={setup.steps}
       />
 
       <Section className="!pt-0">
         <Container>
-          <Note>{ZD_SETUP.note}</Note>
+          <Note>{setup.note}</Note>
         </Container>
       </Section>
 
@@ -317,10 +345,10 @@ export function ZendeskIntegrationPage() {
       <Section tinted ariaLabelledBy="giao-dien-zendesk">
         <Container>
           <SectionHeader
-            eyebrow={ZD_UI_PREVIEW.eyebrow}
-            title={ZD_UI_PREVIEW.h2}
+            eyebrow={uiPreview.eyebrow}
+            title={uiPreview.h2}
             titleId="giao-dien-zendesk"
-            lead={ZD_UI_PREVIEW.description}
+            lead={uiPreview.description}
           />
 
           <div className="mt-10">
@@ -329,8 +357,8 @@ export function ZendeskIntegrationPage() {
             </ProductVisual>
           </div>
 
-          <Note>{ZD_UI_PREVIEW.layerNote}</Note>
-          <Note>{ZD_UI_PREVIEW.note}</Note>
+          <Note>{uiPreview.layerNote}</Note>
+          <Note>{uiPreview.note}</Note>
         </Container>
       </Section>
 
@@ -339,21 +367,21 @@ export function ZendeskIntegrationPage() {
         <Container>
           <div className="mx-auto max-w-3xl text-center">
             <Eyebrow icon={<Compass size={14} aria-hidden="true" />}>
-              {ZD_VS_HELPDESK.eyebrow}
+              {vsHelpdesk.eyebrow}
             </Eyebrow>
             <GradientHeading id="zendesk-vs-helpdesk" className="mt-4">
-              {ZD_VS_HELPDESK.h2}
+              {vsHelpdesk.h2}
             </GradientHeading>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              {ZD_VS_HELPDESK.description}
+              {vsHelpdesk.description}
             </p>
 
             <div className="mt-8">
               <Link
-                to={ZD_VS_HELPDESK.cta.path}
+                to={vsHelpdesk.cta.path}
                 className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[10px] border border-brand-border bg-background px-7 text-base font-semibold text-brand transition-colors duration-150 hover:bg-brand-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
-                {ZD_VS_HELPDESK.cta.label}
+                {vsHelpdesk.cta.label}
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
@@ -368,14 +396,14 @@ export function ZendeskIntegrationPage() {
             id="helpdesk-khac"
             className="text-[26px] font-extrabold tracking-tight text-foreground sm:text-[30px]"
           >
-            {ZD_RELATED.h2}
+            {related.h2}
           </h2>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground">
-            {ZD_RELATED.description}
+            {related.description}
           </p>
 
           <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {ZD_RELATED.items.map((item) => (
+            {related.items.map((item) => (
               <Card as="li" key={item.path} className="flex h-full flex-col p-6">
                 <h3 className="text-lg font-extrabold tracking-tight text-foreground">
                   {item.name}
@@ -404,29 +432,29 @@ export function ZendeskIntegrationPage() {
         omnichannel product and QA.
       */}
       <IntegrationBoundaries
-        eyebrow={ZD_BOUNDARY.eyebrow}
-        title={ZD_BOUNDARY.h2}
+        eyebrow={boundary.eyebrow}
+        title={boundary.h2}
         titleId="ranh-gioi-zendesk"
-        items={ZD_BOUNDARY.items}
+        items={boundary.items}
       />
 
       {/* 16 — Trust. Neutral: no partner status, certification, SLA or figure. */}
       <Section tinted ariaLabelledBy="pham-vi-zendesk">
         <Container>
           <div className="mx-auto max-w-3xl text-center">
-            <Eyebrow>{ZD_TRUST.eyebrow}</Eyebrow>
+            <Eyebrow>{trust.eyebrow}</Eyebrow>
             <GradientHeading id="pham-vi-zendesk" className="mt-4">
-              {ZD_TRUST.h2}
+              {trust.h2}
             </GradientHeading>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              {ZD_TRUST.description}
+              {trust.description}
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <CtaLink variant="primary" fullWidth to={consultHref}>
-                {ZD_TRUST.cta.label}
+                {trust.cta.label}
               </CtaLink>
-              {ZD_TRUST.links.map((link) => (
+              {trust.links.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
@@ -465,11 +493,11 @@ export function ZendeskIntegrationPage() {
             id="lien-ket-zendesk"
             className="text-[22px] font-extrabold tracking-tight text-foreground sm:text-2xl"
           >
-            {ZD_LINKS.h2}
+            {links.h2}
           </h2>
 
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1">
-            {ZD_LINKS.items.map((link) => (
+            {links.items.map((link) => (
               <li key={link.path}>
                 <Link
                   to={link.path}
@@ -492,13 +520,13 @@ export function ZendeskIntegrationPage() {
       */}
       <Section ariaLabelledBy="cta-zendesk">
         <FinalCtaBand
-          eyebrow={ZD_FINAL_CTA.eyebrow}
-          title={ZD_FINAL_CTA.h2}
+          eyebrow={finalCta.eyebrow}
+          title={finalCta.h2}
           titleId="cta-zendesk"
-          description={ZD_FINAL_CTA.description}
-          primary={{ label: ZD_FINAL_CTA.primaryCta.label, path: demoHref }}
+          description={finalCta.description}
+          primary={{ label: finalCta.primaryCta.label, path: demoHref }}
           lead={ZENDESK_DEMO_LEAD}
-          secondary={{ label: ZD_FINAL_CTA.secondaryCta.label, path: consultHref }}
+          secondary={{ label: finalCta.secondaryCta.label, path: consultHref }}
           showPhone
         />
       </Section>

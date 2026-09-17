@@ -17,6 +17,8 @@ import { FinalCtaBand } from '@/components/common/FinalCtaBand'
 import { PricingCtaBand } from '@/components/common/PricingCtaBand'
 import { ProductVisual } from '@/components/common/ProductVisual'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
+import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
+import { POS_HOW_IT_WORKS_CONTENT, POS_ROUTE } from '@/content/sections/posIntegration'
 import { SITE_ORIGIN } from '@/config/seo'
 import { leadCtaHref } from '@/lib/leads/ctaLink'
 import {
@@ -70,6 +72,26 @@ import { IntegrationWorkflow } from '@/components/integration/IntegrationWorkflo
  * Exactly one H1, in IntegrationHero.
  */
 export function POSIntegrationPage() {
+  /*
+   * Content Studio overrides, merged over the source defaults per field.
+   * Each returns the default untouched until an override is published.
+   */
+  const hero = useGcallsContent(POS_ROUTE, 'hero', POS_HERO)
+  const directAnswer = useGcallsContent(POS_ROUTE, 'directAnswer', POS_DIRECT_ANSWER)
+  const problems = useGcallsContent(POS_ROUTE, 'problems', POS_PROBLEMS)
+  const overview = useGcallsContent(POS_ROUTE, 'overview', POS_OVERVIEW)
+  const capabilities = useGcallsContent(POS_ROUTE, 'capabilities', POS_CAPABILITIES)
+  const salesContext = useGcallsContent(POS_ROUTE, 'salesContext', POS_SALES_CONTEXT)
+  const beforeAfter = useGcallsContent(POS_ROUTE, 'beforeAfter', POS_BEFORE_AFTER)
+  const retail = useGcallsContent(POS_ROUTE, 'retail', POS_RETAIL)
+  const ecommerce = useGcallsContent(POS_ROUTE, 'ecommerce', POS_ECOMMERCE)
+  const boundaries = useGcallsContent(POS_ROUTE, 'boundaries', POS_BOUNDARIES)
+  const plusRelation = useGcallsContent(POS_ROUTE, 'plusRelation', POS_PLUS_RELATION)
+  const deployment = useGcallsContent(POS_ROUTE, 'deployment', POS_DEPLOYMENT)
+  const trust = useGcallsContent(POS_ROUTE, 'trust', POS_TRUST)
+  const pricing = useGcallsContent(POS_ROUTE, 'pricing', POS_PRICING)
+  const finalCta = useGcallsContent(POS_ROUTE, 'finalCta', POS_FINAL_CTA)
+  const howItWorks = useGcallsContent(POS_ROUTE, 'howItWorks', POS_HOW_IT_WORKS_CONTENT)
   const jsonLd = useMemo(() => buildPosJsonLd(SITE_ORIGIN), [])
   const leadHref = leadCtaHref(POS_LEAD)
 
@@ -87,12 +109,12 @@ export function POSIntegrationPage() {
 
       {/* 01 — Hero. Primary CTA routes through the shared lead form. */}
       <IntegrationHero
-        eyebrow={POS_HERO.eyebrow}
-        title={POS_HERO.h1}
-        description={POS_HERO.description}
-        keyPoints={POS_HERO.valuePoints.map((v) => `${v.title} — ${v.detail}`)}
-        primaryCta={{ label: POS_HERO.primaryCta.label, path: leadHref }}
-        secondaryCta={POS_HERO.secondaryCta}
+        eyebrow={hero.eyebrow}
+        title={hero.h1}
+        description={hero.description}
+        keyPoints={hero.valuePoints.map((v) => `${v.title} — ${v.detail}`)}
+        primaryCta={{ label: hero.primaryCta.label, path: leadHref }}
+        secondaryCta={hero.secondaryCta}
         visual={
           <ProductVisual maxWidth="400px">
             <PosContextMockup />
@@ -107,11 +129,11 @@ export function POSIntegrationPage() {
             <Eyebrow>Định nghĩa</Eyebrow>
 
             <GradientHeading id="pos-la-gi" className="mt-4">
-              {POS_DIRECT_ANSWER.question}
+              {directAnswer.question}
             </GradientHeading>
 
             <p className="mt-5 rounded-[14px] border border-brand-border bg-background px-5 py-4 text-base leading-relaxed text-muted-foreground">
-              {POS_DIRECT_ANSWER.answer}
+              {directAnswer.answer}
             </p>
           </div>
         </Container>
@@ -119,18 +141,18 @@ export function POSIntegrationPage() {
 
       {/* 03 */}
       <IntegrationProblems
-        eyebrow={POS_PROBLEMS.eyebrow}
-        title={POS_PROBLEMS.h2}
+        eyebrow={problems.eyebrow}
+        title={problems.h2}
         titleId="bai-toan-pos"
-        items={POS_PROBLEMS.items}
+        items={problems.items}
       />
 
       {/* 04 — Overview + core flow diagram */}
       <IntegrationWorkflow
-        eyebrow={POS_OVERVIEW.eyebrow}
-        title={POS_OVERVIEW.h2}
+        eyebrow={overview.eyebrow}
+        title={overview.h2}
         titleId="tong-quan-pos"
-        steps={POS_OVERVIEW.flow}
+        steps={overview.flow}
       />
 
       {/* 05 — How it works */}
@@ -139,13 +161,13 @@ export function POSIntegrationPage() {
           <div id={POS_HOW_IT_WORKS.anchorId} className="scroll-mt-24" />
 
           <SectionHeader
-            eyebrow={POS_HOW_IT_WORKS.eyebrow}
-            title={POS_HOW_IT_WORKS.h2}
+            eyebrow={howItWorks.eyebrow}
+            title={howItWorks.h2}
             titleId="cach-hoat-dong-heading"
           />
 
           <ol className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {POS_HOW_IT_WORKS.steps.map((step) => (
+            {howItWorks.steps.map((step) => (
               <Card as="li" key={step.n} className="flex h-full flex-col p-6">
                 <span
                   className="flex h-9 w-9 items-center justify-center rounded-[9px] bg-brand-light text-sm font-extrabold text-brand"
@@ -169,13 +191,13 @@ export function POSIntegrationPage() {
       <Section ariaLabelledBy="nang-luc-pos">
         <Container>
           <SectionHeader
-            eyebrow={POS_CAPABILITIES.eyebrow}
-            title={POS_CAPABILITIES.h2}
+            eyebrow={capabilities.eyebrow}
+            title={capabilities.h2}
             titleId="nang-luc-pos"
           />
 
           <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {POS_CAPABILITIES.items.map((item) => (
+            {capabilities.items.map((item) => (
               <Card as="li" key={item.n} className="flex h-full flex-col p-6 sm:p-7">
                 <span
                   className="flex h-9 w-9 items-center justify-center rounded-[9px] bg-brand-light text-sm font-extrabold text-brand"
@@ -198,12 +220,12 @@ export function POSIntegrationPage() {
       {/* 07 — Sales context. The note keeps field scope explicit. */}
       <FeatureSplit
         tinted
-        eyebrow={POS_SALES_CONTEXT.eyebrow}
+        eyebrow={salesContext.eyebrow}
         eyebrowIcon={<ShoppingBag size={14} aria-hidden="true" />}
-        title={POS_SALES_CONTEXT.h2}
+        title={salesContext.h2}
         titleId="sales-context"
-        description={POS_SALES_CONTEXT.description}
-        points={POS_SALES_CONTEXT.points}
+        description={salesContext.description}
+        points={salesContext.points}
         visual={
           <ProductVisual maxWidth="380px">
             <SalesContextMockup />
@@ -211,17 +233,17 @@ export function POSIntegrationPage() {
         }
       >
         <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
-          {POS_SALES_CONTEXT.note}
+          {salesContext.note}
         </p>
       </FeatureSplit>
 
       {/* 08 — Before / after workflow */}
       <IntegrationBeforeAfter
-        eyebrow={POS_BEFORE_AFTER.eyebrow}
-        title={POS_BEFORE_AFTER.h2}
+        eyebrow={beforeAfter.eyebrow}
+        title={beforeAfter.h2}
         titleId="truoc-sau-pos"
-        before={POS_BEFORE_AFTER.before}
-        after={POS_BEFORE_AFTER.after}
+        before={beforeAfter.before}
+        after={beforeAfter.after}
       />
 
       {/* 09 + 10 — Retail and E-commerce use cases */}
@@ -229,20 +251,20 @@ export function POSIntegrationPage() {
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
             <UseCase
-              eyebrow={POS_RETAIL.eyebrow}
+              eyebrow={retail.eyebrow}
               icon={<Store size={14} aria-hidden="true" />}
-              title={POS_RETAIL.h2}
+              title={retail.h2}
               titleId="use-case-ban-le"
-              description={POS_RETAIL.description}
-              points={POS_RETAIL.points}
+              description={retail.description}
+              points={retail.points}
             />
             <UseCase
-              eyebrow={POS_ECOMMERCE.eyebrow}
+              eyebrow={ecommerce.eyebrow}
               icon={<ShoppingBag size={14} aria-hidden="true" />}
-              title={POS_ECOMMERCE.h2}
+              title={ecommerce.h2}
               titleId="use-case-tmdt"
-              description={POS_ECOMMERCE.description}
-              link={POS_ECOMMERCE.link}
+              description={ecommerce.description}
+              link={ecommerce.link}
             />
           </div>
         </Container>
@@ -251,21 +273,21 @@ export function POSIntegrationPage() {
       {/* 11 — POS / CRM / Helpdesk / CX boundary */}
       <IntegrationBoundaries
         tinted
-        eyebrow={POS_BOUNDARIES.eyebrow}
-        title={POS_BOUNDARIES.h2}
+        eyebrow={boundaries.eyebrow}
+        title={boundaries.h2}
         titleId="ranh-gioi-pos"
-        items={POS_BOUNDARIES.items}
-        related={POS_BOUNDARIES.related}
+        items={boundaries.items}
+        related={boundaries.related}
       />
 
       {/* 12 — Relationship to the calling layer */}
       <FeatureSplit
         reverse
-        eyebrow={POS_PLUS_RELATION.eyebrow}
+        eyebrow={plusRelation.eyebrow}
         eyebrowIcon={<Phone size={14} aria-hidden="true" />}
-        title={POS_PLUS_RELATION.h2}
+        title={plusRelation.h2}
         titleId="lop-nghe-goi"
-        description={POS_PLUS_RELATION.description}
+        description={plusRelation.description}
         visual={
           <ProductVisual maxWidth="360px">
             <PosContextMockup />
@@ -274,10 +296,10 @@ export function POSIntegrationPage() {
       >
         <div className="mt-6">
           <Link
-            to={POS_PLUS_RELATION.link.path}
+            to={plusRelation.link.path}
             className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
-            {POS_PLUS_RELATION.link.label}
+            {plusRelation.link.label}
             <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
@@ -286,29 +308,29 @@ export function POSIntegrationPage() {
       {/* 13 — Implementation process */}
       <IntegrationSteps
         tinted
-        eyebrow={POS_DEPLOYMENT.eyebrow}
-        title={POS_DEPLOYMENT.h2}
+        eyebrow={deployment.eyebrow}
+        title={deployment.h2}
         titleId="trien-khai-pos"
-        steps={POS_DEPLOYMENT.steps}
+        steps={deployment.steps}
       />
 
       {/* 14 — Trust. Neutral, and carries the generic-platform position. */}
       <Section ariaLabelledBy="du-lieu-thuc-te">
         <Container>
           <div className="mx-auto max-w-3xl text-center">
-            <Eyebrow>{POS_TRUST.eyebrow}</Eyebrow>
+            <Eyebrow>{trust.eyebrow}</Eyebrow>
             <GradientHeading id="du-lieu-thuc-te" className="mt-4">
-              {POS_TRUST.h2}
+              {trust.h2}
             </GradientHeading>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              {POS_TRUST.description}
+              {trust.description}
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <CtaLink variant="primary" fullWidth to={leadHref}>
-                {POS_TRUST.cta.label}
+                {trust.cta.label}
               </CtaLink>
-              {POS_TRUST.links.map((link) => (
+              {trust.links.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
@@ -325,12 +347,12 @@ export function POSIntegrationPage() {
       {/* 15 — Configuration & cost */}
       <PricingCtaBand
         tinted
-        eyebrow={POS_PRICING.eyebrow}
-        title={POS_PRICING.h2}
+        eyebrow={pricing.eyebrow}
+        title={pricing.h2}
         titleId="chi-phi-pos"
-        description={POS_PRICING.description}
-        primary={POS_PRICING.primaryCta}
-        secondary={POS_PRICING.secondaryCta}
+        description={pricing.description}
+        primary={pricing.primaryCta}
+        secondary={pricing.secondaryCta}
       />
 
       {/* 16 — FAQ */}
@@ -350,13 +372,13 @@ export function POSIntegrationPage() {
       {/* 17 — Final CTA */}
       <Section tinted ariaLabelledBy="cta-pos">
         <FinalCtaBand
-          eyebrow={POS_FINAL_CTA.eyebrow}
-          title={POS_FINAL_CTA.h2}
+          eyebrow={finalCta.eyebrow}
+          title={finalCta.h2}
           titleId="cta-pos"
-          description={POS_FINAL_CTA.description}
-          primary={POS_FINAL_CTA.primaryCta}
+          description={finalCta.description}
+          primary={finalCta.primaryCta}
           lead={POS_LEAD}
-          secondary={POS_FINAL_CTA.secondaryCta}
+          secondary={finalCta.secondaryCta}
           showPhone
         />
       </Section>

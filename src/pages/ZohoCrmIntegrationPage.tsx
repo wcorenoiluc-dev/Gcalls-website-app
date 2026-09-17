@@ -15,6 +15,8 @@ import { FaqAccordion } from '@/components/common/FaqAccordion'
 import { FinalCtaBand } from '@/components/common/FinalCtaBand'
 import { ProductVisual } from '@/components/common/ProductVisual'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
+import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
+import { ZOHO_ROUTE } from '@/content/sections/zohoCrm'
 import { SITE_ORIGIN } from '@/config/seo'
 import { leadCtaHref } from '@/lib/leads/ctaLink'
 import {
@@ -83,6 +85,31 @@ import {
  * Exactly one H1, in IntegrationHero.
  */
 export function ZohoCrmIntegrationPage() {
+  /*
+   * Content Studio overrides, merged over the source defaults per field.
+   *
+   * Each call returns the default untouched until someone publishes an
+   * override for that section, so configuring this route does not change
+   * what the page renders. A published override replaces only the fields it
+   * carries; anything absent still comes from the data module.
+   */
+  const hero = useGcallsContent(ZOHO_ROUTE, 'hero', ZH_HERO)
+  const directAnswer = useGcallsContent(ZOHO_ROUTE, 'directAnswer', ZH_DIRECT_ANSWER)
+  const problems = useGcallsContent(ZOHO_ROUTE, 'problems', ZH_PROBLEMS)
+  const overview = useGcallsContent(ZOHO_ROUTE, 'overview', ZH_OVERVIEW)
+  const capabilities = useGcallsContent(ZOHO_ROUTE, 'capabilities', ZH_CAPABILITIES)
+  const workflow = useGcallsContent(ZOHO_ROUTE, 'workflow', ZH_WORKFLOW)
+  const beforeAfter = useGcallsContent(ZOHO_ROUTE, 'beforeAfter', ZH_BEFORE_AFTER)
+  const benefits = useGcallsContent(ZOHO_ROUTE, 'benefits', ZH_BENEFITS)
+  const useCases = useGcallsContent(ZOHO_ROUTE, 'useCases', ZH_USE_CASES)
+  const setup = useGcallsContent(ZOHO_ROUTE, 'setup', ZH_SETUP)
+  const uiPreview = useGcallsContent(ZOHO_ROUTE, 'uiPreview', ZH_UI_PREVIEW)
+  const vsCrm = useGcallsContent(ZOHO_ROUTE, 'vsCrm', ZH_VS_CRM)
+  const related = useGcallsContent(ZOHO_ROUTE, 'related', ZH_RELATED)
+  const boundary = useGcallsContent(ZOHO_ROUTE, 'boundary', ZH_BOUNDARY)
+  const trust = useGcallsContent(ZOHO_ROUTE, 'trust', ZH_TRUST)
+  const links = useGcallsContent(ZOHO_ROUTE, 'links', ZH_LINKS)
+  const finalCta = useGcallsContent(ZOHO_ROUTE, 'finalCta', ZH_FINAL_CTA)
   const jsonLd = useMemo(() => buildZohoCrmJsonLd(SITE_ORIGIN), [])
   const demoHref = leadCtaHref(ZOHO_DEMO_LEAD)
   const consultHref = leadCtaHref(ZOHO_CONSULT_LEAD)
@@ -104,12 +131,12 @@ export function ZohoCrmIntegrationPage() {
         secondary CTA is an in-page anchor to the workflow section.
       */}
       <IntegrationHero
-        eyebrow={ZH_HERO.eyebrow}
-        title={ZH_HERO.h1}
-        description={ZH_HERO.description}
-        keyPoints={ZH_HERO.valuePoints.map((v) => `${v.title} — ${v.detail}`)}
-        primaryCta={{ label: ZH_HERO.primaryCta.label, path: demoHref }}
-        secondaryCta={ZH_HERO.secondaryCta}
+        eyebrow={hero.eyebrow}
+        title={hero.h1}
+        description={hero.description}
+        keyPoints={hero.valuePoints.map((v) => `${v.title} — ${v.detail}`)}
+        primaryCta={{ label: hero.primaryCta.label, path: demoHref }}
+        secondaryCta={hero.secondaryCta}
         visual={
           <ProductVisual maxWidth="380px">
             <CrmModuleContextMockup />
@@ -124,11 +151,11 @@ export function ZohoCrmIntegrationPage() {
             <Eyebrow>Định nghĩa</Eyebrow>
 
             <GradientHeading id="zoho-crm-la-gi" className="mt-4">
-              {ZH_DIRECT_ANSWER.question}
+              {directAnswer.question}
             </GradientHeading>
 
             <p className="mt-5 rounded-[14px] border border-brand-border bg-background px-5 py-4 text-base leading-relaxed text-muted-foreground">
-              {ZH_DIRECT_ANSWER.answer}
+              {directAnswer.answer}
             </p>
           </div>
         </Container>
@@ -136,19 +163,19 @@ export function ZohoCrmIntegrationPage() {
 
       {/* 03 — Business problems. No ROI or productivity figure anywhere. */}
       <IntegrationProblems
-        eyebrow={ZH_PROBLEMS.eyebrow}
-        title={ZH_PROBLEMS.h2}
+        eyebrow={problems.eyebrow}
+        title={problems.h2}
         titleId="bai-toan-zoho-crm"
-        items={ZH_PROBLEMS.items}
+        items={problems.items}
       />
 
       {/* 04 — Overview + core flow, under a single approved H2. */}
       <IntegrationWorkflow
-        eyebrow={ZH_OVERVIEW.eyebrow}
-        title={ZH_OVERVIEW.h2}
+        eyebrow={overview.eyebrow}
+        title={overview.h2}
         titleId="tong-quan-zoho-crm"
-        lead={ZH_OVERVIEW.description}
-        steps={ZH_OVERVIEW.flow}
+        lead={overview.description}
+        steps={overview.flow}
       />
 
       {/*
@@ -158,13 +185,13 @@ export function ZohoCrmIntegrationPage() {
       <Section tinted ariaLabelledBy="nang-luc-zoho-crm">
         <Container>
           <SectionHeader
-            eyebrow={ZH_CAPABILITIES.eyebrow}
-            title={ZH_CAPABILITIES.h2}
+            eyebrow={capabilities.eyebrow}
+            title={capabilities.h2}
             titleId="nang-luc-zoho-crm"
           />
 
           <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {ZH_CAPABILITIES.items.map((item) => (
+            {capabilities.items.map((item) => (
               <Card as="li" key={item.n} className="flex h-full flex-col p-6 sm:p-7">
                 <span
                   className="flex h-9 w-9 items-center justify-center rounded-[9px] bg-brand-light text-sm font-extrabold text-brand"
@@ -187,16 +214,16 @@ export function ZohoCrmIntegrationPage() {
       {/* 06 — Workflow. Hero's secondary CTA anchors here. */}
       <Section ariaLabelledBy="quy-trinh-zoho-crm" className="scroll-mt-20">
         <Container>
-          <div id={ZH_WORKFLOW.anchorId} className="scroll-mt-24" />
+          <div id={workflow.anchorId} className="scroll-mt-24" />
 
           <SectionHeader
-            eyebrow={ZH_WORKFLOW.eyebrow}
-            title={ZH_WORKFLOW.h2}
+            eyebrow={workflow.eyebrow}
+            title={workflow.h2}
             titleId="quy-trinh-zoho-crm"
           />
 
           <ol className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {ZH_WORKFLOW.steps.map((step) => (
+            {workflow.steps.map((step) => (
               <Card as="li" key={step.n} className="flex h-full flex-col p-6">
                 <span
                   className="flex h-9 w-9 items-center justify-center rounded-[9px] bg-brand-light text-sm font-extrabold text-brand"
@@ -219,41 +246,41 @@ export function ZohoCrmIntegrationPage() {
       {/* 07 — Before / after. A workflow illustration; no percentage. */}
       <IntegrationBeforeAfter
         tinted
-        eyebrow={ZH_BEFORE_AFTER.eyebrow}
-        title={ZH_BEFORE_AFTER.h2}
+        eyebrow={beforeAfter.eyebrow}
+        title={beforeAfter.h2}
         titleId="truoc-sau-zoho-crm"
-        before={ZH_BEFORE_AFTER.before}
-        after={ZH_BEFORE_AFTER.after}
+        before={beforeAfter.before}
+        after={beforeAfter.after}
       />
 
       {/* 08 — Benefits. Conservative statements only, no number anywhere. */}
       <IntegrationBenefits
-        eyebrow={ZH_BENEFITS.eyebrow}
-        title={ZH_BENEFITS.h2}
+        eyebrow={benefits.eyebrow}
+        title={benefits.h2}
         titleId="gia-tri-zoho-crm"
-        items={ZH_BENEFITS.items}
+        items={benefits.items}
       />
 
       {/* 09 — Use cases. No performance result claim. */}
       <IntegrationUseCases
         tinted
-        eyebrow={ZH_USE_CASES.eyebrow}
-        title={ZH_USE_CASES.h2}
+        eyebrow={useCases.eyebrow}
+        title={useCases.h2}
         titleId="use-case-zoho-crm"
-        items={ZH_USE_CASES.items}
+        items={useCases.items}
       />
 
       {/* 10 — Setup. No duration on any step or in total; no edition claim. */}
       <IntegrationSteps
-        eyebrow={ZH_SETUP.eyebrow}
-        title={ZH_SETUP.h2}
+        eyebrow={setup.eyebrow}
+        title={setup.h2}
         titleId="thiet-lap-zoho-crm"
-        steps={ZH_SETUP.steps}
+        steps={setup.steps}
       />
 
       <Section className="!pt-0">
         <Container>
-          <Note>{ZH_SETUP.note}</Note>
+          <Note>{setup.note}</Note>
         </Container>
       </Section>
 
@@ -271,10 +298,10 @@ export function ZohoCrmIntegrationPage() {
       <Section tinted ariaLabelledBy="giao-dien-zoho-crm">
         <Container>
           <SectionHeader
-            eyebrow={ZH_UI_PREVIEW.eyebrow}
-            title={ZH_UI_PREVIEW.h2}
+            eyebrow={uiPreview.eyebrow}
+            title={uiPreview.h2}
             titleId="giao-dien-zoho-crm"
-            lead={ZH_UI_PREVIEW.description}
+            lead={uiPreview.description}
           />
 
           <div className="mt-10">
@@ -283,7 +310,7 @@ export function ZohoCrmIntegrationPage() {
             </ProductVisual>
           </div>
 
-          <Note>{ZH_UI_PREVIEW.note}</Note>
+          <Note>{uiPreview.note}</Note>
         </Container>
       </Section>
 
@@ -292,21 +319,21 @@ export function ZohoCrmIntegrationPage() {
         <Container>
           <div className="mx-auto max-w-3xl text-center">
             <Eyebrow icon={<Compass size={14} aria-hidden="true" />}>
-              {ZH_VS_CRM.eyebrow}
+              {vsCrm.eyebrow}
             </Eyebrow>
             <GradientHeading id="zoho-vs-crm" className="mt-4">
-              {ZH_VS_CRM.h2}
+              {vsCrm.h2}
             </GradientHeading>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              {ZH_VS_CRM.description}
+              {vsCrm.description}
             </p>
 
             <div className="mt-8">
               <Link
-                to={ZH_VS_CRM.cta.path}
+                to={vsCrm.cta.path}
                 className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-[10px] border border-brand-border bg-background px-7 text-base font-semibold text-brand transition-colors duration-150 hover:bg-brand-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
-                {ZH_VS_CRM.cta.label}
+                {vsCrm.cta.label}
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
@@ -321,14 +348,14 @@ export function ZohoCrmIntegrationPage() {
             id="crm-khac"
             className="text-[26px] font-extrabold tracking-tight text-foreground sm:text-[30px]"
           >
-            {ZH_RELATED.h2}
+            {related.h2}
           </h2>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted-foreground">
-            {ZH_RELATED.description}
+            {related.description}
           </p>
 
           <ul className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
-            {ZH_RELATED.items.map((item) => (
+            {related.items.map((item) => (
               <Card as="li" key={item.path} className="flex h-full flex-col p-6">
                 <h3 className="text-lg font-extrabold tracking-tight text-foreground">
                   {item.name}
@@ -357,29 +384,29 @@ export function ZohoCrmIntegrationPage() {
         omnichannel product.
       */}
       <IntegrationBoundaries
-        eyebrow={ZH_BOUNDARY.eyebrow}
-        title={ZH_BOUNDARY.h2}
+        eyebrow={boundary.eyebrow}
+        title={boundary.h2}
         titleId="ranh-gioi-zoho-crm"
-        items={ZH_BOUNDARY.items}
+        items={boundary.items}
       />
 
       {/* 15 — Trust. Neutral: no partner status, certification or figure. */}
       <Section tinted ariaLabelledBy="pham-vi-zoho-crm">
         <Container>
           <div className="mx-auto max-w-3xl text-center">
-            <Eyebrow>{ZH_TRUST.eyebrow}</Eyebrow>
+            <Eyebrow>{trust.eyebrow}</Eyebrow>
             <GradientHeading id="pham-vi-zoho-crm" className="mt-4">
-              {ZH_TRUST.h2}
+              {trust.h2}
             </GradientHeading>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              {ZH_TRUST.description}
+              {trust.description}
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <CtaLink variant="primary" fullWidth to={consultHref}>
-                {ZH_TRUST.cta.label}
+                {trust.cta.label}
               </CtaLink>
-              {ZH_TRUST.links.map((link) => (
+              {trust.links.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
@@ -414,11 +441,11 @@ export function ZohoCrmIntegrationPage() {
             id="lien-ket-zoho-crm"
             className="text-[22px] font-extrabold tracking-tight text-foreground sm:text-2xl"
           >
-            {ZH_LINKS.h2}
+            {links.h2}
           </h2>
 
           <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1">
-            {ZH_LINKS.items.map((link) => (
+            {links.items.map((link) => (
               <li key={link.path}>
                 <Link
                   to={link.path}
@@ -441,13 +468,13 @@ export function ZohoCrmIntegrationPage() {
       */}
       <Section ariaLabelledBy="cta-zoho-crm">
         <FinalCtaBand
-          eyebrow={ZH_FINAL_CTA.eyebrow}
-          title={ZH_FINAL_CTA.h2}
+          eyebrow={finalCta.eyebrow}
+          title={finalCta.h2}
           titleId="cta-zoho-crm"
-          description={ZH_FINAL_CTA.description}
-          primary={{ label: ZH_FINAL_CTA.primaryCta.label, path: demoHref }}
+          description={finalCta.description}
+          primary={{ label: finalCta.primaryCta.label, path: demoHref }}
           lead={ZOHO_DEMO_LEAD}
-          secondary={{ label: ZH_FINAL_CTA.secondaryCta.label, path: consultHref }}
+          secondary={{ label: finalCta.secondaryCta.label, path: consultHref }}
           showPhone
         />
       </Section>
