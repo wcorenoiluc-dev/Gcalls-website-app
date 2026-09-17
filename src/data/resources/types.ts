@@ -98,7 +98,15 @@ export interface ResourceHero {
   primaryCta: { label: string }
   /** In-page anchor into this page's own body. Must match a rendered id. */
   secondaryCta: { label: string; href: string }
-  microcopy: string
+  /**
+   * Optional since /blog/ took its own hero.
+   *
+   * It carried a note explaining that articles are read from the content
+   * system, which is a statement about plumbing rather than about anything a
+   * reader came for. The blog no longer has one; the other resource pages still
+   * do, and `ResourceHeroSection` skips the line when it is absent.
+   */
+  microcopy?: string
 }
 
 /** Purpose and audience — required section 2 on every resource page. */

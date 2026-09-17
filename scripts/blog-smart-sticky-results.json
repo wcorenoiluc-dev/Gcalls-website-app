@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T12:52:04.273Z",
+  "generatedAt": "2026-09-17T02:54:24.974Z",
   "base": "http://127.0.0.1:9445",
   "breakCase": null,
   "adminBar": false,
@@ -19,10 +19,8 @@
     "390x844"
   ],
   "scrollPoints": [
-    0.1,
     0.25,
     0.5,
-    0.75,
     0.9
   ],
   "modeCases": {

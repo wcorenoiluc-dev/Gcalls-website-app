@@ -1,0 +1,133 @@
+import { ArrowRight, Calendar } from 'lucide-react'
+import { Container } from '@/components/common/primitives'
+import { CtaLink } from '@/components/common/Button'
+import { GradientHeading, Eyebrow } from '@/components/common/primitives'
+import { PostVisual } from './PostVisual'
+import type { WpPost } from '@/lib/wp/posts'
+
+/**
+ * `/blog/` hero — a public magazine masthead, not an editorial brief.
+ *
+ * ---------------------------------------------------------------------------
+ * WHY THIS IS NOT `ResourceHeroSection`
+ * ---------------------------------------------------------------------------
+ * Every other resource route shares that hero, and it is single-column by
+ * design: those pages have no imagery, and a placeholder there would be a
+ * fabricated screenshot. The blog is the one resource route that DOES have real
+ * pictures and real articles, so it gets its own hero rather than a new image
+ * slot on the shared one — which would leave five other pages with an empty
+ * right-hand column to fill.
+ *
+ * The right column always holds a real post (sticky first, newest otherwise),
+ * so it is never the blank half it replaced. When the install has no posts at
+ * all, or the request failed, the hero collapses to one column instead of
+ * showing an empty frame — an absence is better than a lie about what exists.
+ */
+export function BlogHero({
+  featured,
+  status,
+}: {
+  featured: WpPost | null
+  status: 'loading' | 'ready' | 'error'
+}) {
+  return (
+    <section
+      className="w-full pt-24 pb-14 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24"
+      style={{
+        background: 'linear-gradient(180deg, #f5f1fc 0%, #faf9fc 55%, #ffffff 100%)',
+      }}
+    >
+      <Container>
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+          {/*
+           * Copy first in the DOM, which is also the reading order on a phone:
+           * the requirement is introduction, then the featured article. No
+           * `order-*` classes, so the visual order cannot drift from the tab
+           * order.
+           */}
+          <div className="min-w-0">
+            <Eyebrow>BLOG GCALLS</Eyebrow>
+
+            <GradientHeading as="h1" className="mt-5">
+              Góc nhìn giúp doanh nghiệp nâng tầm trải nghiệm khách hàng
+            </GradientHeading>
+
+            <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Cập nhật xu hướng, kinh nghiệm và hướng dẫn thực tiễn về tổng đài, chăm sóc
+              khách hàng, CRM, AI và tự động hóa.
+            </p>
+          </div>
+
+          {featured && status === 'ready' ? (
+            <FeaturedCard post={featured} />
+          ) : status === 'loading' ? (
+            <FeaturedSkeleton />
+          ) : null}
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+function FeaturedCard({ post }: { post: WpPost }) {
+  const hub = post.hubs[0]
+  const date = new Date(post.date)
+  const dateLabel = Number.isNaN(date.getTime())
+    ? ''
+    : date.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })
+
+  return (
+    <article className="min-w-0 overflow-hidden rounded-[20px] border border-brand-border bg-white shadow-[0_18px_50px_rgba(103,58,183,0.10)]">
+      <div className="aspect-[16/9] w-full overflow-hidden">
+        <PostVisual post={post} priority sizes="(min-width: 1024px) 50vw, 100vw" />
+      </div>
+
+      <div className="p-6 sm:p-7">
+        {hub && (
+          <span className="inline-flex w-fit rounded-full bg-brand-light px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-brand">
+            {hub.name}
+          </span>
+        )}
+
+        <h2 className="mt-3 text-[19px] font-bold leading-snug text-foreground sm:text-[22px]">
+          {/* WordPress owns the article route, so this is a real permalink, not a router link. */}
+          <a href={post.link} className="transition-colors hover:text-brand focus-visible:text-brand">
+            {post.title}
+          </a>
+        </h2>
+
+        {dateLabel && (
+          <p className="mt-3 flex items-center gap-2 text-[13px] text-muted-foreground">
+            <Calendar size={13} aria-hidden="true" />
+            <time dateTime={post.date}>{dateLabel}</time>
+          </p>
+        )}
+
+        <div className="mt-5">
+          <CtaLink to={post.link} variant="outline">
+            Đọc bài viết
+            <ArrowRight size={18} aria-hidden="true" />
+          </CtaLink>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+/** Same shape as the real card, so the hero does not reflow when it arrives. */
+function FeaturedSkeleton() {
+  return (
+    <div
+      className="min-w-0 animate-pulse overflow-hidden rounded-[20px] border border-brand-border bg-white"
+      aria-hidden="true"
+    >
+      <div className="aspect-[16/9] w-full bg-brand-light" />
+      <div className="space-y-3 p-6 sm:p-7">
+        <div className="h-3 w-28 rounded bg-brand-light" />
+        <div className="h-5 w-full rounded bg-brand-light" />
+        <div className="h-5 w-3/5 rounded bg-brand-light" />
+        <div className="h-10 w-40 rounded-[10px] bg-brand-light" />
+      </div>
+    </div>
+  )
+}

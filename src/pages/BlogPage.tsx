@@ -1,39 +1,66 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { SITE_ORIGIN } from '@/config/seo'
 import { BLOG, buildResourceJsonLd } from '@/data/resources'
 import '@/styles/pages-intl-industries-resources.css'
 import { ResourcePageLayout } from '@/components/resources/sections'
 import { BlogCategorySection } from '@/components/resources/bodies'
 import { WpBlogArchive } from '@/components/blog/WpBlogArchive'
+import { BlogHero } from '@/components/blog/BlogHero'
+import { fetchFeaturedPost, type WpPost } from '@/lib/wp/posts'
 
 /**
- * `/blog/` — the archive.
+ * `/blog/` — the public archive.
  *
- * `WpBlogArchive` reads PUBLISHED posts from the WordPress REST API at runtime
- * and renders distinct loading / error / empty / ready states. It replaces the
- * previous static list, which — having nothing publishable to show — explained
- * why the blog was empty. An archive must never do that.
+ * The featured post is fetched HERE rather than inside the hero, because two
+ * components need the same answer: the hero shows it, and the list must leave
+ * it out. Fetching it twice would risk the two disagreeing and printing the
+ * same article in both places, which reads as a duplicate rather than as
+ * emphasis.
  *
- * The category section below the list stays: it publishes the editorial scope,
- * which is a different thing from the article list and is still useful next to
- * it. Its copy no longer claims the list is empty.
- *
- * There is deliberately no `status` block here any more. Grouping comes from
- * the `gcalls_hub` taxonomy rather than `category` — see `src/lib/wp/posts.ts`.
+ * Everything on this page comes from WordPress at runtime — posts, hubs, dates,
+ * images and permalinks. Nothing about an article is authored in this
+ * repository, and nothing is invented when a field is missing.
  *
  * Structured data stays BreadcrumbList + FAQPage. Still no `Article` or
  * `BlogPosting` node: the archive is not an article, and WordPress emits the
- * per-article nodes on the article permalinks it owns.
+ * per-article nodes on the permalinks it owns.
  *
  * Exactly one H1, in the hero.
  */
 export function BlogPage() {
   const jsonLd = useMemo(() => buildResourceJsonLd(BLOG, SITE_ORIGIN), [])
+  const [featured, setFeatured] = useState<WpPost | null>(null)
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
+
+  useEffect(() => {
+    const ac = new AbortController()
+    fetchFeaturedPost(ac.signal)
+      .then((post) => {
+        setFeatured(post)
+        setStatus('ready')
+      })
+      .catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === 'AbortError') return
+        // The list below renders its own error state; the hero simply falls
+        // back to one column rather than showing an empty frame.
+        setStatus('error')
+      })
+    return () => ac.abort()
+  }, [])
 
   return (
     <div data-page="blog">
-      <ResourcePageLayout content={BLOG} jsonLd={jsonLd}>
-        <WpBlogArchive />
+      <ResourcePageLayout
+        content={BLOG}
+        jsonLd={jsonLd}
+        hero={<BlogHero featured={featured} status={status} />}
+      >
+        {/*
+          * The list waits for the featured post before it runs, so the exclusion
+          * is applied on the FIRST request rather than after a visible reshuffle.
+          * It stays mounted while it waits, showing its skeleton.
+          */}
+        <WpBlogArchive excludeId={featured?.id ?? null} ready={status !== 'loading'} />
         <BlogCategorySection content={BLOG} />
       </ResourcePageLayout>
     </div>

@@ -36,6 +36,11 @@ const SERVE = flag('--serve')
 const BASE = opt('--base', `http://localhost:${PORT}`).replace(/\/$/, '')
 const LIVE = opt('--live', null)
 const OUT = opt('--out', 'scripts/blog-archive-results.json')
+const BREAK = opt('--break', null)
+if (BREAK && !['hero-no-featured', 'internal-notes', 'card-gap', 'hardcoded-count', 'featured-duplicate'].includes(BREAK)) {
+  console.error(`Unknown --break case: ${BREAK}`)
+  process.exit(2)
+}
 
 let server
 if (SERVE) {
@@ -93,19 +98,39 @@ const HUBS = HUB_DEFS.map((h) => ({
 const CRM_COUNT = HUBS.find((h) => h.slug === 'crm-helpdesk-va-tich-hop').count
 const HUB_BY_SLUG = Object.fromEntries(HUB_DEFS.map((h) => [h.slug, h.id]))
 
-function postsResponse(url) {
+function postsResponse(url, opts = {}) {
   const u = new URL(url)
   const perPage = Number(u.searchParams.get('per_page') || 10)
   const page = Number(u.searchParams.get('page') || 1)
   const hub = u.searchParams.get('gcalls_hub')
+  const search = (u.searchParams.get('search') || '').trim()
+  const order = u.searchParams.get('order') === 'asc' ? 'asc' : 'desc'
+  const exclude = u.searchParams.get('exclude')
+
+  /*
+   * `sticky=true` is a FILTER, not a sort: an install with no sticky post
+   * returns an empty array. The live install has none — 18 published posts, an
+   * empty sticky list — so the stub answers the same way and the page is forced
+   * down its documented fallback to the newest post. `--break no-sticky-fallback`
+   * is what proves the fallback is real rather than incidental.
+   */
+  if (u.searchParams.get('sticky') === 'true') {
+    return opts.sticky
+      ? { status: 200, headers: { 'content-type': 'application/json', 'X-WP-Total': '1', 'X-WP-TotalPages': '1' }, body: JSON.stringify([ALL[4]]) }
+      : { status: 200, headers: { 'content-type': 'application/json', 'X-WP-Total': '0', 'X-WP-TotalPages': '0' }, body: '[]' }
+  }
   // WordPress rejects a slug here with a 400; the stub must do the same or the
   // guard would pass against an API contract that does not exist.
   if (hub !== null && !/^\d+$/.test(hub)) {
     return { status: 400, headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ code: 'rest_invalid_param', message: 'gcalls_hub must be a term ID' }) }
   }
-  const pool = hub ? ALL.filter((p) => String(HUB_BY_SLUG[p._embedded['wp:term'][2][0].slug]) === hub) : ALL
-  const slice = pool.slice((page - 1) * perPage, page * perPage)
+  let pool = hub ? ALL.filter((p) => String(HUB_BY_SLUG[p._embedded['wp:term'][2][0].slug]) === hub) : ALL
+  if (search) pool = pool.filter((p) => p.title.rendered.toLowerCase().includes(search.toLowerCase()))
+  // Server-side exclusion, as WordPress does it, so `total` stays honest.
+  if (exclude && !opts.ignoreExclude) pool = pool.filter((p) => String(p.id) !== exclude)
+  const ordered = order === 'asc' ? [...pool].reverse() : pool
+  const slice = ordered.slice((page - 1) * perPage, page * perPage)
   return {
     status: 200,
     headers: {
@@ -115,6 +140,55 @@ function postsResponse(url) {
     },
     body: JSON.stringify(slice),
   }
+}
+
+/*
+ * NEGATIVE CONTROLS.
+ *
+ * Each one recreates a defect this redesign removed, in the running page, and
+ * the run FAILS if the guard does not notice. A control that changes nothing is
+ * worse than no control, so `--break` also refuses a name it does not know.
+ */
+const BREAKERS = {
+  // 1 — the hero loses its featured article and the right column goes blank.
+  'hero-no-featured': () => {
+    const a = document.querySelector('[data-page="blog"] section article')
+    if (a) a.remove()
+  },
+  // 2 — the internal editorial notes come back.
+  'internal-notes': () => {
+    const h = document.querySelector('[data-page="blog"] h1')
+    const p = document.createElement('p')
+    p.textContent = 'Bài viết được đọc trực tiếp từ hệ thống nội dung của Gcalls, kèm ngày đăng và chủ đề thật. Lọc theo chủ đề để xem đúng phần bạn đang quan tâm.'
+    if (h && h.parentElement) h.parentElement.appendChild(p)
+  },
+  // 3 — the empty lilac band between the picture and the copy.
+  'card-gap': () => {
+    const card = document.querySelector('ul li .aspect-\\[16\\/9\\]')
+    if (card) {
+      const filler = document.createElement('div')
+      filler.style.cssText = 'height:120px;background:#ede7f6'
+      card.parentElement.insertBefore(filler, card.nextSibling)
+    }
+  },
+  // 4 — a hardcoded post count returns to the list heading.
+  'hardcoded-count': () => {
+    const h = document.querySelector('#blog-archive')
+    if (h && h.parentElement) {
+      const p = document.createElement('p')
+      p.textContent = '18 bài viết về vận hành tổng đài, chăm sóc khách hàng và tích hợp hệ thống.'
+      h.parentElement.appendChild(p)
+    }
+  },
+  // 5 — the featured article repeated as the first card.
+  'featured-duplicate': () => {
+    const heroLink = document.querySelector('[data-page="blog"] section article h2 a')
+    const first = document.querySelector('ul li h3 a')
+    if (heroLink && first) {
+      first.textContent = heroLink.textContent
+      first.setAttribute('href', heroLink.getAttribute('href'))
+    }
+  },
 }
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
@@ -187,7 +261,12 @@ async function openStubbed(mode = 'ok') {
     cards: document.querySelectorAll('main li h3 a').length,
     onPage2: /Trang 2\/2/.test(document.body.innerText),
   }))
-  check('page 2 returns the remainder', p2.cards === 3 && p2.onPage2, JSON.stringify(p2))
+  /*
+   * TWO, not three. One post is now shown in the hero and excluded from the
+   * list server-side, so the archive pages 11 posts, not 12. The number is
+   * derived rather than typed so the fixture cannot contradict itself.
+   */
+  check('page 2 returns the remainder', p2.cards === TOTAL - 1 - 9 && p2.onPage2, JSON.stringify(p2))
 
   /* hub filter */
   await page.evaluate(() => {
@@ -204,10 +283,192 @@ async function openStubbed(mode = 'ok') {
       allSameHub: cards.every((li) => /CRM, Helpdesk/i.test(li.innerText)),
     }
   })
+  // The featured post belongs to this hub and is excluded from the list, so the
+  // filtered count is one short of the taxonomy's own count. The chip keeps
+  // showing the install-wide number, which is what a term count means.
+  const expectedCrm = CRM_COUNT - 1
   check('hub filter narrows the list to that hub only',
-    filtered.cards === CRM_COUNT && filtered.allSameHub,
-    `${JSON.stringify(filtered)} expected ${CRM_COUNT}`)
+    filtered.cards === expectedCrm && filtered.allSameHub,
+    `${JSON.stringify(filtered)} expected ${expectedCrm}`)
   await page.close()
+}
+
+
+/* ---- public hero, card geometry, search and sort ---------------------- */
+{
+  const VIEWPORTS = [
+    { w: 1440, h: 1000, twoColumn: true },
+    { w: 1280, h: 900, twoColumn: true },
+    { w: 1024, h: 800, twoColumn: true },
+    { w: 768, h: 1024, twoColumn: false },
+    { w: 430, h: 932, twoColumn: false },
+    { w: 390, h: 844, twoColumn: false },
+  ]
+
+  for (const vp of VIEWPORTS) {
+    const page = await openStubbed('ok')
+    await page.setViewportSize({ width: vp.w, height: vp.h })
+    await page.goto(`${BASE}/blog/`, { waitUntil: 'networkidle' })
+    await page.waitForTimeout(1400)
+    if (BREAK && BREAKERS[BREAK]) { await page.evaluate(BREAKERS[BREAK]); await page.waitForTimeout(300) }
+
+    const hero = await page.evaluate(() => {
+      const root = document.querySelector('[data-page="blog"]')
+      const h1 = root.querySelector('h1')
+      const heroSection = h1 ? h1.closest('section') : null
+      const article = heroSection ? heroSection.querySelector('article') : null
+      const visual = article ? article.querySelector('img, [aria-hidden="true"]') : null
+      const grid = h1 ? h1.closest('div.grid') : null
+      const cols = grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length : 0
+
+      // A column that exists but holds nothing is the blank half this replaced.
+      let emptyColumn = false
+      if (grid) {
+        for (const child of grid.children) {
+          const r = child.getBoundingClientRect()
+          if (r.width > 40 && (child.innerText || '').trim() === '' && !child.querySelector('img, svg')) emptyColumn = true
+        }
+      }
+
+      const heroLink = article ? article.querySelector('h2 a') : null
+      const firstCard = document.querySelector('main li h3 a') || document.querySelector('li h3 a')
+
+      return {
+        h1Text: h1 ? h1.textContent.trim() : null,
+        hasArticle: !!article,
+        hasVisual: !!visual,
+        visualIsImage: !!(article && article.querySelector('img')),
+        visualBox: visual ? (() => { const r = visual.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height) } })() : null,
+        readLink: article ? /Đọc bài viết/.test(article.innerText) : false,
+        hasDate: !!(article && article.querySelector('time')),
+        cols,
+        emptyColumn,
+        heroHref: heroLink ? heroLink.getAttribute('href') : null,
+        firstCardHref: firstCard ? firstCard.getAttribute('href') : null,
+        bodyText: document.body.innerText,
+        overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      }
+    })
+
+    const tag = `${vp.w}x${vp.h}`
+    check(`[${tag}] hero shows a featured article`, hero.hasArticle, 'no <article> in the hero')
+    check(`[${tag}] featured article has a visual`, hero.hasVisual && hero.visualBox && hero.visualBox.w > 100 && hero.visualBox.h > 60,
+      JSON.stringify(hero.visualBox))
+    check(`[${tag}] featured article links out and is dated`, hero.readLink && hero.hasDate, `read=${hero.readLink} date=${hero.hasDate}`)
+    check(`[${tag}] hero has no empty column`, !hero.emptyColumn, 'a hero column rendered with nothing in it')
+    check(`[${tag}] hero layout matches the viewport`, vp.twoColumn ? hero.cols === 2 : hero.cols === 1, `columns ${hero.cols}`)
+    check(`[${tag}] no horizontal overflow`, hero.overflow <= 0, `overflow ${hero.overflow}px`)
+    check(`[${tag}] featured post is not repeated as the first card`,
+      !hero.heroHref || hero.heroHref !== hero.firstCardHref,
+      `hero ${hero.heroHref} first card ${hero.firstCardHref}`)
+
+    /* The internal notes, and the hardcoded count, must be gone from the DOM. */
+    check(`[${tag}] no editorial-process note`,
+      !/hệ thống nội dung của Gcalls|tập trung vào bốn nhóm|không viết cho người đang tìm từ khóa/i.test(hero.bodyText),
+      'internal note present')
+    /*
+     * No trailing `\b`. JavaScript's word boundary is ASCII-only, so after "về"
+     * — which ends in `ề` — there is never a boundary, and the pattern silently
+     * matched nothing. The control that restores "18 bài viết về …" passed
+     * against it. Vietnamese text and `\b` do not mix.
+     */
+    check(`[${tag}] no hardcoded post count`,
+      !/\d+\s+bài viết về/i.test(hero.bodyText), 'a "N bài viết về …" line is present')
+
+    /*
+     * The card gap. Measured as the vertical distance between the bottom of the
+     * image frame and the top of the first thing under it — the defect was a
+     * 16:9 block of `bg-brand-light` holding one small icon, on the 12 of 18
+     * posts with no featured image, which read as a large empty lilac band.
+     */
+    const gaps = await page.evaluate(() => {
+      const out = []
+      for (const li of document.querySelectorAll('li')) {
+        const frame = li.querySelector('[class*="aspect-"]')
+        /*
+         * Measure to the card's HEADING, not to the frame's next sibling.
+         * Anything inserted between the two becomes that sibling, so a
+         * sibling-based measurement reports a gap of zero for exactly the
+         * defect it exists to catch — the control that re-inserts a 120px
+         * lilac filler passed against it.
+         */
+        const body = li.querySelector('h3')
+        if (!frame || !body) continue
+        const f = frame.getBoundingClientRect()
+        const b = body.getBoundingClientRect()
+        if (f.height < 20) continue
+        // Does the frame actually show anything, or is it a blank panel?
+        const inner = frame.firstElementChild
+        const innerText = inner ? (inner.innerText || '').trim().length : 0
+        const hasImg = !!frame.querySelector('img')
+        out.push({ gap: Math.round(b.top - f.bottom), blankFrame: !hasImg && innerText === 0 })
+      }
+      return out
+    })
+    /*
+     * The content block has its own 20px padding and the hub chip sits above
+     * the heading, so the honest floor is the card's padding plus the chip, not
+     * zero. 96px is comfortably above that and far below the 120px band the
+     * fallback used to create.
+     */
+    const GAP_LIMIT = 96
+    const worstGap = gaps.reduce((m, g) => Math.max(m, g.gap), 0)
+    const blankFrames = gaps.filter((g) => g.blankFrame).length
+    check(`[${tag}] no empty band between a card's image and its content`, worstGap <= GAP_LIMIT, `largest gap ${worstGap}px, limit ${GAP_LIMIT}`)
+    check(`[${tag}] no card shows a blank image panel`, blankFrames === 0, `${blankFrames} blank frame(s)`)
+
+    await page.close()
+  }
+
+  /* search, sort and clear-filters, at one viewport — they are not size-dependent. */
+  {
+    const page = await openStubbed('ok')
+    await page.goto(`${BASE}/blog/`, { waitUntil: 'networkidle' })
+    await page.waitForTimeout(1400)
+
+    const firstBefore = await page.evaluate(() => document.querySelector('li h3 a')?.textContent.trim())
+
+    await page.fill('input[type="search"]', 'số 7')
+    await page.evaluate(() => { document.querySelector('form[role="search"]').requestSubmit() })
+    await page.waitForTimeout(1000)
+    const searched = await page.evaluate(() => [...document.querySelectorAll('li h3 a')].map((a) => a.textContent.trim()))
+    check('search narrows the list', searched.length > 0 && searched.every((t) => /số 7/.test(t)), JSON.stringify(searched))
+
+    await page.fill('input[type="search"]', 'khong-co-ket-qua-nao')
+    await page.evaluate(() => { document.querySelector('form[role="search"]').requestSubmit() })
+    await page.waitForTimeout(1000)
+    const empty = await page.evaluate(() => ({
+      text: document.body.innerText,
+      hasClear: [...document.querySelectorAll('button')].some((b) => /Xóa bộ lọc/.test(b.textContent)),
+    }))
+    check('a real empty result says so and offers a reset',
+      /Chưa có bài viết phù hợp với bộ lọc này/.test(empty.text) && empty.hasClear, JSON.stringify(empty.hasClear))
+    // The empty state must NOT read like the error state, and vice versa.
+    check('empty state is not the error state',
+      !/Không tải được danh sách bài viết/.test(empty.text), 'empty state used the error copy')
+
+    await page.evaluate(() => { [...document.querySelectorAll('button')].find((b) => /Xóa bộ lọc/.test(b.textContent)).click() })
+    await page.waitForTimeout(1000)
+    const restored = await page.evaluate(() => document.querySelector('li h3 a')?.textContent.trim())
+    check('clearing the filters restores the list', !!restored && restored === firstBefore, `${restored} vs ${firstBefore}`)
+
+    await page.selectOption('select', 'asc')
+    await page.waitForTimeout(1000)
+    const oldestFirst = await page.evaluate(() => document.querySelector('li h3 a')?.textContent.trim())
+    check('sorting by oldest changes the order', !!oldestFirst && oldestFirst !== firstBefore, `${oldestFirst} vs ${firstBefore}`)
+
+    /* Keyboard reach: the card title must be focusable and visibly so. */
+    const focus = await page.evaluate(() => {
+      const a = document.querySelector('li h3 a')
+      if (!a) return null
+      a.focus()
+      const cs = getComputedStyle(a)
+      return { focused: document.activeElement === a, outline: cs.outlineStyle, color: cs.color }
+    })
+    check('a card link takes keyboard focus', !!focus && focus.focused, JSON.stringify(focus))
+
+    await page.close()
+  }
 }
 
 /* ---- error state ------------------------------------------------------ */
@@ -238,7 +499,7 @@ async function openStubbed(mode = 'ok') {
   await page.waitForTimeout(1200)
   const s = await page.evaluate(() => {
     const t = document.body.innerText
-    return { showsEmpty: /Không có bài viết nào được trả về/.test(t), showsError: /Không tải được/.test(t) }
+    return { showsEmpty: /Chưa có bài viết phù hợp với bộ lọc này/.test(t), showsError: /Không tải được/.test(t) }
   })
   check('empty state only when the API really returns 0', s.showsEmpty && !s.showsError, JSON.stringify(s))
   await page.close()

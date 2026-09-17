@@ -176,9 +176,21 @@ export async function fetchPosts(options: {
    * -> 400, `?gcalls_hub=12` -> 200.
    */
   hub?: number | null
+  /** Free-text search, passed to WordPress rather than filtered client-side, so paging and totals stay correct. */
+  search?: string
+  /** `desc` newest first (default), `asc` oldest first. */
+  order?: 'asc' | 'desc'
+  /**
+   * Post to leave out of the list.
+   *
+   * The archive shows one post in the hero; repeating it as the first card
+   * reads as a duplicate rather than as emphasis. Excluding it server-side (not
+   * by filtering the rendered page) keeps `total` and `totalPages` honest.
+   */
+  exclude?: number | null
   signal?: AbortSignal
 }): Promise<WpPostsPage> {
-  const { page = 1, perPage = 9, hub = null, signal } = options
+  const { page = 1, perPage = 9, hub = null, search = '', order = 'desc', exclude, signal } = options
   const params = new URLSearchParams({
     page: String(page),
     per_page: String(perPage),
@@ -186,6 +198,9 @@ export async function fetchPosts(options: {
     _fields: 'id,slug,link,date,title,excerpt,_links,_embedded',
   })
   if (hub) params.set('gcalls_hub', String(hub))
+  if (search.trim()) params.set('search', search.trim())
+  if (order === 'asc') params.set('order', 'asc')
+  if (exclude) params.set('exclude', String(exclude))
 
   let res: Response
   try {
@@ -224,4 +239,38 @@ export async function fetchHubs(signal?: AbortSignal): Promise<readonly WpHub[]>
   } catch {
     return []
   }
+}
+
+/**
+ * The post to feature at the top of the archive.
+ *
+ * WordPress's own notion of "this is the one to lead with" is a STICKY post, so
+ * that is asked for first. The live install currently has none — verified, 18
+ * published posts and an empty sticky list — so the newest published post is the
+ * documented fallback rather than an accident. Either way the hero has a real
+ * post to show; it is never left blank and never filled with an invented one.
+ *
+ * Returns `null` only when the install genuinely has no published post, or when
+ * the request fails — the caller renders its own state for that, and must not
+ * present a failure as "no articles".
+ */
+export async function fetchFeaturedPost(signal?: AbortSignal): Promise<WpPost | null> {
+  const common = '_embed=wp:featuredmedia,wp:term&_fields=id,slug,link,date,title,excerpt,_links,_embedded'
+
+  const read = async (query: string): Promise<WpPost | null> => {
+    const res = await fetch(`${wpRestBase()}wp/v2/posts?${query}`, {
+      signal,
+      headers: { Accept: 'application/json' },
+    })
+    if (!res.ok) return null
+    const raw = (await res.json()) as RawPost[]
+    return Array.isArray(raw) && raw.length ? normalise(raw[0]) : null
+  }
+
+  // `sticky=true` is a filter, not a sort: an install with no sticky post
+  // returns an empty array here, which is why the fallback is a second request
+  // rather than a `[0]` on the same one.
+  const sticky = await read(`sticky=true&per_page=1&${common}`)
+  if (sticky) return sticky
+  return read(`per_page=1&orderby=date&order=desc&${common}`)
 }

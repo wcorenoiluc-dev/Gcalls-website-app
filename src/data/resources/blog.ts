@@ -28,18 +28,29 @@ export const BLOG: BlogContent = {
     solution: 'Tư vấn vận hành',
   },
 
+  /*
+   * `/blog/` renders `BlogHero`, not `ResourceHeroSection`, so these strings are
+   * no longer on screen. They are kept in sync with what IS on screen rather
+   * than left stale, because they still feed the page's metadata and because a
+   * data file that contradicts the page it describes is a trap for the next
+   * person reading it.
+   *
+   * The previous copy described the editorial process — four subject groups,
+   * "written for operators, not for people searching keywords" — and a note
+   * explaining that articles are read from the content system. Both read as an
+   * internal brief on a page meant for customers, and neither survives here or
+   * in the bundle. There is deliberately no `microcopy`.
+   */
   hero: {
     eyebrow: 'BLOG GCALLS',
-    h1: 'Góc nhìn vận hành về tổng đài, tích hợp hệ thống và chất lượng hội thoại',
+    h1: 'Góc nhìn giúp doanh nghiệp nâng tầm trải nghiệm khách hàng',
     description:
-      'Blog Gcalls tập trung vào bốn nhóm chủ đề: cách tổ chức hoạt động nghe gọi hằng ngày, cách kết nối cuộc gọi với CRM và Helpdesk, cách vận hành chăm sóc khách hàng đa kênh, và cách kiểm soát chất lượng hội thoại với sự hỗ trợ của AI. Nội dung viết cho người trực tiếp vận hành, không viết cho người đang tìm từ khóa.',
-    primaryCta: { label: 'Đăng ký tư vấn vận hành' },
+      'Cập nhật xu hướng, kinh nghiệm và hướng dẫn thực tiễn về tổng đài, chăm sóc khách hàng, CRM, AI và tự động hóa.',
+    primaryCta: { label: 'Đăng ký tư vấn' },
     secondaryCta: {
       label: 'Xem các chủ đề biên tập',
       href: '#chu-de-bien-tap',
     },
-    microcopy:
-      'Bài viết được đọc trực tiếp từ hệ thống nội dung của Gcalls, kèm ngày đăng và chủ đề thật. Lọc theo chủ đề để xem đúng phần bạn đang quan tâm.',
   },
 
   purpose: {
@@ -167,7 +178,7 @@ export const BLOG: BlogContent = {
         links: [{ label: 'Giải pháp theo ngành', path: ROUTES.industries }],
       },
     ],
-    note: 'Đây là phạm vi biên tập. Danh sách bài viết thực tế nằm ở phần đầu trang, đọc trực tiếp từ hệ thống nội dung và lọc được theo chủ đề.',
+    note: 'Đây là phạm vi biên tập. Toàn bộ bài viết nằm ở phần đầu trang và có thể lọc theo chủ đề.',
   },
 
 
@@ -225,7 +236,7 @@ export const BLOG: BlogContent = {
   faq: [
     {
       q: 'Bài viết trên trang này lấy từ đâu?',
-      a: 'Danh sách bài viết được đọc trực tiếp từ hệ thống nội dung của Gcalls mỗi lần mở trang, kèm ngày đăng và chủ đề thật. Trang không giữ một bản sao riêng, nên bài vừa đăng sẽ xuất hiện ở đây mà không cần cập nhật giao diện.',
+      a: 'Danh sách luôn hiển thị bài mới nhất, kèm ngày đăng và chủ đề. Bài vừa được đăng sẽ xuất hiện ngay trên trang này.',
     },
     {
       q: 'Có thể lọc bài viết theo chủ đề không?',
@@ -245,9 +256,9 @@ export const BLOG: BlogContent = {
 
   finalCta: {
     eyebrow: 'BLOG',
-    h2: 'Có câu hỏi vận hành chưa tìm được câu trả lời?',
+    h2: 'Biến mỗi cuộc trò chuyện thành một trải nghiệm tốt hơn',
     description:
-      'Mô tả tình huống đội ngũ đang gặp để Gcalls trao đổi trực tiếp. Nếu là câu hỏi nhiều doanh nghiệp cùng quan tâm, nội dung sẽ được đưa vào kế hoạch biên tập của blog.',
-    primaryCta: { label: 'Đăng ký tư vấn vận hành', path: ROUTES.contact },
+      'Khám phá cách Gcalls hỗ trợ doanh nghiệp kết nối, chăm sóc khách hàng và theo dõi hiệu quả tương tác trên một hệ thống.',
+    primaryCta: { label: 'Đăng ký tư vấn', path: ROUTES.contact },
   },
 }

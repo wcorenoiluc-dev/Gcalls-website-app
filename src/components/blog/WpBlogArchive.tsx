@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
-import { AlertCircle, ArrowRight, Calendar, FileText, RefreshCw } from 'lucide-react'
+import { AlertCircle, ArrowRight, Calendar, RefreshCw, Search } from 'lucide-react'
 import { CtaButton } from '@/components/common/Button'
 import { Container, Section, SectionHeader } from '@/components/common/primitives'
+import { PostVisual } from './PostVisual'
 import {
   fetchHubs,
   fetchPosts,
@@ -44,43 +45,18 @@ function formatDate(iso: string): string {
   return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })
 }
 
-/**
- * Fallback visual for a post with no featured image.
- *
- * A consistent Gcalls-branded panel — never a "No Image Found" placeholder and
- * never a stock photo standing in for an article it has nothing to do with.
- * Decorative, so it is hidden from assistive technology: the link's own text
- * already names the article.
- */
-function ImageFallback() {
-  return (
-    <div
-      className="flex h-full w-full items-center justify-center bg-brand-light"
-      aria-hidden="true"
-    >
-      <FileText size={28} className="text-brand/60" />
-    </div>
-  )
-}
-
 function PostCard({ post }: { post: WpPost }) {
   const hub = post.hubs[0]
   return (
     <li className="flex h-full flex-col overflow-hidden rounded-[16px] border border-brand-border bg-white transition-shadow hover:shadow-[0_14px_40px_rgba(103,58,183,0.11)]">
-      <div className="aspect-[16/9] w-full overflow-hidden bg-brand-light">
-        {post.image ? (
-          <img
-            src={post.image.src}
-            alt={post.image.alt}
-            width={post.image.width}
-            height={post.image.height}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <ImageFallback />
-        )}
+      {/*
+        * No `bg-brand-light` on this box any more. It was the card's own
+        * background showing through the 12 posts that have no featured image,
+        * and it read as a large empty lilac band between the picture and the
+        * copy. `PostVisual` now always fills the frame with something real.
+        */}
+      <div className="aspect-[16/9] w-full overflow-hidden">
+        <PostVisual post={post} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
       </div>
 
       <div className="flex flex-1 flex-col p-5">
@@ -90,7 +66,11 @@ function PostCard({ post }: { post: WpPost }) {
           </span>
         )}
 
-        <h3 className="text-[16px] font-bold leading-snug text-foreground">
+        {/*
+          * `line-clamp` clips by LINE BOX, so Vietnamese diacritics above and
+          * below the line survive it; a fixed pixel height would shave them.
+          */}
+        <h3 className="line-clamp-2 text-[16px] font-bold leading-snug text-foreground">
           {/* An external permalink: WordPress owns the article route, not React Router. */}
           <a
             href={post.link}
@@ -139,13 +119,35 @@ function Skeleton() {
   )
 }
 
-export function WpBlogArchive() {
+export function WpBlogArchive({
+  excludeId = null,
+  ready = true,
+}: {
+  excludeId?: number | null
+  /**
+   * False while the page is still deciding which post the hero will take.
+   *
+   * The list stays on its skeleton rather than being unmounted: an unmounted
+   * list is a tall white gap, and rendering one page of posts and then
+   * re-rendering it a moment later without the featured one is a visible
+   * reshuffle. Waiting costs one request's latency and avoids both.
+   */
+  ready?: boolean
+}) {
   const [state, setState] = useState<State>({ status: 'loading' })
   const [page, setPage] = useState(1)
   // Term ID, not slug — the REST taxonomy filter rejects slugs with a 400.
   const [hub, setHub] = useState<number | null>(null)
   const [hubs, setHubs] = useState<readonly WpHub[]>([])
   const [reloadKey, setReloadKey] = useState(0)
+  /*
+   * `query` is what the reader is typing; `search` is what has been sent. They
+   * are separate so a keystroke does not fire a request, and so the "no
+   * results" copy describes the search that actually ran.
+   */
+  const [query, setQuery] = useState('')
+  const [search, setSearch] = useState('')
+  const [order, setOrder] = useState<'desc' | 'asc'>('desc')
 
   useEffect(() => {
     const ac = new AbortController()
@@ -154,9 +156,13 @@ export function WpBlogArchive() {
   }, [])
 
   useEffect(() => {
+    if (!ready) {
+      setState({ status: 'loading' })
+      return
+    }
     const ac = new AbortController()
     setState({ status: 'loading' })
-    fetchPosts({ page, perPage: PER_PAGE, hub, signal: ac.signal })
+    fetchPosts({ page, perPage: PER_PAGE, hub, search, order, exclude: excludeId, signal: ac.signal })
       .then((data) => setState({ status: 'ready', data }))
       .catch((err: unknown) => {
         if (err instanceof DOMException && err.name === 'AbortError') return
@@ -167,28 +173,77 @@ export function WpBlogArchive() {
         })
       })
     return () => ac.abort()
-  }, [page, hub, reloadKey])
+  }, [ready, page, hub, search, order, excludeId, reloadKey])
 
   const selectHub = useCallback((id: number | null) => {
     setHub(id)
     setPage(1)
   }, [])
 
-  const total = state.status === 'ready' ? state.data.total : null
+  const clearFilters = useCallback(() => {
+    setHub(null)
+    setQuery('')
+    setSearch('')
+    setOrder('desc')
+    setPage(1)
+  }, [])
+
+  const filtered = hub !== null || search !== '' || order !== 'desc'
 
   return (
     <Section ariaLabelledBy="blog-archive">
       <Container>
-        <SectionHeader
-          eyebrow="BÀI VIẾT"
-          title="Bài viết mới nhất"
-          titleId="blog-archive"
-          lead={
-            total === null
-              ? 'Các bài viết về vận hành tổng đài, chăm sóc khách hàng và tích hợp hệ thống.'
-              : `${total} bài viết về vận hành tổng đài, chăm sóc khách hàng và tích hợp hệ thống.`
-          }
-        />
+        {/*
+          * No lead line. It used to read "18 bài viết về …", which told a
+          * reader nothing they wanted and hardcoded a number the moment the
+          * 19th post was published.
+          */}
+        <SectionHeader eyebrow="BÀI VIẾT" title="Mới nhất từ Gcalls" titleId="blog-archive" />
+
+        <form
+          className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
+          role="search"
+          onSubmit={(e) => {
+            e.preventDefault()
+            setSearch(query.trim())
+            setPage(1)
+          }}
+        >
+          <div className="relative min-w-0 flex-1">
+            <Search
+              size={16}
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Tìm bài viết"
+              aria-label="Tìm bài viết"
+              className="min-h-[44px] w-full rounded-[10px] border border-brand-border bg-white pl-9 pr-3 text-[15px] text-foreground placeholder:text-muted-foreground focus-visible:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
+            />
+          </div>
+
+          <label className="flex items-center gap-2 text-[13px] font-semibold text-muted-foreground">
+            <span className="whitespace-nowrap">Sắp xếp</span>
+            <select
+              value={order}
+              onChange={(e) => {
+                setOrder(e.target.value === 'asc' ? 'asc' : 'desc')
+                setPage(1)
+              }}
+              className="min-h-[44px] rounded-[10px] border border-brand-border bg-white px-3 text-[14px] font-semibold text-foreground focus-visible:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
+            >
+              <option value="desc">Mới nhất</option>
+              <option value="asc">Cũ nhất</option>
+            </select>
+          </label>
+
+          <CtaButton variant="outline" type="submit">
+            Tìm
+          </CtaButton>
+        </form>
 
         {hubs.length > 0 && (
           <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Lọc theo chủ đề">
@@ -255,11 +310,16 @@ export function WpBlogArchive() {
         )}
 
         {state.status === 'ready' && state.data.posts.length === 0 && (
-          <p className="mt-10 rounded-[16px] border border-brand-border bg-white p-6 text-[15px] leading-relaxed text-muted-foreground">
-            {hub
-              ? 'Chưa có bài viết nào trong chủ đề này. Chọn “Tất cả” để xem toàn bộ bài viết.'
-              : 'Không có bài viết nào được trả về.'}
-          </p>
+          <div className="mt-10 flex flex-col items-start gap-4 rounded-[16px] border border-brand-border bg-white p-6">
+            <p className="text-[15px] leading-relaxed text-muted-foreground">
+              Chưa có bài viết phù hợp với bộ lọc này.
+            </p>
+            {filtered && (
+              <CtaButton variant="outline" onClick={clearFilters}>
+                Xóa bộ lọc
+              </CtaButton>
+            )}
+          </div>
         )}
 
         {state.status === 'ready' && state.data.posts.length > 0 && (

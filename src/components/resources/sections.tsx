@@ -123,10 +123,12 @@ export function ResourceHeroSection({ content }: { content: ResourcePageBase }) 
             </CtaLink>
           </div>
 
-          <p className="mt-5 flex items-start gap-2 text-[15px] leading-relaxed text-muted-foreground">
-            <Info size={15} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
-            {hero.microcopy}
-          </p>
+          {hero.microcopy && (
+            <p className="mt-5 flex items-start gap-2 text-[15px] leading-relaxed text-muted-foreground">
+              <Info size={15} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
+              {hero.microcopy}
+            </p>
+          )}
         </div>
       </Container>
     </section>
@@ -505,12 +507,22 @@ export function ResourcePageLayout({
   content,
   jsonLd,
   children,
+  hero,
   routingTinted = false,
   faqTinted = true,
 }: {
   content: ResourcePageBase
   jsonLd: unknown
   children: ReactNode
+  /**
+   * Replaces section 01 for the one route that has real imagery to lead with.
+   *
+   * Additive and defaulted, so the five resource pages that share the standard
+   * hero are untouched: the alternative was adding an image slot to
+   * `ResourceHeroSection`, which would have left those five with an empty
+   * right-hand column and nothing honest to put in it.
+   */
+  hero?: ReactNode
   /**
    * Section tinting alternates down the page, and the body length differs per
    * page, so the two sections that follow the body take their tint from the
@@ -538,7 +550,7 @@ export function ResourcePageLayout({
         </Container>
       </div>
 
-      {/* 01 */} <ResourceHeroSection content={content} />
+      {/* 01 */} {hero ?? <ResourceHeroSection content={content} />}
       {/* 02 */} <ResourcePurposeSection content={content} />
       {/* 03 */} <ResourceNavSection current={content.route} />
 
