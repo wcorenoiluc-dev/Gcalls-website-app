@@ -49,15 +49,9 @@ function PostCard({ post }: { post: WpPost }) {
   const hub = post.hubs[0]
   return (
     <li className="flex h-full flex-col overflow-hidden rounded-[16px] border border-brand-border bg-white transition-shadow hover:shadow-[0_14px_40px_rgba(103,58,183,0.11)]">
-      {/*
-        * No `bg-brand-light` on this box any more. It was the card's own
-        * background showing through the 12 posts that have no featured image,
-        * and it read as a large empty lilac band between the picture and the
-        * copy. `PostVisual` now always fills the frame with something real.
-        */}
-      <div className="aspect-[16/9] w-full overflow-hidden">
-        <PostVisual post={post} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
-      </div>
+      {/* `PostVisual` owns the 16:9 frame and always fills it — see the note
+        * there about the unlayered `img{height:auto}` reset. */}
+      <PostVisual post={post} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
 
       <div className="flex flex-1 flex-col p-5">
         {hub && (

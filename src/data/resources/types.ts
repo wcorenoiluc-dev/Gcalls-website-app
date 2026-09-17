@@ -97,7 +97,13 @@ export interface ResourceHero {
   /** Always routed through the shared lead architecture. */
   primaryCta: { label: string }
   /** In-page anchor into this page's own body. Must match a rendered id. */
-  secondaryCta: { label: string; href: string }
+  /**
+   * Optional: `/blog/` has none.
+   *
+   * It pointed at `#chu-de-bien-tap`, the editorial-scope section, which this
+   * release removed — a button that scrolls to nothing is worse than no button.
+   */
+  secondaryCta?: { label: string; href: string }
   /**
    * Optional since /blog/ took its own hero.
    *
@@ -168,7 +174,17 @@ export interface ResourcePageBase {
   /** Conversion context carried by every CTA on the page. */
   lead: LeadCtaContext
   hero: ResourceHero
-  purpose: ResourcePurpose
+  /**
+   * Optional: `/blog/` has none.
+   *
+   * The section names the publication's intended readers in personas. On a page
+   * that describes a RESOURCE that is useful; on the blog it is an editorial
+   * brief shown to people who came to read, so the blog carries neither the
+   * section nor the data. Deleting the data rather than just the render keeps
+   * the strings out of the bundle and stops this file describing a page that no
+   * longer exists.
+   */
+  purpose?: ResourcePurpose
   routing: ResourceRouting
   /**
    * Optional because the FAQ page's own body IS its questions — giving it a

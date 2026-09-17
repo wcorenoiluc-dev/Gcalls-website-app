@@ -78,11 +78,18 @@ function FeaturedCard({ post }: { post: WpPost }) {
 
   return (
     <article className="min-w-0 overflow-hidden rounded-[20px] border border-brand-border bg-white shadow-[0_18px_50px_rgba(103,58,183,0.10)]">
-      <div className="aspect-[16/9] w-full overflow-hidden">
-        <PostVisual post={post} priority sizes="(min-width: 1024px) 50vw, 100vw" />
-      </div>
+      <PostVisual post={post} priority sizes="(min-width: 1024px) 50vw, 100vw" />
 
-      <div className="p-6 sm:p-7">
+      {/*
+        * Natural document flow, and nothing that stretches.
+        *
+        * No min-height to match the copy column, no `justify-content:
+        * space-between`, no `margin-top: auto` on the CTA — the card is as tall
+        * as what is in it. Padding steps 20 / 24 / 28px with the viewport, which
+        * is also the image-to-content gap because the content block starts
+        * immediately under the frame.
+        */}
+      <div className="p-5 sm:p-6 lg:p-7">
         {hub && (
           <span className="inline-flex w-fit rounded-full bg-brand-light px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-brand">
             {hub.name}
@@ -103,7 +110,7 @@ function FeaturedCard({ post }: { post: WpPost }) {
           </p>
         )}
 
-        <div className="mt-5">
+        <div className="mt-5 sm:mt-6">
           <CtaLink to={post.link} variant="outline">
             Đọc bài viết
             <ArrowRight size={18} aria-hidden="true" />
@@ -122,7 +129,7 @@ function FeaturedSkeleton() {
       aria-hidden="true"
     >
       <div className="aspect-[16/9] w-full bg-brand-light" />
-      <div className="space-y-3 p-6 sm:p-7">
+      <div className="space-y-3 p-5 sm:p-6 lg:p-7">
         <div className="h-3 w-28 rounded bg-brand-light" />
         <div className="h-5 w-full rounded bg-brand-light" />
         <div className="h-5 w-3/5 rounded bg-brand-light" />

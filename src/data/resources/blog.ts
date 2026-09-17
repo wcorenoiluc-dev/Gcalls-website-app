@@ -16,9 +16,9 @@
  */
 
 import { ROUTES } from '@/config/navigation'
-import type { BlogContent } from './types'
+import type { ResourcePageBase } from './types'
 
-export const BLOG: BlogContent = {
+export const BLOG: ResourcePageBase = {
   id: 'blog',
   route: ROUTES.blog,
   breadcrumbLabel: 'Blog',
@@ -47,140 +47,22 @@ export const BLOG: BlogContent = {
     description:
       'Cập nhật xu hướng, kinh nghiệm và hướng dẫn thực tiễn về tổng đài, chăm sóc khách hàng, CRM, AI và tự động hóa.',
     primaryCta: { label: 'Đăng ký tư vấn' },
-    secondaryCta: {
-      label: 'Xem các chủ đề biên tập',
-      href: '#chu-de-bien-tap',
-    },
   },
 
-  purpose: {
-    eyebrow: 'MỤC ĐÍCH VÀ ĐỐI TƯỢNG',
-    h2: 'Viết cho người phải trả lời câu hỏi "đội mình đang vận hành thế nào?"',
-    description:
-      'Mỗi bài viết trên blog này nhắm tới một quyết định vận hành cụ thể mà người đọc đang phải đưa ra, và nêu rõ điều gì phụ thuộc vào hệ thống, quy trình hoặc quy định của từng doanh nghiệp.',
-    audience: [
-      {
-        title: 'Trưởng nhóm Sales có đội gọi ra',
-        detail:
-          'Người chịu trách nhiệm về khối lượng liên hệ, chất lượng ghi nhận thông tin và việc bàn giao khách hàng giữa các nhân sự.',
-      },
-      {
-        title: 'Quản lý chăm sóc khách hàng',
-        detail:
-          'Người phải bảo đảm yêu cầu từ hotline, Zalo, Facebook hay email đều được tiếp nhận và không rơi giữa các kênh.',
-      },
-      {
-        title: 'Người phụ trách chất lượng hội thoại',
-        detail:
-          'Người xây dựng bộ tiêu chí đánh giá, nghe lại cuộc gọi và cần cách kiểm soát chất lượng ở quy mô lớn hơn khả năng nghe thủ công.',
-      },
-      {
-        title: 'Người phụ trách hệ thống và tích hợp',
-        detail:
-          'Người đánh giá khả năng kết nối giữa tổng đài và CRM, Helpdesk hoặc hệ thống bán hàng đang dùng, và phạm vi dữ liệu được đồng bộ.',
-      },
-    ],
-    note: 'Blog không thay thế tư vấn triển khai. Những nội dung phụ thuộc vào hệ thống hiện tại, quy mô đội ngũ hoặc quy định viễn thông đều được nêu rõ là cần khảo sát riêng.',
-  },
-
-  categories: {
-    eyebrow: 'SÁU DANH MỤC',
-    h2: 'Phạm vi biên tập của blog',
-    description:
-      'Sáu danh mục dưới đây là phạm vi nội dung đã được xác định. Mỗi danh mục nêu các chủ đề sẽ được viết và dẫn tới trang đã hoàn thiện đang trình bày cùng vấn đề.',
-    anchorId: 'chu-de-bien-tap',
-    items: [
-      {
-        id: 'van-hanh-call-center',
-        title: 'Vận hành call center',
-        detail:
-          'Cách tổ chức hoạt động nghe gọi hằng ngày của một đội ngũ: phân bổ hotline, luồng tiếp nhận cuộc gọi đến, ghi nhận thông tin sau cuộc gọi và theo dõi hoạt động của đội.',
-        topics: [
-          'Cách thiết kế luồng tiếp nhận cuộc gọi đến cho đội ngũ nhiều nhóm',
-          'Những thông tin nên được ghi nhận ngay trong cuộc gọi thay vì sau đó',
-          'Cách quản lý nhìn được hoạt động gọi của đội mà không cần nghe lại toàn bộ',
-        ],
-        links: [
-          { label: 'Gcalls Plus Webphone', path: ROUTES.gcallsPlus },
-          { label: 'Bảng giá Gcalls', path: ROUTES.pricing },
-        ],
-      },
-      {
-        id: 'tich-hop-crm-helpdesk',
-        title: 'Tích hợp CRM và Helpdesk',
-        detail:
-          'Cách để cuộc gọi hoạt động cùng dữ liệu khách hàng: hiển thị thông tin khách khi có cuộc gọi, đồng bộ lịch sử liên hệ về đúng hồ sơ, và gắn cuộc gọi với ticket đang xử lý.',
-        topics: [
-          'Cần chuẩn bị gì trước khi kết nối tổng đài với CRM đang dùng',
-          'Khác biệt giữa đồng bộ lịch sử cuộc gọi và đồng bộ toàn bộ dữ liệu khách hàng',
-          'Vì sao phạm vi tích hợp phụ thuộc vào API mà nền tảng đó cung cấp',
-        ],
-        links: [
-          { label: 'Tổng đài tích hợp CRM', path: ROUTES.crmIntegration },
-          { label: 'Tổng đài tích hợp Helpdesk', path: ROUTES.helpdeskIntegration },
-          { label: 'Tất cả nền tảng tích hợp', path: ROUTES.integrations },
-        ],
-      },
-      {
-        id: 'giao-tiep-quoc-te',
-        title: 'Giao tiếp quốc tế',
-        detail:
-          'Những điều cần cân nhắc khi doanh nghiệp liên hệ khách hàng ngoài Việt Nam: đầu số theo quốc gia, hồ sơ pháp lý, và cách tổ chức đội ngũ làm việc lệch múi giờ.',
-        topics: [
-          'Vì sao khả năng cấp số ở mỗi quốc gia phụ thuộc quy định sở tại',
-          'Những hồ sơ thường được yêu cầu khi đăng ký số quốc tế',
-          'Cách tổ chức hoạt động hỗ trợ khách hàng ở nhiều múi giờ',
-        ],
-        links: [
-          { label: 'Tổng đài quốc tế', path: ROUTES.internationalCalling },
-        ],
-      },
-      {
-        id: 'trai-nghiem-da-kenh',
-        title: 'Trải nghiệm khách hàng đa kênh',
-        detail:
-          'Cách hợp nhất hội thoại từ hotline, Zalo, Facebook, email và SMS về một nơi, và cách giữ ngữ cảnh khách hàng khi họ chuyển kênh giữa chừng.',
-        topics: [
-          'Điều gì thất lạc khi mỗi kênh được xử lý bằng một công cụ riêng',
-          'Cách phân loại yêu cầu khách hàng để không có kênh nào bị bỏ sót',
-          'Khi nào một doanh nghiệp thật sự cần nền tảng đa kênh',
-        ],
-        links: [
-          { label: 'Gcalls CX', path: ROUTES.gcallsCx },
-          { label: 'Tổng đài tích hợp Helpdesk', path: ROUTES.helpdeskIntegration },
-        ],
-      },
-      {
-        id: 'voicebot-va-ai-qc',
-        title: 'Voicebot và AI QC',
-        detail:
-          'Vai trò thực tế của AI trong hoạt động thoại: tự động hóa cuộc gọi có kịch bản cố định, và hỗ trợ đánh giá chất lượng hội thoại ở quy mô lớn hơn khả năng nghe thủ công.',
-        topics: [
-          'Loại cuộc gọi nào phù hợp để đưa vào kịch bản tự động, loại nào không',
-          'Cách xây dựng bộ tiêu chí đánh giá trước khi nghĩ tới chấm điểm tự động',
-          'Vì sao kết quả phân tích của AI vẫn cần người kiểm chứng',
-        ],
-        links: [
-          { label: 'Gcalls Voicebot AI', path: ROUTES.voicebotAi },
-          { label: 'QA QC Center', path: ROUTES.qcCenter },
-        ],
-      },
-      {
-        id: 'van-hanh-theo-nganh',
-        title: 'Vận hành theo ngành',
-        detail:
-          'Cùng một hệ thống tổng đài được dùng rất khác nhau giữa các ngành. Danh mục này viết về đặc thù vận hành của từng ngành và điều đó thay đổi cách triển khai ra sao.',
-        topics: [
-          'Điểm khác nhau giữa gọi ra tuyển sinh và gọi ra thu hồi công nợ',
-          'Yêu cầu về lưu vết hội thoại trong các ngành có quy định chặt',
-          'Cách đội thuê ngoài vận hành nhiều chiến dịch trên cùng một hệ thống',
-        ],
-        links: [{ label: 'Giải pháp theo ngành', path: ROUTES.industries }],
-      },
-    ],
-    note: 'Đây là phạm vi biên tập. Toàn bộ bài viết nằm ở phần đầu trang và có thể lọc theo chủ đề.',
-  },
-
+  /*
+   * No `purpose` and no `categories`.
+   *
+   * They rendered "MỤC ĐÍCH VÀ ĐỐI TƯỢNG" — the blog's intended readers, as
+   * personas — and "Phạm vi biên tập", the editorial category list. Both
+   * describe how the publication is commissioned, on a page whose visitors came
+   * to read articles. Deleting the DATA, not just the render, is deliberate:
+   * fields kept "just in case" still ship in the bundle and leave this file
+   * describing a page that no longer exists.
+   *
+   * Nothing replaces them. The hub filter in the archive toolbar already lets a
+   * reader browse by topic, so a "Chủ đề nổi bật" section would be the same
+   * control twice, added only to fill the gap they left.
+   */
 
   routing: {
     eyebrow: 'BẮT ĐẦU TỪ BÀI TOÁN',

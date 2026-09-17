@@ -1,4 +1,4 @@
-import { ArrowRight, ClipboardCheck, FolderTree, Info, Layers, Tag } from 'lucide-react'
+import { ArrowRight, ClipboardCheck, Info, Layers, Tag } from 'lucide-react'
 import { Link } from 'react-router'
 import {
   Card,
@@ -9,7 +9,6 @@ import {
 import { ResourceLinkList } from './sections'
 import { leadAwareHref } from '@/lib/leads/ctaLink'
 import type {
-  BlogContent,
   CaseStudiesContent,
   EbookContent,
   GuidesContent,
@@ -31,85 +30,6 @@ const CARD_LINK =
 
 /* ── Blog: editorial categories ──────────────────────────────────────────── */
 
-/**
- * Editorial categories.
- *
- * `topics` render as a bulleted list of SUBJECTS, never as links and never
- * styled as headlines, because an article that does not exist must not look
- * clickable. See the guard at the head of `src/data/resources/blog.ts`.
- */
-export function BlogCategorySection({ content }: { content: BlogContent }) {
-  const { categories } = content
-
-  return (
-    <Section ariaLabelledBy={`${content.id}-categories`}>
-      <Container>
-        <div id={categories.anchorId} className="scroll-mt-24" />
-
-        <SectionHeader
-          eyebrow={categories.eyebrow}
-          eyebrowIcon={<FolderTree size={14} aria-hidden="true" />}
-          title={categories.h2}
-          titleId={`${content.id}-categories`}
-          lead={categories.description}
-        />
-
-        <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.items.map((category) => (
-            <Card as="li" key={category.id} className="flex h-full flex-col p-6">
-              <h3 className="text-base font-bold leading-snug text-foreground sm:text-lg">
-                {category.title}
-              </h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-                {category.detail}
-              </p>
-
-              <p className="mt-5 text-[13px] font-bold uppercase tracking-wider text-brand">
-                Chủ đề sẽ được viết
-              </p>
-              <ul className="mt-2 flex flex-col gap-2">
-                {category.topics.map((topic) => (
-                  <li
-                    key={topic}
-                    className="flex items-start gap-2 text-[15px] leading-relaxed text-muted-foreground"
-                  >
-                    <span
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"
-                      aria-hidden="true"
-                    />
-                    {topic}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-auto">
-                <p className="mt-5 text-[13px] font-bold uppercase tracking-wider text-brand">
-                  Trang đã hoàn thiện
-                </p>
-                <ResourceLinkList links={category.links} />
-              </div>
-            </Card>
-          ))}
-        </ul>
-
-        <p className="mx-auto mt-8 flex max-w-3xl items-start gap-2 text-[15px] leading-relaxed text-muted-foreground">
-          <Info size={15} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
-          {categories.note}
-        </p>
-      </Container>
-    </Section>
-  )
-}
-
-/* ── Guides: operational journeys ────────────────────────────────────────── */
-
-/**
- * The six guide paths.
- *
- * Each renders all four required parts. The question is the card's heading
- * because that is what a reader scans for; the title sits under it as the
- * label used elsewhere on the site.
- */
 export function GuidePathSection({ content }: { content: GuidesContent }) {
   const { paths } = content
 

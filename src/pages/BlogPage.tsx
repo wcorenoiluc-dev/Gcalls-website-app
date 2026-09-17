@@ -3,7 +3,6 @@ import { SITE_ORIGIN } from '@/config/seo'
 import { BLOG, buildResourceJsonLd } from '@/data/resources'
 import '@/styles/pages-intl-industries-resources.css'
 import { ResourcePageLayout } from '@/components/resources/sections'
-import { BlogCategorySection } from '@/components/resources/bodies'
 import { WpBlogArchive } from '@/components/blog/WpBlogArchive'
 import { BlogHero } from '@/components/blog/BlogHero'
 import { fetchFeaturedPost, type WpPost } from '@/lib/wp/posts'
@@ -20,6 +19,14 @@ import { fetchFeaturedPost, type WpPost } from '@/lib/wp/posts'
  * Everything on this page comes from WordPress at runtime — posts, hubs, dates,
  * images and permalinks. Nothing about an article is authored in this
  * repository, and nothing is invented when a field is missing.
+ *
+ * Two sections are deliberately absent. "MỤC ĐÍCH VÀ ĐỐI TƯỢNG" described the
+ * publication's intended readers in personas, and "Phạm vi biên tập" listed the
+ * editorial categories — both are statements about how the blog is commissioned,
+ * on a page whose readers came to read. Neither is replaced: the hub filter in
+ * the toolbar already lets a reader browse by topic, so a "Chủ đề nổi bật"
+ * section would be the same control twice, added only to fill the space they
+ * left.
  *
  * Structured data stays BreadcrumbList + FAQPage. Still no `Article` or
  * `BlogPosting` node: the archive is not an article, and WordPress emits the
@@ -54,6 +61,7 @@ export function BlogPage() {
         content={BLOG}
         jsonLd={jsonLd}
         hero={<BlogHero featured={featured} status={status} />}
+        showPurpose={false}
       >
         {/*
           * The list waits for the featured post before it runs, so the exclusion
@@ -61,7 +69,6 @@ export function BlogPage() {
           * It stays mounted while it waits, showing its skeleton.
           */}
         <WpBlogArchive excludeId={featured?.id ?? null} ready={status !== 'loading'} />
-        <BlogCategorySection content={BLOG} />
       </ResourcePageLayout>
     </div>
   )

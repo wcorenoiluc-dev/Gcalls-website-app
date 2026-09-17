@@ -754,17 +754,17 @@ export const SITEMAP: SitemapEntry[] = [
     eyebrow: 'Tài nguyên',
     title: 'Blog Gcalls | Kiến thức vận hành Call Center và CRM',
     exactTitle: true,
-    /**
-     * Describes the EDITORIAL SCOPE, not an article inventory. WEB-RES-001
-     * built the blog as a foundation page: no article exists yet, so a
-     * description promising "bài viết của Gcalls" would be a search result that
-     * lies about what the page contains.
+    /*
+     * It now DOES promise articles, because there are 18 of them and the page
+     * reads them from WordPress at runtime. The previous wording described the
+     * editorial scope instead, and was written when the page had no article to
+     * show — a correct description of a page that no longer exists.
      */
     description:
-      'Phạm vi biên tập của blog Gcalls theo sáu danh mục: vận hành call center, tích hợp CRM và Helpdesk, giao tiếp quốc tế, trải nghiệm đa kênh, Voicebot và AI QC, vận hành theo ngành.',
+      'Bài viết của Gcalls về tổng đài, chăm sóc khách hàng, CRM, AI và tự động hóa — lọc theo chủ đề và đọc trực tiếp trên trang.',
     intro:
-      'Sáu danh mục biên tập và lối vào các trang đã hoàn thiện theo từng bài toán vận hành.',
-    summary: 'Phạm vi biên tập và góc nhìn vận hành.',
+      'Bài viết mới nhất, lọc được theo chủ đề.',
+    summary: 'Bài viết về vận hành tổng đài và trải nghiệm khách hàng.',
   },
   {
     id: 'WEB-027',

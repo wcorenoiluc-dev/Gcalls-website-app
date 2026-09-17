@@ -29,7 +29,29 @@ import path from 'node:path'
 
 const args = process.argv.slice(2)
 const flag = (n) => args.includes(n)
-const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d }
+/*
+ * Accepts BOTH `--break case` and `--break=case`.
+ *
+ * It used to read only the space-separated form, so `--break=image-not-filled`
+ * left BREAK null, no breaker ran, and the audit printed a clean 172/172 PASS
+ * for a run whose whole purpose was to fail. A negative control that cannot
+ * report "not caught" is worth nothing, so the parser now understands the
+ * `=` form and, below, an unrecognised flag is fatal rather than ignored.
+ */
+const opt = (n, d) => {
+  const i = args.indexOf(n)
+  if (i >= 0) return args[i + 1]
+  const eq = args.find((a) => a.startsWith(`${n}=`))
+  return eq ? eq.slice(n.length + 1) : d
+}
+const KNOWN = ['--serve', '--base', '--live', '--out', '--break']
+for (let i = 0; i < args.length; i++) {
+  const a = args[i]
+  if (!a.startsWith('--')) continue
+  const name = a.includes('=') ? a.slice(0, a.indexOf('=')) : a
+  if (!KNOWN.includes(name)) { console.error(`Unknown flag: ${a}`); process.exit(2) }
+  if (!a.includes('=') && name !== '--serve') i++
+}
 
 const PORT = 4193
 const SERVE = flag('--serve')
@@ -37,7 +59,11 @@ const BASE = opt('--base', `http://localhost:${PORT}`).replace(/\/$/, '')
 const LIVE = opt('--live', null)
 const OUT = opt('--out', 'scripts/blog-archive-results.json')
 const BREAK = opt('--break', null)
-if (BREAK && !['hero-no-featured', 'internal-notes', 'card-gap', 'hardcoded-count', 'featured-duplicate'].includes(BREAK)) {
+const BREAK_CASES = [
+  'hero-no-featured', 'internal-notes', 'card-gap', 'hardcoded-count', 'featured-duplicate',
+  'featured-min-height', 'empty-spacer', 'cta-margin-auto', 'purpose-section', 'image-not-filled',
+]
+if (BREAK && !BREAK_CASES.includes(BREAK)) {
   console.error(`Unknown --break case: ${BREAK}`)
   process.exit(2)
 }
@@ -180,6 +206,51 @@ const BREAKERS = {
       h.parentElement.appendChild(p)
     }
   },
+  // 6 — a min-height on the featured content, the classic way a card is
+  //     stretched to match a neighbouring column and grows a void.
+  'featured-min-height': () => {
+    const h1 = document.querySelector('[data-page="blog"] h1')
+    const art = h1 && h1.closest('section').querySelector('article')
+    const content = art && art.querySelector('[class*="aspect-"]')?.nextElementSibling
+    if (content) content.style.minHeight = '420px'
+  },
+  // 7 — an empty spacer between the picture and the copy.
+  'empty-spacer': () => {
+    const h1 = document.querySelector('[data-page="blog"] h1')
+    const art = h1 && h1.closest('section').querySelector('article')
+    const frame = art && art.querySelector('[class*="aspect-"]')
+    if (frame) {
+      const d = document.createElement('div')
+      d.style.height = '64px'
+      frame.parentElement.insertBefore(d, frame.nextSibling)
+    }
+  },
+  // 8 — `margin-top:auto` pushing the CTA to the foot of a stretched card.
+  'cta-margin-auto': () => {
+    const h1 = document.querySelector('[data-page="blog"] h1')
+    const art = h1 && h1.closest('section').querySelector('article')
+    const content = art && art.querySelector('[class*="aspect-"]')?.nextElementSibling
+    if (content) {
+      content.style.display = 'flex'
+      content.style.flexDirection = 'column'
+      content.style.minHeight = '420px'
+      const cta = [...content.querySelectorAll('a')].pop()
+      if (cta && cta.parentElement) cta.parentElement.style.marginTop = 'auto'
+    }
+  },
+  // 9 — the persona section restored.
+  'purpose-section': () => {
+    const main = document.querySelector('[data-page="blog"]')
+    const sec = document.createElement('section')
+    sec.innerHTML = '<h2>Viết cho người phải trả lời câu hỏi "đội mình đang vận hành thế nào?"</h2>'
+      + '<p>MỤC ĐÍCH VÀ ĐỐI TƯỢNG — Trưởng nhóm Sales có đội gọi ra.</p>'
+    main.appendChild(sec)
+  },
+  // 10 — the image no longer filling its frame: the defect this release fixes.
+  'image-not-filled': () => {
+    const img = document.querySelector('[data-page="blog"] article img')
+    if (img) { img.style.position = 'static'; img.style.height = 'auto' }
+  },
   // 5 — the featured article repeated as the first card.
   'featured-duplicate': () => {
     const heroLink = document.querySelector('[data-page="blog"] section article h2 a')
@@ -296,15 +367,22 @@ async function openStubbed(mode = 'ok') {
 
 /* ---- public hero, card geometry, search and sort ---------------------- */
 {
+  const measured = []
   const VIEWPORTS = [
     { w: 1440, h: 1000, twoColumn: true },
     { w: 1280, h: 900, twoColumn: true },
+    // 1100 and 900 sit either side of the `lg` (1024px) boundary where the hero
+    // collapses to one column. They are the widths a laptop at a non-maximised
+    // window actually uses, and nothing else in the list exercises them.
+    { w: 1100, h: 900, twoColumn: true },
     { w: 1024, h: 800, twoColumn: true },
+    { w: 900, h: 900, twoColumn: false },
     { w: 768, h: 1024, twoColumn: false },
     { w: 430, h: 932, twoColumn: false },
     { w: 390, h: 844, twoColumn: false },
   ]
 
+  globalThis.__measured = measured
   for (const vp of VIEWPORTS) {
     const page = await openStubbed('ok')
     await page.setViewportSize({ width: vp.w, height: vp.h })
@@ -374,6 +452,143 @@ async function openStubbed(mode = 'ok') {
      */
     check(`[${tag}] no hardcoded post count`,
       !/\d+\s+bài viết về/i.test(hero.bodyText), 'a "N bài viết về …" line is present')
+
+
+    /*
+     * ── the featured card, measured ──────────────────────────────────
+     *
+     * The defect this release fixes lived INSIDE the picture: an unlayered
+     * `img{height:auto}` in the bundle beat the `h-full` utility, so an image
+     * whose intrinsic ratio was not 16:9 rendered short and left the rest of
+     * its frame blank — 145px on the featured card at 1440, 97px on every grid
+     * card with an image, measured live. Paddings were never the problem, so
+     * the assertion is that the image FILLS ITS FRAME, not that some gap is
+     * small.
+     */
+    const feat = await page.evaluate(() => {
+      const h1 = document.querySelector('[data-page="blog"] h1')
+      const art = h1 && h1.closest('section').querySelector('article')
+      if (!art) return null
+      const frame = art.querySelector('[class*="aspect-"]')
+      const content = frame && frame.nextElementSibling
+      const badge = content && content.querySelector('span')
+      const title = content && content.querySelector('h2')
+      const time = content && content.querySelector('time')
+      const cta = content ? [...content.querySelectorAll('a')].pop() : null
+      const media = frame ? frame.querySelector('img, [aria-hidden="true"]') : null
+      const r = (el) => el.getBoundingClientRect()
+
+      // Anything inside the card that takes vertical space and shows nothing.
+      const empties = []
+      for (const el of art.querySelectorAll('*')) {
+        if (el.tagName === 'IMG' || el.closest('svg')) continue
+        const b = r(el)
+        if (b.height > 8 && !(el.innerText || '').trim() && !el.querySelector('img, svg')) {
+          empties.push({ tag: el.tagName, h: Math.round(b.height), cls: String(el.className).slice(0, 50) })
+        }
+      }
+
+      // The largest run of vertical space in the content block that no child occupies.
+      let void_ = 0
+      if (content) {
+        const kids = [...content.children].map(r).sort((a, b) => a.top - b.top)
+        const cb = r(content)
+        let cursor = cb.top
+        for (const k of kids) { void_ = Math.max(void_, Math.round(k.top - cursor)); cursor = Math.max(cursor, k.bottom) }
+        void_ = Math.max(void_, Math.round(cb.bottom - cursor))
+      }
+
+      /*
+       * The content wrapper's OWN border box, not the sum of its children. The
+       * first version summed children and then failed by ~118px on every
+       * viewport — padding and the margins between blocks are spacing, not
+       * void, and counting them as excess made a correct card look stretched.
+       * A wrapper that has been stretched still shows up here, because its own
+       * height is what grows.
+       */
+      const contentOwn = content ? r(content).height : 0
+
+      return {
+        mediaFillsFrame: media && frame ? Math.round(r(frame).bottom - r(media).bottom) : null,
+        mediaShortfall: media && frame ? Math.round(r(frame).height - r(media).height) : null,
+        imageToHub: badge && frame ? Math.round(r(badge).top - r(frame).bottom) : null,
+        hubToTitle: badge && title ? Math.round(r(title).top - r(badge).bottom) : null,
+        titleToDate: title && time ? Math.round(r(time).top - r(title).bottom) : null,
+        dateToCta: time && cta ? Math.round(r(cta).top - r(time).bottom) : null,
+        ctaToBottom: cta ? Math.round(r(art).bottom - r(cta).bottom) : null,
+        contentPadding: content ? getComputedStyle(content).padding : null,
+        contentMinHeight: content ? getComputedStyle(content).minHeight : null,
+        contentJustify: content ? getComputedStyle(content).justifyContent : null,
+        ctaWrapMarginTop: cta && cta.parentElement ? getComputedStyle(cta.parentElement).marginTop : null,
+        ctaLines: cta ? Math.round(r(cta).height / parseFloat(getComputedStyle(cta).lineHeight || '24')) : null,
+        cardHeight: Math.round(r(art).height),
+        contentOwnHeight: Math.round(contentOwn),
+        frameHeight: frame ? Math.round(r(frame).height) : null,
+        biggestVoid: void_,
+        empties,
+      }
+    })
+
+    /* Kept in the report so a reviewer reads the numbers, not just PASS. */
+    if (feat) measured.push({ viewport: `${vp.w}x${vp.h}`, ...feat, empties: feat.empties.length })
+    if (feat) {
+      /*
+       * ABSOLUTE difference. The first version allowed any negative shortfall,
+       * so a picture SPILLING out of its frame counted as filling it — the
+       * `image-not-filled` control produced -253px and passed. A frame and its
+       * picture must be the same height in both directions.
+       */
+      check(`[${tag}] featured image fills its frame exactly`,
+        feat.mediaShortfall !== null && Math.abs(feat.mediaShortfall) <= 4,
+        `frame and picture differ by ${feat.mediaShortfall}px`)
+      check(`[${tag}] image → hub gap within 32px`, feat.imageToHub !== null && feat.imageToHub <= 32,
+        `${feat.imageToHub}px`)
+      check(`[${tag}] date → CTA gap between 20 and 32px`, feat.dateToCta !== null && feat.dateToCta >= 20 && feat.dateToCta <= 32,
+        `${feat.dateToCta}px`)
+      check(`[${tag}] no empty element taller than 8px in the card`, feat.empties.length === 0,
+        JSON.stringify(feat.empties).slice(0, 160))
+      check(`[${tag}] no void taller than 48px inside the content block`, feat.biggestVoid <= 48,
+        `${feat.biggestVoid}px`)
+      check(`[${tag}] card is no more than 48px taller than its contents`,
+        feat.cardHeight - (feat.frameHeight + feat.contentOwnHeight) <= 48,
+        `card ${feat.cardHeight}, frame ${feat.frameHeight} + content ${feat.contentOwnHeight}`)
+      check(`[${tag}] featured content is not stretched`,
+        feat.contentMinHeight === '0px' || feat.contentMinHeight === 'auto',
+        `min-height ${feat.contentMinHeight}`)
+      check(`[${tag}] CTA is not pushed down by margin-top:auto`,
+        feat.ctaWrapMarginTop !== 'auto', `margin-top ${feat.ctaWrapMarginTop}`)
+      check(`[${tag}] featured card does not use space-between`,
+        feat.contentJustify !== 'space-between', feat.contentJustify)
+      check(`[${tag}] CTA stays on one line`, feat.ctaLines === null || feat.ctaLines <= 2, `${feat.ctaLines} lines`)
+    } else {
+      check(`[${tag}] featured card measurable`, false, 'no featured article to measure')
+    }
+
+    /* Every grid card's picture must fill its frame too — same root cause. */
+    const gridFill = await page.evaluate(() => {
+      const out = []
+      for (const li of document.querySelectorAll('li')) {
+        const frame = li.querySelector('[class*="aspect-"]')
+        if (!frame) continue
+        const fr = frame.getBoundingClientRect()
+        if (fr.height < 20) continue
+        const media = frame.querySelector('img, [aria-hidden="true"]')
+        if (!media) { out.push(-1); continue }
+        out.push(Math.round(fr.height - media.getBoundingClientRect().height))
+      }
+      return out
+    })
+    check(`[${tag}] every grid picture fills its frame exactly`,
+      gridFill.every((d) => Math.abs(d) <= 4),
+      `differences ${gridFill.join(',')}`)
+
+    /* The internal sections must be gone. */
+    check(`[${tag}] no purpose/persona section`,
+      !/MỤC ĐÍCH VÀ ĐỐI TƯỢNG|đội mình đang vận hành thế nào|Trưởng nhóm Sales có đội gọi ra/i.test(hero.bodyText),
+      'persona section present')
+    check(`[${tag}] no editorial-scope section`,
+      !/Phạm vi biên tập của blog|chủ đề biên tập|người trực tiếp vận hành/i.test(hero.bodyText),
+      'editorial scope section present')
 
     /*
      * The card gap. Measured as the vertical distance between the bottom of the
@@ -531,7 +746,7 @@ if (LIVE) {
 await browser.close()
 if (server) server.kill()
 
-const summary = { generatedAt: new Date().toISOString(), checks: checks.length, passed: checks.length - failures.length, failed: failures.length, live: liveReport, failures }
+const summary = { generatedAt: new Date().toISOString(), checks: checks.length, passed: checks.length - failures.length, failed: failures.length, live: liveReport, featured: globalThis.__measured || [], failures }
 fs.mkdirSync(path.dirname(OUT), { recursive: true })
 fs.writeFileSync(OUT, JSON.stringify(summary, null, 2))
 

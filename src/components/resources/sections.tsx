@@ -117,10 +117,12 @@ export function ResourceHeroSection({ content }: { content: ResourcePageBase }) 
           <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
             <ResourceConsultCta content={content} label={hero.primaryCta.label} />
 
-            <CtaLink to={hero.secondaryCta.href} variant="outline" fullWidth>
-              {hero.secondaryCta.label}
-              <ArrowRight size={18} aria-hidden="true" />
-            </CtaLink>
+            {hero.secondaryCta && (
+              <CtaLink to={hero.secondaryCta.href} variant="outline" fullWidth>
+                {hero.secondaryCta.label}
+                <ArrowRight size={18} aria-hidden="true" />
+              </CtaLink>
+            )}
           </div>
 
           {hero.microcopy && (
@@ -139,6 +141,9 @@ export function ResourceHeroSection({ content }: { content: ResourcePageBase }) 
 
 export function ResourcePurposeSection({ content }: { content: ResourcePageBase }) {
   const { purpose } = content
+  if (!purpose) {
+    return null
+  }
 
   return (
     <Section ariaLabelledBy={`${content.id}-purpose`}>
@@ -508,6 +513,7 @@ export function ResourcePageLayout({
   jsonLd,
   children,
   hero,
+  showPurpose = true,
   routingTinted = false,
   faqTinted = true,
 }: {
@@ -523,6 +529,17 @@ export function ResourcePageLayout({
    * right-hand column and nothing honest to put in it.
    */
   hero?: ReactNode
+  /**
+   * `/blog/` opts out of section 02.
+   *
+   * "MỤC ĐÍCH VÀ ĐỐI TƯỢNG" describes who the blog is written for, in personas
+   * — a team lead with an outbound desk, a CX manager, a QA owner. That is an
+   * editorial brief about the publication, addressed to whoever commissions it,
+   * and it sits on a page whose readers came for articles. It stays on the other
+   * resource pages, where the section describes the RESOURCE rather than the
+   * people who write it.
+   */
+  showPurpose?: boolean
   /**
    * Section tinting alternates down the page, and the body length differs per
    * page, so the two sections that follow the body take their tint from the
@@ -551,7 +568,7 @@ export function ResourcePageLayout({
       </div>
 
       {/* 01 */} {hero ?? <ResourceHeroSection content={content} />}
-      {/* 02 */} <ResourcePurposeSection content={content} />
+      {/* 02 */} {showPurpose && <ResourcePurposeSection content={content} />}
       {/* 03 */} <ResourceNavSection current={content.route} />
 
       {/* 04 — page-specific body */}
