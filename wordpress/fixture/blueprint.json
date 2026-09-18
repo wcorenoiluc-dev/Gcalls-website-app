@@ -1,19 +1,37 @@
 {
   "$schema": "https://playground.wordpress.net/blueprint-schema.json",
   "landingPage": "/wp-admin/admin.php?page=gcalls-content-studio",
-  "preferredVersions": { "php": "8.3", "wp": "latest" },
-  "features": { "networking": false },
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": false
+  },
   "login": true,
   "steps": [
-    { "step": "activatePlugin", "pluginPath": "gcalls-core/gcalls-core.php" },
-    { "step": "activatePlugin", "pluginPath": "gcalls-react-shell/gcalls-react-shell.php" },
-    { "step": "activatePlugin", "pluginPath": "gcalls-content-studio/gcalls-content-studio.php" },
-    { "step": "activateTheme", "themeFolderName": "gcalls-theme" },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "gcalls-core/gcalls-core.php"
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "gcalls-react-shell/gcalls-react-shell.php"
+    },
+    {
+      "step": "activatePlugin",
+      "pluginPath": "gcalls-content-studio/gcalls-content-studio.php"
+    },
+    {
+      "step": "activateTheme",
+      "themeFolderName": "gcalls-theme"
+    },
     {
       "step": "setSiteOptions",
       "options": {
         "permalink_structure": "/%postname%/",
-        "blogname": "Gcalls Fixture"
+        "blogname": "Gcalls Fixture",
+        "gcalls_react_shell_scope": "all_marketing_routes"
       }
     },
     {

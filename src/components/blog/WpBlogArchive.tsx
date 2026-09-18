@@ -5,7 +5,7 @@ import { Container, Section, SectionHeader } from '@/components/common/primitive
 import { PostVisual } from './PostVisual'
 import {
   fetchHubs,
-  fetchPosts,
+  fetchPostsPrefix,
   type WpHub,
   type WpPost,
   type WpPostsPage,
@@ -186,7 +186,18 @@ export function WpBlogArchive({
    * than nine, which is the honest arithmetic: the ninth is the hero.
    */
   const postsResource = useWpResource<WpPostsPage>(
-    (signal) => fetchPosts({ page, perPage: PER_PAGE, hub, search, order, signal }),
+    /*
+     * Cumulative overfetch: ask for the first `page * PER_PAGE + 1` posts and
+     * slice this page out of them.
+     *
+     * The +1 is the hero's seat. Whichever post the hero borrows — newest,
+     * sticky, or one from the middle of the set — removing it shifts the rest
+     * up by one, and because every page is cut from the same prefix, nothing
+     * falls through a page boundary. Asking WordPress for page N directly
+     * cannot do that: page 1 would come back one short and page 2 would start
+     * after the post that page 1 never showed.
+     */
+    (signal) => fetchPostsPrefix({ count: page * PER_PAGE + 1, hub, search, order, signal }),
     [page, hub, search, order],
     { isEmpty: (d) => d.posts.length === 0 },
   )
@@ -214,12 +225,27 @@ export function WpBlogArchive({
    * published and still reachable — through the hero — so subtracting it would
    * under-report how much of the blog a reader can get to.
    */
-  const posts = postsResource.state.status === 'success'
-    ? postsResource.state.data.posts.filter((p) => p.id !== excludeId)
-    : []
-  const totalPages = postsResource.state.status === 'success'
-    ? postsResource.state.data.totalPages
-    : 0
+  const loaded = postsResource.state.status === 'success' ? postsResource.state.data : null
+
+  /*
+   * The hero's post, removed from the list it already sits above.
+   *
+   * `excludeId` may arrive long after this data did, or never. Neither case
+   * re-runs the request: the filter is applied to what is already in hand, so
+   * a featured response that resolves late simply removes one card, and one
+   * that never resolves leaves the grid complete and correct.
+   */
+  const archivePool = loaded ? loaded.posts.filter((p) => p.id !== excludeId) : []
+  const posts = archivePool.slice((page - 1) * PER_PAGE, page * PER_PAGE)
+
+  /*
+   * Pages are counted over what the ARCHIVE shows, which is every published
+   * post except the one in the hero. `total` itself keeps counting the hero:
+   * the post is still published and still reachable, so subtracting it from
+   * the total would under-report the blog.
+   */
+  const archiveTotal = loaded ? Math.max(0, loaded.total - (excludeId !== null ? 1 : 0)) : 0
+  const totalPages = loaded ? Math.max(1, Math.ceil(archiveTotal / PER_PAGE)) : 0
 
   /*
    * Hand the newest post up as a possible hero.

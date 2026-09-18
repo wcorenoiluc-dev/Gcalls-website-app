@@ -456,3 +456,73 @@ function gcalls_m7_unseed_media(): array {
 	}
 	return array( 'unseeded' => $done );
 }
+
+/**
+ * Creates one published page per registry route, idempotently.
+ *
+ * The React Shell takes a request over by URI and renders regardless, but the
+ * document around it still comes from WordPress: with no page matching the
+ * URL, the main query is a 404 and `wp_head()` emits "Page not found" as the
+ * title. Live has real pages for these paths, so a fixture without them is
+ * testing a document the live site never serves.
+ *
+ * Idempotent by path: running it twice resolves the existing page instead of
+ * creating a second one, so the fixture cannot accumulate duplicates.
+ */
+function gcalls_fixture_seed_routes(): array {
+	$json = file_get_contents( WP_PLUGIN_DIR . '/gcalls-react-shell/routes.json' );
+	$reg  = json_decode( (string) $json, true );
+	$rows = isset( $reg['routes'] ) ? $reg['routes'] : $reg;
+
+	$created = 0; $reused = 0; $out = array();
+	foreach ( (array) $rows as $route ) {
+		$path = trim( (string) ( $route['path'] ?? '' ), '/' );
+		if ( '' === $path ) { $out[] = array( 'path' => '/', 'action' => 'front page' ); continue; }
+
+		$segments = explode( '/', $path );
+		$parent   = 0;
+		foreach ( $segments as $i => $slug ) {
+			$existing = get_page_by_path( implode( '/', array_slice( $segments, 0, $i + 1 ) ), OBJECT, 'page' );
+			if ( $existing ) { $parent = (int) $existing->ID; if ( $i === count( $segments ) - 1 ) { $reused++; } continue; }
+			$parent = (int) wp_insert_post( array(
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_title'   => (string) ( $route['key'] ?? $slug ),
+				'post_name'    => $slug,
+				'post_parent'  => $parent,
+				'post_content' => '',
+			) );
+			if ( $i === count( $segments ) - 1 ) { $created++; }
+		}
+		$out[] = array( 'path' => '/' . $path . '/', 'id' => $parent );
+	}
+	flush_rewrite_rules( false );
+	return array( 'created' => $created, 'reused' => $reused, 'routes' => count( (array) $rows ), 'pages' => $out );
+}
+
+add_action( 'wp_loaded', static function (): void {
+	if ( ! isset( $_GET['gcalls_fixture_routes'] ) ) { return; }
+	header( 'Content-Type: application/json; charset=utf-8' );
+	echo wp_json_encode( gcalls_fixture_seed_routes(), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE );
+	exit;
+} );
+
+/** Duplicate detection: how many published pages resolve to each route path. */
+add_action( 'wp_loaded', static function (): void {
+	if ( ! isset( $_GET['gcalls_fixture_pagecount'] ) ) { return; }
+	header( 'Content-Type: application/json; charset=utf-8' );
+	$json = file_get_contents( WP_PLUGIN_DIR . '/gcalls-react-shell/routes.json' );
+	$reg  = json_decode( (string) $json, true );
+	$rows = isset( $reg['routes'] ) ? $reg['routes'] : $reg;
+	$dupes = array(); $total = 0;
+	foreach ( (array) $rows as $route ) {
+		$path = trim( (string) ( $route['path'] ?? '' ), '/' );
+		if ( '' === $path ) { continue; }
+		$slug = basename( $path );
+		$q = new WP_Query( array( 'post_type' => 'page', 'name' => $slug, 'post_status' => 'publish', 'posts_per_page' => -1, 'fields' => 'ids' ) );
+		$total += count( $q->posts );
+		if ( count( $q->posts ) > 1 ) { $dupes[ $path ] = count( $q->posts ); }
+	}
+	echo wp_json_encode( array( 'pagesMatched' => $total, 'duplicates' => $dupes, 'duplicateCount' => count( $dupes ) ), JSON_PRETTY_PRINT );
+	exit;
+} );

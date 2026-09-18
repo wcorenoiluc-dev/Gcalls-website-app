@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-09-18T04:48:02.063Z",
+  "generatedAt": "2026-09-18T07:07:50.090Z",
   "checks": 220,
-  "passed": 215,
-  "failed": 5,
+  "passed": 220,
+  "failed": 0,
   "live": null,
   "featured": [
     {
@@ -166,26 +166,5 @@
       "empties": 0
     }
   ],
-  "failures": [
-    {
-      "name": "9 posts per page",
-      "detail": "got 8"
-    },
-    {
-      "name": "featured images render, none broken",
-      "detail": "images 5, broken 0"
-    },
-    {
-      "name": "every card shows a date",
-      "detail": "dates 8"
-    },
-    {
-      "name": "cards show their gcalls_hub",
-      "detail": "hub chips 8"
-    },
-    {
-      "name": "page 2 returns the remainder",
-      "detail": "{\"cards\":3,\"onPage2\":true}"
-    }
-  ]
+  "failures": []
 }

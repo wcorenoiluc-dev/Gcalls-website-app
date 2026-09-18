@@ -60,7 +60,8 @@
     "test:media-contract": "node scripts/media-contract-audit.mjs",
     "test:visual-sites": "node scripts/visual-render-site-inventory.mjs",
     "test:media-manifest": "node scripts/media-manifest-guard.mjs",
-    "test:media-controls": "node scripts/media-negative-controls.mjs"
+    "test:media-controls": "node scripts/media-negative-controls.mjs",
+    "test:blog-pagination": "node scripts/blog-pagination-contract.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "1.2.3",

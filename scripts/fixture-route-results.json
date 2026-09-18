@@ -1,0 +1,389 @@
+{
+  "base": "http://127.0.0.1:9700",
+  "expected": 38,
+  "ok200": 38,
+  "rootPass": 38,
+  "notFound": 0,
+  "rows": [
+    {
+      "key": "home",
+      "path": "/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "products",
+      "path": "/san-pham/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "gcallsPlus",
+      "path": "/gcalls-plus-webphone/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "qcCenter",
+      "path": "/qc-bot-ai/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "gcallsCx",
+      "path": "/gcalls-cx/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "voicebotAi",
+      "path": "/voicebot-ai/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "solutions",
+      "path": "/giai-phap/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "crmIntegration",
+      "path": "/tong-dai-tich-hop-crm/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "helpdeskIntegration",
+      "path": "/tong-dai-tich-hop-helpdesk/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "posIntegration",
+      "path": "/tong-dai-tich-hop-pos/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "internationalCalling",
+      "path": "/tong-dai-quoc-te/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "integrations",
+      "path": "/tich-hop/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "hubspot",
+      "path": "/tich-hop/hubspot/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "salesforce",
+      "path": "/tich-hop/salesforce/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "zohoCrm",
+      "path": "/tich-hop/zoho-crm/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "freshdesk",
+      "path": "/tich-hop/freshdesk/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "zendesk",
+      "path": "/tich-hop/zendesk/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "industries",
+      "path": "/nganh/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "education",
+      "path": "/nganh/giao-duc/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "finance",
+      "path": "/nganh/tai-chinh/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "insurance",
+      "path": "/nganh/bao-hiem/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "realEstate",
+      "path": "/nganh/bat-dong-san/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "ecommerce",
+      "path": "/nganh/thuong-mai-dien-tu/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "bpo",
+      "path": "/nganh/bpo/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "pricing",
+      "path": "/bang-gia/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "costEstimator",
+      "path": "/uoc-tinh-chi-phi/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "resources",
+      "path": "/tai-nguyen/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "blog",
+      "path": "/blog/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "guides",
+      "path": "/tai-nguyen/guides/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "caseStudies",
+      "path": "/tai-nguyen/case-studies/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "ebook",
+      "path": "/tai-nguyen/ebook/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "glossary",
+      "path": "/tai-nguyen/glossary/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "faq",
+      "path": "/tai-nguyen/faq/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "company",
+      "path": "/cong-ty/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "customers",
+      "path": "/cong-ty/khach-hang/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "partners",
+      "path": "/cong-ty/doi-tac/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "contact",
+      "path": "/lien-he/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    },
+    {
+      "key": "referral",
+      "path": "/referral/",
+      "status": 200,
+      "hasRoot": true,
+      "hasConfig": true,
+      "routeMatches": true,
+      "is404": false,
+      "error": null
+    }
+  ]
+}

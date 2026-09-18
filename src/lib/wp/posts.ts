@@ -274,3 +274,53 @@ export async function fetchFeaturedPost(signal?: AbortSignal): Promise<WpPost | 
   if (sticky) return sticky
   return read(`per_page=1&orderby=date&order=desc&${common}`)
 }
+
+/** WordPress refuses `per_page` above 100, so a longer prefix takes several requests. */
+const REST_MAX_PER_PAGE = 100
+
+/**
+ * The first `count` posts of the ordered archive, as one list.
+ *
+ * The archive pages by taking a PREFIX and slicing it, rather than asking
+ * WordPress for page N directly, because the hero post has to come out of the
+ * list and the hero's id is not known when the request starts. Excluding it
+ * server-side would put the id in the query, and the request would then re-run
+ * the moment the featured call resolved — two slow requests where one would do,
+ * which is the regression this shape exists to avoid.
+ *
+ * Fetching a prefix instead means the request depends only on the page number.
+ * The hero is removed from the data after it arrives, and because every page is
+ * sliced out of the same prefix, removing one post shifts everything after it
+ * by one without dropping anything at a page boundary.
+ *
+ * `total` is the count of ALL published posts, straight from X-WP-Total — the
+ * hero is still published and still reachable, so it stays counted.
+ */
+export async function fetchPostsPrefix(options: {
+  count: number
+  hub?: number | null
+  search?: string
+  order?: 'asc' | 'desc'
+  signal?: AbortSignal
+}): Promise<WpPostsPage> {
+  const { count, hub = null, search = '', order = 'desc', signal } = options
+
+  const posts: WpPost[] = []
+  let total = 0
+  let totalPages = 0
+
+  for (let page = 1; posts.length < count; page += 1) {
+    const perPage = Math.min(REST_MAX_PER_PAGE, count - posts.length)
+    const chunk = await fetchPosts({ page, perPage, hub, search, order, signal })
+    total = chunk.total
+    totalPages = chunk.totalPages
+    posts.push(...chunk.posts)
+
+    // Short read means we have reached the end of the archive; asking for the
+    // next page would be a 400 from WordPress, not an empty list.
+    if (chunk.posts.length < perPage) break
+    if (posts.length >= total) break
+  }
+
+  return { posts, total, totalPages }
+}
