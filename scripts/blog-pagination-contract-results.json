@@ -1,0 +1,352 @@
+{
+  "checks": [
+    {
+      "name": "[11 posts, hero at start] no duplicate ids across pages",
+      "pass": true,
+      "detail": "10 cards, 10 unique"
+    },
+    {
+      "name": "[11 posts, hero at start] hero never repeats in the grid",
+      "pass": true,
+      "detail": "https://wp.example/bai-1/"
+    },
+    {
+      "name": "[11 posts, hero at start] hero + every page = all published posts",
+      "pass": true,
+      "detail": "expected 10, got 10"
+    },
+    {
+      "name": "[11 posts, hero at start] page 1 is full when posts remain",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[11 posts, hero at start] last page holds the remainder",
+      "pass": true,
+      "detail": "lastPageSize=1 pages=2"
+    },
+    {
+      "name": "[11 posts, hero at start] archive never sends exclude",
+      "pass": true,
+      "detail": "[{\"perPage\":10,\"page\":1,\"exclude\":null},{\"perPage\":19,\"page\":1,\"exclude\":null}]"
+    },
+    {
+      "name": "[11 posts, hero at start] archive never asks per_page > 100",
+      "pass": true,
+      "detail": "[10,19]"
+    },
+    {
+      "name": "[11 posts, hero at middle] no duplicate ids across pages",
+      "pass": true,
+      "detail": "10 cards, 10 unique"
+    },
+    {
+      "name": "[11 posts, hero at middle] hero never repeats in the grid",
+      "pass": true,
+      "detail": "https://wp.example/bai-6/"
+    },
+    {
+      "name": "[11 posts, hero at middle] hero + every page = all published posts",
+      "pass": true,
+      "detail": "expected 10, got 10"
+    },
+    {
+      "name": "[11 posts, hero at middle] page 1 is full when posts remain",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[11 posts, hero at middle] last page holds the remainder",
+      "pass": true,
+      "detail": "lastPageSize=1 pages=2"
+    },
+    {
+      "name": "[11 posts, hero at middle] archive never sends exclude",
+      "pass": true,
+      "detail": "[{\"perPage\":10,\"page\":1,\"exclude\":null},{\"perPage\":19,\"page\":1,\"exclude\":null}]"
+    },
+    {
+      "name": "[11 posts, hero at middle] archive never asks per_page > 100",
+      "pass": true,
+      "detail": "[10,19]"
+    },
+    {
+      "name": "[11 posts, hero at end] no duplicate ids across pages",
+      "pass": true,
+      "detail": "10 cards, 10 unique"
+    },
+    {
+      "name": "[11 posts, hero at end] hero never repeats in the grid",
+      "pass": true,
+      "detail": "https://wp.example/bai-11/"
+    },
+    {
+      "name": "[11 posts, hero at end] hero + every page = all published posts",
+      "pass": true,
+      "detail": "expected 10, got 10"
+    },
+    {
+      "name": "[11 posts, hero at end] page 1 is full when posts remain",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[11 posts, hero at end] last page holds the remainder",
+      "pass": true,
+      "detail": "lastPageSize=1 pages=2"
+    },
+    {
+      "name": "[11 posts, hero at end] archive never sends exclude",
+      "pass": true,
+      "detail": "[{\"perPage\":10,\"page\":1,\"exclude\":null},{\"perPage\":19,\"page\":1,\"exclude\":null}]"
+    },
+    {
+      "name": "[11 posts, hero at end] archive never asks per_page > 100",
+      "pass": true,
+      "detail": "[10,19]"
+    },
+    {
+      "name": "[18 posts, hero at start] no duplicate ids across pages",
+      "pass": true,
+      "detail": "17 cards, 17 unique"
+    },
+    {
+      "name": "[18 posts, hero at start] hero never repeats in the grid",
+      "pass": true,
+      "detail": "https://wp.example/bai-1/"
+    },
+    {
+      "name": "[18 posts, hero at start] hero + every page = all published posts",
+      "pass": true,
+      "detail": "expected 17, got 17"
+    },
+    {
+      "name": "[18 posts, hero at start] page 1 is full when posts remain",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[18 posts, hero at start] last page holds the remainder",
+      "pass": true,
+      "detail": "lastPageSize=8 pages=2"
+    },
+    {
+      "name": "[18 posts, hero at start] archive never sends exclude",
+      "pass": true,
+      "detail": "[{\"perPage\":10,\"page\":1,\"exclude\":null},{\"perPage\":19,\"page\":1,\"exclude\":null}]"
+    },
+    {
+      "name": "[18 posts, hero at start] archive never asks per_page > 100",
+      "pass": true,
+      "detail": "[10,19]"
+    },
+    {
+      "name": "[18 posts, hero at middle] no duplicate ids across pages",
+      "pass": true,
+      "detail": "17 cards, 17 unique"
+    },
+    {
+      "name": "[18 posts, hero at middle] hero never repeats in the grid",
+      "pass": true,
+      "detail": "https://wp.example/bai-10/"
+    },
+    {
+      "name": "[18 posts, hero at middle] hero + every page = all published posts",
+      "pass": true,
+      "detail": "expected 17, got 17"
+    },
+    {
+      "name": "[18 posts, hero at middle] page 1 is full when posts remain",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[18 posts, hero at middle] last page holds the remainder",
+      "pass": true,
+      "detail": "lastPageSize=8 pages=2"
+    },
+    {
+      "name": "[18 posts, hero at middle] archive never sends exclude",
+      "pass": true,
+      "detail": "[{\"perPage\":10,\"page\":1,\"exclude\":null},{\"perPage\":19,\"page\":1,\"exclude\":null}]"
+    },
+    {
+      "name": "[18 posts, hero at middle] archive never asks per_page > 100",
+      "pass": true,
+      "detail": "[10,19]"
+    },
+    {
+      "name": "[18 posts, hero at end] no duplicate ids across pages",
+      "pass": true,
+      "detail": "17 cards, 17 unique"
+    },
+    {
+      "name": "[18 posts, hero at end] hero never repeats in the grid",
+      "pass": true,
+      "detail": "https://wp.example/bai-18/"
+    },
+    {
+      "name": "[18 posts, hero at end] hero + every page = all published posts",
+      "pass": true,
+      "detail": "expected 17, got 17"
+    },
+    {
+      "name": "[18 posts, hero at end] page 1 is full when posts remain",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[18 posts, hero at end] last page holds the remainder",
+      "pass": true,
+      "detail": "lastPageSize=8 pages=2"
+    },
+    {
+      "name": "[18 posts, hero at end] archive never sends exclude",
+      "pass": true,
+      "detail": "[{\"perPage\":10,\"page\":1,\"exclude\":null},{\"perPage\":19,\"page\":1,\"exclude\":null}]"
+    },
+    {
+      "name": "[18 posts, hero at end] archive never asks per_page > 100",
+      "pass": true,
+      "detail": "[10,19]"
+    },
+    {
+      "name": "[203 posts, hero at start] no duplicate ids across pages",
+      "pass": true,
+      "detail": "202 cards, 202 unique"
+    },
+    {
+      "name": "[203 posts, hero at start] hero never repeats in the grid",
+      "pass": true,
+      "detail": "https://wp.example/bai-1/"
+    },
+    {
+      "name": "[203 posts, hero at start] hero + every page = all published posts",
+      "pass": true,
+      "detail": "expected 202, got 202"
+    },
+    {
+      "name": "[203 posts, hero at start] page 1 is full when posts remain",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[203 posts, hero at start] last page holds the remainder",
+      "pass": true,
+      "detail": "lastPageSize=4 pages=23"
+    },
+    {
+      "name": "[203 posts, hero at start] archive never sends exclude",
+      "pass": true,
+      "detail": "[{\"perPage\":10,\"page\":1,\"exclude\":null},{\"perPage\":19,\"page\":1,\"exclude\":null}]"
+    },
+    {
+      "name": "[203 posts, hero at start] archive never asks per_page > 100",
+      "pass": true,
+      "detail": "[10,19,28,37]"
+    },
+    {
+      "name": "[203 posts, hero at middle] no duplicate ids across pages",
+      "pass": true,
+      "detail": "202 cards, 202 unique"
+    },
+    {
+      "name": "[203 posts, hero at middle] hero never repeats in the grid",
+      "pass": true,
+      "detail": "https://wp.example/bai-102/"
+    },
+    {
+      "name": "[203 posts, hero at middle] hero + every page = all published posts",
+      "pass": true,
+      "detail": "expected 202, got 202"
+    },
+    {
+      "name": "[203 posts, hero at middle] page 1 is full when posts remain",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[203 posts, hero at middle] last page holds the remainder",
+      "pass": true,
+      "detail": "lastPageSize=4 pages=23"
+    },
+    {
+      "name": "[203 posts, hero at middle] archive never sends exclude",
+      "pass": true,
+      "detail": "[{\"perPage\":10,\"page\":1,\"exclude\":null},{\"perPage\":19,\"page\":1,\"exclude\":null}]"
+    },
+    {
+      "name": "[203 posts, hero at middle] archive never asks per_page > 100",
+      "pass": true,
+      "detail": "[10,19,28,37]"
+    },
+    {
+      "name": "[203 posts, hero at end] no duplicate ids across pages",
+      "pass": true,
+      "detail": "202 cards, 202 unique"
+    },
+    {
+      "name": "[203 posts, hero at end] hero never repeats in the grid",
+      "pass": true,
+      "detail": "https://wp.example/bai-203/"
+    },
+    {
+      "name": "[203 posts, hero at end] hero + every page = all published posts",
+      "pass": true,
+      "detail": "expected 202, got 202"
+    },
+    {
+      "name": "[203 posts, hero at end] page 1 is full when posts remain",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[203 posts, hero at end] last page holds the remainder",
+      "pass": true,
+      "detail": "lastPageSize=4 pages=23"
+    },
+    {
+      "name": "[203 posts, hero at end] archive never sends exclude",
+      "pass": true,
+      "detail": "[{\"perPage\":10,\"page\":1,\"exclude\":null},{\"perPage\":19,\"page\":1,\"exclude\":null}]"
+    },
+    {
+      "name": "[203 posts, hero at end] archive never asks per_page > 100",
+      "pass": true,
+      "detail": "[10,19,28,37]"
+    },
+    {
+      "name": "featured resolving does not trigger a second archive request",
+      "pass": true,
+      "detail": "page-1 requests: 1"
+    },
+    {
+      "name": "featured timeout still renders the grid",
+      "pass": true,
+      "detail": "cards=9"
+    },
+    {
+      "name": "featured timeout leaves no infinite skeleton",
+      "pass": true,
+      "detail": "skeletons=0"
+    },
+    {
+      "name": "fallback hero borrows a post",
+      "pass": true,
+      "detail": "no hero rendered"
+    },
+    {
+      "name": "fallback hero does not reappear in the grid",
+      "pass": true,
+      "detail": "https://wp.example/bai-1/"
+    },
+    {
+      "name": "fallback hero: no duplicates across pages",
+      "pass": true,
+      "detail": "17 vs 17"
+    }
+  ],
+  "passed": 69,
+  "total": 69,
+  "breakCase": null
+}

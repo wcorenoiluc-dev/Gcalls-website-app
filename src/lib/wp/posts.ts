@@ -309,18 +309,29 @@ export async function fetchPostsPrefix(options: {
   let total = 0
   let totalPages = 0
 
+  /*
+   * `per_page` is FIXED across the whole walk, and the result is trimmed at
+   * the end.
+   *
+   * Shrinking it on the last request to "just what is still needed" looks like
+   * an optimisation and is a data-corruption bug: WordPress computes the offset
+   * as (page - 1) * per_page, so asking for page 3 with per_page 8 returns
+   * posts 17-24, not 201-208. At 203 posts that produced 207 cards of which
+   * only 153 were distinct — duplicates on screen and fifty posts unreachable.
+   */
+  const perPage = Math.min(REST_MAX_PER_PAGE, Math.max(1, count))
+
   for (let page = 1; posts.length < count; page += 1) {
-    const perPage = Math.min(REST_MAX_PER_PAGE, count - posts.length)
     const chunk = await fetchPosts({ page, perPage, hub, search, order, signal })
     total = chunk.total
     totalPages = chunk.totalPages
     posts.push(...chunk.posts)
 
-    // Short read means we have reached the end of the archive; asking for the
-    // next page would be a 400 from WordPress, not an empty list.
+    // A short read is the end of the archive; asking for the next page would
+    // be a 400 from WordPress, not an empty list.
     if (chunk.posts.length < perPage) break
     if (posts.length >= total) break
   }
 
-  return { posts, total, totalPages }
+  return { posts: posts.slice(0, count), total, totalPages }
 }

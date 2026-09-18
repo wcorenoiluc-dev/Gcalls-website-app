@@ -412,18 +412,39 @@ function gcalls_m7_run(): array {
 }
 
 
-/** Slots the responsive audit measures, one per display mode and family. */
+/**
+ * One slot per route that has an authored visual — all 14 — plus extra slots
+ * that cover the display modes and image formats the contract distinguishes.
+ *
+ * The route list is DERIVED from the manifest, not typed here, so a route that
+ * gains a media slot is covered automatically and a route that loses one
+ * cannot leave a stale entry behind.
+ */
 function gcalls_m7_seed_plan(): array {
-	return array(
-		// route, section, slot, displayMode, image kind, alt
-		array( 'home', 'callTimeline', 'visual', 'contain', 'png', 'Giao diện mô phỏng' ),
-		array( 'home', 'crm', 'visual', 'natural', 'webp', 'Giao diện CRM' ),
-		array( 'gcallsPlus', 'hero', 'visual', 'contain', 'png', 'Webphone' ),
-		array( 'hubspot', 'hero', 'visual', 'contain', 'webp', 'HubSpot' ),
-		array( 'crmIntegration', 'hero', 'visual', 'contain', 'png', 'CRM' ),
-		array( 'gcallsCx', 'hero', 'visual', 'contain', 'webp', 'Inbox' ),
-		array( 'blog', 'hero', 'visual', 'cover', 'jpg', 'Ảnh hero blog' ),
-	);
+	$plan = array();
+	foreach ( Manifest::pages() as $page ) {
+		$routeKey = (string) ( $page['key'] ?? '' );
+		foreach ( (array) ( $page['sections'] ?? array() ) as $section ) {
+			$sk    = (string) ( $section['key'] ?? '' );
+			$found = null;
+			foreach ( (array) ( $section['fields'] ?? array() ) as $key => $field ) {
+				if ( 'image' !== ( $field['type'] ?? '' ) ) { continue; }
+				// The legacy hero is exercised by its own case; it has no
+				// display-mode sibling and must keep rendering natural.
+				if ( 'home' === $routeKey && 'heroImage' === $key ) { continue; }
+				$found = $key; break;
+			}
+			if ( null === $found ) { continue; }
+			$mode = (string) ( $section['defaults'][ $found . 'DisplayMode' ] ?? 'contain' );
+			// Transparent PNG for contain (product UI), JPEG for cover (photo).
+			$kind = 'cover' === $mode ? 'jpg' : ( 'natural' === $mode ? 'webp' : 'png' );
+			$plan[] = array( $routeKey, $sk, $found, $mode, $kind, "Ảnh {$routeKey}" );
+			break; // one slot per route is enough for a runtime round-trip
+		}
+	}
+	// One extra: a natural-mode slot, which no route declares by default.
+	$plan[] = array( 'home', 'crm', 'visual', 'natural', 'webp', 'Giao diện CRM' );
+	return $plan;
 }
 
 function gcalls_m7_seed_media(): array {
@@ -441,21 +462,51 @@ function gcalls_m7_seed_media(): array {
 		) );
 		$store->save_draft( $route, $section, $clean, 1, null );
 		list( $ok, $pubErrors ) = $store->publish( $route, 1, null );
-		$done[] = array( 'route' => $route, 'section' => $section, 'slot' => $slot, 'mode' => $mode, 'attachment' => $id, 'published' => (bool) $ok, 'errors' => $pubErrors, 'sanitizeErrors' => $errors );
+		$done[] = array( 'route' => $route, 'section' => $section, 'slot' => $slot, 'mode' => $mode, 'kind' => $kind, 'attachment' => $id, 'published' => (bool) $ok, 'errors' => $pubErrors, 'sanitizeErrors' => $errors );
 	}
 	return array( 'seeded' => $done );
 }
 
+/**
+ * Resets every seeded section.
+ *
+ * `restore_defaults()` PUBLISHES immediately — it rewrites post_content with
+ * the section removed and clears any draft — so there is nothing left to
+ * publish afterwards. Calling publish() here returned `no_draft` and was being
+ * read as "the reset failed" when the reset had in fact already taken effect.
+ * Success is therefore measured by the section being gone from published
+ * content, which is the thing that actually matters.
+ */
 function gcalls_m7_unseed_media(): array {
 	$store = new Store();
 	$done  = array();
 	foreach ( gcalls_m7_seed_plan() as list( $route, $section, $slot ) ) {
 		$store->restore_defaults( $route, $section, 1 );
-		list( $ok ) = $store->publish( $route, 1, null );
-		$done[] = array( 'route' => $route, 'section' => $section, 'restored' => (bool) $ok );
+		$published = $store->published( $route );
+		$gone      = ! isset( $published['sections'][ $section ][ $slot ] )
+			|| null === $published['sections'][ $section ][ $slot ];
+		$done[] = array( 'route' => $route, 'section' => $section, 'restored' => $gone );
 	}
 	return array( 'unseeded' => $done );
 }
+
+/** Blog fallback needs a state with no published posts; this toggles it. */
+add_action( 'wp_loaded', static function (): void {
+	if ( ! isset( $_GET['gcalls_fixture_posts'] ) ) { return; }
+	header( 'Content-Type: application/json; charset=utf-8' );
+	$mode = (string) $_GET['gcalls_fixture_posts'];
+	$ids  = get_posts( array( 'post_type' => 'post', 'post_status' => array( 'publish', 'draft' ), 'posts_per_page' => -1, 'fields' => 'ids' ) );
+	$n = 0;
+	foreach ( $ids as $id ) {
+		if ( 'none' === $mode ) { wp_update_post( array( 'ID' => $id, 'post_status' => 'draft' ) ); $n++; }
+	}
+	if ( 'restore' === $mode ) {
+		$drafts = get_posts( array( 'post_type' => 'post', 'post_status' => 'draft', 'posts_per_page' => -1, 'fields' => 'ids' ) );
+		foreach ( $drafts as $id ) { wp_update_post( array( 'ID' => $id, 'post_status' => 'publish' ) ); $n++; }
+	}
+	echo wp_json_encode( array( 'mode' => $mode, 'changed' => $n, 'published' => count( get_posts( array( 'post_type' => 'post', 'posts_per_page' => -1, 'fields' => 'ids' ) ) ) ) );
+	exit;
+} );
 
 /**
  * Creates one published page per registry route, idempotently.

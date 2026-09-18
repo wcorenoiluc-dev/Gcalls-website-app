@@ -1,0 +1,599 @@
+{
+  "checks": [
+    {
+      "name": "seed published cleanly on every planned slot",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "[home contain] renders at least one editable visual",
+      "pass": true,
+      "detail": "found 2"
+    },
+    {
+      "name": "[home contain] renders the published attachment",
+      "pass": true,
+      "detail": "oads/2026/09/m7-seed-png.png, ds/2026/09/m7-seed-webp.webp"
+    },
+    {
+      "name": "[home contain] renders in the declared display mode",
+      "pass": true,
+      "detail": "got contain"
+    },
+    {
+      "name": "[home contain] carries alt text",
+      "pass": true,
+      "detail": "alt=\"Ảnh home\""
+    },
+    {
+      "name": "[gcallsPlus contain] renders at least one editable visual",
+      "pass": true,
+      "detail": "found 1"
+    },
+    {
+      "name": "[gcallsPlus contain] renders the published attachment",
+      "pass": true,
+      "detail": "oads/2026/09/m7-seed-png.png"
+    },
+    {
+      "name": "[gcallsPlus contain] renders in the declared display mode",
+      "pass": true,
+      "detail": "got contain"
+    },
+    {
+      "name": "[gcallsPlus contain] carries alt text",
+      "pass": true,
+      "detail": "alt=\"Ảnh gcallsPlus\""
+    },
+    {
+      "name": "[qcCenter contain] renders at least one editable visual",
+      "pass": true,
+      "detail": "found 1"
+    },
+    {
+      "name": "[qcCenter contain] renders the published attachment",
+      "pass": true,
+      "detail": "oads/2026/09/m7-seed-png.png"
+    },
+    {
+      "name": "[qcCenter contain] renders in the declared display mode",
+      "pass": true,
+      "detail": "got contain"
+    },
+    {
+      "name": "[qcCenter contain] carries alt text",
+      "pass": true,
+      "detail": "alt=\"Ảnh qcCenter\""
+    },
+    {
+      "name": "[gcallsCx contain] renders at least one editable visual",
+      "pass": true,
+      "detail": "found 1"
+    },
+    {
+      "name": "[gcallsCx contain] renders the published attachment",
+      "pass": true,
+      "detail": "oads/2026/09/m7-seed-png.png"
+    },
+    {
+      "name": "[gcallsCx contain] renders in the declared display mode",
+      "pass": true,
+      "detail": "got contain"
+    },
+    {
+      "name": "[gcallsCx contain] carries alt text",
+      "pass": true,
+      "detail": "alt=\"Ảnh gcallsCx\""
+    },
+    {
+      "name": "[voicebotAi contain] renders at least one editable visual",
+      "pass": true,
+      "detail": "found 1"
+    },
+    {
+      "name": "[voicebotAi contain] renders the published attachment",
+      "pass": true,
+      "detail": "oads/2026/09/m7-seed-png.png"
+    },
+    {
+      "name": "[voicebotAi contain] renders in the declared display mode",
+      "pass": true,
+      "detail": "got contain"
+    },
+    {
+      "name": "[voicebotAi contain] carries alt text",
+      "pass": true,
+      "detail": "alt=\"Ảnh voicebotAi\""
+    },
+    {
+      "name": "[crmIntegration contain] renders at least one editable visual",
+      "pass": true,
+      "detail": "found 1"
+    },
+    {
+      "name": "[crmIntegration contain] renders the published attachment",
+      "pass": true,
+      "detail": "oads/2026/09/m7-seed-png.png"
+    },
+    {
+      "name": "[crmIntegration contain] renders in the declared display mode",
+      "pass": true,
+      "detail": "got contain"
+    },
+    {
+      "name": "[crmIntegration contain] carries alt text",
+      "pass": true,
+      "detail": "alt=\"Ảnh crmIntegration\""
+    },
+    {
+      "name": "[helpdeskIntegration contain] renders at least one editable visual",
+      "pass": true,
+      "detail": "found 1"
+    },
+    {
+      "name": "[helpdeskIntegration contain] renders the published attachment",
+      "pass": true,
+      "detail": "oads/2026/09/m7-seed-png.png"
+    },
+    {
+      "name": "[helpdeskIntegration contain] renders in the declared display mode",
+      "pass": true,
+      "detail": "got contain"
+    },
+    {
+      "name": "[helpdeskIntegration contain] carries alt text",
+      "pass": true,
+      "detail": "alt=\"Ảnh helpdeskIntegration\""
+    },
+    {
+      "name": "[posIntegration contain] renders at least one editable visual",
+      "pass": true,
+      "detail": "found 1"
+    },
+    {
+      "name": "[posIntegration contain] renders the published attachment",
+      "pass": true,
+      "detail": "oads/2026/09/m7-seed-png.png"
+    },
+    {
+      "name": "[posIntegration contain] renders in the declared display mode",
+      "pass": true,
+      "detail": "got contain"
+    },
+    {
+      "name": "[posIntegration contain] carries alt text",
+      "pass": true,
+      "detail": "alt=\"Ảnh posIntegration\""
+    },
+    {
+      "name": "[hubspot contain] renders at least one editable visual",
+      "pass": true,
+      "detail": "found 1"
+    },
+    {
+      "name": "[hubspot contain] renders the published attachment",
+      "pass": true,
+      "detail": "oads/2026/09/m7-seed-png.png"
+    },
+    {
+      "name": "[hubspot contain] renders in the declared display mode",
+      "pass": true,
+      "detail": "got contain"
+    },
+    {
+      "name": "[hubspot contain] carries alt text",
+      "pass": true,
+      "detail": "alt=\"Ảnh hubspot\""
+    },
+    {
+      "name": "[salesforce contain] renders at least one editable visual",
+      "pass": true,
+      "detail": "found 1"
+    },
+    {
+      "name": "[salesforce contain] renders the published attachment",
+      "pass": true,
+      "detail": "oads/2026/09/m7-seed-png.png"
+    },
+    {
+      "name": "[salesforce contain] renders in the declared display mode",
+      "pass": true,
+      "detail": "got contain"
+    },
+    {
+      "name": "[salesforce contain] carries alt text",
+      "pass": true,
+      "detail": "alt=\"Ảnh salesforce\""
+    },
+    {
+      "name": "[zohoCrm contain] renders at least one editable visual",
+      "pass": true,
+      "detail": "found 1"
+    },
+    {
+      "name": "[zohoCrm contain] renders the published attachment",
+      "pass": true,
+      "detail": "oads/2026/09/m7-seed-png.png"
+    },
+    {
+      "name": "[zohoCrm contain] renders in the declared display mode",
+      "pass": true,
+      "detail": "got contain"
+    },
+    {
+      "name": "[zohoCrm contain] carries alt text",
+      "pass": true,
+      "detail": "alt=\"Ảnh zohoCrm\""
+    },
+    {
+      "name": "[freshdesk contain] renders at least one editable visual",
+      "pass": true,
+      "detail": "found 1"
+    },
+    {
+      "name": "[freshdesk contain] renders the published attachment",
+      "pass": true,
+      "detail": "oads/2026/09/m7-seed-png.png"
+    },
+    {
+      "name": "[freshdesk contain] renders in the declared display mode",
+      "pass": true,
+      "detail": "got contain"
+    },
+    {
+      "name": "[freshdesk contain] carries alt text",
+      "pass": true,
+      "detail": "alt=\"Ảnh freshdesk\""
+    },
+    {
+      "name": "[zendesk contain] renders at least one editable visual",
+      "pass": true,
+      "detail": "found 1"
+    },
+    {
+      "name": "[zendesk contain] renders the published attachment",
+      "pass": true,
+      "detail": "oads/2026/09/m7-seed-png.png"
+    },
+    {
+      "name": "[zendesk contain] renders in the declared display mode",
+      "pass": true,
+      "detail": "got contain"
+    },
+    {
+      "name": "[zendesk contain] carries alt text",
+      "pass": true,
+      "detail": "alt=\"Ảnh zendesk\""
+    },
+    {
+      "name": "[blog cover] renders at least one editable visual",
+      "pass": false,
+      "detail": "found 0"
+    },
+    {
+      "name": "[blog cover] renders the published attachment",
+      "pass": false,
+      "detail": "(none)"
+    },
+    {
+      "name": "[home natural] renders at least one editable visual",
+      "pass": true,
+      "detail": "found 2"
+    },
+    {
+      "name": "[home natural] renders the published attachment",
+      "pass": true,
+      "detail": "oads/2026/09/m7-seed-png.png, ds/2026/09/m7-seed-webp.webp"
+    },
+    {
+      "name": "[home natural] renders in the declared display mode",
+      "pass": false,
+      "detail": "got contain"
+    },
+    {
+      "name": "[home natural] carries alt text",
+      "pass": true,
+      "detail": "alt=\"Ảnh home\""
+    },
+    {
+      "name": "reset ran on every seeded section",
+      "pass": false,
+      "detail": "[{\"route\":\"home\",\"section\":\"callTimeline\",\"restored\":false},{\"route\":\"gcallsPlus\",\"section\":\"hero\",\"restored\":false}]"
+    },
+    {
+      "name": "[home reset] the seeded attachment is gone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[home reset] the page still renders (mockup restored)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsPlus reset] the seeded attachment is gone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsPlus reset] the page still renders (mockup restored)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[qcCenter reset] the seeded attachment is gone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[qcCenter reset] the page still renders (mockup restored)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsCx reset] the seeded attachment is gone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsCx reset] the page still renders (mockup restored)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[voicebotAi reset] the seeded attachment is gone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[voicebotAi reset] the page still renders (mockup restored)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[crmIntegration reset] the seeded attachment is gone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[crmIntegration reset] the page still renders (mockup restored)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[helpdeskIntegration reset] the seeded attachment is gone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[helpdeskIntegration reset] the page still renders (mockup restored)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[posIntegration reset] the seeded attachment is gone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[posIntegration reset] the page still renders (mockup restored)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[hubspot reset] the seeded attachment is gone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[hubspot reset] the page still renders (mockup restored)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[salesforce reset] the seeded attachment is gone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[salesforce reset] the page still renders (mockup restored)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[zohoCrm reset] the seeded attachment is gone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[zohoCrm reset] the page still renders (mockup restored)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[freshdesk reset] the seeded attachment is gone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[freshdesk reset] the page still renders (mockup restored)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[zendesk reset] the seeded attachment is gone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[zendesk reset] the page still renders (mockup restored)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[blog reset] the seeded attachment is gone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[blog reset] the page still renders (mockup restored)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[home reset] the seeded attachment is gone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[home reset] the page still renders (mockup restored)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reset did not delete attachments from the Media Library",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "perRoute": [
+    {
+      "route": "home",
+      "section": "callTimeline",
+      "slot": "visual",
+      "mode": "contain",
+      "visuals": 2,
+      "rendered": true
+    },
+    {
+      "route": "gcallsPlus",
+      "section": "hero",
+      "slot": "visual",
+      "mode": "contain",
+      "visuals": 1,
+      "rendered": true
+    },
+    {
+      "route": "qcCenter",
+      "section": "hero",
+      "slot": "visual",
+      "mode": "contain",
+      "visuals": 1,
+      "rendered": true
+    },
+    {
+      "route": "gcallsCx",
+      "section": "hero",
+      "slot": "visual",
+      "mode": "contain",
+      "visuals": 1,
+      "rendered": true
+    },
+    {
+      "route": "voicebotAi",
+      "section": "hero",
+      "slot": "visual",
+      "mode": "contain",
+      "visuals": 1,
+      "rendered": true
+    },
+    {
+      "route": "crmIntegration",
+      "section": "hero",
+      "slot": "visual",
+      "mode": "contain",
+      "visuals": 1,
+      "rendered": true
+    },
+    {
+      "route": "helpdeskIntegration",
+      "section": "hero",
+      "slot": "visual",
+      "mode": "contain",
+      "visuals": 1,
+      "rendered": true
+    },
+    {
+      "route": "posIntegration",
+      "section": "hero",
+      "slot": "visual",
+      "mode": "contain",
+      "visuals": 1,
+      "rendered": true
+    },
+    {
+      "route": "hubspot",
+      "section": "hero",
+      "slot": "visual",
+      "mode": "contain",
+      "visuals": 1,
+      "rendered": true
+    },
+    {
+      "route": "salesforce",
+      "section": "hero",
+      "slot": "visual",
+      "mode": "contain",
+      "visuals": 1,
+      "rendered": true
+    },
+    {
+      "route": "zohoCrm",
+      "section": "hero",
+      "slot": "visual",
+      "mode": "contain",
+      "visuals": 1,
+      "rendered": true
+    },
+    {
+      "route": "freshdesk",
+      "section": "hero",
+      "slot": "visual",
+      "mode": "contain",
+      "visuals": 1,
+      "rendered": true
+    },
+    {
+      "route": "zendesk",
+      "section": "hero",
+      "slot": "visual",
+      "mode": "contain",
+      "visuals": 1,
+      "rendered": true
+    },
+    {
+      "route": "blog",
+      "section": "hero",
+      "slot": "visual",
+      "mode": "cover",
+      "visuals": 0,
+      "rendered": false
+    },
+    {
+      "route": "home",
+      "section": "crm",
+      "slot": "visual",
+      "mode": "natural",
+      "visuals": 2,
+      "rendered": true
+    }
+  ],
+  "routesSeeded": [
+    "home",
+    "gcallsPlus",
+    "qcCenter",
+    "gcallsCx",
+    "voicebotAi",
+    "crmIntegration",
+    "helpdeskIntegration",
+    "posIntegration",
+    "hubspot",
+    "salesforce",
+    "zohoCrm",
+    "freshdesk",
+    "zendesk",
+    "blog"
+  ],
+  "passed": 87,
+  "total": 91
+}
