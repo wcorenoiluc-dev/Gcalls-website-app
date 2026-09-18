@@ -263,3 +263,8 @@ body.gcalls-cs-screen .gcs-image__mockup {
   border: 1px dashed var(--gcs-line); border-radius: 8px;
   background: var(--gcs-bg); color: var(--gcs-muted); font-size: 12px;
 }
+
+/* Media slot: the image and only the controls that currently affect it. */
+body.gcalls-cs-screen .gcs-media { border: 1px solid var(--gcs-line); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+body.gcalls-cs-screen .gcs-media__note { margin: 4px 0 10px; color: var(--gcs-muted); font-size: 12px; line-height: 1.5; }
+body.gcalls-cs-screen .gcs-focal__ends { display: flex; justify-content: space-between; color: var(--gcs-muted); font-size: 11px; margin-top: 2px; }

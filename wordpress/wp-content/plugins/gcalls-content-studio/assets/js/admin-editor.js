@@ -796,7 +796,22 @@
 		if ( open ) {
 			var fields = s.fields || {};
 			var values = sectionValues( s.key );
+			/*
+			 * A media slot is SEVEN fields, and rendering them independently is
+			 * what made the editor lie: with no image chosen, the alt, fit and
+			 * focal controls still appeared, enabled and focusable, and dragging
+			 * a focal slider correctly changed nothing while looking as though
+			 * it should. The image field therefore takes ownership of its own
+			 * siblings and renders them as one governed group; the loop skips
+			 * anything already owned.
+			 */
+			var owned = mediaOwnedKeys( fields );
 			Object.keys( fields ).forEach( function ( name ) {
+				if ( owned[ name ] ) { return; }
+				if ( 'image' === fields[ name ].type ) {
+					panel.appendChild( mediaGroup( s.key, name, fields, values, readOnly ) );
+					return;
+				}
 				panel.appendChild( renderField( s.key, name, fields[ name ], values, readOnly, [ s.key, name ] ) );
 			} );
 		}
@@ -1070,6 +1085,128 @@
 		return wrap;
 	}
 
+	/** The sibling suffixes a media slot owns, in render order. */
+	var MEDIA_SUFFIXES = [ 'Alt', 'Decorative', 'DisplayMode', 'FocalX', 'FocalY', 'VisualMode' ];
+
+	/** Keys any image field in this schema owns, so the section loop can skip them. */
+	function mediaOwnedKeys( fields ) {
+		var owned = {};
+		Object.keys( fields ).forEach( function ( k ) {
+			if ( 'image' !== fields[ k ].type ) { return; }
+			MEDIA_SUFFIXES.forEach( function ( sfx ) {
+				if ( fields[ k + sfx ] ) { owned[ k + sfx ] = true; }
+			} );
+		} );
+		return owned;
+	}
+
+	/** Focal sliders are only meaningful for a cover crop. */
+	function fitShowsFocal( fit ) { return 'cover' === fit; }
+
+	/**
+	 * One media slot: the image, and only the controls that currently do anything.
+	 *
+	 * The rule the old layout broke is that a visible, focusable control implies
+	 * it affects something. With no image chosen, alt/fit/focal affect nothing;
+	 * with `contain` or `natural`, the focal point affects nothing, because the
+	 * whole image is shown. Those controls are removed from the DOM rather than
+	 * merely dimmed, which also keeps them out of the tab order — `disabled`
+	 * would do that too, but a disabled slider still reads as "a thing you could
+	 * turn on", and there is nothing here to turn on.
+	 */
+	function mediaGroup( section, key, fields, values, readOnly ) {
+		var wrap = h( 'div', { class: 'gcs-media', dataset: { mediaSlot: key, section: section } } );
+
+		var has = function ( sfx ) { return !! fields[ key + sfx ]; };
+		var val = function ( sfx ) { return values[ key + sfx ]; };
+
+		function source() {
+			// A slot with no visual-mode sibling (a plain photo slot, or the
+			// legacy hero) has no second state: an image IS the media state.
+			if ( ! has( 'VisualMode' ) ) { return values[ key ] ? 'media' : 'default'; }
+			return 'media' === val( 'VisualMode' ) ? 'media' : 'default';
+		}
+		function fit() { return has( 'DisplayMode' ) ? ( val( 'DisplayMode' ) || 'natural' ) : 'natural'; }
+
+		function rerender() {
+			clear( wrap );
+			var src = source();
+
+			// The image control itself is always present; it carries the
+			// default/custom/unusable explanation.
+			wrap.appendChild( renderField( section, key, fields[ key ], values, readOnly, [ section, key ] ) );
+
+			if ( 'default' === src ) {
+				// Nothing else applies. No alt, no fit, no focal.
+				return;
+			}
+
+			[ 'Alt', 'Decorative', 'DisplayMode' ].forEach( function ( sfx ) {
+				if ( has( sfx ) ) {
+					wrap.appendChild( renderField( section, key + sfx, fields[ key + sfx ], values, readOnly, [ section, key + sfx ] ) );
+				}
+			} );
+
+			if ( has( 'FocalX' ) || has( 'FocalY' ) ) {
+				if ( fitShowsFocal( fit() ) ) {
+					wrap.appendChild( h( 'p', { class: 'gcs-media__note', text: 'Ảnh được cắt để lấp đầy khung. Chọn phần ảnh cần giữ lại.' } ) );
+					if ( has( 'FocalX' ) ) {
+						wrap.appendChild( focalRow( section, key + 'FocalX', fields[ key + 'FocalX' ], values, readOnly, [ 'Trái', 'Giữa', 'Phải' ] ) );
+					}
+					if ( has( 'FocalY' ) ) {
+						wrap.appendChild( focalRow( section, key + 'FocalY', fields[ key + 'FocalY' ], values, readOnly, [ 'Trên', 'Giữa', 'Dưới' ] ) );
+					}
+				} else {
+					wrap.appendChild( h( 'p', { class: 'gcs-media__note', text: 'Toàn bộ ảnh được hiển thị, không bị cắt — nên không cần chọn tâm ảnh.' } ) );
+				}
+			}
+		}
+
+		/*
+		 * Source and fit change WHAT IS RELEVANT, so the group rebuilds itself
+		 * when either moves. Without this, switching to `cover` would leave the
+		 * focal sliders absent until the panel happened to be re-rendered.
+		 */
+		wrap.addEventListener( 'change', function ( e ) {
+			var f = e.target.closest( '.gcs-field' );
+			var name = f && f.dataset ? f.dataset.field : null;
+			if ( name === key + 'VisualMode' || name === key + 'DisplayMode' ) {
+				setTimeout( rerender, 0 );
+			}
+		} );
+
+		// Picking an image is an instruction to use it (requirement 1): the
+		// slot switches to `media` itself rather than leaving the editor to
+		// discover a second control they must also flip.
+		wrap.addEventListener( 'gcs:image-selected', function () {
+			if ( has( 'VisualMode' ) && 'media' !== val( 'VisualMode' ) ) {
+				setSectionValue( section, key + 'VisualMode', 'media' );
+			}
+			setTimeout( rerender, 0 );
+		} );
+		wrap.addEventListener( 'gcs:image-cleared', function () {
+			if ( has( 'VisualMode' ) && 'default' !== val( 'VisualMode' ) ) {
+				setSectionValue( section, key + 'VisualMode', 'default' );
+			}
+			setTimeout( rerender, 0 );
+		} );
+
+		rerender();
+		return wrap;
+	}
+
+	/** A focal slider with its ends named, so 30 means something to a reader. */
+	function focalRow( section, name, field, values, readOnly, ends ) {
+		var row = renderField( section, name, field, values, readOnly, [ section, name ] );
+		row.classList.add( 'gcs-field--focal' );
+		row.appendChild( h( 'div', { class: 'gcs-focal__ends' }, [
+			h( 'span', { text: ends[ 0 ] } ),
+			h( 'span', { text: ends[ 1 ] } ),
+			h( 'span', { text: ends[ 2 ] } ),
+		] ) );
+		return row;
+	}
+
 	/** Why a chosen attachment can no longer be published, in the editor's language. */
 	var STATUS_TEXT = {
 		missing: 'Ảnh đã bị xóa khỏi Thư viện Media.',
@@ -1105,7 +1242,7 @@
 		var choose = h( 'button', { type: 'button', class: 'button', disabled: readOnly } );
 		var revert = h( 'button', {
 			type: 'button', class: 'button', text: 'Quay về hình mô phỏng mặc định', disabled: readOnly,
-			onClick: function () { image = null; set( null ); refresh(); }
+			onClick: function () { image = null; set( null ); refresh(); wrap.dispatchEvent( new CustomEvent( 'gcs:image-cleared', { bubbles: true } ) ); }
 		} );
 
 		function siblingAlt() {
@@ -1174,6 +1311,8 @@
 					image = { id: r.id, url: r.url || a.url, width: r.width || a.width, height: r.height || a.height, filename: r.filename || a.filename, mime: r.mime };
 					set( image );
 					refresh();
+					// Choosing an image IS choosing to use it.
+					wrap.dispatchEvent( new CustomEvent( 'gcs:image-selected', { bubbles: true } ) );
 				} ).catch( function ( err ) { notice( 'error', describeError( err ) ); } );
 			} );
 			frame.open();

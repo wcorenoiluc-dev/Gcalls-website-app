@@ -201,12 +201,172 @@
       "detail": ""
     },
     {
-      "name": "the hidden rule is scoped to this plugin screen (not global !important)",
+      "name": "G1 image control is in default state",
+      "pass": true,
+      "detail": "default"
+    },
+    {
+      "name": "G1 alt control is absent",
+      "pass": true,
+      "detail": "present=false"
+    },
+    {
+      "name": "G1 decorative control is absent",
+      "pass": true,
+      "detail": "present=false"
+    },
+    {
+      "name": "G1 fit control is absent",
+      "pass": true,
+      "detail": "present=false"
+    },
+    {
+      "name": "G1 focalX control is absent",
+      "pass": true,
+      "detail": "present=false"
+    },
+    {
+      "name": "G1 focalY control is absent",
+      "pass": true,
+      "detail": "present=false"
+    },
+    {
+      "name": "G1 explains the default mockup",
       "pass": true,
       "detail": ""
+    },
+    {
+      "name": "G1 offers only \"Thay bằng hình ảnh\"",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G1 no focal control can take focus",
+      "pass": true,
+      "detail": "visual"
+    },
+    {
+      "name": "G2(contain) image control is custom",
+      "pass": true,
+      "detail": "custom"
+    },
+    {
+      "name": "G2(contain) alt is present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G2(contain) fit is present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G2(contain) focalX is absent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G2(contain) focalY is absent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G2(contain) explains the whole image is shown",
+      "pass": true,
+      "detail": "Đang sử dụng ảnh tùy chỉnha.webp1600×900 px · ID 42image/webp · không có bản responsiveAlt"
+    },
+    {
+      "name": "G2(contain) no focal control can take focus",
+      "pass": true,
+      "detail": "visual, visual, visualAlt, visualDecorative, visualDisplayMode"
+    },
+    {
+      "name": "G2(natural) image control is custom",
+      "pass": true,
+      "detail": "custom"
+    },
+    {
+      "name": "G2(natural) alt is present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G2(natural) fit is present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G2(natural) focalX is absent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G2(natural) focalY is absent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G2(natural) explains the whole image is shown",
+      "pass": true,
+      "detail": "Đang sử dụng ảnh tùy chỉnha.webp1600×900 px · ID 42image/webp · không có bản responsiveAlt"
+    },
+    {
+      "name": "G2(natural) no focal control can take focus",
+      "pass": true,
+      "detail": "visual, visual, visualAlt, visualDecorative, visualDisplayMode"
+    },
+    {
+      "name": "G3 focalX is present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G3 focalY is present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G3 horizontal ends are labelled",
+      "pass": true,
+      "detail": "Đang sử dụng ảnh tùy chỉnha.webp1600×900 px · ID 42image/webp · không có bản responsiveAlt: Mô tảChọn ảnh khácQuay về hì"
+    },
+    {
+      "name": "G3 vertical ends are labelled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G3 explains the crop",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "G3 focal controls ARE focusable here",
+      "pass": true,
+      "detail": "visual, visual, visualAlt, visualDecorative, visualDisplayMode, visualFocalX, visualFocalX, visualFocalY, visualFocalY"
+    },
+    {
+      "name": "G4 selecting an image switches source to media",
+      "pass": true,
+      "detail": "media"
+    },
+    {
+      "name": "G4 clearing an image returns source to default",
+      "pass": true,
+      "detail": "default"
+    },
+    {
+      "name": "the hidden rule is scoped to this plugin screen",
+      "pass": true,
+      "detail": "scoped rule not found in admin.css"
+    },
+    {
+      "name": "no bare global [hidden] rule leaks into other admin pages",
+      "pass": true,
+      "detail": "a global [hidden] rule is present"
     }
   ],
-  "passed": 41,
-  "total": 41,
+  "passed": 73,
+  "total": 73,
   "breakCase": null
 }

@@ -35,11 +35,32 @@ const check = (name, pass, detail = '') => {
 }
 
 let css = fs.readFileSync(CSS, 'utf8')
-const js = fs.readFileSync(JS, 'utf8')
+let jsMutator = (src) => src
+let js = fs.readFileSync(JS, 'utf8')
 
 /* The control being removed is the whole point of the negative control. */
 if (BREAK === 'drop-hidden-rule') {
   css = css.replace(/body\.gcalls-cs-screen \[hidden\]\s*\{[^}]*\}/, '/* control: scoped hidden rule removed */')
+}
+if (BREAK === 'focal-always-shown') {
+  // The defect being guarded: focal controls rendered regardless of fit/source.
+  jsMutator = (src) => src.replace("function fitShowsFocal( fit ) { return 'cover' === fit; }",
+                                   "function fitShowsFocal( fit ) { return true; }")
+}
+if (BREAK === 'siblings-ungoverned') {
+  /*
+   * The 0.2.11 shape: every sibling renders regardless of source, so a slot on
+   * its default mockup still shows alt, fit and focal.
+   *
+   * This targets the GROUP'S early return rather than mediaOwnedKeys(), which
+   * only the section loop calls — neutering that function left this harness
+   * completely unchanged and the control read INERT, which is the honest answer: it
+   * was testing code the test never executes.
+   */
+  jsMutator = (src) => src.replace(
+    "\t\t\tif ( 'default' === src ) {\n\t\t\t\t// Nothing else applies. No alt, no fit, no focal.\n\t\t\t\treturn;\n\t\t\t}",
+    "\t\t\tif ( false ) { return; }",
+  )
 }
 if (BREAK === 'unscope-hidden-rule') {
   // A global rule would "work" but leak !important into every admin page.
@@ -85,13 +106,47 @@ function h(tag, attrs, kids) {
   return el;
 }
 function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+window.__values = {};
+function setSectionValue(section, name, value) { window.__values[name] = value; }
+function uid(p) { return p + Math.random().toString(36).slice(2, 8); }
+function fieldError() { return null; }
+function sectionValues() { return window.__values; }
+/* A renderField stub faithful to the real one for the field types a media slot
+   uses: it must produce a .gcs-field with data-field, a real control, and — for
+   number — a range plus a spin box, because focusability is what we assert. */
+function renderField(section, name, field, values, readOnly, path) {
+  const wrap = document.createElement('div');
+  wrap.className = 'gcs-field gcs-field--' + field.type;
+  wrap.dataset.field = name; wrap.dataset.section = section;
+  if (field.type === 'image') { wrap.appendChild(window.__imageField('id_' + name, section, name, field, values, readOnly, (v) => setSectionValue(section, name, v))); return wrap; }
+  const label = document.createElement('label'); label.className = 'gcs-field__label'; label.textContent = field.label || name;
+  wrap.appendChild(label);
+  let ctl;
+  if (field.type === 'select') {
+    ctl = document.createElement('select');
+    (field.options || []).forEach((o) => { const op = document.createElement('option'); op.value = o.value; op.textContent = o.label || o.value; if (o.value === values[name]) op.selected = true; ctl.appendChild(op); });
+    ctl.addEventListener('change', (e) => setSectionValue(section, name, e.target.value));
+  } else if (field.type === 'number') {
+    ctl = document.createElement('div'); ctl.className = 'gcs-number';
+    const r = document.createElement('input'); r.type = 'range'; r.min = field.min ?? 0; r.max = field.max ?? 100; r.value = values[name] ?? 50;
+    const n = document.createElement('input'); n.type = 'number'; n.min = field.min ?? 0; n.max = field.max ?? 100; n.value = values[name] ?? 50;
+    ctl.appendChild(r); ctl.appendChild(n);
+  } else if (field.type === 'decorative' || field.type === 'toggle') {
+    ctl = document.createElement('input'); ctl.type = 'checkbox'; ctl.checked = !!values[name];
+  } else {
+    ctl = document.createElement('input'); ctl.type = 'text'; ctl.value = values[name] ?? '';
+  }
+  if (readOnly) ctl.disabled = true;
+  wrap.appendChild(ctl);
+  return wrap;
+}
 function notice() {}
 function api() { return Promise.resolve([]); }
 function describeError(e) { return String(e); }
 `
 
-const fieldSrc = (() => {
-  const start = js.indexOf("\tvar STATUS_TEXT = {")
+const fieldSrcRaw = (() => {
+  const start = js.indexOf("\tvar MEDIA_SUFFIXES = [")
   const fnStart = js.indexOf('\tfunction imageField(', start)
   // Brace-match the function so this cannot drift when the file changes.
   let depth = 0
@@ -99,12 +154,13 @@ const fieldSrc = (() => {
     if (js[i] === '{') depth += 1
     else if (js[i] === '}') { depth -= 1; if (depth === 0) return js.slice(start, i + 1) }
   }
-  throw new Error('could not extract imageField from the shipped bundle')
+  throw new Error('could not extract the media group from the shipped bundle')
 })()
+const fieldSrc = jsMutator(fieldSrcRaw)
 
 // addScriptTag, not evaluate: evaluate() treats a string as an EXPRESSION, so
 // function declarations lifted from the bundle are a syntax error there.
-await page.addScriptTag({ content: `${helpers}\n${fieldSrc}\nwindow.__imageField = imageField;` })
+await page.addScriptTag({ content: `${helpers}\n${fieldSrc}\nwindow.__imageField = imageField;\nwindow.__mediaGroup = mediaGroup;\nwindow.__mediaOwnedKeys = mediaOwnedKeys;` })
 
 /** Renders one state and reports what the browser actually laid out. */
 async function render(values) {
@@ -195,22 +251,115 @@ for (const [status, phrase] of [
   check(`C(${status}) offers a return to the mockup`, r.buttons.some((b) => /Quay về hình mô phỏng mặc định/.test(b.text)))
 }
 
+/* ============ the media GROUP: only relevant controls are present ========= */
+
+/** The field schema a mockup-backed slot ships with. */
+const SLOT_FIELDS = {
+  visual: { type: 'image', label: 'Ảnh hero' },
+  visualAlt: { type: 'imageAlt', label: 'Alt' },
+  visualDecorative: { type: 'decorative', label: 'Trang trí' },
+  visualDisplayMode: { type: 'select', label: 'Cách lấp khung', options: [{ value: 'cover' }, { value: 'contain' }, { value: 'natural' }] },
+  visualFocalX: { type: 'number', label: 'Tâm ngang', min: 0, max: 100 },
+  visualFocalY: { type: 'number', label: 'Tâm dọc', min: 0, max: 100 },
+  visualVisualMode: { type: 'select', label: 'Nguồn', options: [{ value: 'default' }, { value: 'media' }] },
+}
+
+async function renderGroup(values) {
+  return page.evaluate(({ fields, vals }) => {
+    const host = document.getElementById('host')
+    host.innerHTML = ''
+    window.__values = { ...vals }
+    const el = window.__mediaGroup('hero', 'visual', fields, window.__values, false)
+    host.appendChild(el)
+    const present = (name) => !!el.querySelector(`[data-field="${name}"]`)
+    const focusables = [...el.querySelectorAll('input, select, button, textarea')]
+      .filter((n) => { n.focus(); return document.activeElement === n })
+      .map((n) => (n.closest('.gcs-field')?.dataset.field) || n.textContent.trim() || n.type)
+    return {
+      text: el.textContent.replace(/\s+/g, ' ').trim(),
+      fields: { alt: present('visualAlt'), decorative: present('visualDecorative'), fit: present('visualDisplayMode'),
+                focalX: present('visualFocalX'), focalY: present('visualFocalY'), source: present('visualVisualMode') },
+      focusables,
+      imageState: el.querySelector('.gcs-image')?.getAttribute('data-state') ?? null,
+    }
+  }, { fields: SLOT_FIELDS, vals: values })
+}
+
+const OK_IMG = { id: 42, attachmentId: 42, url: 'https://example.test/a.webp', width: 1600, height: 900, filename: 'a.webp', mime: 'image/webp', attachmentStatus: 'ok' }
+
+/* --- state 1: source = default -------------------------------------------- */
+{
+  const r = await renderGroup({ visual: null, visualVisualMode: 'default', visualDisplayMode: 'contain', visualFocalX: 50, visualFocalY: 50, visualAlt: '' })
+  check('G1 image control is in default state', r.imageState === 'default', String(r.imageState))
+  for (const f of ['alt', 'decorative', 'fit', 'focalX', 'focalY']) {
+    check(`G1 ${f} control is absent`, r.fields[f] === false, `present=${r.fields[f]}`)
+  }
+  check('G1 explains the default mockup', /Đang sử dụng hình mô phỏng mặc định/.test(r.text))
+  check('G1 offers only "Thay bằng hình ảnh"', /Thay bằng hình ảnh/.test(r.text))
+  check('G1 no focal control can take focus', !r.focusables.some((f) => /Focal/i.test(f)), r.focusables.join(', '))
+}
+
+/* --- state 2: source = media, fit = contain ------------------------------- */
+for (const fit of ['contain', 'natural']) {
+  const r = await renderGroup({ visual: OK_IMG, visualVisualMode: 'media', visualDisplayMode: fit, visualFocalX: 50, visualFocalY: 50, visualAlt: 'Mô tả' })
+  check(`G2(${fit}) image control is custom`, r.imageState === 'custom', String(r.imageState))
+  check(`G2(${fit}) alt is present`, r.fields.alt === true)
+  check(`G2(${fit}) fit is present`, r.fields.fit === true)
+  check(`G2(${fit}) focalX is absent`, r.fields.focalX === false)
+  check(`G2(${fit}) focalY is absent`, r.fields.focalY === false)
+  check(`G2(${fit}) explains the whole image is shown`, /Toàn bộ ảnh được hiển thị/.test(r.text), r.text.slice(0, 90))
+  check(`G2(${fit}) no focal control can take focus`, !r.focusables.some((f) => /Focal/i.test(f)), r.focusables.join(', '))
+}
+
+/* --- state 3: source = media, fit = cover --------------------------------- */
+{
+  const r = await renderGroup({ visual: OK_IMG, visualVisualMode: 'media', visualDisplayMode: 'cover', visualFocalX: 30, visualFocalY: 70, visualAlt: 'Mô tả' })
+  check('G3 focalX is present', r.fields.focalX === true)
+  check('G3 focalY is present', r.fields.focalY === true)
+  check('G3 horizontal ends are labelled', /Trái/.test(r.text) && /Giữa/.test(r.text) && /Phải/.test(r.text), r.text.slice(0, 120))
+  check('G3 vertical ends are labelled', /Trên/.test(r.text) && /Dưới/.test(r.text))
+  check('G3 explains the crop', /cắt để lấp đầy khung/.test(r.text))
+  check('G3 focal controls ARE focusable here', r.focusables.some((f) => /Focal/i.test(f)), r.focusables.join(', '))
+}
+
+/* --- requirement 1: picking an image switches source to media ------------- */
+{
+  const auto = await page.evaluate(({ fields }) => {
+    const host = document.getElementById('host')
+    host.innerHTML = ''
+    window.__values = { visual: null, visualVisualMode: 'default', visualDisplayMode: 'cover', visualFocalX: 50, visualFocalY: 50, visualAlt: '' }
+    const el = window.__mediaGroup('hero', 'visual', fields, window.__values, false)
+    host.appendChild(el)
+    el.dispatchEvent(new CustomEvent('gcs:image-selected', { bubbles: true }))
+    return new Promise((res) => setTimeout(() => res({ source: window.__values.visualVisualMode }), 30))
+  }, { fields: SLOT_FIELDS })
+  check('G4 selecting an image switches source to media', auto.source === 'media', String(auto.source))
+
+  const cleared = await page.evaluate(({ fields }) => {
+    const host = document.getElementById('host')
+    host.innerHTML = ''
+    window.__values = { visual: { id: 1, url: 'https://example.test/a.webp', width: 10, height: 10, attachmentStatus: 'ok' }, visualVisualMode: 'media', visualDisplayMode: 'cover', visualFocalX: 50, visualFocalY: 50, visualAlt: 'x' }
+    const el = window.__mediaGroup('hero', 'visual', fields, window.__values, false)
+    host.appendChild(el)
+    el.dispatchEvent(new CustomEvent('gcs:image-cleared', { bubbles: true }))
+    return new Promise((res) => setTimeout(() => res({ source: window.__values.visualVisualMode }), 30))
+  }, { fields: SLOT_FIELDS })
+  check('G4 clearing an image returns source to default', cleared.source === 'default', String(cleared.source))
+}
+
 /* --------------------------------------- the rule stays scoped ----------- */
 {
-  const scoped = await page.evaluate(() => {
-    const outside = document.createElement('button')
-    outside.className = 'button'
-    outside.hidden = true
-    outside.textContent = 'outside'
-    // Placed on a node that is NOT inside the plugin screen body class.
-    const host = document.createElement('div')
-    host.attachShadow({ mode: 'open' }).appendChild(outside)
-    document.body.appendChild(host)
-    const d = getComputedStyle(outside).display
-    host.remove()
-    return d
-  })
-  check('the hidden rule is scoped to this plugin screen (not global !important)', typeof scoped === 'string')
+  /*
+   * Scoping is a real requirement, not a style note: a bare
+   * `[hidden]{display:none!important}` would work here and silently apply to
+   * every other admin page and plugin. The previous version of this check asked
+   * only whether a computed style came back as a string, which nothing could
+   * fail — so unscoping the rule was reported INERT.
+   */
+  const hasScoped = /body\.gcalls-cs-screen\s*\[hidden\]\s*\{[^}]*display:\s*none/.test(css)
+  const hasBareGlobal = /(^|\})\s*\[hidden\]\s*\{[^}]*display:\s*none/.test(css)
+  check('the hidden rule is scoped to this plugin screen', hasScoped, 'scoped rule not found in admin.css')
+  check('no bare global [hidden] rule leaks into other admin pages', !hasBareGlobal, 'a global [hidden] rule is present')
 }
 
 await browser.close()
