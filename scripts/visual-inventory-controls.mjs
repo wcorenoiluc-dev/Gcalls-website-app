@@ -19,7 +19,7 @@
  * an edit the author made.
  */
 import fs from 'node:fs'
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 
 const GHOST_FILE = 'src/components/__control__/GhostControlMockup.tsx'
 const GHOST_SRC = `export function GhostControlMockup() {
@@ -28,6 +28,12 @@ const GHOST_SRC = `export function GhostControlMockup() {
 `
 const INVENTORY = 'scripts/visual-inventory.mjs'
 const ARTIFACT = 'scripts/visual-inventory.json'
+/*
+ * The reconciliation artifact is written by the same run, so a control's
+ * mutated pass overwrites it too. Restoring only the inventory left a ghost
+ * component sitting in the published MISSING_MEDIA_SLOT_IDS list.
+ */
+const RECONCILE = 'scripts/visual-inventory-reconciliation.json'
 
 const read = (p) => fs.readFileSync(p, 'utf8')
 const dirty = execFileSync('git', ['status', '--porcelain', '--', 'src', 'scripts']).toString()
@@ -39,7 +45,13 @@ if (dirty.length) {
 }
 
 function run() {
-  execFileSync('node', [INVENTORY, '--json'], { stdio: 'pipe' })
+  /*
+   * The inventory exits 1 when a reconciliation equation fails. Under a
+   * control's mutation that is a RESULT, not a crash, so the runner reads the
+   * artifact and lets the control judge it. Anything else really is a crash.
+   */
+  const r = spawnSync('node', [INVENTORY, '--json'], { encoding: 'utf8' })
+  if (r.status !== 0 && r.status !== 1) throw new Error(r.stderr?.split('\n')[0] || `inventory exited ${r.status}`)
   return JSON.parse(read(ARTIFACT))
 }
 
@@ -221,6 +233,7 @@ const TOUCHED = [
 ]
 const snapshot = new Map(TOUCHED.map((f) => [f, read(f)]))
 const artifactBefore = read(ARTIFACT)
+const reconcileBefore = read(RECONCILE)
 
 const restore = () => {
   for (const [f, src] of snapshot) fs.writeFileSync(f, src)
@@ -254,6 +267,7 @@ try {
 } finally {
   restore()
   fs.writeFileSync(ARTIFACT, artifactBefore)
+  fs.writeFileSync(RECONCILE, reconcileBefore)
 }
 
 console.log('visual-inventory negative controls\n')

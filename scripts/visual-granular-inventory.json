@@ -1,0 +1,2558 @@
+{
+  "rows": [
+    {
+      "route": "home",
+      "site": "src/components/home/HeroSection.tsx:839",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/HeroSection.tsx:849",
+      "kind": "visual-component",
+      "component": "DashboardMain",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/HeroSection.tsx:858",
+      "kind": "visual-component",
+      "component": "FloatingTimeline",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/HeroSection.tsx:866",
+      "kind": "visual-component",
+      "component": "FloatingAnalytics",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/HeroSection.tsx:886",
+      "kind": "visual-component",
+      "component": "FloatingDialpad",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/PainPointsSection.tsx:60",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/SolutionBridgeSection.tsx:113",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/EcosystemSection.tsx:98",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/CallTimelineSection.tsx:421",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/CallTimelineSection.tsx:450",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/CallTimelineSection.tsx:451",
+      "kind": "visual-component",
+      "component": "CallTimelineMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/CallTimelineSection.tsx:481",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/CRMSection.tsx:277",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/CRMSection.tsx:339",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/CRMSection.tsx:340",
+      "kind": "visual-component",
+      "component": "CRMMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/CRMSection.tsx:366",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/CRMSection.tsx:434",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/CRMSection.tsx:487",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/AnalyticsSection.tsx:113",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/AnalyticsSection.tsx:290",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/AnalyticsSection.tsx:309",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/AnalyticsSection.tsx:310",
+      "kind": "visual-component",
+      "component": "AnalyticsDashboardMockup",
+      "klass": "A",
+      "layers": [
+        "absolute-layer:absolute"
+      ]
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/AnalyticsSection.tsx:337",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/AnalyticsSection.tsx:423",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/AnalyticsSection.tsx:461",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/CloudSection.tsx:349",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/CloudSection.tsx:365",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/CloudSection.tsx:381",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/CloudSection.tsx:459",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/CloudSection.tsx:502",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/CustomerPopupSection.tsx:107",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/CustomerPopupSection.tsx:108",
+      "kind": "visual-component",
+      "component": "CustomerPopupMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/CallWidgetSection.tsx:43",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/CallWidgetSection.tsx:44",
+      "kind": "visual-component",
+      "component": "WidgetMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/IntegrationsSection.tsx:244",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/IntegrationsSection.tsx:404",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/IntegrationsSection.tsx:405",
+      "kind": "visual-component",
+      "component": "APIManagerMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/IntegrationsSection.tsx:438",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/WorkFromAnywhereSection.tsx:198",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/WorkFromAnywhereSection.tsx:364",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/WorkFromAnywhereSection.tsx:415",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/WorkFromAnywhereSection.tsx:434",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/WorkFromAnywhereSection.tsx:435",
+      "kind": "visual-component",
+      "component": "DialpadMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/WorkFromAnywhereSection.tsx:439",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/WorkFromAnywhereSection.tsx:440",
+      "kind": "visual-component",
+      "component": "SoftphoneMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/WorkFromAnywhereSection.tsx:482",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/WorkFromAnywhereSection.tsx:504",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/WorkFromAnywhereSection.tsx:505",
+      "kind": "visual-component",
+      "component": "UserStatusDashboard",
+      "klass": "A",
+      "layers": [
+        "absolute-layer:absolute"
+      ]
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/WorkFromAnywhereSection.tsx:516",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/UseCasesFinalCtaSection.tsx:110",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "home",
+      "site": "src/components/home/UseCasesFinalCtaSection.tsx:169",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "gcallsPlus",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsPlus",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsPlus",
+      "site": "src/components/gcalls-plus/GcallsPlusHero.tsx:109",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsPlus",
+      "site": "src/components/gcalls-plus/GcallsPlusHero.tsx:110",
+      "kind": "visual-component",
+      "component": "WebphoneWorkspaceMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsPlus",
+      "site": "src/components/gcalls-plus/GcallsPlusOverview.tsx:51",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsPlus",
+      "site": "src/components/gcalls-plus/GcallsPlusOverview.tsx:52",
+      "kind": "visual-component",
+      "component": "DashboardMain",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsPlus",
+      "site": "src/components/gcalls-plus/InteractionHistory.tsx:39",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsPlus",
+      "site": "src/components/gcalls-plus/InteractionHistory.tsx:40",
+      "kind": "visual-component",
+      "component": "FramedCapture",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsPlus",
+      "site": "src/components/gcalls-plus/CustomerContext.tsx:42",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsPlus",
+      "site": "src/components/gcalls-plus/CustomerContext.tsx:43",
+      "kind": "visual-component",
+      "component": "CustomerContextMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsPlus",
+      "site": "src/components/gcalls-plus/PerformanceSection.tsx:33",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsPlus",
+      "site": "src/components/gcalls-plus/PerformanceSection.tsx:34",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsPlus",
+      "site": "src/components/gcalls-plus/PerformanceSection.tsx:35",
+      "kind": "visual-component",
+      "component": "AnalyticsDashboardMockup",
+      "klass": "A",
+      "layers": [
+        "absolute-layer:absolute"
+      ]
+    },
+    {
+      "route": "gcallsPlus",
+      "site": "src/components/gcalls-plus/PerformanceSection.tsx:39",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsPlus",
+      "site": "src/components/gcalls-plus/PerformanceSection.tsx:43",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsPlus",
+      "site": "src/components/gcalls-plus/PerformanceSection.tsx:44",
+      "kind": "visual-component",
+      "component": "UserStatusDashboard",
+      "klass": "A",
+      "layers": [
+        "absolute-layer:absolute"
+      ]
+    },
+    {
+      "route": "gcallsPlus",
+      "site": "src/components/gcalls-plus/IntegrationSection.tsx:46",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsPlus",
+      "site": "src/components/gcalls-plus/IntegrationSection.tsx:47",
+      "kind": "visual-component",
+      "component": "IntegrationMapMockup",
+      "klass": "A",
+      "layers": [
+        "absolute-layer:absolute"
+      ]
+    },
+    {
+      "route": "qcCenter",
+      "site": "src/pages/QaQcCenterPage.tsx:82",
+      "kind": "visual-component",
+      "component": "QaQcDashboard",
+      "klass": "B",
+      "layers": [
+        "nested-visual:ProductVisual",
+        "nested-visual:EditableVisual",
+        "nested-visual:QualityDashboardMockup"
+      ]
+    },
+    {
+      "route": "qcCenter",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "qcCenter",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "qcCenter",
+      "site": "src/components/qa-qc/sections.tsx:146",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "qcCenter",
+      "site": "src/components/qa-qc/sections.tsx:147",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "qcCenter",
+      "site": "src/components/qa-qc/sections.tsx:148",
+      "kind": "visual-component",
+      "component": "ReviewWorkspaceMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "qcCenter",
+      "site": "src/components/qa-qc/sections.tsx:274",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "qcCenter",
+      "site": "src/components/qa-qc/sections.tsx:275",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "qcCenter",
+      "site": "src/components/qa-qc/sections.tsx:276",
+      "kind": "visual-component",
+      "component": "TranscriptMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "qcCenter",
+      "site": "src/components/qa-qc/sections.tsx:375",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "qcCenter",
+      "site": "src/components/qa-qc/sections.tsx:379",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "qcCenter",
+      "site": "src/components/qa-qc/sections.tsx:380",
+      "kind": "visual-component",
+      "component": "ScoreCardMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "qcCenter",
+      "site": "src/components/qa-qc/sections.tsx:402",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "qcCenter",
+      "site": "src/components/qa-qc/sections.tsx:406",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "qcCenter",
+      "site": "src/components/qa-qc/sections.tsx:407",
+      "kind": "visual-component",
+      "component": "SignalsMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "qcCenter",
+      "site": "src/components/qa-qc/sections.tsx:469",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "qcCenter",
+      "site": "src/components/qa-qc/sections.tsx:473",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "qcCenter",
+      "site": "src/components/qa-qc/sections.tsx:474",
+      "kind": "visual-component",
+      "component": "QualityDashboardMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/gcalls-cx/sections.tsx:154",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/gcalls-cx/sections.tsx:155",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/gcalls-cx/sections.tsx:156",
+      "kind": "visual-component",
+      "component": "OmnichannelInboxMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/gcalls-cx/sections.tsx:272",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/gcalls-cx/sections.tsx:273",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/gcalls-cx/sections.tsx:274",
+      "kind": "visual-component",
+      "component": "CustomerContextMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/gcalls-cx/sections.tsx:331",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/gcalls-cx/sections.tsx:335",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/gcalls-cx/sections.tsx:336",
+      "kind": "visual-component",
+      "component": "OmnichannelInboxMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/gcalls-cx/sections.tsx:359",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/gcalls-cx/sections.tsx:363",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/gcalls-cx/sections.tsx:364",
+      "kind": "visual-component",
+      "component": "TicketPanelMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/gcalls-cx/sections.tsx:385",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/gcalls-cx/sections.tsx:389",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/gcalls-cx/sections.tsx:390",
+      "kind": "visual-component",
+      "component": "CustomerContextMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/gcalls-cx/sections.tsx:451",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/gcalls-cx/sections.tsx:455",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "gcallsCx",
+      "site": "src/components/gcalls-cx/sections.tsx:456",
+      "kind": "visual-component",
+      "component": "CxReportingMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "voicebotAi",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "voicebotAi",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "voicebotAi",
+      "site": "src/components/voicebot/sections.tsx:126",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "voicebotAi",
+      "site": "src/components/voicebot/sections.tsx:130",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "voicebotAi",
+      "site": "src/components/voicebot/sections.tsx:131",
+      "kind": "visual-component",
+      "component": "VoicebotCampaignMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "voicebotAi",
+      "site": "src/components/voicebot/sections.tsx:280",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "voicebotAi",
+      "site": "src/components/voicebot/sections.tsx:284",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "voicebotAi",
+      "site": "src/components/voicebot/sections.tsx:285",
+      "kind": "visual-component",
+      "component": "VoicebotHandoffMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/pages/CRMIntegrationPage.tsx:134",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/pages/CRMIntegrationPage.tsx:135",
+      "kind": "visual-component",
+      "component": "CRMMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/pages/CRMIntegrationPage.tsx:139",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/pages/CRMIntegrationPage.tsx:140",
+      "kind": "visual-component",
+      "component": "DialpadMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/pages/CRMIntegrationPage.tsx:164",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/pages/CRMIntegrationPage.tsx:165",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/pages/CRMIntegrationPage.tsx:166",
+      "kind": "visual-component",
+      "component": "CustomerPopupMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/pages/CRMIntegrationPage.tsx:260",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/pages/CRMIntegrationPage.tsx:261",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/pages/CRMIntegrationPage.tsx:262",
+      "kind": "visual-component",
+      "component": "WidgetMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/pages/CRMIntegrationPage.tsx:296",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/pages/CRMIntegrationPage.tsx:297",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/pages/CRMIntegrationPage.tsx:298",
+      "kind": "visual-component",
+      "component": "CRMMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/pages/CRMIntegrationPage.tsx:315",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/pages/CRMIntegrationPage.tsx:316",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/pages/CRMIntegrationPage.tsx:317",
+      "kind": "visual-component",
+      "component": "CallTimelineMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/components/integration/IntegrationBeforeAfter.tsx:93",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/components/common/EditableVisual.tsx:28",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/components/common/EditableVisual.tsx:48",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "crmIntegration",
+      "site": "src/lib/gcallsContent/media.ts:8",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "helpdeskIntegration",
+      "site": "src/pages/HelpdeskIntegrationPage.tsx:124",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "helpdeskIntegration",
+      "site": "src/pages/HelpdeskIntegrationPage.tsx:125",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "helpdeskIntegration",
+      "site": "src/pages/HelpdeskIntegrationPage.tsx:126",
+      "kind": "visual-component",
+      "component": "HelpdeskFlowMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "helpdeskIntegration",
+      "site": "src/pages/HelpdeskIntegrationPage.tsx:237",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "helpdeskIntegration",
+      "site": "src/pages/HelpdeskIntegrationPage.tsx:238",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "helpdeskIntegration",
+      "site": "src/pages/HelpdeskIntegrationPage.tsx:239",
+      "kind": "visual-component",
+      "component": "SupportContextMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "helpdeskIntegration",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "helpdeskIntegration",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "helpdeskIntegration",
+      "site": "src/components/integration/IntegrationBeforeAfter.tsx:93",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "helpdeskIntegration",
+      "site": "src/components/common/EditableVisual.tsx:28",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "helpdeskIntegration",
+      "site": "src/components/common/EditableVisual.tsx:48",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "helpdeskIntegration",
+      "site": "src/lib/gcallsContent/media.ts:8",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "posIntegration",
+      "site": "src/pages/POSIntegrationPage.tsx:120",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "posIntegration",
+      "site": "src/pages/POSIntegrationPage.tsx:121",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "posIntegration",
+      "site": "src/pages/POSIntegrationPage.tsx:122",
+      "kind": "visual-component",
+      "component": "PosContextMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "posIntegration",
+      "site": "src/pages/POSIntegrationPage.tsx:233",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "posIntegration",
+      "site": "src/pages/POSIntegrationPage.tsx:234",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "posIntegration",
+      "site": "src/pages/POSIntegrationPage.tsx:235",
+      "kind": "visual-component",
+      "component": "SalesContextMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "posIntegration",
+      "site": "src/pages/POSIntegrationPage.tsx:297",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "posIntegration",
+      "site": "src/pages/POSIntegrationPage.tsx:298",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "posIntegration",
+      "site": "src/pages/POSIntegrationPage.tsx:299",
+      "kind": "visual-component",
+      "component": "PosContextMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "posIntegration",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "posIntegration",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "posIntegration",
+      "site": "src/components/integration/IntegrationBeforeAfter.tsx:93",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "posIntegration",
+      "site": "src/components/common/EditableVisual.tsx:28",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "posIntegration",
+      "site": "src/components/common/EditableVisual.tsx:48",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "posIntegration",
+      "site": "src/lib/gcallsContent/media.ts:8",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "internationalCalling",
+      "site": "src/pages/InternationalCallingPage.tsx:101",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "internationalCalling",
+      "site": "src/pages/InternationalCallingPage.tsx:102",
+      "kind": "visual-component",
+      "component": "InternationalNumbersMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "internationalCalling",
+      "site": "src/pages/InternationalCallingPage.tsx:287",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "internationalCalling",
+      "site": "src/pages/InternationalCallingPage.tsx:288",
+      "kind": "visual-component",
+      "component": "CallRoutingMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "internationalCalling",
+      "site": "src/pages/InternationalCallingPage.tsx:307",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "internationalCalling",
+      "site": "src/pages/InternationalCallingPage.tsx:308",
+      "kind": "visual-component",
+      "component": "NumberDirectoryMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "internationalCalling",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "internationalCalling",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "hubspot",
+      "site": "src/pages/HubspotIntegrationPage.tsx:128",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "hubspot",
+      "site": "src/pages/HubspotIntegrationPage.tsx:129",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "hubspot",
+      "site": "src/pages/HubspotIntegrationPage.tsx:130",
+      "kind": "visual-component",
+      "component": "CrmRecordClickToCallMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "hubspot",
+      "site": "src/pages/HubspotIntegrationPage.tsx:301",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "hubspot",
+      "site": "src/pages/HubspotIntegrationPage.tsx:302",
+      "kind": "visual-component",
+      "component": "CustomerPopupMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "hubspot",
+      "site": "src/pages/HubspotIntegrationPage.tsx:306",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "hubspot",
+      "site": "src/pages/HubspotIntegrationPage.tsx:307",
+      "kind": "visual-component",
+      "component": "CallTimelineMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "hubspot",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "hubspot",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "hubspot",
+      "site": "src/components/common/EditableVisual.tsx:28",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "hubspot",
+      "site": "src/components/common/EditableVisual.tsx:48",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "hubspot",
+      "site": "src/lib/gcallsContent/media.ts:8",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "salesforce",
+      "site": "src/pages/SalesforceIntegrationPage.tsx:139",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "salesforce",
+      "site": "src/pages/SalesforceIntegrationPage.tsx:140",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "salesforce",
+      "site": "src/pages/SalesforceIntegrationPage.tsx:141",
+      "kind": "visual-component",
+      "component": "CrmRecordClickToCallMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "salesforce",
+      "site": "src/pages/SalesforceIntegrationPage.tsx:335",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "salesforce",
+      "site": "src/pages/SalesforceIntegrationPage.tsx:336",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "salesforce",
+      "site": "src/pages/SalesforceIntegrationPage.tsx:337",
+      "kind": "visual-component",
+      "component": "CustomerPopupMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "salesforce",
+      "site": "src/pages/SalesforceIntegrationPage.tsx:340",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "salesforce",
+      "site": "src/pages/SalesforceIntegrationPage.tsx:341",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "salesforce",
+      "site": "src/pages/SalesforceIntegrationPage.tsx:342",
+      "kind": "visual-component",
+      "component": "CallTimelineMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "salesforce",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "salesforce",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "salesforce",
+      "site": "src/components/integration/IntegrationBeforeAfter.tsx:93",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "salesforce",
+      "site": "src/components/common/EditableVisual.tsx:28",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "salesforce",
+      "site": "src/components/common/EditableVisual.tsx:48",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "salesforce",
+      "site": "src/lib/gcallsContent/media.ts:8",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zohoCrm",
+      "site": "src/pages/ZohoCrmIntegrationPage.tsx:143",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zohoCrm",
+      "site": "src/pages/ZohoCrmIntegrationPage.tsx:144",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zohoCrm",
+      "site": "src/pages/ZohoCrmIntegrationPage.tsx:145",
+      "kind": "visual-component",
+      "component": "CrmModuleContextMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zohoCrm",
+      "site": "src/pages/ZohoCrmIntegrationPage.tsx:312",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zohoCrm",
+      "site": "src/pages/ZohoCrmIntegrationPage.tsx:313",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zohoCrm",
+      "site": "src/pages/ZohoCrmIntegrationPage.tsx:314",
+      "kind": "visual-component",
+      "component": "CustomerContextPanelMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zohoCrm",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zohoCrm",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zohoCrm",
+      "site": "src/components/integration/IntegrationBeforeAfter.tsx:93",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "zohoCrm",
+      "site": "src/components/common/EditableVisual.tsx:28",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zohoCrm",
+      "site": "src/components/common/EditableVisual.tsx:48",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zohoCrm",
+      "site": "src/lib/gcallsContent/media.ts:8",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "freshdesk",
+      "site": "src/pages/FreshdeskIntegrationPage.tsx:148",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "freshdesk",
+      "site": "src/pages/FreshdeskIntegrationPage.tsx:149",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "freshdesk",
+      "site": "src/pages/FreshdeskIntegrationPage.tsx:150",
+      "kind": "visual-component",
+      "component": "HelpdeskFlowMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "freshdesk",
+      "site": "src/pages/FreshdeskIntegrationPage.tsx:304",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "freshdesk",
+      "site": "src/pages/FreshdeskIntegrationPage.tsx:305",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "freshdesk",
+      "site": "src/pages/FreshdeskIntegrationPage.tsx:306",
+      "kind": "visual-component",
+      "component": "SupportContextMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "freshdesk",
+      "site": "src/pages/FreshdeskIntegrationPage.tsx:363",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "freshdesk",
+      "site": "src/pages/FreshdeskIntegrationPage.tsx:364",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "freshdesk",
+      "site": "src/pages/FreshdeskIntegrationPage.tsx:365",
+      "kind": "visual-component",
+      "component": "HelpdeskFlowMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "freshdesk",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "freshdesk",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "freshdesk",
+      "site": "src/components/integration/IntegrationBeforeAfter.tsx:93",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "freshdesk",
+      "site": "src/components/common/EditableVisual.tsx:28",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "freshdesk",
+      "site": "src/components/common/EditableVisual.tsx:48",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "freshdesk",
+      "site": "src/lib/gcallsContent/media.ts:8",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zendesk",
+      "site": "src/pages/ZendeskIntegrationPage.tsx:150",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zendesk",
+      "site": "src/pages/ZendeskIntegrationPage.tsx:151",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zendesk",
+      "site": "src/pages/ZendeskIntegrationPage.tsx:152",
+      "kind": "visual-component",
+      "component": "SupportHandoverMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zendesk",
+      "site": "src/pages/ZendeskIntegrationPage.tsx:359",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zendesk",
+      "site": "src/pages/ZendeskIntegrationPage.tsx:360",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zendesk",
+      "site": "src/pages/ZendeskIntegrationPage.tsx:361",
+      "kind": "visual-component",
+      "component": "SupportHandoverMockup",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zendesk",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zendesk",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zendesk",
+      "site": "src/components/integration/IntegrationBeforeAfter.tsx:93",
+      "kind": "system-asset",
+      "component": "Icon",
+      "klass": "D",
+      "layers": []
+    },
+    {
+      "route": "zendesk",
+      "site": "src/components/common/EditableVisual.tsx:28",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zendesk",
+      "site": "src/components/common/EditableVisual.tsx:48",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "zendesk",
+      "site": "src/lib/gcallsContent/media.ts:8",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "education",
+      "site": "src/pages/IndustryPage.tsx:50",
+      "kind": "visual-component",
+      "component": "EducationVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "education",
+      "site": "src/pages/IndustryPage.tsx:54",
+      "kind": "visual-component",
+      "component": "FinanceVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "education",
+      "site": "src/pages/IndustryPage.tsx:58",
+      "kind": "visual-component",
+      "component": "InsuranceVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "education",
+      "site": "src/pages/IndustryPage.tsx:62",
+      "kind": "visual-component",
+      "component": "RealEstateVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "education",
+      "site": "src/pages/IndustryPage.tsx:66",
+      "kind": "visual-component",
+      "component": "EcommerceVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "education",
+      "site": "src/pages/IndustryPage.tsx:70",
+      "kind": "visual-component",
+      "component": "BpoVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "education",
+      "site": "src/pages/IndustryPage.tsx:121",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "education",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "education",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "finance",
+      "site": "src/pages/IndustryPage.tsx:50",
+      "kind": "visual-component",
+      "component": "EducationVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "finance",
+      "site": "src/pages/IndustryPage.tsx:54",
+      "kind": "visual-component",
+      "component": "FinanceVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "finance",
+      "site": "src/pages/IndustryPage.tsx:58",
+      "kind": "visual-component",
+      "component": "InsuranceVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "finance",
+      "site": "src/pages/IndustryPage.tsx:62",
+      "kind": "visual-component",
+      "component": "RealEstateVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "finance",
+      "site": "src/pages/IndustryPage.tsx:66",
+      "kind": "visual-component",
+      "component": "EcommerceVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "finance",
+      "site": "src/pages/IndustryPage.tsx:70",
+      "kind": "visual-component",
+      "component": "BpoVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "finance",
+      "site": "src/pages/IndustryPage.tsx:121",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "finance",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "finance",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "insurance",
+      "site": "src/pages/IndustryPage.tsx:50",
+      "kind": "visual-component",
+      "component": "EducationVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "insurance",
+      "site": "src/pages/IndustryPage.tsx:54",
+      "kind": "visual-component",
+      "component": "FinanceVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "insurance",
+      "site": "src/pages/IndustryPage.tsx:58",
+      "kind": "visual-component",
+      "component": "InsuranceVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "insurance",
+      "site": "src/pages/IndustryPage.tsx:62",
+      "kind": "visual-component",
+      "component": "RealEstateVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "insurance",
+      "site": "src/pages/IndustryPage.tsx:66",
+      "kind": "visual-component",
+      "component": "EcommerceVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "insurance",
+      "site": "src/pages/IndustryPage.tsx:70",
+      "kind": "visual-component",
+      "component": "BpoVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "insurance",
+      "site": "src/pages/IndustryPage.tsx:121",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "insurance",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "insurance",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "realEstate",
+      "site": "src/pages/IndustryPage.tsx:50",
+      "kind": "visual-component",
+      "component": "EducationVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "realEstate",
+      "site": "src/pages/IndustryPage.tsx:54",
+      "kind": "visual-component",
+      "component": "FinanceVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "realEstate",
+      "site": "src/pages/IndustryPage.tsx:58",
+      "kind": "visual-component",
+      "component": "InsuranceVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "realEstate",
+      "site": "src/pages/IndustryPage.tsx:62",
+      "kind": "visual-component",
+      "component": "RealEstateVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "realEstate",
+      "site": "src/pages/IndustryPage.tsx:66",
+      "kind": "visual-component",
+      "component": "EcommerceVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "realEstate",
+      "site": "src/pages/IndustryPage.tsx:70",
+      "kind": "visual-component",
+      "component": "BpoVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "realEstate",
+      "site": "src/pages/IndustryPage.tsx:121",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "realEstate",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "realEstate",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "ecommerce",
+      "site": "src/pages/IndustryPage.tsx:50",
+      "kind": "visual-component",
+      "component": "EducationVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "ecommerce",
+      "site": "src/pages/IndustryPage.tsx:54",
+      "kind": "visual-component",
+      "component": "FinanceVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "ecommerce",
+      "site": "src/pages/IndustryPage.tsx:58",
+      "kind": "visual-component",
+      "component": "InsuranceVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "ecommerce",
+      "site": "src/pages/IndustryPage.tsx:62",
+      "kind": "visual-component",
+      "component": "RealEstateVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "ecommerce",
+      "site": "src/pages/IndustryPage.tsx:66",
+      "kind": "visual-component",
+      "component": "EcommerceVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "ecommerce",
+      "site": "src/pages/IndustryPage.tsx:70",
+      "kind": "visual-component",
+      "component": "BpoVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "ecommerce",
+      "site": "src/pages/IndustryPage.tsx:121",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "ecommerce",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "ecommerce",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "bpo",
+      "site": "src/pages/IndustryPage.tsx:50",
+      "kind": "visual-component",
+      "component": "EducationVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "bpo",
+      "site": "src/pages/IndustryPage.tsx:54",
+      "kind": "visual-component",
+      "component": "FinanceVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "bpo",
+      "site": "src/pages/IndustryPage.tsx:58",
+      "kind": "visual-component",
+      "component": "InsuranceVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "bpo",
+      "site": "src/pages/IndustryPage.tsx:62",
+      "kind": "visual-component",
+      "component": "RealEstateVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "bpo",
+      "site": "src/pages/IndustryPage.tsx:66",
+      "kind": "visual-component",
+      "component": "EcommerceVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "bpo",
+      "site": "src/pages/IndustryPage.tsx:70",
+      "kind": "visual-component",
+      "component": "BpoVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "bpo",
+      "site": "src/pages/IndustryPage.tsx:121",
+      "kind": "visual-component",
+      "component": "ProductVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "bpo",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "bpo",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "pricing",
+      "site": "src/pages/PricingPage.tsx:98",
+      "kind": "visual-component",
+      "component": "PricingPlanCard",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "pricing",
+      "site": "src/pages/PricingPage.tsx:182",
+      "kind": "visual-component",
+      "component": "PricingFactorCard",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "pricing",
+      "site": "src/pages/PricingPage.tsx:200",
+      "kind": "visual-component",
+      "component": "SolutionPricingCard",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "pricing",
+      "site": "src/pages/PricingPage.tsx:292",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "pricing",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "pricing",
+      "site": "src/components/pricing/PricingComparison.tsx:27",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "pricing",
+      "site": "src/components/pricing/EnterprisePricingCTA.tsx:27",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "costEstimator",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "costEstimator",
+      "site": "src/components/common/FinalCtaBand.tsx:48",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "blog",
+      "site": "src/components/blog/WpBlogArchive.tsx:55",
+      "kind": "dynamic-post-image",
+      "component": "PostVisual",
+      "klass": "C",
+      "layers": []
+    },
+    {
+      "route": "blog",
+      "site": "src/components/blog/BlogHero.tsx:88",
+      "kind": "visual-component",
+      "component": "EditableVisual",
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "blog",
+      "site": "src/components/blog/BlogHero.tsx:92",
+      "kind": "visual-component",
+      "component": "BlogHeroVisual",
+      "klass": "B",
+      "layers": [
+        "absolute-layer:absolute",
+        "absolute-layer:absolute"
+      ]
+    },
+    {
+      "route": "blog",
+      "site": "src/components/blog/BlogHero.tsx:111",
+      "kind": "dynamic-post-image",
+      "component": "PostVisual",
+      "klass": "C",
+      "layers": []
+    },
+    {
+      "route": "company",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "customers",
+      "site": "src/components/company/sections.tsx:398",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "partners",
+      "site": "src/components/company/sections.tsx:398",
+      "kind": "raw-img",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "contact",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    },
+    {
+      "route": "referral",
+      "site": "src/components/common/primitives.tsx:97",
+      "kind": "background-image",
+      "component": null,
+      "klass": "A",
+      "layers": []
+    }
+  ],
+  "declaredSlots": [
+    "home/hero/heroImage",
+    "home/callTimeline/visual",
+    "home/crm/visual",
+    "home/analytics/visual",
+    "home/cloud/visual",
+    "home/customerPopup/visual",
+    "home/callWidget/visual",
+    "home/integrationCta/visual",
+    "home/workFromAnywhere/visual",
+    "home/workFromAnywhere/supportVisual",
+    "home/workFromAnywhere/statusVisual",
+    "gcallsPlus/hero/visual",
+    "gcallsPlus/history/visual",
+    "gcallsPlus/context/visual",
+    "gcallsPlus/performance/visual",
+    "gcallsPlus/performance/statusVisual",
+    "gcallsPlus/integration/visual",
+    "qcCenter/hero/visual",
+    "qcCenter/overview/visual",
+    "qcCenter/scoring/visual",
+    "qcCenter/signals/visual",
+    "qcCenter/dashboard/visual",
+    "gcallsCx/hero/visual",
+    "gcallsCx/overview/visual",
+    "gcallsCx/inbox/visual",
+    "gcallsCx/tickets/visual",
+    "gcallsCx/context/visual",
+    "gcallsCx/reporting/visual",
+    "voicebotAi/hero/visual",
+    "voicebotAi/capabilities/visual",
+    "crmIntegration/hero/visual",
+    "crmIntegration/hero/supportVisual",
+    "crmIntegration/directAnswer/visual",
+    "crmIntegration/capabilities/visual",
+    "crmIntegration/capabilities/crmVisual",
+    "crmIntegration/capabilities/timelineVisual",
+    "helpdeskIntegration/hero/visual",
+    "helpdeskIntegration/capabilities/visual",
+    "posIntegration/hero/visual",
+    "posIntegration/capabilities/visual",
+    "posIntegration/retail/visual",
+    "hubspot/hero/visual",
+    "hubspot/uiPreview/visual",
+    "hubspot/uiPreview/timelineVisual",
+    "salesforce/hero/visual",
+    "salesforce/uiPreview/visual",
+    "salesforce/uiPreview/timelineVisual",
+    "zohoCrm/hero/visual",
+    "zohoCrm/uiPreview/visual",
+    "freshdesk/hero/visual",
+    "freshdesk/supportContext/visual",
+    "freshdesk/uiPreview/visual",
+    "zendesk/hero/visual",
+    "zendesk/uiPreview/visual",
+    "blog/hero/visual"
+  ]
+}

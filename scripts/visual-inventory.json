@@ -64,8 +64,8 @@
       "currentMediaSlotIds": [
         "heroImage"
       ],
-      "proposedWholeSlotId": "hero.stageVisual",
-      "mountedSlotId": "home.hero.stageVisual",
+      "proposedWholeSlotId": "hero.heroImage",
+      "mountedSlotId": "home.hero.heroImage",
       "proposedLayerSlotIds": [
         "hero.dashboardMain",
         "hero.floatingTimeline",
@@ -313,14 +313,14 @@
       "proposedWholeSlotId": "workFromAnywhere.stageVisual",
       "mountedSlotId": "home.workFromAnywhere.stageVisual",
       "proposedLayerSlotIds": [
-        "workFromAnywhere.dialpadMockup",
-        "workFromAnywhere.softphoneMockup",
-        "workFromAnywhere.userStatusDashboard"
+        "workFromAnywhere.visual",
+        "workFromAnywhere.supportVisual",
+        "workFromAnywhere.statusVisual"
       ],
       "mountedLayerSlotIds": [
-        "home.workFromAnywhere.dialpadMockup",
-        "home.workFromAnywhere.softphoneMockup",
-        "home.workFromAnywhere.userStatusDashboard"
+        "home.workFromAnywhere.visual",
+        "home.workFromAnywhere.supportVisual",
+        "home.workFromAnywhere.statusVisual"
       ],
       "declaredCompositeEvidence": null,
       "fallbackComponent": "DialpadMockup",
@@ -353,8 +353,8 @@
       "currentMediaSlotIds": [
         "visual"
       ],
-      "proposedWholeSlotId": "hero.stageVisual",
-      "mountedSlotId": "gcallsPlus.hero.stageVisual",
+      "proposedWholeSlotId": "hero.visual",
+      "mountedSlotId": "gcallsPlus.hero.visual",
       "proposedLayerSlotIds": [
         "hero.contactListPanel",
         "hero.callWorkspacePanel",
@@ -471,12 +471,12 @@
       "proposedWholeSlotId": "performance.stageVisual",
       "mountedSlotId": "gcallsPlus.performance.stageVisual",
       "proposedLayerSlotIds": [
-        "performance.analyticsDashboardMockup",
-        "performance.userStatusDashboard"
+        "performance.visual",
+        "performance.statusVisual"
       ],
       "mountedLayerSlotIds": [
-        "gcallsPlus.performance.analyticsDashboardMockup",
-        "gcallsPlus.performance.userStatusDashboard"
+        "gcallsPlus.performance.visual",
+        "gcallsPlus.performance.statusVisual"
       ],
       "declaredCompositeEvidence": null,
       "fallbackComponent": "AnalyticsDashboardMockup",
@@ -887,12 +887,12 @@
       "proposedWholeSlotId": "hero.stageVisual",
       "mountedSlotId": "crmIntegration.hero.stageVisual",
       "proposedLayerSlotIds": [
-        "hero.cRMMockup",
-        "hero.dialpadMockup"
+        "hero.visual",
+        "hero.supportVisual"
       ],
       "mountedLayerSlotIds": [
-        "crmIntegration.hero.cRMMockup",
-        "crmIntegration.hero.dialpadMockup"
+        "crmIntegration.hero.visual",
+        "crmIntegration.hero.supportVisual"
       ],
       "declaredCompositeEvidence": null,
       "fallbackComponent": "CRMMockup",
@@ -953,14 +953,14 @@
       "proposedWholeSlotId": "capabilities.stageVisual",
       "mountedSlotId": "crmIntegration.capabilities.stageVisual",
       "proposedLayerSlotIds": [
-        "capabilities.widgetMockup",
-        "capabilities.cRMMockup",
-        "capabilities.callTimelineMockup"
+        "capabilities.visual",
+        "capabilities.crmVisual",
+        "capabilities.timelineVisual"
       ],
       "mountedLayerSlotIds": [
-        "crmIntegration.capabilities.widgetMockup",
-        "crmIntegration.capabilities.cRMMockup",
-        "crmIntegration.capabilities.callTimelineMockup"
+        "crmIntegration.capabilities.visual",
+        "crmIntegration.capabilities.crmVisual",
+        "crmIntegration.capabilities.timelineVisual"
       ],
       "declaredCompositeEvidence": null,
       "fallbackComponent": "WidgetMockup",
@@ -1219,12 +1219,12 @@
       "proposedWholeSlotId": "uiPreview.stageVisual",
       "mountedSlotId": "hubspot.uiPreview.stageVisual",
       "proposedLayerSlotIds": [
-        "uiPreview.customerPopupMockup",
-        "uiPreview.callTimelineMockup"
+        "uiPreview.visual",
+        "uiPreview.timelineVisual"
       ],
       "mountedLayerSlotIds": [
-        "hubspot.uiPreview.customerPopupMockup",
-        "hubspot.uiPreview.callTimelineMockup"
+        "hubspot.uiPreview.visual",
+        "hubspot.uiPreview.timelineVisual"
       ],
       "declaredCompositeEvidence": null,
       "fallbackComponent": "CustomerPopupMockup",
@@ -1284,12 +1284,12 @@
       "proposedWholeSlotId": "uiPreview.stageVisual",
       "mountedSlotId": "salesforce.uiPreview.stageVisual",
       "proposedLayerSlotIds": [
-        "uiPreview.customerPopupMockup",
-        "uiPreview.callTimelineMockup"
+        "uiPreview.visual",
+        "uiPreview.timelineVisual"
       ],
       "mountedLayerSlotIds": [
-        "salesforce.uiPreview.customerPopupMockup",
-        "salesforce.uiPreview.callTimelineMockup"
+        "salesforce.uiPreview.visual",
+        "salesforce.uiPreview.timelineVisual"
       ],
       "declaredCompositeEvidence": null,
       "fallbackComponent": "CustomerPopupMockup",
