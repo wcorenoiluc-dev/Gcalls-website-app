@@ -21,8 +21,30 @@
  * Usage: node scripts/fixture-route-verify.mjs [--json]
  */
 import fs from 'node:fs'
+import { assertFixture, INCONCLUSIVE } from '../wordpress/scripts/lib/fixture-guard.mjs'
 
-const BASE = process.env.GCALLS_FIXTURE ?? 'http://127.0.0.1:9700'
+/*
+ * One base convention across every fixture audit: --base, or
+ * GCALLS_FIXTURE_BASE. No implicit port — an audit that guesses where to look
+ * is how three of them ended up testing another project's WordPress.
+ */
+const BASE = (() => {
+  const a = process.argv.slice(2)
+  const eq = a.find((x) => x.startsWith('--base='))
+  if (eq) return eq.slice(7).replace(/\/$/, '')
+  const i = a.indexOf('--base')
+  if (i >= 0 && a[i + 1]) return a[i + 1].replace(/\/$/, '')
+  return (process.env.GCALLS_FIXTURE_BASE || '').replace(/\/$/, '')
+})()
+
+{
+  const fx = await assertFixture(BASE, {
+    marker: process.env.GCALLS_FIXTURE_MARKER || undefined,
+    commit: process.env.GCALLS_FIXTURE_COMMIT || undefined,
+    versions: { contentStudio: '0.2.12', reactShell: '0.3.14' },
+  })
+  if (!fx.ok) process.exit(INCONCLUSIVE)
+}
 
 const registry = JSON.parse(
   fs.readFileSync('wordpress/wp-content/plugins/gcalls-react-shell/routes.json', 'utf8'),

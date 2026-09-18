@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+#
+# Boots a fixture WordPress from THIS working tree, on a port we own, and
+# records the PID so teardown kills exactly the process we started.
+#
+# Never touches :9600. That port belongs to GCALLS-WP-LOCAL, a pre-existing
+# install from another project, and three audits silently defaulted to it for
+# a long time — passing against Content Studio 0.2.8 and React Shell 0.3.10
+# while reporting the results as evidence for this release. Nothing here may
+# read from or write to it.
+#
+# Usage:
+#   wordpress/fixture/boot.sh [port]        # prints a JSON descriptor
+#   wordpress/fixture/teardown.sh           # stops the process this started
+set -euo pipefail
+
+PORT="${1:-9777}"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+RUN_DIR="$ROOT/wordpress/fixture/.run"
+mkdir -p "$RUN_DIR"
+
+if [ "$PORT" = "9600" ]; then
+  echo "refusing to bind :9600 — that install belongs to GCALLS-WP-LOCAL" >&2
+  exit 2
+fi
+
+COMMIT="$(git -C "$ROOT" rev-parse --short HEAD)"
+BRANCH="$(git -C "$ROOT" rev-parse --abbrev-ref HEAD)"
+MARKER="gcfx-$(date +%s)-$RANDOM-$$"
+
+# The marker is a constant only this boot knows, written into the mounted
+# mu-plugins dir so the identity endpoint can echo it back.
+cat > "$ROOT/wordpress/fixture/mu/000-fixture-marker.php" <<PHP
+<?php
+/** Plugin Name: Gcalls fixture marker (generated per boot — not source) */
+define( 'GCALLS_FIXTURE_MARKER', '$MARKER' );
+define( 'GCALLS_FIXTURE_COMMIT', '$COMMIT' );
+define( 'GCALLS_FIXTURE_BRANCH', '$BRANCH' );
+PHP
+
+LOG="$RUN_DIR/fixture-$PORT.log"
+nohup node "$ROOT/node_modules/@wp-playground/cli/wp-playground.js" server \
+  --php 8.3 --port "$PORT" \
+  --mount "$ROOT/wordpress/wp-content/plugins/gcalls-core:/wordpress/wp-content/plugins/gcalls-core" \
+  --mount "$ROOT/wordpress/wp-content/plugins/gcalls-react-shell:/wordpress/wp-content/plugins/gcalls-react-shell" \
+  --mount "$ROOT/wordpress/wp-content/plugins/gcalls-content-studio:/wordpress/wp-content/plugins/gcalls-content-studio" \
+  --mount "$ROOT/wordpress/wp-content/themes/gcalls-theme:/wordpress/wp-content/themes/gcalls-theme" \
+  --mount "$ROOT/wordpress/fixture/mu:/wordpress/wp-content/mu-plugins" \
+  --blueprint "$ROOT/wordpress/fixture/blueprint.json" --login > "$LOG" 2>&1 &
+
+PID=$!
+echo "$PID" > "$RUN_DIR/fixture-$PORT.pid"
+STARTED="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+# Wait on the log, then on the identity endpoint — a listening socket is not
+# the same as a booted WordPress.
+for _ in $(seq 1 120); do
+  grep -q "WordPress is running" "$LOG" 2>/dev/null && break
+  sleep 2
+done
+for _ in $(seq 1 60); do
+  curl -fsS "http://127.0.0.1:$PORT/?gcalls_fixture_identity=1" >/dev/null 2>&1 && break
+  sleep 2
+done
+
+# Route pages, idempotently (the Shell serves by URI but wp_head() needs a page).
+curl -fsS "http://127.0.0.1:$PORT/?gcalls_fixture_routes=1" >/dev/null 2>&1 || true
+
+printf '{"base":"http://127.0.0.1:%s","pid":%s,"startedAt":"%s","marker":"%s","commit":"%s","branch":"%s","log":"%s"}\n' \
+  "$PORT" "$PID" "$STARTED" "$MARKER" "$COMMIT" "$BRANCH" "$LOG"

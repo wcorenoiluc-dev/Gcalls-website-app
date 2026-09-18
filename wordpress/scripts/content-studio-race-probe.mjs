@@ -36,13 +36,37 @@ import { chromium } from 'playwright-core'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { assertFixture, INCONCLUSIVE } from './lib/fixture-guard.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const MANIFEST = `${ROOT}/wordpress/wp-content/plugins/gcalls-react-shell/content-manifest.json`
 
 const argv = process.argv.slice(2)
 const opt = (n, d) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : d }
-const BASE = opt('--base', 'http://127.0.0.1:9600').replace(/\/$/, '')
+/*
+ * No default base.
+ *
+ * This used to fall back to http://127.0.0.1:9600, which is a WordPress from
+ * another project (Content Studio 0.2.8, React Shell 0.3.10). The audit passed
+ * against it for a long time and those passes were quoted as evidence for
+ * releases whose code that install had never run. A base must now be given,
+ * and the site has to prove it is the tree under test before anything runs.
+ */
+const BASE = (opt('--base', null) || process.env.GCALLS_FIXTURE_BASE || '').replace(/\/$/, '')
+
+/*
+ * Identity check before anything else. Exits 2 (INCONCLUSIVE) rather than 1,
+ * so "I could not tell what I was testing" never reads like "I found a defect".
+ */
+{
+  const fx = await assertFixture(BASE, {
+    marker: process.env.GCALLS_FIXTURE_MARKER || undefined,
+    commit: process.env.GCALLS_FIXTURE_COMMIT || undefined,
+    versions: { contentStudio: '0.2.12', reactShell: '0.3.14' },
+  })
+  if (!fx.ok) process.exit(INCONCLUSIVE)
+}
+
 const USER = opt('--user', 'admin')
 const PASS = opt('--pass', 'password')
 const DELAY = Number(opt('--delay', '2500'))
