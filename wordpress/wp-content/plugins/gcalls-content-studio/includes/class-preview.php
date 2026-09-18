@@ -139,7 +139,10 @@ class Preview {
 			'nonce'            => wp_create_nonce( 'wp_rest' ),
 			'schemaVersion'    => SCHEMA_VERSION,
 			'version'          => (int) $meta['version'],
-			'publishedContent' => array( 'sections' => $sections ),
+			// Preview must show what a VISITOR would get, so it resolves in public
+			// context: an attachment that has gone missing falls back to the
+			// built-in visual here exactly as it would live.
+			'publishedContent' => array( 'sections' => Media::resolve_sections( $route, $sections ) ),
 			'previewMode'      => true,
 			/*
 			 * The editor's identity for THIS document, echoed back on

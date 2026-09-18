@@ -157,11 +157,35 @@ class Schema {
 					}
 					$choice = is_scalar( $value ) ? (string) $value : '';
 					if ( ! in_array( $choice, $options, true ) ) {
-						$errors[]      = "invalid_option:{$code}";
-						$clean[ $key ] = $options[0] ?? '';
+						$errors[] = "invalid_option:{$code}";
+						/*
+						 * Fall back to the field's DECLARED default, not to the
+						 * first option. A display-mode slot lists `cover` first
+						 * because that is the commonest choice, while a mockup
+						 * slot declares `contain` so a product UI is never
+						 * cropped; using options[0] here would quietly crop it.
+						 */
+						$declared      = isset( $field['default'] ) ? (string) $field['default'] : '';
+						$clean[ $key ] = in_array( $declared, $options, true ) ? $declared : ( $options[0] ?? '' );
 					} else {
 						$clean[ $key ] = $choice;
 					}
+					break;
+
+				case 'number':
+					/*
+					 * Focal-point coordinates and nothing else so far. Clamped
+					 * rather than rejected: a slider that reports 101 because
+					 * of a rounding artefact should centre on the edge, not
+					 * refuse the save and lose the editor's other changes.
+					 */
+					$min = isset( $field['min'] ) ? (int) $field['min'] : 0;
+					$max = isset( $field['max'] ) ? (int) $field['max'] : 100;
+					if ( ! is_scalar( $value ) || '' === $value || ! is_numeric( $value ) ) {
+						$clean[ $key ] = isset( $field['default'] ) ? (int) $field['default'] : $min;
+						break;
+					}
+					$clean[ $key ] = max( $min, min( $max, (int) round( (float) $value ) ) );
 					break;
 
 				case 'image':
@@ -401,6 +425,25 @@ class Schema {
 				}
 				if ( ! self::image_has_alt_or_decorative( $schema, $content, $key ) ) {
 					$errors[] = "required:{$prefix}{$key}Alt";
+				}
+
+				/*
+				 * Resolve against the live attachment, not against the copy
+				 * stored in the row. Between the draft save and the publish
+				 * the file may have been deleted or replaced by an upload of a
+				 * format we refuse to publish; a draft is allowed to hold that
+				 * state so the editor can fix it, a published page is not.
+				 */
+				$resolved = Media::resolve_attachment( $value );
+				if ( null !== $resolved ) {
+					$status = (string) $resolved['attachmentStatus'];
+					if ( Media::STATUS_MISSING === $status ) {
+						$errors[] = "missing_attachment:{$prefix}{$key}";
+					} elseif ( Media::STATUS_MIME === $status ) {
+						$errors[] = "unsupported_mime:{$prefix}{$key}";
+					} elseif ( Media::STATUS_BLOCKED === $status ) {
+						$errors[] = "blocked_media:{$prefix}{$key}";
+					}
 				}
 			}
 

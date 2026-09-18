@@ -223,7 +223,7 @@ class Rest {
 			'route'         => $route,
 			'schemaVersion' => SCHEMA_VERSION,
 			'version'       => (int) $meta['version'],
-			'sections'      => $published['sections'],
+			'sections'      => Media::resolve_sections( $route, $published['sections'], Media::CONTEXT_EDITOR ),
 		);
 
 		// Editors loading their working screen additionally get the draft,
@@ -231,7 +231,7 @@ class Rest {
 		// write, never by the unauthenticated default path.
 		if ( 'edit' === $request->get_param( 'context' ) && true === $this->require_edit( $request ) ) {
 			$draft            = $this->store->draft( $route );
-			$payload['draft'] = $draft['sections'] ?? null;
+			$payload['draft'] = null === $draft ? null : Media::resolve_sections( $route, $draft['sections'] ?? array(), Media::CONTEXT_EDITOR );
 			$payload['meta']  = $meta;
 			$payload['seo']   = ( new Seo() )->get( $route );
 		}
@@ -428,11 +428,15 @@ class Rest {
 			$is_attachment = 'attachment' === get_post_type( $id ) && wp_attachment_is_image( $id );
 			$filename      = $is_attachment ? basename( (string) get_attached_file( $id ) ) : '';
 			$blocked       = '' !== $filename && Schema::filename_blocked( $filename );
+			$mime          = $is_attachment ? (string) get_post_mime_type( $id ) : '';
+			$mime_ok       = in_array( $mime, Media::ALLOWED_MIME, true );
 			$src           = $is_attachment ? wp_get_attachment_image_src( $id, 'full' ) : false;
 			$out[]         = array(
 				'id'       => $id,
-				'ok'       => $is_attachment && ! $blocked,
+				'ok'       => $is_attachment && ! $blocked && $mime_ok,
 				'blocked'  => $blocked,
+				'mime'     => $mime,
+				'mimeOk'   => $mime_ok,
 				'filename' => $filename,
 				'alt'      => $is_attachment ? (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) : '',
 				'url'      => $src ? esc_url_raw( (string) $src[0] ) : '',

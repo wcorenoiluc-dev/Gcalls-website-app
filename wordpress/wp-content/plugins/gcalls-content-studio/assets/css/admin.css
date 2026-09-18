@@ -225,3 +225,8 @@ body.gcs-preview-locked { overflow: hidden; }
 .gcs-revisions__row { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--gcs-line); }
 .gcs-revisions__row.is-published { background: #f6f3fc; }
 .gcs-revisions__btns { display: flex; gap: 4px; }
+
+/* Focal point and any other numeric field: slider to aim, box to be exact. */
+.gcs-number { display: flex; align-items: center; gap: 12px; }
+.gcs-number input[type="range"] { flex: 1 1 auto; min-width: 0; }
+.gcs-number__spin { flex: 0 0 5.5em; width: 5.5em; }

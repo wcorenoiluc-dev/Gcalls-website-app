@@ -3,7 +3,7 @@
  * Plugin Name:       Gcalls Content Studio
  * Plugin URI:        https://gcalls.co/
  * Description:       WordPress-native visual content editing for the Gcalls React Shell — manifest-driven structured fields, same-origin live preview, drafts, native revisions, audit log and SEO. No Elementor, no ACF.
- * Version:           0.2.9
+ * Version:           0.2.10
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            Gcalls
@@ -30,7 +30,7 @@ namespace Gcalls\ContentStudio;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.2.9';
+const VERSION = '0.2.10';
 const SCHEMA_VERSION    = 2;
 const MANIFEST_VERSION  = 2;
 const CPT               = 'gcalls_content';
@@ -61,6 +61,7 @@ function sanitize_content_key( string $value ): string {
 
 require_once GCALLS_CS_DIR . 'includes/class-mojibake.php';
 require_once GCALLS_CS_DIR . 'includes/class-schema.php';
+require_once GCALLS_CS_DIR . 'includes/class-media.php';
 require_once GCALLS_CS_DIR . 'includes/class-capabilities.php';
 require_once GCALLS_CS_DIR . 'includes/class-cpt.php';
 require_once GCALLS_CS_DIR . 'includes/class-audit.php';
@@ -122,7 +123,7 @@ function inject_published_content( array $extra_config, string $route_key, strin
 		'nonce'            => null, // A visitor can only ever read; the public GET needs no nonce.
 		'schemaVersion'    => SCHEMA_VERSION,
 		'version'          => (int) ( $meta['version'] ?? 0 ),
-		'publishedContent' => array( 'sections' => $published['sections'] ?? array() ),
+		'publishedContent' => array( 'sections' => Media::resolve_sections( $route_key, $published['sections'] ?? array() ) ),
 		'previewMode'      => false,
 	);
 

@@ -889,6 +889,27 @@
 			case 'image':
 				control = imageField( id, section, name, field, values, readOnly, set );
 				break;
+			case 'number':
+				// Focal point today. A range plus a number box: the range is
+				// how you actually aim at a face, the box is how you type an
+				// exact value back in after nudging it.
+				var nMin = ( 'number' === typeof field.min ) ? field.min : 0;
+				var nMax = ( 'number' === typeof field.max ) ? field.max : 100;
+				var nVal = ( 'number' === typeof value ) ? value : ( 'number' === typeof field.default ? field.default : nMin );
+				var slider = h( 'input', { type: 'range', min: nMin, max: nMax, step: 1, disabled: readOnly } );
+				var spin = h( 'input', { id: id, type: 'number', min: nMin, max: nMax, step: 1, disabled: readOnly, class: 'gcs-number__spin' } );
+				var applyNum = function ( raw, echo ) {
+					var n = Math.max( nMin, Math.min( nMax, Math.round( Number( raw ) || 0 ) ) );
+					slider.value = String( n );
+					if ( echo ) { spin.value = String( n ); }
+					set( n );
+				};
+				slider.value = String( nVal );
+				spin.value = String( nVal );
+				slider.addEventListener( 'input', function ( e ) { applyNum( e.target.value, true ); } );
+				spin.addEventListener( 'input', function ( e ) { applyNum( e.target.value, false ); } );
+				control = h( 'div', { class: 'gcs-number' }, [ slider, spin ] );
+				break;
 			case 'checklist':
 				control = checklistField( id, field, Array.isArray( value ) ? value.slice() : [], readOnly, set );
 				break;
@@ -1049,6 +1070,13 @@
 		return wrap;
 	}
 
+	/** Why a chosen attachment can no longer be published, in the editor's language. */
+	var STATUS_TEXT = {
+		missing: 'Ảnh đã bị xóa khỏi Media Library. Chọn ảnh khác hoặc gỡ khỏi section.',
+		blocked: 'Ảnh nằm trong danh sách chặn (chứa dữ liệu nhạy cảm).',
+		unsupported_mime: 'Định dạng không được phép. Chỉ nhận JPEG, PNG hoặc WebP.'
+	};
+
 	function imageField( id, section, name, field, values, readOnly, set ) {
 		var image = values[ name ] || null;
 		var wrap = h( 'div', { id: id, class: 'gcs-image' } );
@@ -1064,10 +1092,27 @@
 		function refresh() {
 			clear( preview );
 			clear( info );
-			if ( image && image.url ) {
+			// The editor-context resolver reports a pick that has stopped
+			// working (deleted, blocked, or a format we refuse to publish).
+			// Such a value still has an id, so it must NOT read as "no image":
+			// the user needs to know their choice is gone, not silently see an
+			// empty slot and wonder where it went.
+			var status = image && image.attachmentStatus ? image.attachmentStatus : ( image ? 'ok' : null );
+			var broken = image && 'ok' !== status;
+			if ( broken ) {
+				preview.appendChild( h( 'div', { class: 'gcs-image__empty gcs-image__warn', text: 'Ảnh không dùng được' } ) );
+				info.appendChild( h( 'div', { text: ( image.filename || '' ) + ' · ID ' + ( image.attachmentId || image.id ) } ) );
+				info.appendChild( h( 'div', { class: 'gcs-image__warn', text: STATUS_TEXT[ status ] || 'Ảnh không dùng được.' } ) );
+				info.appendChild( h( 'div', { text: 'Trang công khai đang hiển thị ảnh mặc định.' } ) );
+				choose.textContent = 'Chọn ảnh khác';
+				remove.hidden = false;
+			} else if ( image && image.url ) {
 				preview.appendChild( h( 'img', { src: image.url, alt: '' , loading: 'lazy' } ) );
 				info.appendChild( h( 'div', { text: image.filename || image.url.split( '/' ).pop() } ) );
-				info.appendChild( h( 'div', { text: ( image.width || '?' ) + '×' + ( image.height || '?' ) + ' px · ID ' + image.id } ) );
+				info.appendChild( h( 'div', { text: ( image.width || '?' ) + '×' + ( image.height || '?' ) + ' px · ID ' + ( image.attachmentId || image.id ) } ) );
+				if ( image.mime ) {
+					info.appendChild( h( 'div', { text: image.mime + ( image.srcset ? ' · có srcset' : ' · không có bản responsive' ) } ) );
+				}
 				var alt = siblingAlt();
 				info.appendChild( h( 'div', { class: alt ? '' : 'gcs-image__warn', text: alt ? 'Alt: ' + alt : 'Chưa có alt (bắt buộc trừ khi đánh dấu trang trí).' } ) );
 				choose.textContent = 'Đổi ảnh';
@@ -1089,7 +1134,10 @@
 				api( 'media/check?ids=' + encodeURIComponent( a.id ) ).then( function ( rows ) {
 					var r = ( rows || [] )[ 0 ];
 					if ( ! r || ! r.ok || r.blocked ) {
-						notice( 'error', 'Ảnh này không được phép sử dụng' + ( r && r.blocked ? ' (nằm trong danh sách chặn vì chứa dữ liệu nhạy cảm).' : '.' ) );
+						var why = '.';
+						if ( r && r.blocked ) { why = ' (nằm trong danh sách chặn vì chứa dữ liệu nhạy cảm).'; }
+						else if ( r && false === r.mimeOk ) { why = ' (định dạng ' + ( r.mime || 'không rõ' ) + ' không được phép — chỉ JPEG, PNG, WebP).'; }
+						notice( 'error', 'Ảnh này không được phép sử dụng' + why );
 						return;
 					}
 					image = { id: r.id, url: r.url || a.url, width: r.width || a.width, height: r.height || a.height, filename: r.filename || a.filename };
@@ -1255,6 +1303,8 @@
 			invalid_url: 'URL không hợp lệ (chỉ http(s), đường dẫn nội bộ, #, tel:, mailto:).',
 			invalid_list: 'Danh sách không hợp lệ.',
 			invalid_image: 'Ảnh không hợp lệ hoặc không thuộc Media Library.',
+			missing_attachment: 'Ảnh đã bị xóa khỏi Media Library.',
+			unsupported_mime: 'Định dạng ảnh không được phép (chỉ JPEG, PNG, WebP).',
 			blocked_image: 'Ảnh nằm trong danh sách chặn (dữ liệu nhạy cảm).',
 			blocked_media: 'Ảnh nằm trong danh sách chặn (dữ liệu nhạy cảm).',
 			invalid_item: 'Mục không hợp lệ.',
