@@ -13,6 +13,7 @@
 import { getEntry } from '@/config/sitemap'
 import { PII_BLOCKED_IMAGE_FILENAMES } from './piiBlocked'
 import { inferFields, validateDefaults } from './infer'
+import { MEDIA_GROUPS, MEDIA_SLOTS } from './mediaContract'
 import { HOME_SECTIONS } from './sections/home'
 import { PRODUCTS_SECTIONS } from './sections/products'
 import { GCALLS_PLUS_SECTIONS } from './sections/gcallsPlus'
@@ -32,11 +33,14 @@ import { BLOG_SECTIONS } from './sections/blog'
 import {
   EDITABLE_STATUS_LABEL,
   MANIFEST_VERSION,
+  MEDIA_ONLY_STATUS_LABEL,
   REVIEW_STATUS_LABEL,
   SCHEMA_VERSION,
   type ContentManifest,
+  type ManifestMediaGroup,
   type ManifestPage,
   type ManifestSection,
+  type RouteCapability,
   type SectionDef,
 } from './types'
 
@@ -94,9 +98,38 @@ function withoutStructuralKeys<T extends object>(defaults: T): T {
   return out as T
 }
 
-function buildSection(def: SectionDef, order: number, where: string): ManifestSection {
+/**
+ * Attaches the P1 slot metadata to every image field of a section.
+ *
+ * The metadata is looked up BY SLOT ID against the generated contract, not
+ * derived from where the field sits. A field the contract does not know about
+ * is a build error rather than a field that quietly renders with no group: the
+ * whole point of the contract is that no media slot is anonymous.
+ */
+function withMediaMeta(route: string, section: string, fields: ReturnType<typeof inferFields>): ReturnType<typeof inferFields> {
+  for (const [key, field] of Object.entries(fields)) {
+    if (field.type !== 'image') continue
+    const id = `${route}.${section}.${key}`
+    const slot = MEDIA_SLOTS.find((s) => s.mediaSlotId === id)
+    if (!slot) {
+      throw new Error(`content manifest: media slot ${id} is not declared in mediaContract.ts — run \`npm run media:contract\``)
+    }
+    field.media = {
+      mediaSlotId: slot.mediaSlotId,
+      visualRole: slot.visualRole,
+      groupId: slot.groupId,
+      slotKind: slot.slotKind,
+      defaultDisplayMode: slot.defaultDisplayMode,
+      fallbackOwner: slot.fallbackOwner,
+      routeCapability: slot.routeCapability,
+    }
+  }
+  return fields
+}
+
+function buildSection(def: SectionDef, order: number, where: string, route: string): ManifestSection {
   const editableDefaults = withoutStructuralKeys(def.defaults)
-  const fields = inferFields(editableDefaults, def.fields)
+  const fields = withMediaMeta(route, def.key, inferFields(editableDefaults, def.fields))
   const problems = validateDefaults(fields, editableDefaults)
   if (problems.length) {
     throw new Error(`content manifest: ${where}/${def.key}: ${problems.join('; ')}`)
@@ -122,17 +155,55 @@ export function buildManifest(routes: RouteEntry[]): ContentManifest {
       ? defs.map((def, i) => {
           if (seen.has(def.key)) throw new Error(`content manifest: duplicate section key ${route.key}/${def.key}`)
           seen.add(def.key)
-          return buildSection(def, i, route.key)
+          return buildSection(def, i, route.key, route.key)
         })
       : []
+    /*
+     * Slots this route EXPOSES, read back out of the sections just built —
+     * not out of the contract. The contract names 80 slots; 55 of them are
+     * editable fields today and the rest arrive with the render rollout, and
+     * only the first set may appear here, or the admin would offer controls
+     * for storage keys that do not exist.
+     */
+    const exposed = sections.flatMap((s) =>
+      Object.values(s.fields)
+        .map((f) => f.media?.mediaSlotId)
+        .filter((id): id is string => typeof id === 'string'),
+    )
+    const exposedSet = new Set(exposed)
+    const mediaGroups: ManifestMediaGroup[] = MEDIA_GROUPS.filter((g) => g.route === route.key).map((g) => ({
+      groupId: g.groupId,
+      section: g.section,
+      wholeSlotId: g.wholeSlotId,
+      layerSlotIds: [...g.layerSlotIds],
+      precedence: g.precedence,
+      preserveLayerValues: g.preserveLayerValues,
+      plannedSlotIds: [g.wholeSlotId, ...g.layerSlotIds].filter((id) => !exposedSet.has(id)),
+    }))
+
+    const capability: RouteCapability = editable
+      ? 'content'
+      : MEDIA_SLOTS.some((s) => s.route === route.key && s.routeCapability === 'media')
+        ? 'media'
+        : 'review'
+
     return {
       key: route.key,
       path: route.path,
       label: entry?.label ?? route.path,
       order,
       status: editable ? 'editable' : 'review',
-      statusLabel: editable ? EDITABLE_STATUS_LABEL : REVIEW_STATUS_LABEL,
+      // A media-only route earns its badge by exposing a media field, not by
+      // being nominated for one. See MEDIA_ONLY_STATUS_LABEL.
+      statusLabel: editable
+        ? EDITABLE_STATUS_LABEL
+        : capability === 'media' && exposed.length > 0
+          ? MEDIA_ONLY_STATUS_LABEL
+          : REVIEW_STATUS_LABEL,
+      capability,
       sections,
+      mediaGroups,
+      mediaSlots: exposed,
     }
   })
 

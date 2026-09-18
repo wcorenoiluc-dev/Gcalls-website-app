@@ -32,7 +32,7 @@ defined( 'ABSPATH' ) || exit;
 
 const VERSION = '0.2.12';
 const SCHEMA_VERSION    = 2;
-const MANIFEST_VERSION  = 2;
+const MANIFEST_VERSION  = 3;
 const CPT               = 'gcalls_content';
 const CPT_AUDIT         = 'gcalls_cs_audit';
 const CAP_EDIT          = 'edit_gcalls_content';

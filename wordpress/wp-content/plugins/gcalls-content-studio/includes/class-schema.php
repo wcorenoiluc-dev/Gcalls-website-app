@@ -20,6 +20,18 @@ defined( 'ABSPATH' ) || exit;
 class Schema {
 
 	private const TEXT_TYPES     = array( 'text', 'ctaLabel', 'imageAlt' );
+
+	/**
+	 * Suffixes that belong to an image slot rather than standing on their own.
+	 *
+	 * Deliberately a list of SUFFIXES and not a list of types: `displayMode` is
+	 * a `select` and the focal coordinates are `number`s, and both types also
+	 * appear on ordinary content fields. What makes a key part of a media slot
+	 * is that it hangs off one, which is a naming fact, and the same fact the
+	 * React reader uses in `readMediaSlot()`.
+	 */
+	private const MEDIA_SUFFIXES = array( 'Alt', 'Decorative', 'DisplayMode', 'FocalX', 'FocalY', 'VisualMode' );
+
 	private const LIST_TYPES     = array( 'repeater', 'cards', 'testimonials' );
 	private const ALLOWED_ABS    = array( 'http', 'https' );
 
@@ -56,6 +68,91 @@ class Schema {
 	}
 
 	/**
+	 * The keys of a section that belong to a media slot: every `image` field
+	 * and its declared siblings.
+	 *
+	 * @return string[]
+	 */
+	public static function media_keys( string $route, string $section ): array {
+		$schema = self::fields( $route, $section );
+		if ( null === $schema ) {
+			return array();
+		}
+		$keys = array();
+		foreach ( $schema as $key => $field ) {
+			if ( ! is_array( $field ) || 'image' !== ( $field['type'] ?? '' ) ) {
+				continue;
+			}
+			$keys[] = $key;
+			foreach ( self::MEDIA_SUFFIXES as $suffix ) {
+				if ( isset( $schema[ $key . $suffix ] ) ) {
+					$keys[] = $key . $suffix;
+				}
+			}
+		}
+		return array_values( array_unique( $keys ) );
+	}
+
+	/**
+	 * Fields a media-only route declares that are NOT media.
+	 *
+	 * On a `media` route this is the whole enforcement: the route may declare
+	 * nothing but media, so every write to it is a media write by construction
+	 * and there is no per-key allowlist to get out of step with the schema. A
+	 * non-empty result is a manifest defect, and the REST layer refuses the
+	 * write rather than storing the copy a media-only route is not allowed to
+	 * own.
+	 *
+	 * @return string[] `section.key` for each offending field.
+	 */
+	public static function media_only_violations( string $route ): array {
+		if ( Manifest::CAPABILITY_MEDIA !== Manifest::route_capability( $route ) ) {
+			return array();
+		}
+		$bad = array();
+		foreach ( Manifest::sections( $route ) as $section_key => $_section ) {
+			$allowed = self::media_keys( $route, $section_key );
+			foreach ( array_keys( (array) self::fields( $route, $section_key ) ) as $key ) {
+				if ( ! in_array( (string) $key, $allowed, true ) ) {
+					$bad[] = $section_key . '.' . $key;
+				}
+			}
+		}
+		return $bad;
+	}
+
+	/**
+	 * Keys in a payload a route's capability does not allow.
+	 *
+	 * Unknown keys are dropped silently by `sanitize()` — they are noise, and a
+	 * save that fails because a stale admin sent an extra field helps nobody.
+	 * A key that IS declared but is not media, on a route whose capability is
+	 * media, is the opposite: somebody is writing copy through a surface that
+	 * must not carry copy, and that is refused with its name attached.
+	 *
+	 * @param array<string, mixed> $raw
+	 * @return string[]
+	 */
+	public static function capability_violations( string $route, string $section, array $raw ): array {
+		if ( Manifest::CAPABILITY_MEDIA !== Manifest::route_capability( $route ) ) {
+			return array();
+		}
+		$schema = self::fields( $route, $section );
+		if ( null === $schema ) {
+			return array();
+		}
+		$allowed = self::media_keys( $route, $section );
+		$bad     = array();
+		foreach ( array_keys( $raw ) as $key ) {
+			$key = (string) $key;
+			if ( isset( $schema[ $key ] ) && ! in_array( $key, $allowed, true ) ) {
+				$bad[] = $key;
+			}
+		}
+		return $bad;
+	}
+
+	/**
 	 * Sanitizes and validates a raw section payload. Unknown keys are dropped,
 	 * never stored, never echoed back.
 	 *
@@ -67,6 +164,23 @@ class Schema {
 		if ( null === $schema ) {
 			return array( array(), array( 'unknown_section' ) );
 		}
+
+		/*
+		 * Capability is applied to the SCHEMA, before any value is looked at.
+		 * Narrowing the schema means a non-media field on a media-only route
+		 * is not sanitized, not defaulted, not stored and not echoed back —
+		 * there is no path by which it reaches the row, rather than a check
+		 * somewhere downstream that a later refactor could step around.
+		 */
+		$violations = self::capability_violations( $route, $section, $raw );
+		if ( ! empty( $violations ) ) {
+			return array( array(), array_map( static fn( string $k ) => "not_media_key:{$k}", $violations ) );
+		}
+		if ( Manifest::CAPABILITY_MEDIA === Manifest::route_capability( $route ) ) {
+			$allowed = self::media_keys( $route, $section );
+			$schema  = array_intersect_key( $schema, array_flip( $allowed ) );
+		}
+
 		return self::sanitize_fields( $schema, $raw, '' );
 	}
 

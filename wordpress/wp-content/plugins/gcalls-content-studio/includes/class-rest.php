@@ -106,9 +106,43 @@ class Rest {
 
 	// ── Helpers ─────────────────────────────────────────────────────────
 
+	/**
+	 * Whether the route may be written at all, and — for a media-only route —
+	 * whether it is declared in a state that can be written safely.
+	 *
+	 * A media-only route that declares a text field is refused outright rather
+	 * than written partially. The manifest comes from React Shell, so a bad
+	 * one is a deployment mismatch, not user input, and half-applying it would
+	 * store copy on a surface whose whole definition is that it owns none.
+	 */
 	private function editable_or_error( string $route ): ?\WP_Error {
-		if ( ! Manifest::route_editable( $route ) ) {
+		$capability = Manifest::route_capability( $route );
+		if ( Manifest::CAPABILITY_REVIEW === $capability ) {
 			return new \WP_Error( 'gcalls_cs_read_only', 'This page is read-only (Chưa cấu hình chỉnh sửa).', array( 'status' => 403 ) );
+		}
+		if ( Manifest::CAPABILITY_MEDIA === $capability ) {
+			$violations = Schema::media_only_violations( $route );
+			if ( ! empty( $violations ) ) {
+				return new \WP_Error(
+					'gcalls_cs_media_only_schema',
+					'This page may only expose media fields.',
+					array(
+						'status' => 409,
+						'errors' => array_map( static fn( string $f ) => "not_media_key:{$f}", $violations ),
+					)
+				);
+			}
+		}
+		return null;
+	}
+
+	/** Copy-owning endpoints (SEO) a media-only route must not reach. */
+	private function content_capability_or_error( string $route ): ?\WP_Error {
+		if ( $err = $this->editable_or_error( $route ) ) {
+			return $err;
+		}
+		if ( Manifest::CAPABILITY_CONTENT !== Manifest::route_capability( $route ) ) {
+			return new \WP_Error( 'gcalls_cs_media_only', 'This page is media-only (CÓ THỂ CHỈNH ẢNH).', array( 'status' => 403 ) );
 		}
 		return null;
 	}
@@ -407,7 +441,7 @@ class Rest {
 	/** @return \WP_REST_Response|\WP_Error */
 	public function save_seo( \WP_REST_Request $request ) {
 		$route = (string) $request->get_param( 'route' );
-		if ( $err = $this->editable_or_error( $route ) ) {
+		if ( $err = $this->content_capability_or_error( $route ) ) {
 			return $err;
 		}
 		$body = $request->get_json_params();

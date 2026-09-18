@@ -1,5 +1,5 @@
 {
-  "manifestVersion": 2,
+  "manifestVersion": 3,
   "schemaVersion": 2,
   "blockedMedia": [
     "gcalls-plus-webphone-desktop-v1.webp",
@@ -16,6 +16,7 @@
       "order": 0,
       "status": "editable",
       "statusLabel": "Có thể chỉnh sửa",
+      "capability": "content",
       "sections": [
         {
           "key": "hero",
@@ -77,7 +78,16 @@
             "heroImage": {
               "type": "image",
               "label": "Ảnh hero",
-              "help": "Chọn ảnh từ Thư viện Media; ảnh có ý nghĩa cần alt, ảnh trang trí thì bật \"decorative\"."
+              "help": "Chọn ảnh từ Thư viện Media; ảnh có ý nghĩa cần alt, ảnh trang trí thì bật \"decorative\".",
+              "media": {
+                "mediaSlotId": "home.hero.heroImage",
+                "visualRole": "dashboard-main",
+                "groupId": "home.hero",
+                "slotKind": "whole",
+                "defaultDisplayMode": "natural",
+                "fallbackOwner": "DashboardMain",
+                "routeCapability": "content"
+              }
             },
             "heroImageAlt": {
               "type": "imageAlt",
@@ -470,7 +480,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện cuộc gọi",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "home.callTimeline.visual",
+                "visualRole": "call-timeline-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CallTimelineMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -627,7 +646,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện CRM",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "home.crm.visual",
+                "visualRole": "crmmockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CRMMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -840,7 +868,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện báo cáo",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "home.analytics.visual",
+                "visualRole": "analytics-dashboard-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "AnalyticsDashboardMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -1067,7 +1104,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện tổng đài cloud",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "home.cloud.visual",
+                "visualRole": "editable-visual",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "EditableVisual",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -1266,7 +1312,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "home.customerPopup.visual",
+                "visualRole": "customer-popup-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CustomerPopupMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -1406,7 +1461,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "home.callWidget.visual",
+                "visualRole": "widget-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "WidgetMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -1574,7 +1638,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "home.integrationCta.visual",
+                "visualRole": "apimanager-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "APIManagerMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -1779,7 +1852,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "home.workFromAnywhere.visual",
+                "visualRole": "dialpad-mockup",
+                "groupId": "home.workFromAnywhere",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "DialpadMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -1845,7 +1927,16 @@
             "supportVisual": {
               "type": "image",
               "label": "Ảnh thay giao diện phụ",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "home.workFromAnywhere.supportVisual",
+                "visualRole": "softphone-mockup",
+                "groupId": "home.workFromAnywhere",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "SoftphoneMockup",
+                "routeCapability": "content"
+              }
             },
             "supportVisualAlt": {
               "type": "imageAlt",
@@ -1911,7 +2002,16 @@
             "statusVisual": {
               "type": "image",
               "label": "Ảnh thay bảng trạng thái agent",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "home.workFromAnywhere.statusVisual",
+                "visualRole": "user-status-dashboard",
+                "groupId": "home.workFromAnywhere",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "UserStatusDashboard",
+                "routeCapability": "content"
+              }
             },
             "statusVisualAlt": {
               "type": "imageAlt",
@@ -2184,6 +2284,57 @@
             "ctaNote": "Đội ngũ Gcalls hỗ trợ cấu hình và triển khai theo nhu cầu thực tế"
           }
         }
+      ],
+      "mediaGroups": [
+        {
+          "groupId": "home.hero",
+          "section": "hero",
+          "wholeSlotId": "home.hero.heroImage",
+          "layerSlotIds": [
+            "home.hero.dashboardMain",
+            "home.hero.floatingTimeline",
+            "home.hero.floatingAnalytics",
+            "home.hero.floatingCustomerPopup",
+            "home.hero.floatingDialpad"
+          ],
+          "precedence": "whole-over-layers",
+          "preserveLayerValues": true,
+          "plannedSlotIds": [
+            "home.hero.dashboardMain",
+            "home.hero.floatingTimeline",
+            "home.hero.floatingAnalytics",
+            "home.hero.floatingCustomerPopup",
+            "home.hero.floatingDialpad"
+          ]
+        },
+        {
+          "groupId": "home.workFromAnywhere",
+          "section": "workFromAnywhere",
+          "wholeSlotId": "home.workFromAnywhere.stageVisual",
+          "layerSlotIds": [
+            "home.workFromAnywhere.visual",
+            "home.workFromAnywhere.supportVisual",
+            "home.workFromAnywhere.statusVisual"
+          ],
+          "precedence": "whole-over-layers",
+          "preserveLayerValues": true,
+          "plannedSlotIds": [
+            "home.workFromAnywhere.stageVisual"
+          ]
+        }
+      ],
+      "mediaSlots": [
+        "home.hero.heroImage",
+        "home.callTimeline.visual",
+        "home.crm.visual",
+        "home.analytics.visual",
+        "home.cloud.visual",
+        "home.customerPopup.visual",
+        "home.callWidget.visual",
+        "home.integrationCta.visual",
+        "home.workFromAnywhere.visual",
+        "home.workFromAnywhere.supportVisual",
+        "home.workFromAnywhere.statusVisual"
       ]
     },
     {
@@ -2193,6 +2344,7 @@
       "order": 1,
       "status": "editable",
       "statusLabel": "Có thể chỉnh sửa",
+      "capability": "content",
       "sections": [
         {
           "key": "hero",
@@ -2574,7 +2726,9 @@
             }
           }
         }
-      ]
+      ],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "gcallsPlus",
@@ -2583,6 +2737,7 @@
       "order": 2,
       "status": "editable",
       "statusLabel": "Có thể chỉnh sửa",
+      "capability": "content",
       "sections": [
         {
           "key": "hero",
@@ -2641,7 +2796,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện Webphone",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "gcallsPlus.hero.visual",
+                "visualRole": "webphone-workspace-mockup",
+                "groupId": "gcallsPlus.hero",
+                "slotKind": "whole",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "WebphoneWorkspaceMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -2979,7 +3143,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện lịch sử tương tác",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "gcallsPlus.history.visual",
+                "visualRole": "framed-capture",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "FramedCapture",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -3093,7 +3266,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện hồ sơ khách hàng",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "gcallsPlus.context.visual",
+                "visualRole": "customer-context-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CustomerContextMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -3271,7 +3453,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "gcallsPlus.performance.visual",
+                "visualRole": "analytics-dashboard-mockup",
+                "groupId": "gcallsPlus.performance",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "AnalyticsDashboardMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -3337,7 +3528,16 @@
             "statusVisual": {
               "type": "image",
               "label": "Ảnh thay bảng trạng thái agent",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "gcallsPlus.performance.statusVisual",
+                "visualRole": "user-status-dashboard",
+                "groupId": "gcallsPlus.performance",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "UserStatusDashboard",
+                "routeCapability": "content"
+              }
             },
             "statusVisualAlt": {
               "type": "imageAlt",
@@ -3460,7 +3660,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay sơ đồ kết nối hệ thống",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "gcallsPlus.integration.visual",
+                "visualRole": "integration-map-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "IntegrationMapMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -4061,6 +4270,47 @@
             }
           }
         }
+      ],
+      "mediaGroups": [
+        {
+          "groupId": "gcallsPlus.hero",
+          "section": "hero",
+          "wholeSlotId": "gcallsPlus.hero.visual",
+          "layerSlotIds": [
+            "gcallsPlus.hero.contactListPanel",
+            "gcallsPlus.hero.callWorkspacePanel",
+            "gcallsPlus.hero.rightRailPanel"
+          ],
+          "precedence": "whole-over-layers",
+          "preserveLayerValues": true,
+          "plannedSlotIds": [
+            "gcallsPlus.hero.contactListPanel",
+            "gcallsPlus.hero.callWorkspacePanel",
+            "gcallsPlus.hero.rightRailPanel"
+          ]
+        },
+        {
+          "groupId": "gcallsPlus.performance",
+          "section": "performance",
+          "wholeSlotId": "gcallsPlus.performance.stageVisual",
+          "layerSlotIds": [
+            "gcallsPlus.performance.visual",
+            "gcallsPlus.performance.statusVisual"
+          ],
+          "precedence": "whole-over-layers",
+          "preserveLayerValues": true,
+          "plannedSlotIds": [
+            "gcallsPlus.performance.stageVisual"
+          ]
+        }
+      ],
+      "mediaSlots": [
+        "gcallsPlus.hero.visual",
+        "gcallsPlus.history.visual",
+        "gcallsPlus.context.visual",
+        "gcallsPlus.performance.visual",
+        "gcallsPlus.performance.statusVisual",
+        "gcallsPlus.integration.visual"
       ]
     },
     {
@@ -4070,6 +4320,7 @@
       "order": 3,
       "status": "editable",
       "statusLabel": "Có thể chỉnh sửa",
+      "capability": "content",
       "sections": [
         {
           "key": "hero",
@@ -4127,7 +4378,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "qcCenter.hero.visual",
+                "visualRole": "review-workspace-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "ReviewWorkspaceMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -4354,7 +4614,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "qcCenter.overview.visual",
+                "visualRole": "transcript-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "TranscriptMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -4623,7 +4892,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "qcCenter.scoring.visual",
+                "visualRole": "score-card-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "ScoreCardMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -4737,7 +5015,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "qcCenter.signals.visual",
+                "visualRole": "signals-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "SignalsMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -4903,7 +5190,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "qcCenter.dashboard.visual",
+                "visualRole": "quality-dashboard-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "QualityDashboardMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -5474,6 +5770,14 @@
             }
           }
         }
+      ],
+      "mediaGroups": [],
+      "mediaSlots": [
+        "qcCenter.hero.visual",
+        "qcCenter.overview.visual",
+        "qcCenter.scoring.visual",
+        "qcCenter.signals.visual",
+        "qcCenter.dashboard.visual"
       ]
     },
     {
@@ -5483,6 +5787,7 @@
       "order": 4,
       "status": "editable",
       "statusLabel": "Có thể chỉnh sửa",
+      "capability": "content",
       "sections": [
         {
           "key": "hero",
@@ -5540,7 +5845,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "gcallsCx.hero.visual",
+                "visualRole": "omnichannel-inbox-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "OmnichannelInboxMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -5762,7 +6076,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "gcallsCx.overview.visual",
+                "visualRole": "customer-context-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CustomerContextMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -5941,7 +6264,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "gcallsCx.inbox.visual",
+                "visualRole": "omnichannel-inbox-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "OmnichannelInboxMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -6055,7 +6387,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "gcallsCx.tickets.visual",
+                "visualRole": "ticket-panel-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "TicketPanelMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -6169,7 +6510,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "gcallsCx.context.visual",
+                "visualRole": "customer-context-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CustomerContextMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -6355,7 +6705,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "gcallsCx.reporting.visual",
+                "visualRole": "cx-reporting-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CxReportingMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -7033,6 +7392,15 @@
             }
           }
         }
+      ],
+      "mediaGroups": [],
+      "mediaSlots": [
+        "gcallsCx.hero.visual",
+        "gcallsCx.overview.visual",
+        "gcallsCx.inbox.visual",
+        "gcallsCx.tickets.visual",
+        "gcallsCx.context.visual",
+        "gcallsCx.reporting.visual"
       ]
     },
     {
@@ -7042,6 +7410,7 @@
       "order": 5,
       "status": "editable",
       "statusLabel": "Có thể chỉnh sửa",
+      "capability": "content",
       "sections": [
         {
           "key": "hero",
@@ -7088,7 +7457,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "voicebotAi.hero.visual",
+                "visualRole": "voicebot-campaign-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "VoicebotCampaignMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -7439,7 +7817,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "voicebotAi.capabilities.visual",
+                "visualRole": "voicebot-handoff-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "VoicebotHandoffMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -8083,6 +8470,11 @@
             }
           }
         }
+      ],
+      "mediaGroups": [],
+      "mediaSlots": [
+        "voicebotAi.hero.visual",
+        "voicebotAi.capabilities.visual"
       ]
     },
     {
@@ -8092,6 +8484,7 @@
       "order": 6,
       "status": "editable",
       "statusLabel": "Có thể chỉnh sửa",
+      "capability": "content",
       "sections": [
         {
           "key": "hero",
@@ -8477,7 +8870,9 @@
             }
           }
         }
-      ]
+      ],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "crmIntegration",
@@ -8486,6 +8881,7 @@
       "order": 7,
       "status": "editable",
       "statusLabel": "Có thể chỉnh sửa",
+      "capability": "content",
       "sections": [
         {
           "key": "hero",
@@ -8544,7 +8940,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện CRM",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "crmIntegration.hero.visual",
+                "visualRole": "crmmockup",
+                "groupId": "crmIntegration.hero",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CRMMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -8610,7 +9015,16 @@
             "supportVisual": {
               "type": "image",
               "label": "Ảnh thay giao diện phụ (bàn phím gọi)",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "crmIntegration.hero.supportVisual",
+                "visualRole": "dialpad-mockup",
+                "groupId": "crmIntegration.hero",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "DialpadMockup",
+                "routeCapability": "content"
+              }
             },
             "supportVisualAlt": {
               "type": "imageAlt",
@@ -8734,7 +9148,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "crmIntegration.directAnswer.visual",
+                "visualRole": "customer-popup-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CustomerPopupMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -9071,7 +9494,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "crmIntegration.capabilities.visual",
+                "visualRole": "widget-mockup",
+                "groupId": "crmIntegration.capabilities",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "WidgetMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -9137,7 +9569,16 @@
             "crmVisual": {
               "type": "image",
               "label": "Ảnh thay giao diện CRM",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "crmIntegration.capabilities.crmVisual",
+                "visualRole": "crmmockup",
+                "groupId": "crmIntegration.capabilities",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CRMMockup",
+                "routeCapability": "content"
+              }
             },
             "crmVisualAlt": {
               "type": "imageAlt",
@@ -9203,7 +9644,16 @@
             "timelineVisual": {
               "type": "image",
               "label": "Ảnh thay dòng thời gian cuộc gọi",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "crmIntegration.capabilities.timelineVisual",
+                "visualRole": "call-timeline-mockup",
+                "groupId": "crmIntegration.capabilities",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CallTimelineMockup",
+                "routeCapability": "content"
+              }
             },
             "timelineVisualAlt": {
               "type": "imageAlt",
@@ -10027,6 +10477,45 @@
             }
           }
         }
+      ],
+      "mediaGroups": [
+        {
+          "groupId": "crmIntegration.capabilities",
+          "section": "capabilities",
+          "wholeSlotId": "crmIntegration.capabilities.stageVisual",
+          "layerSlotIds": [
+            "crmIntegration.capabilities.visual",
+            "crmIntegration.capabilities.crmVisual",
+            "crmIntegration.capabilities.timelineVisual"
+          ],
+          "precedence": "whole-over-layers",
+          "preserveLayerValues": true,
+          "plannedSlotIds": [
+            "crmIntegration.capabilities.stageVisual"
+          ]
+        },
+        {
+          "groupId": "crmIntegration.hero",
+          "section": "hero",
+          "wholeSlotId": "crmIntegration.hero.stageVisual",
+          "layerSlotIds": [
+            "crmIntegration.hero.visual",
+            "crmIntegration.hero.supportVisual"
+          ],
+          "precedence": "whole-over-layers",
+          "preserveLayerValues": true,
+          "plannedSlotIds": [
+            "crmIntegration.hero.stageVisual"
+          ]
+        }
+      ],
+      "mediaSlots": [
+        "crmIntegration.hero.visual",
+        "crmIntegration.hero.supportVisual",
+        "crmIntegration.directAnswer.visual",
+        "crmIntegration.capabilities.visual",
+        "crmIntegration.capabilities.crmVisual",
+        "crmIntegration.capabilities.timelineVisual"
       ]
     },
     {
@@ -10036,6 +10525,7 @@
       "order": 8,
       "status": "editable",
       "statusLabel": "Có thể chỉnh sửa",
+      "capability": "content",
       "sections": [
         {
           "key": "hero",
@@ -10094,7 +10584,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện Helpdesk",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "helpdeskIntegration.hero.visual",
+                "visualRole": "helpdesk-flow-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "HelpdeskFlowMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -10474,7 +10973,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "helpdeskIntegration.capabilities.visual",
+                "visualRole": "support-context-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "SupportContextMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -11244,6 +11752,11 @@
             }
           }
         }
+      ],
+      "mediaGroups": [],
+      "mediaSlots": [
+        "helpdeskIntegration.hero.visual",
+        "helpdeskIntegration.capabilities.visual"
       ]
     },
     {
@@ -11253,6 +11766,7 @@
       "order": 9,
       "status": "editable",
       "statusLabel": "Có thể chỉnh sửa",
+      "capability": "content",
       "sections": [
         {
           "key": "hero",
@@ -11310,7 +11824,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện POS",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "posIntegration.hero.visual",
+                "visualRole": "pos-context-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "PosContextMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -11700,7 +12223,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "posIntegration.capabilities.visual",
+                "visualRole": "sales-context-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "SalesContextMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -11941,7 +12473,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "posIntegration.retail.visual",
+                "visualRole": "pos-context-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "PosContextMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -12462,6 +13003,12 @@
             }
           }
         }
+      ],
+      "mediaGroups": [],
+      "mediaSlots": [
+        "posIntegration.hero.visual",
+        "posIntegration.capabilities.visual",
+        "posIntegration.retail.visual"
       ]
     },
     {
@@ -12471,7 +13018,27 @@
       "order": 10,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "media",
+      "sections": [],
+      "mediaGroups": [
+        {
+          "groupId": "internationalCalling.cachTrienKhai",
+          "section": "cachTrienKhai",
+          "wholeSlotId": "internationalCalling.cachTrienKhai.stageVisual",
+          "layerSlotIds": [
+            "internationalCalling.cachTrienKhai.callRoutingMockup",
+            "internationalCalling.cachTrienKhai.numberDirectoryMockup"
+          ],
+          "precedence": "whole-over-layers",
+          "preserveLayerValues": true,
+          "plannedSlotIds": [
+            "internationalCalling.cachTrienKhai.stageVisual",
+            "internationalCalling.cachTrienKhai.callRoutingMockup",
+            "internationalCalling.cachTrienKhai.numberDirectoryMockup"
+          ]
+        }
+      ],
+      "mediaSlots": []
     },
     {
       "key": "integrations",
@@ -12480,7 +13047,10 @@
       "order": 11,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "review",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "hubspot",
@@ -12489,6 +13059,7 @@
       "order": 12,
       "status": "editable",
       "statusLabel": "Có thể chỉnh sửa",
+      "capability": "content",
       "sections": [
         {
           "key": "hero",
@@ -12547,7 +13118,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện HubSpot",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "hubspot.hero.visual",
+                "visualRole": "crm-record-click-to-call-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CrmRecordClickToCallMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -13188,7 +13768,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "hubspot.uiPreview.visual",
+                "visualRole": "customer-popup-mockup",
+                "groupId": "hubspot.uiPreview",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CustomerPopupMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -13254,7 +13843,16 @@
             "timelineVisual": {
               "type": "image",
               "label": "Ảnh thay dòng thời gian cuộc gọi",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "hubspot.uiPreview.timelineVisual",
+                "visualRole": "call-timeline-mockup",
+                "groupId": "hubspot.uiPreview",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CallTimelineMockup",
+                "routeCapability": "content"
+              }
             },
             "timelineVisualAlt": {
               "type": "imageAlt",
@@ -13608,6 +14206,27 @@
             }
           }
         }
+      ],
+      "mediaGroups": [
+        {
+          "groupId": "hubspot.uiPreview",
+          "section": "uiPreview",
+          "wholeSlotId": "hubspot.uiPreview.stageVisual",
+          "layerSlotIds": [
+            "hubspot.uiPreview.visual",
+            "hubspot.uiPreview.timelineVisual"
+          ],
+          "precedence": "whole-over-layers",
+          "preserveLayerValues": true,
+          "plannedSlotIds": [
+            "hubspot.uiPreview.stageVisual"
+          ]
+        }
+      ],
+      "mediaSlots": [
+        "hubspot.hero.visual",
+        "hubspot.uiPreview.visual",
+        "hubspot.uiPreview.timelineVisual"
       ]
     },
     {
@@ -13617,6 +14236,7 @@
       "order": 13,
       "status": "editable",
       "statusLabel": "Có thể chỉnh sửa",
+      "capability": "content",
       "sections": [
         {
           "key": "hero",
@@ -13674,7 +14294,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện Salesforce",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "salesforce.hero.visual",
+                "visualRole": "crm-record-click-to-call-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CrmRecordClickToCallMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -14375,7 +15004,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "salesforce.uiPreview.visual",
+                "visualRole": "customer-popup-mockup",
+                "groupId": "salesforce.uiPreview",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CustomerPopupMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -14441,7 +15079,16 @@
             "timelineVisual": {
               "type": "image",
               "label": "Ảnh thay dòng thời gian cuộc gọi",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "salesforce.uiPreview.timelineVisual",
+                "visualRole": "call-timeline-mockup",
+                "groupId": "salesforce.uiPreview",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CallTimelineMockup",
+                "routeCapability": "content"
+              }
             },
             "timelineVisualAlt": {
               "type": "imageAlt",
@@ -14858,6 +15505,27 @@
             }
           }
         }
+      ],
+      "mediaGroups": [
+        {
+          "groupId": "salesforce.uiPreview",
+          "section": "uiPreview",
+          "wholeSlotId": "salesforce.uiPreview.stageVisual",
+          "layerSlotIds": [
+            "salesforce.uiPreview.visual",
+            "salesforce.uiPreview.timelineVisual"
+          ],
+          "precedence": "whole-over-layers",
+          "preserveLayerValues": true,
+          "plannedSlotIds": [
+            "salesforce.uiPreview.stageVisual"
+          ]
+        }
+      ],
+      "mediaSlots": [
+        "salesforce.hero.visual",
+        "salesforce.uiPreview.visual",
+        "salesforce.uiPreview.timelineVisual"
       ]
     },
     {
@@ -14867,6 +15535,7 @@
       "order": 14,
       "status": "editable",
       "statusLabel": "Có thể chỉnh sửa",
+      "capability": "content",
       "sections": [
         {
           "key": "hero",
@@ -14924,7 +15593,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện Zoho CRM",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "zohoCrm.hero.visual",
+                "visualRole": "crm-module-context-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CrmModuleContextMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -15603,7 +16281,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "zohoCrm.uiPreview.visual",
+                "visualRole": "customer-context-panel-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CustomerContextPanelMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -16009,6 +16696,11 @@
             }
           }
         }
+      ],
+      "mediaGroups": [],
+      "mediaSlots": [
+        "zohoCrm.hero.visual",
+        "zohoCrm.uiPreview.visual"
       ]
     },
     {
@@ -16018,6 +16710,7 @@
       "order": 15,
       "status": "editable",
       "statusLabel": "Có thể chỉnh sửa",
+      "capability": "content",
       "sections": [
         {
           "key": "hero",
@@ -16075,7 +16768,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện Freshdesk",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "freshdesk.hero.visual",
+                "visualRole": "helpdesk-flow-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "HelpdeskFlowMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -16586,7 +17288,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "freshdesk.supportContext.visual",
+                "visualRole": "support-context-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "SupportContextMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -16875,7 +17586,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "freshdesk.uiPreview.visual",
+                "visualRole": "helpdesk-flow-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "HelpdeskFlowMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -17281,6 +18001,12 @@
             }
           }
         }
+      ],
+      "mediaGroups": [],
+      "mediaSlots": [
+        "freshdesk.hero.visual",
+        "freshdesk.supportContext.visual",
+        "freshdesk.uiPreview.visual"
       ]
     },
     {
@@ -17290,6 +18016,7 @@
       "order": 16,
       "status": "editable",
       "statusLabel": "Có thể chỉnh sửa",
+      "capability": "content",
       "sections": [
         {
           "key": "hero",
@@ -17347,7 +18074,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện Zendesk",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "zendesk.hero.visual",
+                "visualRole": "support-handover-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "SupportHandoverMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -18079,7 +18815,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "zendesk.uiPreview.visual",
+                "visualRole": "support-handover-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "SupportHandoverMockup",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -18486,6 +19231,11 @@
             }
           }
         }
+      ],
+      "mediaGroups": [],
+      "mediaSlots": [
+        "zendesk.hero.visual",
+        "zendesk.uiPreview.visual"
       ]
     },
     {
@@ -18495,7 +19245,10 @@
       "order": 17,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "review",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "education",
@@ -18504,7 +19257,10 @@
       "order": 18,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "media",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "finance",
@@ -18513,7 +19269,10 @@
       "order": 19,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "media",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "insurance",
@@ -18522,7 +19281,10 @@
       "order": 20,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "media",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "realEstate",
@@ -18531,7 +19293,10 @@
       "order": 21,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "media",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "ecommerce",
@@ -18540,7 +19305,10 @@
       "order": 22,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "media",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "bpo",
@@ -18549,7 +19317,10 @@
       "order": 23,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "media",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "pricing",
@@ -18558,7 +19329,10 @@
       "order": 24,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "review",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "costEstimator",
@@ -18567,7 +19341,10 @@
       "order": 25,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "review",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "resources",
@@ -18576,7 +19353,10 @@
       "order": 26,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "review",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "blog",
@@ -18585,6 +19365,7 @@
       "order": 27,
       "status": "editable",
       "statusLabel": "Có thể chỉnh sửa",
+      "capability": "content",
       "sections": [
         {
           "key": "hero",
@@ -18610,7 +19391,16 @@
             "visual": {
               "type": "image",
               "label": "Ảnh hero Blog (khi chưa có bài nổi bật)",
-              "help": "Chỉ hiển thị khi chưa lấy được bài nổi bật từ WordPress. Khi có bài nổi bật, cột phải luôn hiển thị bài viết đó cùng ảnh của chính bài — ảnh ở đây không thay thế ảnh bài viết."
+              "help": "Chỉ hiển thị khi chưa lấy được bài nổi bật từ WordPress. Khi có bài nổi bật, cột phải luôn hiển thị bài viết đó cùng ảnh của chính bài — ảnh ở đây không thay thế ảnh bài viết.",
+              "media": {
+                "mediaSlotId": "blog.hero.visual",
+                "visualRole": "blog-hero-visual",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "cover",
+                "fallbackOwner": "BlogHeroVisual",
+                "routeCapability": "content"
+              }
             },
             "visualAlt": {
               "type": "imageAlt",
@@ -18829,6 +19619,10 @@
             }
           }
         }
+      ],
+      "mediaGroups": [],
+      "mediaSlots": [
+        "blog.hero.visual"
       ]
     },
     {
@@ -18838,7 +19632,10 @@
       "order": 28,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "review",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "caseStudies",
@@ -18847,7 +19644,10 @@
       "order": 29,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "review",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "ebook",
@@ -18856,7 +19656,10 @@
       "order": 30,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "review",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "glossary",
@@ -18865,7 +19668,10 @@
       "order": 31,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "review",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "faq",
@@ -18874,7 +19680,10 @@
       "order": 32,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "review",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "company",
@@ -18883,7 +19692,10 @@
       "order": 33,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "review",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "customers",
@@ -18892,7 +19704,10 @@
       "order": 34,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "review",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "partners",
@@ -18901,7 +19716,10 @@
       "order": 35,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "review",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "contact",
@@ -18910,7 +19728,10 @@
       "order": 36,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "review",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     },
     {
       "key": "referral",
@@ -18919,7 +19740,10 @@
       "order": 37,
       "status": "review",
       "statusLabel": "Chưa cấu hình chỉnh sửa",
-      "sections": []
+      "capability": "review",
+      "sections": [],
+      "mediaGroups": [],
+      "mediaSlots": []
     }
   ]
 }

@@ -19,6 +19,10 @@ defined( 'ABSPATH' ) || exit;
 
 class Manifest {
 
+	public const CAPABILITY_CONTENT = 'content';
+	public const CAPABILITY_MEDIA   = 'media';
+	public const CAPABILITY_REVIEW  = 'review';
+
 	/** @var array<string, mixed>|null */
 	private static ?array $cache = null;
 
@@ -31,9 +35,22 @@ class Manifest {
 			self::$cache = array();
 			return self::$cache;
 		}
-		$manifest    = gcalls_react_shell_content_manifest();
+		$manifest = gcalls_react_shell_content_manifest();
+		/*
+		 * The one seam in an otherwise read-only reader. The fixture harness
+		 * plants a manifest through it to exercise route capabilities that no
+		 * shipped route has yet, and to run the reorder control — shuffling
+		 * pages, sections and field order and asserting the server behaves
+		 * identically. Nothing in the shipped plugins hooks it.
+		 */
+		$manifest    = apply_filters( 'gcalls_cs_manifest', $manifest );
 		self::$cache = is_array( $manifest ) && isset( $manifest['pages'] ) && is_array( $manifest['pages'] ) ? $manifest : array();
 		return self::$cache;
+	}
+
+	/** Drops the memoised manifest. Fixture-only: a filter added mid-request must be able to take effect. */
+	public static function flush(): void {
+		self::$cache = null;
 	}
 
 	public static function available(): bool {
@@ -75,6 +92,52 @@ class Manifest {
 	public static function route_editable( string $route ): bool {
 		$page = self::page( $route );
 		return null !== $page && 'editable' === ( $page['status'] ?? 'review' );
+	}
+
+	/**
+	 * What the route may be edited FOR (contract §1, P1).
+	 *
+	 * `content` is the full schema; `media` is images and their siblings only,
+	 * enforced here rather than by hiding controls in the admin; `review` is
+	 * read-only. An old manifest that predates the key degrades to the answer
+	 * `route_editable()` would have given, so a stale React Shell cannot widen
+	 * anyone's access.
+	 */
+	public static function route_capability( string $route ): string {
+		$page = self::page( $route );
+		if ( null === $page ) {
+			return self::CAPABILITY_REVIEW;
+		}
+		$declared = (string) ( $page['capability'] ?? '' );
+		if ( in_array( $declared, array( self::CAPABILITY_CONTENT, self::CAPABILITY_MEDIA, self::CAPABILITY_REVIEW ), true ) ) {
+			return $declared;
+		}
+		return 'editable' === ( $page['status'] ?? 'review' ) ? self::CAPABILITY_CONTENT : self::CAPABILITY_REVIEW;
+	}
+
+	/**
+	 * Composite media groups declared on the route.
+	 *
+	 * Returned keyed by group id and with the declared `precedence` intact. A
+	 * caller must read that value; the ORDER of this array, of `layerSlotIds`
+	 * and of the manifest's fields means nothing at all.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 */
+	public static function media_groups( string $route ): array {
+		$out = array();
+		foreach ( self::page( $route )['mediaGroups'] ?? array() as $group ) {
+			if ( is_array( $group ) && ! empty( $group['groupId'] ) && is_string( $group['groupId'] ) ) {
+				$out[ $group['groupId'] ] = $group;
+			}
+		}
+		return $out;
+	}
+
+	/** @return string[] Media slot ids the route exposes as editable fields today. */
+	public static function media_slots( string $route ): array {
+		$slots = self::page( $route )['mediaSlots'] ?? array();
+		return is_array( $slots ) ? array_values( array_filter( $slots, 'is_string' ) ) : array();
 	}
 
 	public static function route_path( string $route ): string {

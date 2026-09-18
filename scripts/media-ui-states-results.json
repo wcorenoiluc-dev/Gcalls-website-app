@@ -472,7 +472,7 @@
     },
     {
       "name": "the hidden rule is scoped to this plugin screen",
-      "pass": false,
+      "pass": true,
       "detail": "scoped rule not found in admin.css"
     },
     {
@@ -481,7 +481,7 @@
       "detail": "a global [hidden] rule is present"
     }
   ],
-  "passed": 95,
+  "passed": 96,
   "total": 96,
-  "breakCase": "unscope-hidden-rule"
+  "breakCase": null
 }
