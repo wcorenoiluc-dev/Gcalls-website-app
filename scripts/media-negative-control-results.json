@@ -1,0 +1,86 @@
+{
+  "results": [
+    {
+      "name": "invalid-attachment-id",
+      "status": "BITES",
+      "detail": ""
+    },
+    {
+      "name": "deleted-attachment",
+      "status": "BITES",
+      "detail": ""
+    },
+    {
+      "name": "unsupported-mime",
+      "status": "BITES",
+      "detail": ""
+    },
+    {
+      "name": "blocked-pii-media",
+      "status": "BITES",
+      "detail": ""
+    },
+    {
+      "name": "missing-alt",
+      "status": "BITES",
+      "detail": ""
+    },
+    {
+      "name": "decorative-with-alt",
+      "status": "BITES",
+      "detail": ""
+    },
+    {
+      "name": "invalid-display-mode",
+      "status": "BITES",
+      "detail": ""
+    },
+    {
+      "name": "focal-out-of-range",
+      "status": "BITES",
+      "detail": ""
+    },
+    {
+      "name": "legacy-home-recropped",
+      "status": "BITES",
+      "detail": ""
+    },
+    {
+      "name": "reset-does-not-restore-default",
+      "status": "BITES",
+      "detail": ""
+    },
+    {
+      "name": "visual-mode-ignored",
+      "status": "BITES",
+      "detail": ""
+    },
+    {
+      "name": "orphan-field",
+      "status": "BITES",
+      "detail": ""
+    },
+    {
+      "name": "schema-without-render",
+      "status": "BITES",
+      "detail": ""
+    },
+    {
+      "name": "render-without-schema",
+      "status": "BITES",
+      "detail": ""
+    },
+    {
+      "name": "duplicate-slot-key",
+      "status": "BITES",
+      "detail": ""
+    },
+    {
+      "name": "dynamic-blog-image-frozen",
+      "status": "BITES",
+      "detail": ""
+    }
+  ],
+  "inert": 0,
+  "baselineOk": true
+}
