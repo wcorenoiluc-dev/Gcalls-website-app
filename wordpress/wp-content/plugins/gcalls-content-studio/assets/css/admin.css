@@ -230,3 +230,36 @@ body.gcs-preview-locked { overflow: hidden; }
 .gcs-number { display: flex; align-items: center; gap: 12px; }
 .gcs-number input[type="range"] { flex: 1 1 auto; min-width: 0; }
 .gcs-number__spin { flex: 0 0 5.5em; width: 5.5em; }
+
+/*
+ * `hidden` has to mean hidden.
+ *
+ * WordPress core ships `.wp-core-ui .button { display: inline-block }` in an
+ * AUTHOR stylesheet, and the `[hidden] { display: none }` that would otherwise
+ * hide the element is a USER-AGENT rule. Author beats UA, so every
+ * `element.hidden = true` in this editor was advisory: the code believed it had
+ * hidden a button that stayed on screen and stayed clickable. That is how the
+ * media control ended up offering "remove" for an image that was never chosen.
+ *
+ * Scoped to this plugin's own screen, so no other admin page or plugin inherits
+ * an !important rule it never asked for.
+ */
+body.gcalls-cs-screen [hidden] {
+  display: none !important;
+}
+
+/* Media control — the three states read differently at a glance. */
+body.gcalls-cs-screen .gcs-image__state { font-weight: 600; margin-bottom: 4px; }
+body.gcalls-cs-screen .gcs-image__desc { color: var(--gcs-muted); line-height: 1.5; }
+body.gcalls-cs-screen .gcs-image__meta { color: var(--gcs-muted); font-size: 12px; }
+body.gcalls-cs-screen .gcs-image[data-state="default"] .gcs-image__state { color: var(--gcs-brand); }
+body.gcalls-cs-screen .gcs-image[data-state="unusable"] .gcs-image__state { color: #b32d2e; }
+
+/* The default state shows a labelled placeholder for the built-in mockup —
+   not an empty "no image chosen" box, which said nothing about what is live. */
+body.gcalls-cs-screen .gcs-image__mockup {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 84px; padding: 12px; text-align: center;
+  border: 1px dashed var(--gcs-line); border-radius: 8px;
+  background: var(--gcs-bg); color: var(--gcs-muted); font-size: 12px;
+}

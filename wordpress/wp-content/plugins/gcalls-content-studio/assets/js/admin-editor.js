@@ -1072,60 +1072,91 @@
 
 	/** Why a chosen attachment can no longer be published, in the editor's language. */
 	var STATUS_TEXT = {
-		missing: 'Ảnh đã bị xóa khỏi Media Library. Chọn ảnh khác hoặc gỡ khỏi section.',
-		blocked: 'Ảnh nằm trong danh sách chặn (chứa dữ liệu nhạy cảm).',
-		unsupported_mime: 'Định dạng không được phép. Chỉ nhận JPEG, PNG hoặc WebP.'
+		missing: 'Ảnh đã bị xóa khỏi Thư viện Media.',
+		blocked: 'Ảnh nằm trong danh sách chặn vì chứa dữ liệu nhạy cảm.',
+		unsupported_mime: 'Định dạng không được hỗ trợ. Chỉ nhận JPEG, PNG hoặc WebP.',
+		unavailable: 'Không thể truy cập attachment này.'
 	};
 
+	/**
+	 * The media control, in three states the editor can tell apart at a glance.
+	 *
+	 * The old control had one shape for all of them: an empty thumbnail reading
+	 * "Chưa chọn ảnh" beside a "Gỡ khỏi section" button. That said nothing about
+	 * what the website is ACTUALLY showing — which, with no attachment, is the
+	 * built-in mockup — and its remove button read as "delete this section".
+	 * Worse, the button was never really hidden: `hidden` is defeated by
+	 * WordPress's own `.wp-core-ui .button { display: inline-block }`, so the
+	 * code believed it had hidden a control the user could still see and click.
+	 *
+	 *   DEFAULT   no attachment. Says the built-in mockup is live; offers only
+	 *             "replace with an image". No remove button, no alt/focal noise.
+	 *   CUSTOM    a usable attachment. Shows everything identifying it, and
+	 *             offers a return to the mockup in those words.
+	 *   UNUSABLE  an attachment that resolved but cannot be published. Names the
+	 *             reason and states plainly that the public page is on the
+	 *             mockup, so nobody thinks the site is broken.
+	 */
 	function imageField( id, section, name, field, values, readOnly, set ) {
 		var image = values[ name ] || null;
 		var wrap = h( 'div', { id: id, class: 'gcs-image' } );
 		var preview = h( 'div', { class: 'gcs-image__preview' } );
 		var info = h( 'div', { class: 'gcs-image__info' } );
 		var choose = h( 'button', { type: 'button', class: 'button', disabled: readOnly } );
-		var remove = h( 'button', { type: 'button', class: 'button', text: 'Gỡ khỏi section', disabled: readOnly, onClick: function () { image = null; set( null ); refresh(); } } );
+		var revert = h( 'button', {
+			type: 'button', class: 'button', text: 'Quay về hình mô phỏng mặc định', disabled: readOnly,
+			onClick: function () { image = null; set( null ); refresh(); }
+		} );
+
 		function siblingAlt() {
 			var keys = Object.keys( values );
 			var altKey = keys.filter( function ( k ) { return k.toLowerCase() === ( name + 'alt' ).toLowerCase(); } )[ 0 ];
 			return altKey ? values[ altKey ] : null;
 		}
+
 		function refresh() {
 			clear( preview );
 			clear( info );
-			// The editor-context resolver reports a pick that has stopped
-			// working (deleted, blocked, or a format we refuse to publish).
-			// Such a value still has an id, so it must NOT read as "no image":
-			// the user needs to know their choice is gone, not silently see an
-			// empty slot and wonder where it went.
-			var status = image && image.attachmentStatus ? image.attachmentStatus : ( image ? 'ok' : null );
-			var broken = image && 'ok' !== status;
-			if ( broken ) {
+
+			var status = image ? ( image.attachmentStatus || 'ok' ) : null;
+			var unusable = !!image && 'ok' !== status;
+
+			if ( unusable ) {
+				wrap.setAttribute( 'data-state', 'unusable' );
 				preview.appendChild( h( 'div', { class: 'gcs-image__empty gcs-image__warn', text: 'Ảnh không dùng được' } ) );
-				info.appendChild( h( 'div', { text: ( image.filename || '' ) + ' · ID ' + ( image.attachmentId || image.id ) } ) );
-				info.appendChild( h( 'div', { class: 'gcs-image__warn', text: STATUS_TEXT[ status ] || 'Ảnh không dùng được.' } ) );
-				info.appendChild( h( 'div', { text: 'Trang công khai đang hiển thị ảnh mặc định.' } ) );
+				info.appendChild( h( 'div', { class: 'gcs-image__state gcs-image__warn', text: STATUS_TEXT[ status ] || STATUS_TEXT.unavailable } ) );
+				if ( image.filename || image.attachmentId || image.id ) {
+					info.appendChild( h( 'div', { class: 'gcs-image__meta', text: ( image.filename || '' ) + ' · ID ' + ( image.attachmentId || image.id ) } ) );
+				}
+				info.appendChild( h( 'div', { class: 'gcs-image__desc', text: 'Website hiện đang sử dụng hình mô phỏng mặc định.' } ) );
 				choose.textContent = 'Chọn ảnh khác';
-				remove.hidden = false;
+				revert.hidden = false;
 			} else if ( image && image.url ) {
-				preview.appendChild( h( 'img', { src: image.url, alt: '' , loading: 'lazy' } ) );
-				info.appendChild( h( 'div', { text: image.filename || image.url.split( '/' ).pop() } ) );
-				info.appendChild( h( 'div', { text: ( image.width || '?' ) + '×' + ( image.height || '?' ) + ' px · ID ' + ( image.attachmentId || image.id ) } ) );
+				wrap.setAttribute( 'data-state', 'custom' );
+				preview.appendChild( h( 'img', { src: image.url, alt: '', loading: 'lazy' } ) );
+				info.appendChild( h( 'div', { class: 'gcs-image__state', text: 'Đang sử dụng ảnh tùy chỉnh' } ) );
+				info.appendChild( h( 'div', { class: 'gcs-image__meta', text: image.filename || image.url.split( '/' ).pop() } ) );
+				info.appendChild( h( 'div', { class: 'gcs-image__meta', text: ( image.width || '?' ) + '×' + ( image.height || '?' ) + ' px · ID ' + ( image.attachmentId || image.id ) } ) );
 				if ( image.mime ) {
-					info.appendChild( h( 'div', { text: image.mime + ( image.srcset ? ' · có srcset' : ' · không có bản responsive' ) } ) );
+					info.appendChild( h( 'div', { class: 'gcs-image__meta', text: image.mime + ( image.srcset ? ' · có srcset' : ' · không có bản responsive' ) } ) );
 				}
 				var alt = siblingAlt();
-				info.appendChild( h( 'div', { class: alt ? '' : 'gcs-image__warn', text: alt ? 'Alt: ' + alt : 'Chưa có alt (bắt buộc trừ khi đánh dấu trang trí).' } ) );
-				choose.textContent = 'Đổi ảnh';
-				remove.hidden = false;
+				info.appendChild( h( 'div', { class: alt ? 'gcs-image__meta' : 'gcs-image__meta gcs-image__warn', text: alt ? 'Alt: ' + alt : 'Chưa có alt (bắt buộc trừ khi đánh dấu trang trí).' } ) );
+				choose.textContent = 'Chọn ảnh khác';
+				revert.hidden = false;
 			} else {
-				preview.appendChild( h( 'div', { class: 'gcs-image__empty', text: 'Chưa chọn ảnh' } ) );
-				choose.textContent = 'Chọn từ Media Library';
-				remove.hidden = true;
+				wrap.setAttribute( 'data-state', 'default' );
+				preview.appendChild( h( 'div', { class: 'gcs-image__mockup', text: 'Hình mô phỏng dựng sẵn' } ) );
+				info.appendChild( h( 'div', { class: 'gcs-image__state', text: 'Đang sử dụng hình mô phỏng mặc định' } ) );
+				info.appendChild( h( 'div', { class: 'gcs-image__desc', text: 'Hình mô phỏng được dựng sẵn đang hiển thị trên website. Bạn có thể chọn ảnh từ Thư viện Media để thay thế.' } ) );
+				choose.textContent = 'Thay bằng hình ảnh';
+				revert.hidden = true;
 			}
 		}
+
 		choose.addEventListener( 'click', function () {
 			if ( ! window.wp || ! wp.media ) {
-				notice( 'error', 'Media Library chưa sẵn sàng trên trang này.' );
+				notice( 'error', 'Thư viện Media chưa sẵn sàng trên trang này.' );
 				return;
 			}
 			var frame = wp.media( { title: field.label || 'Chọn ảnh', multiple: false, library: { type: 'image' }, button: { text: 'Dùng ảnh này' } } );
@@ -1136,21 +1167,22 @@
 					if ( ! r || ! r.ok || r.blocked ) {
 						var why = '.';
 						if ( r && r.blocked ) { why = ' (nằm trong danh sách chặn vì chứa dữ liệu nhạy cảm).'; }
-						else if ( r && false === r.mimeOk ) { why = ' (định dạng ' + ( r.mime || 'không rõ' ) + ' không được phép — chỉ JPEG, PNG, WebP).'; }
+						else if ( r && false === r.mimeOk ) { why = ' (định dạng ' + ( r.mime || 'không rõ' ) + ' không được hỗ trợ — chỉ JPEG, PNG, WebP).'; }
 						notice( 'error', 'Ảnh này không được phép sử dụng' + why );
 						return;
 					}
-					image = { id: r.id, url: r.url || a.url, width: r.width || a.width, height: r.height || a.height, filename: r.filename || a.filename };
+					image = { id: r.id, url: r.url || a.url, width: r.width || a.width, height: r.height || a.height, filename: r.filename || a.filename, mime: r.mime };
 					set( image );
 					refresh();
 				} ).catch( function ( err ) { notice( 'error', describeError( err ) ); } );
 			} );
 			frame.open();
 		} );
+
 		refresh();
 		wrap.appendChild( preview );
 		wrap.appendChild( info );
-		wrap.appendChild( h( 'div', { class: 'gcs-image__actions' }, [ choose, remove ] ) );
+		wrap.appendChild( h( 'div', { class: 'gcs-image__actions' }, [ choose, revert ] ) );
 		return wrap;
 	}
 

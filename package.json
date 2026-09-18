@@ -63,7 +63,8 @@
     "test:media-controls": "node scripts/media-negative-controls.mjs",
     "test:blog-pagination": "node scripts/blog-pagination-contract.mjs",
     "test:media-runtime": "node scripts/media-runtime-routes.mjs",
-    "test:fixture-routes": "node scripts/fixture-route-verify.mjs"
+    "test:fixture-routes": "node scripts/fixture-route-verify.mjs",
+    "test:media-ui": "node scripts/media-ui-states.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "1.2.3",

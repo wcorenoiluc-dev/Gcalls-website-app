@@ -1,0 +1,212 @@
+{
+  "checks": [
+    {
+      "name": "A state is \"default\"",
+      "pass": true,
+      "detail": "default"
+    },
+    {
+      "name": "A says the built-in mockup is live",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A explains how to replace it",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A primary action is \"Thay bằng hình ảnh\"",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A does not say \"Chưa chọn ảnh\"",
+      "pass": true,
+      "detail": "Hình mô phỏng dựng sẵnĐang sử dụng hình mô phỏng mặc địnhHìn"
+    },
+    {
+      "name": "A never says \"Gỡ khỏi section\"",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A shows a labelled mockup placeholder, not an empty box",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A revert button exists in the DOM",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A revert: hidden property is true",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A revert: computed display is none",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "A revert: getClientRects() is empty",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "A revert: offsetWidth is 0",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "A revert: offsetHeight is 0",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "A revert: cannot take focus",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B state is \"custom\"",
+      "pass": true,
+      "detail": "custom"
+    },
+    {
+      "name": "B renders a thumbnail",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B shows filename",
+      "pass": true,
+      "detail": "Đang sử dụng ảnh tùy chỉnha.webp1600×900 px · ID 42image/webp · có srcsetAlt: Gi"
+    },
+    {
+      "name": "B shows attachment ID",
+      "pass": true,
+      "detail": "Đang sử dụng ảnh tùy chỉnha.webp1600×900 px · ID 42image/webp · có srcsetAlt: Gi"
+    },
+    {
+      "name": "B shows dimensions",
+      "pass": true,
+      "detail": "Đang sử dụng ảnh tùy chỉnha.webp1600×900 px · ID 42image/webp · có srcsetAlt: Gi"
+    },
+    {
+      "name": "B shows MIME",
+      "pass": true,
+      "detail": "Đang sử dụng ảnh tùy chỉnha.webp1600×900 px · ID 42image/webp · có srcsetAlt: Gi"
+    },
+    {
+      "name": "B shows alt",
+      "pass": true,
+      "detail": "Đang sử dụng ảnh tùy chỉnha.webp1600×900 px · ID 42image/webp · có srcsetAlt: Gi"
+    },
+    {
+      "name": "B offers \"Chọn ảnh khác\"",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B offers \"Quay về hình mô phỏng mặc định\"",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B never says \"Gỡ khỏi section\"",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B revert button is visible",
+      "pass": true,
+      "detail": "{\"text\":\"Quay về hình mô phỏng mặc định\",\"hiddenProp\":false,\"display\":\"block\",\"rects\":1,\"offsetW\":217,\"offsetH\":44,\"focusable\":true}"
+    },
+    {
+      "name": "C(missing) state is \"unusable\"",
+      "pass": true,
+      "detail": "unusable"
+    },
+    {
+      "name": "C(missing) names the reason",
+      "pass": true,
+      "detail": "Ảnh không dùng đượcẢnh đã bị xóa khỏi Thư viện Media.x.gif · ID 7Website hiện đang sử dụng"
+    },
+    {
+      "name": "C(missing) says the site is on the default mockup",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C(missing) offers another image",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C(missing) offers a return to the mockup",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C(unsupported_mime) state is \"unusable\"",
+      "pass": true,
+      "detail": "unusable"
+    },
+    {
+      "name": "C(unsupported_mime) names the reason",
+      "pass": true,
+      "detail": "Ảnh không dùng đượcĐịnh dạng không được hỗ trợ. Chỉ nhận JPEG, PNG hoặc WebP.x.gif · ID 7W"
+    },
+    {
+      "name": "C(unsupported_mime) says the site is on the default mockup",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C(unsupported_mime) offers another image",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C(unsupported_mime) offers a return to the mockup",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C(blocked) state is \"unusable\"",
+      "pass": true,
+      "detail": "unusable"
+    },
+    {
+      "name": "C(blocked) names the reason",
+      "pass": true,
+      "detail": "Ảnh không dùng đượcẢnh nằm trong danh sách chặn vì chứa dữ liệu nhạy cảm.x.gif · ID 7Websi"
+    },
+    {
+      "name": "C(blocked) says the site is on the default mockup",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C(blocked) offers another image",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C(blocked) offers a return to the mockup",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "the hidden rule is scoped to this plugin screen (not global !important)",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "passed": 41,
+  "total": 41,
+  "breakCase": null
+}
