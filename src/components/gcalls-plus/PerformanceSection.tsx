@@ -1,10 +1,12 @@
 import { BarChart2 } from 'lucide-react'
 import { ProductVisual } from '@/components/common/ProductVisual'
 import { AnalyticsDashboardMockup, UserStatusDashboard } from '@/components/product-ui'
-import { GP_PERFORMANCE } from '@/data/gcallsPlus'
 import { FeatureSplit } from '@/components/common/FeatureSplit'
 import { ROUTES } from '@/config/navigation'
 import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { GCALLSPLUS_PERFORMANCE_CONTENT } from '@/content/mediaSlots'
 
 /**
  * Analytics & team performance.
@@ -16,7 +18,7 @@ import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
  * dashboard values must not be converted into marketing claims.
  */
 export function PerformanceSection() {
-  const cPerformance = useGcallsContent(ROUTES.gcallsPlus, 'performance', GP_PERFORMANCE)
+  const cPerformance = useGcallsContent(ROUTES.gcallsPlus, 'performance', GCALLSPLUS_PERFORMANCE_CONTENT)
   return (
     <FeatureSplit
       reverse
@@ -29,14 +31,18 @@ export function PerformanceSection() {
       visual={
         <div className="flex flex-col gap-5">
           <ProductVisual maxWidth="560px" note={false}>
-            <AnalyticsDashboardMockup />
+            <EditableVisual media={readMediaSlot(cPerformance, 'visual')}>
+              <AnalyticsDashboardMockup />
+            </EditableVisual>
           </ProductVisual>
 
           <ProductVisual
             maxWidth="560px"
             note="Giao diện minh họa. Các chỉ số, tên Agent và số liệu hiển thị là dữ liệu mẫu, không phải kết quả vận hành của Gcalls."
           >
-            <UserStatusDashboard />
+            <EditableVisual media={readMediaSlot(cPerformance, 'statusVisual')}>
+              <UserStatusDashboard />
+            </EditableVisual>
           </ProductVisual>
         </div>
       }

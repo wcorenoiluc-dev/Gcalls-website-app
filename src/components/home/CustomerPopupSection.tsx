@@ -1,7 +1,9 @@
 import { Bell, Check, PhoneIncoming } from "lucide-react";
 import { CustomerPopupMockup } from "./IntegrationsSection";
-import { HOME_CUSTOMER_POPUP } from "./homeContent";
 import { useGcallsContent } from "@/lib/gcallsContent/useGcallsContent";
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { HOME_CUSTOMERPOPUP_CONTENT } from '@/content/mediaSlots'
 
 // ─── Section 9: Customer Popup ───────────────────────────────────────────────
 
@@ -23,7 +25,7 @@ import { useGcallsContent } from "@/lib/gcallsContent/useGcallsContent";
 // Benefit copy lives in homeContent.ts.
 
 export function CustomerPopupSection() {
-  const content = useGcallsContent('/', 'customerPopup', HOME_CUSTOMER_POPUP);
+  const content = useGcallsContent('/', 'customerPopup', HOME_CUSTOMERPOPUP_CONTENT);
   const benefits = content.benefits;
   return (
     <section
@@ -102,7 +104,9 @@ export function CustomerPopupSection() {
 
           {/* Right: popup mockup */}
           <div className="flex items-center justify-center min-w-0">
-            <CustomerPopupMockup />
+            <EditableVisual media={readMediaSlot(content, 'visual')}>
+              <CustomerPopupMockup />
+            </EditableVisual>
           </div>
         </div>
       </div>

@@ -1,11 +1,9 @@
 import { ROUTES } from '@/config/navigation'
 import {
-  VB_CAPABILITIES,
   VB_DEPLOYMENT,
   VB_FAQ,
   VB_FAQ_SECTION,
   VB_FINAL_CTA,
-  VB_HERO,
   VB_HOW_IT_WORKS,
   VB_HUMAN_AI,
   VB_INDUSTRIES,
@@ -15,6 +13,13 @@ import {
   VB_USE_CASES,
 } from '@/data/voicebotAi'
 import type { SectionDef } from '../types'
+import { mediaFieldsFor } from '../mediaFields'
+import {
+  VOICEBOTAI_CAPABILITIES_CONTENT,
+  VOICEBOTAI_CAPABILITIES_SLOTS,
+  VOICEBOTAI_HERO_CONTENT,
+  VOICEBOTAI_HERO_SLOTS,
+} from '../mediaSlots'
 
 /**
  * `/voicebot-ai/` — every content section in page order; defaults reference
@@ -32,16 +37,16 @@ export { VB_USE_CASES_CONTENT }
 const ROUTE_HELP = 'Đường dẫn phải là route tồn tại trong routes.json.'
 
 export const VOICEBOT_SECTIONS: SectionDef[] = [
-  { key: 'hero', label: 'Hero', previewSelector: 'main > section:first-of-type', defaults: VB_HERO,
-    fields: { 'secondaryCta.href': { label: 'Nút phụ · Liên kết', help: 'Neo trong trang (#…) hoặc route.' } } },
+  { key: 'hero', label: 'Hero', previewSelector: 'main > section:first-of-type', defaults: VOICEBOTAI_HERO_CONTENT,
+    fields: { ...mediaFieldsFor(VOICEBOTAI_HERO_SLOTS), 'secondaryCta.href': { label: 'Nút phụ · Liên kết', help: 'Neo trong trang (#…) hoặc route.' } } },
   { key: 'problems', label: 'Bài toán vận hành', previewSelector: 'section[aria-labelledby="bai-toan-van-hanh"]', defaults: VB_PROBLEMS,
     fields: { items: { type: 'cards', label: 'Các bài toán', item: { n: { label: 'Số thứ tự' } } } } },
   { key: 'useCases', label: 'Tình huống ứng dụng', previewSelector: 'section[aria-labelledby="tinh-huong-ung-dung-heading"]', defaults: VB_USE_CASES_CONTENT,
     fields: { items: { type: 'cards', label: 'Tình huống', item: { n: { label: 'Số thứ tự' } } } } },
   { key: 'howItWorks', label: 'Quy trình hoạt động', previewSelector: 'section[aria-labelledby="quy-trinh-hoat-dong"]', defaults: VB_HOW_IT_WORKS,
     fields: { steps: { type: 'cards', label: 'Các bước', item: { n: { label: 'Số thứ tự' } } } } },
-  { key: 'capabilities', label: 'Khả năng giải pháp', previewSelector: 'section[aria-labelledby="kha-nang-giai-phap"]', defaults: VB_CAPABILITIES,
-    fields: { points: { label: 'Các khả năng' }, note: { type: 'textarea', label: 'Ghi chú phạm vi' } } },
+  { key: 'capabilities', label: 'Khả năng giải pháp', previewSelector: 'section[aria-labelledby="kha-nang-giai-phap"]', defaults: VOICEBOTAI_CAPABILITIES_CONTENT,
+    fields: { ...mediaFieldsFor(VOICEBOTAI_CAPABILITIES_SLOTS), points: { label: 'Các khả năng' }, note: { type: 'textarea', label: 'Ghi chú phạm vi' } } },
   { key: 'humanAi', label: 'Con người và AI', previewSelector: 'section[aria-labelledby="con-nguoi-va-ai"]', defaults: VB_HUMAN_AI,
     fields: { columns: { type: 'cards', label: 'Hai cột (Voicebot / Nhân viên)', help: 'Danh sách gạch đầu dòng trong mỗi cột giữ nguyên theo mặc định.' }, closing: { type: 'textarea', label: 'Câu kết' } } },
   { key: 'integration', label: 'Tích hợp vào quy trình', previewSelector: 'section[aria-labelledby="tich-hop-quy-trinh"]', defaults: VB_INTEGRATION,

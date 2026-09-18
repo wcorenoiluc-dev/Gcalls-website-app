@@ -45,7 +45,6 @@ import {
   ZH_RELATED,
   ZH_SETUP,
   ZH_TRUST,
-  ZH_UI_PREVIEW,
   ZH_USE_CASES,
   ZH_VS_CRM,
   ZH_WORKFLOW,
@@ -56,6 +55,7 @@ import {
 import { EditableVisual } from '@/components/common/EditableVisual'
 import { readMediaSlot } from '@/lib/gcallsContent/media'
 import { ZH_HERO_CONTENT } from '@/content/mediaSlots'
+import { ZOHOCRM_UIPREVIEW_CONTENT } from '@/content/mediaSlots'
 
 /**
  * `/tich-hop/zoho-crm/` — Zoho CRM platform integration (INT-03).
@@ -105,7 +105,7 @@ export function ZohoCrmIntegrationPage() {
   const benefits = useGcallsContent(ZOHO_ROUTE, 'benefits', ZH_BENEFITS)
   const useCases = useGcallsContent(ZOHO_ROUTE, 'useCases', ZH_USE_CASES)
   const setup = useGcallsContent(ZOHO_ROUTE, 'setup', ZH_SETUP)
-  const uiPreview = useGcallsContent(ZOHO_ROUTE, 'uiPreview', ZH_UI_PREVIEW)
+  const uiPreview = useGcallsContent(ZOHO_ROUTE, 'uiPreview', ZOHOCRM_UIPREVIEW_CONTENT)
   const vsCrm = useGcallsContent(ZOHO_ROUTE, 'vsCrm', ZH_VS_CRM)
   const related = useGcallsContent(ZOHO_ROUTE, 'related', ZH_RELATED)
   const boundary = useGcallsContent(ZOHO_ROUTE, 'boundary', ZH_BOUNDARY)
@@ -310,7 +310,9 @@ export function ZohoCrmIntegrationPage() {
 
           <div className="mt-10">
             <ProductVisual maxWidth="420px" note={false}>
-              <CustomerContextPanelMockup />
+              <EditableVisual media={readMediaSlot(uiPreview, 'visual')}>
+                <CustomerContextPanelMockup />
+              </EditableVisual>
             </ProductVisual>
           </div>
 

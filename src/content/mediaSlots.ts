@@ -75,7 +75,13 @@ export const ZOHO_HERO_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay giao 
 export const ZENDESK_HERO_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay giao diện Zendesk') }
 export const FRESHDESK_HERO_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay giao diện Freshdesk') }
 export const POS_HERO_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay giao diện POS') }
-export const CRM_HERO_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay giao diện CRM') }
+export const CRM_HERO_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện CRM'),
+  // The hero renders a main mockup and a supporting dialpad side by side; each
+  // is its own authored visual, so each gets its own slot rather than one
+  // control swapping both.
+  supportVisual: MOCKUP('Ảnh thay giao diện phụ (bàn phím gọi)'),
+}
 export const HELPDESK_HERO_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay giao diện Helpdesk') }
 
 /* ------------------------------------------------------------------------ */
@@ -115,3 +121,170 @@ export const HOME_CALL_TIMELINE_CONTENT = withMediaSlots(HOME_CALL_TIMELINE, HOM
 export const HOME_CRM_CONTENT = withMediaSlots(HOME_CRM, HOME_CRM_SLOTS)
 export const HOME_ANALYTICS_CONTENT = withMediaSlots(HOME_ANALYTICS, HOME_ANALYTICS_SLOTS)
 export const HOME_CLOUD_CONTENT = withMediaSlots(HOME_CLOUD, HOME_CLOUD_SLOTS)
+import { HOME_CALL_WIDGET, HOME_CUSTOMER_POPUP, HOME_INTEGRATION_CTA, HOME_WORK_FROM_ANYWHERE } from '@/components/home/homeContent'
+import { GP_PERFORMANCE } from '@/data/gcallsPlus'
+import { QQ_DASHBOARD, QQ_HERO, QQ_OVERVIEW, QQ_SCORING, QQ_SIGNALS } from '@/data/qaQcCenter'
+import { CX_CONTEXT, CX_HERO, CX_INBOX, CX_OVERVIEW, CX_REPORTING, CX_TICKETS } from '@/data/gcallsCx'
+import { VB_CAPABILITIES, VB_HERO } from '@/data/voicebotAi'
+import { CRM_CAPABILITIES, CRM_DIRECT_ANSWER } from '@/data/crmIntegration'
+import { HD_CAPABILITIES } from '@/data/helpdeskIntegration'
+import { POS_CAPABILITIES, POS_RETAIL } from '@/data/posIntegration'
+import { HS_UI_PREVIEW } from '@/data/hubspotIntegration'
+import { SF_UI_PREVIEW } from '@/data/salesforceIntegration'
+import { ZH_UI_PREVIEW } from '@/data/zohoCrmIntegration'
+import { FD_SUPPORT_CONTEXT, FD_UI_PREVIEW } from '@/data/freshdeskIntegration'
+import { ZD_UI_PREVIEW } from '@/data/zendeskIntegration'
+
+/* ---- Batch 2: the remaining authored mockups (M4/M6 completion) ---- */
+
+export const HOME_CALLWIDGET_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const HOME_CALLWIDGET_CONTENT = withMediaSlots(HOME_CALL_WIDGET, HOME_CALLWIDGET_SLOTS)
+
+export const HOME_CUSTOMERPOPUP_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const HOME_CUSTOMERPOPUP_CONTENT = withMediaSlots(HOME_CUSTOMER_POPUP, HOME_CUSTOMERPOPUP_SLOTS)
+
+export const HOME_INTEGRATIONCTA_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const HOME_INTEGRATIONCTA_CONTENT = withMediaSlots(HOME_INTEGRATION_CTA, HOME_INTEGRATIONCTA_SLOTS)
+
+export const HOME_WORKFROMANYWHERE_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+  supportVisual: MOCKUP('Ảnh thay giao diện phụ'),
+  statusVisual: MOCKUP('Ảnh thay bảng trạng thái agent'),
+}
+export const HOME_WORKFROMANYWHERE_CONTENT = withMediaSlots(HOME_WORK_FROM_ANYWHERE, HOME_WORKFROMANYWHERE_SLOTS)
+
+export const GCALLSPLUS_PERFORMANCE_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+  statusVisual: MOCKUP('Ảnh thay bảng trạng thái agent'),
+}
+export const GCALLSPLUS_PERFORMANCE_CONTENT = withMediaSlots(GP_PERFORMANCE, GCALLSPLUS_PERFORMANCE_SLOTS)
+
+export const QCCENTER_HERO_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const QCCENTER_HERO_CONTENT = withMediaSlots(QQ_HERO, QCCENTER_HERO_SLOTS)
+
+export const QCCENTER_OVERVIEW_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const QCCENTER_OVERVIEW_CONTENT = withMediaSlots(QQ_OVERVIEW, QCCENTER_OVERVIEW_SLOTS)
+
+export const QCCENTER_SCORING_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const QCCENTER_SCORING_CONTENT = withMediaSlots(QQ_SCORING, QCCENTER_SCORING_SLOTS)
+
+export const QCCENTER_SIGNALS_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const QCCENTER_SIGNALS_CONTENT = withMediaSlots(QQ_SIGNALS, QCCENTER_SIGNALS_SLOTS)
+
+export const QCCENTER_DASHBOARD_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const QCCENTER_DASHBOARD_CONTENT = withMediaSlots(QQ_DASHBOARD, QCCENTER_DASHBOARD_SLOTS)
+
+export const GCALLSCX_HERO_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const GCALLSCX_HERO_CONTENT = withMediaSlots(CX_HERO, GCALLSCX_HERO_SLOTS)
+
+export const GCALLSCX_OVERVIEW_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const GCALLSCX_OVERVIEW_CONTENT = withMediaSlots(CX_OVERVIEW, GCALLSCX_OVERVIEW_SLOTS)
+
+export const GCALLSCX_INBOX_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const GCALLSCX_INBOX_CONTENT = withMediaSlots(CX_INBOX, GCALLSCX_INBOX_SLOTS)
+
+export const GCALLSCX_TICKETS_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const GCALLSCX_TICKETS_CONTENT = withMediaSlots(CX_TICKETS, GCALLSCX_TICKETS_SLOTS)
+
+export const GCALLSCX_CONTEXT_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const GCALLSCX_CONTEXT_CONTENT = withMediaSlots(CX_CONTEXT, GCALLSCX_CONTEXT_SLOTS)
+
+export const GCALLSCX_REPORTING_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const GCALLSCX_REPORTING_CONTENT = withMediaSlots(CX_REPORTING, GCALLSCX_REPORTING_SLOTS)
+
+export const VOICEBOTAI_HERO_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const VOICEBOTAI_HERO_CONTENT = withMediaSlots(VB_HERO, VOICEBOTAI_HERO_SLOTS)
+
+export const VOICEBOTAI_CAPABILITIES_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const VOICEBOTAI_CAPABILITIES_CONTENT = withMediaSlots(VB_CAPABILITIES, VOICEBOTAI_CAPABILITIES_SLOTS)
+
+export const CRMINTEGRATION_DIRECTANSWER_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const CRMINTEGRATION_DIRECTANSWER_CONTENT = withMediaSlots(CRM_DIRECT_ANSWER, CRMINTEGRATION_DIRECTANSWER_SLOTS)
+
+export const CRMINTEGRATION_CAPABILITIES_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+  crmVisual: MOCKUP('Ảnh thay giao diện CRM'),
+  timelineVisual: MOCKUP('Ảnh thay dòng thời gian cuộc gọi'),
+}
+export const CRMINTEGRATION_CAPABILITIES_CONTENT = withMediaSlots(CRM_CAPABILITIES, CRMINTEGRATION_CAPABILITIES_SLOTS)
+
+export const HELPDESKINTEGRATION_CAPABILITIES_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const HELPDESKINTEGRATION_CAPABILITIES_CONTENT = withMediaSlots(HD_CAPABILITIES, HELPDESKINTEGRATION_CAPABILITIES_SLOTS)
+
+export const POSINTEGRATION_CAPABILITIES_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const POSINTEGRATION_CAPABILITIES_CONTENT = withMediaSlots(POS_CAPABILITIES, POSINTEGRATION_CAPABILITIES_SLOTS)
+
+export const POSINTEGRATION_RETAIL_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const POSINTEGRATION_RETAIL_CONTENT = withMediaSlots(POS_RETAIL, POSINTEGRATION_RETAIL_SLOTS)
+
+export const HUBSPOT_UIPREVIEW_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+  timelineVisual: MOCKUP('Ảnh thay dòng thời gian cuộc gọi'),
+}
+export const HUBSPOT_UIPREVIEW_CONTENT = withMediaSlots(HS_UI_PREVIEW, HUBSPOT_UIPREVIEW_SLOTS)
+
+export const SALESFORCE_UIPREVIEW_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+  timelineVisual: MOCKUP('Ảnh thay dòng thời gian cuộc gọi'),
+}
+export const SALESFORCE_UIPREVIEW_CONTENT = withMediaSlots(SF_UI_PREVIEW, SALESFORCE_UIPREVIEW_SLOTS)
+
+export const ZOHOCRM_UIPREVIEW_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const ZOHOCRM_UIPREVIEW_CONTENT = withMediaSlots(ZH_UI_PREVIEW, ZOHOCRM_UIPREVIEW_SLOTS)
+
+export const FRESHDESK_SUPPORTCONTEXT_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const FRESHDESK_SUPPORTCONTEXT_CONTENT = withMediaSlots(FD_SUPPORT_CONTEXT, FRESHDESK_SUPPORTCONTEXT_SLOTS)
+
+export const FRESHDESK_UIPREVIEW_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const FRESHDESK_UIPREVIEW_CONTENT = withMediaSlots(FD_UI_PREVIEW, FRESHDESK_UIPREVIEW_SLOTS)
+
+export const ZENDESK_UIPREVIEW_SLOTS: MediaSlotSpec = {
+  visual: MOCKUP('Ảnh thay giao diện chính'),
+}
+export const ZENDESK_UIPREVIEW_CONTENT = withMediaSlots(ZD_UI_PREVIEW, ZENDESK_UIPREVIEW_SLOTS)

@@ -6,21 +6,24 @@ import {
   ZH_CAPABILITIES,
   ZH_DIRECT_ANSWER,
   ZH_FINAL_CTA,
-  ZH_HERO,
   ZH_LINKS,
   ZH_OVERVIEW,
   ZH_PROBLEMS,
   ZH_RELATED,
   ZH_SETUP,
   ZH_TRUST,
-  ZH_UI_PREVIEW,
   ZH_USE_CASES,
   ZH_VS_CRM,
   ZH_WORKFLOW,
 } from '@/data/zohoCrmIntegration'
 import type { SectionDef } from '../types'
 import { mediaFieldsFor } from '../mediaFields'
-import { ZH_HERO_CONTENT, ZOHO_HERO_SLOTS } from '../mediaSlots'
+import {
+  ZH_HERO_CONTENT,
+  ZOHOCRM_UIPREVIEW_CONTENT,
+  ZOHOCRM_UIPREVIEW_SLOTS,
+  ZOHO_HERO_SLOTS,
+} from '../mediaSlots'
 
 /**
  * `/tich-hop/zoho-crm/` — every content section in page order.
@@ -79,7 +82,8 @@ export const ZOHO_SECTIONS: SectionDef[] = [
     defaults: ZH_SETUP },
   { key: 'uiPreview', label: 'Giao diện Gcalls',
     previewSelector: 'section[aria-labelledby="giao-dien-zoho-crm"]',
-    defaults: ZH_UI_PREVIEW },
+    defaults: ZOHOCRM_UIPREVIEW_CONTENT,
+    fields: mediaFieldsFor(ZOHOCRM_UIPREVIEW_SLOTS) },
   { key: 'vsCrm', label: 'So với tổng đài tích hợp CRM',
     previewSelector: 'section[aria-labelledby="zoho-vs-crm"]',
     defaults: ZH_VS_CRM },

@@ -2,13 +2,11 @@ import { ROUTES } from '@/config/navigation'
 import {
   HD_BEFORE_AFTER,
   HD_BOUNDARIES,
-  HD_CAPABILITIES,
   HD_DEPLOYMENT,
   HD_DIRECT_ANSWER,
   HD_FAQ,
   HD_FAQ_SECTION,
   HD_FINAL_CTA,
-  HD_HERO,
   HD_HOW_IT_WORKS,
   HD_OVERVIEW,
   HD_PLATFORMS,
@@ -22,7 +20,12 @@ import {
 } from '@/data/helpdeskIntegration'
 import type { SectionDef } from '../types'
 import { mediaFieldsFor } from '../mediaFields'
-import { HD_HERO_CONTENT, HELPDESK_HERO_SLOTS } from '../mediaSlots'
+import {
+  HD_HERO_CONTENT,
+  HELPDESKINTEGRATION_CAPABILITIES_CONTENT,
+  HELPDESKINTEGRATION_CAPABILITIES_SLOTS,
+  HELPDESK_HERO_SLOTS,
+} from '../mediaSlots'
 
 /**
  * `/tong-dai-tich-hop-helpdesk/` — every content section in page order;
@@ -54,8 +57,8 @@ export const HELPDESK_SECTIONS: SectionDef[] = [
     fields: { flow: { type: 'cards', label: 'Các bước trong luồng', item: { n: { label: 'Số thứ tự' }, label: { type: 'text', label: 'Tên bước' } } } } },
   { key: 'howItWorks', label: 'Cách tích hợp hoạt động', previewSelector: 'section[aria-labelledby="cach-hoat-dong-heading"]', defaults: HD_HOW_IT_WORKS_CONTENT,
     fields: { steps: { type: 'cards', label: 'Các bước', item: N } } },
-  { key: 'capabilities', label: 'Năng lực tích hợp', previewSelector: 'section[aria-labelledby="nang-luc-helpdesk"]', defaults: HD_CAPABILITIES,
-    fields: { items: { type: 'cards', label: 'Bốn năng lực', item: N } } },
+  { key: 'capabilities', label: 'Năng lực tích hợp', previewSelector: 'section[aria-labelledby="nang-luc-helpdesk"]', defaults: HELPDESKINTEGRATION_CAPABILITIES_CONTENT,
+    fields: { ...mediaFieldsFor(HELPDESKINTEGRATION_CAPABILITIES_SLOTS), items: { type: 'cards', label: 'Bốn năng lực', item: N } } },
   { key: 'supportContext', label: 'Support context', previewSelector: 'section[aria-labelledby="support-context"]', defaults: HD_SUPPORT_CONTEXT },
   { key: 'beforeAfter', label: 'Trước & sau tích hợp', previewSelector: 'section[aria-labelledby="truoc-sau-helpdesk"]', defaults: HD_BEFORE_AFTER,
     fields: { 'before.steps': { label: 'Trước · Các bước' }, 'after.steps': { label: 'Sau · Các bước' } } },

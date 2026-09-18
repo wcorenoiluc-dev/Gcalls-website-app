@@ -1262,6 +1262,72 @@
               "type": "text",
               "label": "Ghi chú",
               "maxLen": 240
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -1275,7 +1341,14 @@
               "Không cần hỏi lại thông tin đã có",
               "Giữ ngữ cảnh trao đổi giữa các lần liên hệ"
             ],
-            "note": "Thông tin hiển thị theo dữ liệu có trong hệ thống đã kết nối"
+            "note": "Thông tin hiển thị theo dữ liệu có trong hệ thống đã kết nối",
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -1329,6 +1402,72 @@
               "type": "text",
               "label": "Ecosystem note",
               "maxLen": 240
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -1344,7 +1483,14 @@
             "callbackChip": "Gọi lại theo cấu hình",
             "ecosystemHeading": "Hệ sinh thái",
             "ecosystemHighlight": "tích hợp của Gcalls",
-            "ecosystemNote": "Các nền tảng Gcalls có thể kết nối, theo phạm vi tích hợp được xác nhận"
+            "ecosystemNote": "Các nền tảng Gcalls có thể kết nối, theo phạm vi tích hợp được xác nhận",
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -1424,6 +1570,72 @@
               "type": "text",
               "label": "Cta note",
               "maxLen": 240
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -1463,7 +1675,14 @@
             "ctaDescription": "Từ CRM, Helpdesk đến các hệ thống nội bộ — Gcalls kết nối qua API mở. Phạm vi và công việc cần thiết được đánh giá trong quá trình khảo sát kỹ thuật.",
             "ctaPrimaryLabel": "Đăng ký demo",
             "ctaSecondaryLabel": "Tư vấn tích hợp",
-            "ctaNote": "Đăng ký để nhận tư vấn cấu hình phù hợp với nhu cầu"
+            "ctaNote": "Đăng ký để nhận tư vấn cấu hình phù hợp với nhu cầu",
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -1556,6 +1775,204 @@
                   "maxLen": 240
                 }
               }
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            },
+            "supportVisual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện phụ",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "supportVisualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện phụ · Alt",
+              "maxLen": 160
+            },
+            "supportVisualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện phụ · Chỉ trang trí"
+            },
+            "supportVisualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện phụ · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "supportVisualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện phụ · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "supportVisualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện phụ · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "supportVisualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện phụ · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            },
+            "statusVisual": {
+              "type": "image",
+              "label": "Ảnh thay bảng trạng thái agent",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "statusVisualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay bảng trạng thái agent · Alt",
+              "maxLen": 160
+            },
+            "statusVisualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay bảng trạng thái agent · Chỉ trang trí"
+            },
+            "statusVisualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay bảng trạng thái agent · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "statusVisualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay bảng trạng thái agent · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "statusVisualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay bảng trạng thái agent · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "statusVisualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay bảng trạng thái agent · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -1609,7 +2026,28 @@
                 "label": "Minh bạch hoạt động",
                 "desc": "Mọi hành động đều được ghi nhận"
               }
-            ]
+            ],
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default",
+            "supportVisual": null,
+            "supportVisualAlt": "",
+            "supportVisualDecorative": false,
+            "supportVisualDisplayMode": "contain",
+            "supportVisualFocalX": 50,
+            "supportVisualFocalY": 50,
+            "supportVisualVisualMode": "default",
+            "statusVisual": null,
+            "statusVisualAlt": "",
+            "statusVisualDecorative": false,
+            "statusVisualDisplayMode": "contain",
+            "statusVisualFocalX": 50,
+            "statusVisualFocalY": 50,
+            "statusVisualVisualMode": "default"
           }
         },
         {
@@ -2829,6 +3267,138 @@
               "label": "Các ý",
               "maxItems": 8,
               "maxLen": 200
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            },
+            "statusVisual": {
+              "type": "image",
+              "label": "Ảnh thay bảng trạng thái agent",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "statusVisualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay bảng trạng thái agent · Alt",
+              "maxLen": 160
+            },
+            "statusVisualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay bảng trạng thái agent · Chỉ trang trí"
+            },
+            "statusVisualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay bảng trạng thái agent · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "statusVisualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay bảng trạng thái agent · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "statusVisualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay bảng trạng thái agent · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "statusVisualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay bảng trạng thái agent · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -2839,7 +3409,21 @@
               "Lịch sử cuộc gọi của đội ngũ",
               "Dữ liệu hoạt động tập trung",
               "Trạng thái Agent trong quá trình vận hành"
-            ]
+            ],
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default",
+            "statusVisual": null,
+            "statusVisualAlt": "",
+            "statusVisualDecorative": false,
+            "statusVisualDisplayMode": "contain",
+            "statusVisualFocalX": 50,
+            "statusVisualFocalY": 50,
+            "statusVisualVisualMode": "default"
           }
         },
         {
@@ -3539,6 +4123,72 @@
               "type": "url",
               "label": "Nút phụ · Href",
               "maxLen": 500
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -3565,7 +4215,14 @@
             "secondaryCta": {
               "label": "Khám phá cách hoạt động",
               "href": "#cach-hoat-dong"
-            }
+            },
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -3693,6 +4350,72 @@
               "label": "Components",
               "maxItems": 11,
               "maxLen": 200
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -3708,7 +4431,14 @@
               "Sentiment signals",
               "Conversation review",
               "Quality dashboard"
-            ]
+            ],
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -3889,6 +4619,72 @@
               "label": "Các ý",
               "maxItems": 9,
               "maxLen": 200
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -3901,7 +4697,14 @@
               "Hỗ trợ scoring trên dữ liệu được phân tích",
               "Đưa cuộc gọi cần chú ý vào luồng review",
               "Cho phép QA xem lại context trước khi kết luận"
-            ]
+            ],
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -3930,6 +4733,72 @@
               "label": "Các ý",
               "maxItems": 8,
               "maxLen": 200
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -3941,7 +4810,14 @@
               "Làm nổi bật tín hiệu cảm xúc",
               "Xác định hội thoại có dấu hiệu bất thường",
               "Theo dõi xu hướng thay vì chỉ nhìn từng cuộc gọi riêng lẻ"
-            ]
+            ],
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -4023,12 +4899,85 @@
               "type": "textarea",
               "label": "Mô tả",
               "maxLen": 1200
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
             "eyebrow": "QUALITY DASHBOARD",
             "h2": "Từ từng cuộc gọi đến góc nhìn chất lượng của cả đội ngũ",
-            "description": "Dashboard tập hợp dữ liệu đánh giá để QA Manager và người vận hành theo dõi các cuộc gọi cần chú ý, kết quả scoring và xu hướng chất lượng theo thời gian."
+            "description": "Dashboard tập hợp dữ liệu đánh giá để QA Manager và người vận hành theo dõi các cuộc gọi cần chú ý, kết quả scoring và xu hướng chất lượng theo thời gian.",
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -4587,6 +5536,72 @@
               "type": "url",
               "label": "Nút phụ · Href",
               "maxLen": 500
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -4613,7 +5628,14 @@
             "secondaryCta": {
               "label": "Khám phá cách Gcalls CX hoạt động",
               "href": "#cach-hoat-dong"
-            }
+            },
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -4736,6 +5758,72 @@
               "label": "Components",
               "maxItems": 13,
               "maxLen": 200
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -4752,7 +5840,14 @@
               "Ticket / Workflow",
               "Customer Context",
               "Reporting"
-            ]
+            ],
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -4842,6 +5937,72 @@
               "label": "Các ý",
               "maxItems": 9,
               "maxLen": 200
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -4854,7 +6015,14 @@
               "Xác định hội thoại cần tiếp tục",
               "Hỗ trợ phân công xử lý khi workflow được cấu hình",
               "Duy trì customer context liên quan"
-            ]
+            ],
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -4883,6 +6051,72 @@
               "label": "Các ý",
               "maxItems": 9,
               "maxLen": 200
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -4895,7 +6129,14 @@
               "Phân công người phụ trách",
               "Duy trì lịch sử liên quan",
               "Hỗ trợ quá trình follow-up"
-            ]
+            ],
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -4924,6 +6165,72 @@
               "label": "Các ý",
               "maxItems": 10,
               "maxLen": 200
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -4937,7 +6244,14 @@
               "Lịch sử ticket",
               "Trạng thái xử lý",
               "Ghi chú và context liên quan"
-            ]
+            ],
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -5037,6 +6351,72 @@
               "label": "Các ý",
               "maxItems": 8,
               "maxLen": 200
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -5048,7 +6428,14 @@
               "Trạng thái ticket",
               "Phân bổ theo kênh",
               "Workload của đội ngũ"
-            ]
+            ],
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -5697,6 +7084,72 @@
               "type": "textarea",
               "label": "Microcopy",
               "maxLen": 1200
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -5710,7 +7163,14 @@
               "label": "Xem tình huống ứng dụng",
               "href": "#tinh-huong-ung-dung"
             },
-            "microcopy": "Gcalls khảo sát quy trình, tư vấn phương án và xác định phạm vi tích hợp phù hợp với hệ thống hiện tại của doanh nghiệp."
+            "microcopy": "Gcalls khảo sát quy trình, tư vấn phương án và xác định phạm vi tích hợp phù hợp với hệ thống hiện tại của doanh nghiệp.",
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -5975,6 +7435,72 @@
               "type": "textarea",
               "label": "Ghi chú phạm vi",
               "maxLen": 240
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -5988,7 +7514,14 @@
               "Chuyển các tình huống cần con người xử lý sang đội ngũ.",
               "Cung cấp dữ liệu phục vụ theo dõi chiến dịch."
             ],
-            "note": "Đây là các khả năng được đưa vào phạm vi khảo sát, không phải danh sách tính năng đã cam kết cho mọi triển khai."
+            "note": "Đây là các khả năng được đưa vào phạm vi khảo sát, không phải danh sách tính năng đã cam kết cho mọi triển khai.",
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -7073,6 +8606,72 @@
                   "label": "Dùng ảnh đã chọn"
                 }
               ]
+            },
+            "supportVisual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện phụ (bàn phím gọi)",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "supportVisualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện phụ (bàn phím gọi) · Alt",
+              "maxLen": 160
+            },
+            "supportVisualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện phụ (bàn phím gọi) · Chỉ trang trí"
+            },
+            "supportVisualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện phụ (bàn phím gọi) · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "supportVisualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện phụ (bàn phím gọi) · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "supportVisualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện phụ (bàn phím gọi) · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "supportVisualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện phụ (bàn phím gọi) · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -7106,7 +8705,14 @@
             "visualDisplayMode": "contain",
             "visualFocalX": 50,
             "visualFocalY": 50,
-            "visualVisualMode": "default"
+            "visualVisualMode": "default",
+            "supportVisual": null,
+            "supportVisualAlt": "",
+            "supportVisualDecorative": false,
+            "supportVisualDisplayMode": "contain",
+            "supportVisualFocalX": 50,
+            "supportVisualFocalY": 50,
+            "supportVisualVisualMode": "default"
           }
         },
         {
@@ -7124,11 +8730,84 @@
               "type": "textarea",
               "label": "Câu trả lời",
               "maxLen": 1200
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
             "question": "Tổng đài tích hợp CRM là gì?",
-            "answer": "Tổng đài tích hợp CRM là mô hình kết nối chức năng nghe gọi với hệ thống quản lý khách hàng để nhân viên có thể thực hiện cuộc gọi ngay trong CRM, nhận biết khách hàng khi có cuộc gọi và lưu lịch sử tương tác về cùng một quy trình dữ liệu. Với Gcalls, phạm vi đồng bộ phụ thuộc vào nền tảng CRM và cấu hình tích hợp thực tế của doanh nghiệp."
+            "answer": "Tổng đài tích hợp CRM là mô hình kết nối chức năng nghe gọi với hệ thống quản lý khách hàng để nhân viên có thể thực hiện cuộc gọi ngay trong CRM, nhận biết khách hàng khi có cuộc gọi và lưu lịch sử tương tác về cùng một quy trình dữ liệu. Với Gcalls, phạm vi đồng bộ phụ thuộc vào nền tảng CRM và cấu hình tích hợp thực tế của doanh nghiệp.",
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -7388,6 +9067,204 @@
                 }
               },
               "help": "Năng lực 01 cũng được dùng cho khối Click-to-Call bên dưới."
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            },
+            "crmVisual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện CRM",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "crmVisualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện CRM · Alt",
+              "maxLen": 160
+            },
+            "crmVisualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện CRM · Chỉ trang trí"
+            },
+            "crmVisualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện CRM · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "crmVisualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện CRM · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "crmVisualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện CRM · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "crmVisualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện CRM · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            },
+            "timelineVisual": {
+              "type": "image",
+              "label": "Ảnh thay dòng thời gian cuộc gọi",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "timelineVisualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay dòng thời gian cuộc gọi · Alt",
+              "maxLen": 160
+            },
+            "timelineVisualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay dòng thời gian cuộc gọi · Chỉ trang trí"
+            },
+            "timelineVisualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay dòng thời gian cuộc gọi · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "timelineVisualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay dòng thời gian cuộc gọi · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "timelineVisualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay dòng thời gian cuộc gọi · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "timelineVisualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay dòng thời gian cuộc gọi · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -7409,7 +9286,28 @@
                 "title": "Interaction History Sync",
                 "detail": "Đồng bộ lịch sử liên hệ và dữ liệu cuộc gọi phù hợp về CRM theo phạm vi tích hợp được cấu hình."
               }
-            ]
+            ],
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default",
+            "crmVisual": null,
+            "crmVisualAlt": "",
+            "crmVisualDecorative": false,
+            "crmVisualDisplayMode": "contain",
+            "crmVisualFocalX": 50,
+            "crmVisualFocalY": 50,
+            "crmVisualVisualMode": "default",
+            "timelineVisual": null,
+            "timelineVisualAlt": "",
+            "timelineVisualDecorative": false,
+            "timelineVisualDisplayMode": "contain",
+            "timelineVisualFocalX": 50,
+            "timelineVisualFocalY": 50,
+            "timelineVisualVisualMode": "default"
           }
         },
         {
@@ -8572,6 +10470,72 @@
                   "maxLen": 240
                 }
               }
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -8598,7 +10562,14 @@
                 "title": "Customer Identification",
                 "detail": "Hỗ trợ nhận biết khách hàng hoặc hồ sơ liên quan khi dữ liệu và nền tảng tích hợp cho phép."
               }
-            ]
+            ],
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -9725,6 +11696,72 @@
                   "maxLen": 240
                 }
               }
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -9751,7 +11788,14 @@
                 "title": "Interaction History",
                 "detail": "Ghi nhận hoặc liên kết lịch sử tương tác để hỗ trợ quá trình tư vấn và chăm sóc tiếp theo."
               }
-            ]
+            ],
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -9893,6 +11937,72 @@
               "label": "Các ý",
               "maxItems": 8,
               "maxLen": 200
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -9904,7 +12014,14 @@
               "Tư vấn sản phẩm / dịch vụ",
               "Hỗ trợ sau mua",
               "Follow-up"
-            ]
+            ],
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -11067,13 +13184,159 @@
               "type": "textarea",
               "label": "Ghi chú",
               "maxLen": 1200
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            },
+            "timelineVisual": {
+              "type": "image",
+              "label": "Ảnh thay dòng thời gian cuộc gọi",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "timelineVisualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay dòng thời gian cuộc gọi · Alt",
+              "maxLen": 160
+            },
+            "timelineVisualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay dòng thời gian cuộc gọi · Chỉ trang trí"
+            },
+            "timelineVisualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay dòng thời gian cuộc gọi · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "timelineVisualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay dòng thời gian cuộc gọi · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "timelineVisualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay dòng thời gian cuộc gọi · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "timelineVisualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay dòng thời gian cuộc gọi · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
             "eyebrow": "GIAO DIỆN TÍCH HỢP",
             "h2": "Giữ customer context gần cuộc gọi",
             "description": "Các giao diện dưới đây là bề mặt phía Gcalls trong luồng tích hợp: thao tác gọi từ hồ sơ khách hàng, call box khi có cuộc gọi đến và hoạt động tương tác được ghi nhận.",
-            "note": "Giao diện minh họa phía Gcalls với dữ liệu mẫu. Đây không phải ảnh chụp màn hình HubSpot, và bố cục thực tế phụ thuộc vào cấu hình tích hợp của doanh nghiệp."
+            "note": "Giao diện minh họa phía Gcalls với dữ liệu mẫu. Đây không phải ảnh chụp màn hình HubSpot, và bố cục thực tế phụ thuộc vào cấu hình tích hợp của doanh nghiệp.",
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default",
+            "timelineVisual": null,
+            "timelineVisualAlt": "",
+            "timelineVisualDecorative": false,
+            "timelineVisualDisplayMode": "contain",
+            "timelineVisualFocalX": 50,
+            "timelineVisualFocalY": 50,
+            "timelineVisualVisualMode": "default"
           }
         },
         {
@@ -12108,13 +14371,159 @@
               "type": "textarea",
               "label": "Ghi chú",
               "maxLen": 1200
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            },
+            "timelineVisual": {
+              "type": "image",
+              "label": "Ảnh thay dòng thời gian cuộc gọi",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "timelineVisualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay dòng thời gian cuộc gọi · Alt",
+              "maxLen": 160
+            },
+            "timelineVisualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay dòng thời gian cuộc gọi · Chỉ trang trí"
+            },
+            "timelineVisualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay dòng thời gian cuộc gọi · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "timelineVisualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay dòng thời gian cuộc gọi · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "timelineVisualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay dòng thời gian cuộc gọi · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "timelineVisualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay dòng thời gian cuộc gọi · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
             "eyebrow": "GIAO DIỆN TÍCH HỢP",
             "h2": "Giữ customer context gần hoạt động nghe gọi",
             "description": "Các giao diện dưới đây là bề mặt phía Gcalls trong luồng tích hợp: customer context khi có cuộc gọi đến, thao tác gọi từ customer record và hoạt động tương tác được ghi nhận.",
-            "note": "Giao diện minh họa phía Gcalls với dữ liệu mẫu. Đây không phải ảnh chụp màn hình Salesforce, và bố cục thực tế phụ thuộc vào cấu hình tích hợp của doanh nghiệp."
+            "note": "Giao diện minh họa phía Gcalls với dữ liệu mẫu. Đây không phải ảnh chụp màn hình Salesforce, và bố cục thực tế phụ thuộc vào cấu hình tích hợp của doanh nghiệp.",
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default",
+            "timelineVisual": null,
+            "timelineVisualAlt": "",
+            "timelineVisualDecorative": false,
+            "timelineVisualDisplayMode": "contain",
+            "timelineVisualFocalX": 50,
+            "timelineVisualFocalY": 50,
+            "timelineVisualVisualMode": "default"
           }
         },
         {
@@ -13190,13 +15599,86 @@
               "type": "textarea",
               "label": "Ghi chú",
               "maxLen": 1200
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
             "eyebrow": "GIAO DIỆN TÍCH HỢP",
             "h2": "Giữ customer context gần hoạt động gọi",
             "description": "Giao diện dưới đây là bề mặt phía Gcalls trong luồng tích hợp: thông tin khách hàng liên quan và các nhóm dữ liệu lịch sử tương tác được đặt cạnh hoạt động nghe gọi.",
-            "note": "Giao diện minh họa phía Gcalls với dữ liệu mẫu đã ẩn thông tin nhận dạng. Đây không phải ảnh chụp màn hình Zoho CRM, và bố cục thực tế phụ thuộc vào cấu hình tích hợp của doanh nghiệp."
+            "note": "Giao diện minh họa phía Gcalls với dữ liệu mẫu đã ẩn thông tin nhận dạng. Đây không phải ảnh chụp màn hình Zoho CRM, và bố cục thực tế phụ thuộc vào cấu hình tích hợp của doanh nghiệp.",
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -14100,6 +16582,72 @@
               "type": "textarea",
               "label": "Scope note",
               "maxLen": 1200
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -14114,7 +16662,14 @@
               "Ghi chú",
               "Trạng thái hiện tại"
             ],
-            "scopeNote": "Đây là các nhóm dữ liệu có thể sử dụng, không phải danh sách trường được đồng bộ mặc định. Phạm vi thông tin thực tế phụ thuộc vào dữ liệu, permission và cấu hình tích hợp, và cần được xác định trong bước khảo sát kỹ thuật."
+            "scopeNote": "Đây là các nhóm dữ liệu có thể sử dụng, không phải danh sách trường được đồng bộ mặc định. Phạm vi thông tin thực tế phụ thuộc vào dữ liệu, permission và cấu hình tích hợp, và cần được xác định trong bước khảo sát kỹ thuật.",
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -14316,13 +16871,86 @@
               "type": "textarea",
               "label": "Ghi chú",
               "maxLen": 1200
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
             "eyebrow": "GIAO DIỆN TÍCH HỢP",
             "h2": "Giữ customer context và ticket gần hoạt động nghe gọi",
             "description": "Sơ đồ dưới đây minh họa lớp tích hợp phía Gcalls: cuộc gọi được xử lý trên Gcalls và liên kết với hồ sơ hỗ trợ đang tồn tại, cùng những nhóm dữ liệu context mà agent có thể sử dụng.",
-            "note": "Đây là sơ đồ khái niệm phía Gcalls với dữ liệu mẫu đã ẩn thông tin nhận dạng, không phải ảnh chụp màn hình Freshdesk và không mô phỏng giao diện Freshdesk. Bố cục cùng phạm vi dữ liệu thực tế phụ thuộc vào cấu hình tích hợp của doanh nghiệp."
+            "note": "Đây là sơ đồ khái niệm phía Gcalls với dữ liệu mẫu đã ẩn thông tin nhận dạng, không phải ảnh chụp màn hình Freshdesk và không mô phỏng giao diện Freshdesk. Bố cục cùng phạm vi dữ liệu thực tế phụ thuộc vào cấu hình tích hợp của doanh nghiệp.",
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {
@@ -15447,6 +18075,72 @@
               "type": "textarea",
               "label": "Ghi chú",
               "maxLen": 1200
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\"."
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -15454,7 +18148,14 @@
             "h2": "Giữ customer context và ticket gần hoạt động nghe gọi",
             "description": "Sơ đồ dưới đây minh họa lớp tích hợp phía Gcalls: cuộc gọi được xử lý trên Gcalls và liên kết với hồ sơ hỗ trợ đang tồn tại, cùng bối cảnh mà người phụ trách tiếp theo có thể xem lại.",
             "layerNote": "Khối \"GCALLS · LỚP NGHE GỌI\" là lớp nghe gọi của Gcalls, không phải call box được nhúng trong Zendesk. Trang này không tuyên bố khả năng trả lời cuộc gọi ngay trong giao diện Zendesk.",
-            "note": "Đây là sơ đồ khái niệm phía Gcalls với dữ liệu mẫu đã ẩn thông tin nhận dạng, không phải ảnh chụp màn hình Zendesk và không mô phỏng giao diện Zendesk. Bố cục cùng phạm vi dữ liệu thực tế phụ thuộc vào cấu hình tích hợp của doanh nghiệp."
+            "note": "Đây là sơ đồ khái niệm phía Gcalls với dữ liệu mẫu đã ẩn thông tin nhận dạng, không phải ảnh chụp màn hình Zendesk và không mô phỏng giao diện Zendesk. Bố cục cùng phạm vi dữ liệu thực tế phụ thuộc vào cấu hình tích hợp của doanh nghiệp.",
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
           }
         },
         {

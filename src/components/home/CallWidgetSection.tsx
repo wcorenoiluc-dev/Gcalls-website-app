@@ -1,8 +1,10 @@
 import { Check, Code2, MousePointerClick, Zap } from "lucide-react";
 import { WidgetMockup } from "./IntegrationsSection";
 import { ecosystemGroups } from "./sectionData";
-import { HOME_CALL_WIDGET } from "./homeContent";
 import { useGcallsContent } from "@/lib/gcallsContent/useGcallsContent";
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { HOME_CALLWIDGET_CONTENT } from '@/content/mediaSlots'
 
 // ─── Section 10: Call Button Widget & Integration Ecosystem ──────────────────
 
@@ -21,7 +23,7 @@ import { useGcallsContent } from "@/lib/gcallsContent/useGcallsContent";
 const widgetBenefitColors = ["#673ab7", "#0891b2", "#16a34a"];
 
 export function CallWidgetSection() {
-  const content = useGcallsContent('/', 'callWidget', HOME_CALL_WIDGET);
+  const content = useGcallsContent('/', 'callWidget', HOME_CALLWIDGET_CONTENT);
   const widgetBenefits = content.benefits.map((label, i) => ({
     label,
     color: widgetBenefitColors[i % widgetBenefitColors.length],
@@ -38,7 +40,9 @@ export function CallWidgetSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 items-center mb-16">
           {/* Left: widget mockup */}
           <div className="flex items-center justify-center min-w-0 order-2 lg:order-1">
-            <WidgetMockup />
+            <EditableVisual media={readMediaSlot(content, 'visual')}>
+              <WidgetMockup />
+            </EditableVisual>
           </div>
 
           {/* Right copy */}

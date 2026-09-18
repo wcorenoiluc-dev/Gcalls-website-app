@@ -32,10 +32,8 @@ import { ProductVisual } from '@/components/common/ProductVisual'
 import { track } from '@/lib/analytics'
 import { leadCtaHref } from '@/lib/leads/ctaLink'
 import {
-  VB_CAPABILITIES,
   VB_CONSULT_LEAD,
   VB_DEPLOYMENT,
-  VB_HERO,
   VB_HOW_IT_WORKS,
   VB_HUMAN_AI,
   VB_INDUSTRIES,
@@ -45,6 +43,9 @@ import {
   VB_USE_CASES,
 } from '@/data/voicebotAi'
 import { VoicebotCampaignMockup, VoicebotHandoffMockup } from './visuals'
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { VOICEBOTAI_CAPABILITIES_CONTENT, VOICEBOTAI_HERO_CONTENT } from '@/content/mediaSlots'
 
 const INLINE_LINK =
   'inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
@@ -82,7 +83,7 @@ export function ConsultCta({
 /* ── 01 Hero ─────────────────────────────────────────────────────────────── */
 
 export function VoicebotHero() {
-  const content = useGcallsContent(ROUTES.voicebotAi, 'hero', VB_HERO)
+  const content = useGcallsContent(ROUTES.voicebotAi, 'hero', VOICEBOTAI_HERO_CONTENT)
 
   return (
     <section
@@ -126,7 +127,9 @@ export function VoicebotHero() {
             maxWidth="560px"
             note="Minh họa giao diện. Đây là hình minh họa được dựng lại, không phải ảnh chụp hệ thống đang vận hành; toàn bộ số liệu là dữ liệu mẫu."
           >
-            <VoicebotCampaignMockup />
+            <EditableVisual media={readMediaSlot(content, 'visual')}>
+              <VoicebotCampaignMockup />
+            </EditableVisual>
           </ProductVisual>
         </div>
       </Container>
@@ -263,7 +266,7 @@ export function VoicebotHowItWorks() {
  * these five lines readable as survey scope rather than a committed feature set.
  */
 export function VoicebotCapabilities() {
-  const content = useGcallsContent(ROUTES.voicebotAi, 'capabilities', VB_CAPABILITIES)
+  const content = useGcallsContent(ROUTES.voicebotAi, 'capabilities', VOICEBOTAI_CAPABILITIES_CONTENT)
 
   return (
     <FeatureSplit
@@ -278,7 +281,9 @@ export function VoicebotCapabilities() {
           maxWidth="480px"
           note="Minh họa giao diện. Mã liên hệ và lý do chuyển tiếp là dữ liệu mẫu."
         >
-          <VoicebotHandoffMockup />
+          <EditableVisual media={readMediaSlot(content, 'visual')}>
+            <VoicebotHandoffMockup />
+          </EditableVisual>
         </ProductVisual>
       }
     >

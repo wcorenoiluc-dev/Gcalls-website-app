@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-09-17T13:43:35.794Z",
+  "base": "http://127.0.0.1:9600",
+  "breakCase": null,
+  "cases": 12,
+  "checks": 83,
+  "passed": 77,
+  "failed": 6,
+  "publicDom": {
+    "artifacts": 0,
+    "literalEscapes": 0,
+    "replacement": 0
+  },
+  "failures": [
+    {
+      "name": "[reject:literal-escape-in-text] draft unchanged",
+      "detail": "draft was written despite rejection"
+    },
+    {
+      "name": "[reject:lost-backslash-run] published content unchanged",
+      "detail": "published content moved"
+    },
+    {
+      "name": "[reject:lost-backslash-run] draft unchanged",
+      "detail": "draft was written despite rejection"
+    },
+    {
+      "name": "[reject:replacement-char] draft unchanged",
+      "detail": "draft was written despite rejection"
+    },
+    {
+      "name": "[cta-label-vi/primaryCtaLabel] publish accepted",
+      "detail": "HTTP 409 {\"code\":\"gcalls_cs_conflict\",\"message\":\"Someone else updated this page. Reload to get the latest version.\",\"data\":{\"status\":409,\"meta\":{\"version\":230,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":"
+    },
+    {
+      "name": "[cta-url-query/primaryCtaUrl] publish accepted",
+      "detail": "HTTP 409 {\"code\":\"gcalls_cs_conflict\",\"message\":\"Someone else updated this page. Reload to get the latest version.\",\"data\":{\"status\":409,\"meta\":{\"version\":233,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":"
+    }
+  ],
+  "escaped": []
+}

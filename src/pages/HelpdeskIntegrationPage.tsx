@@ -26,7 +26,6 @@ import { HD_HOW_IT_WORKS_CONTENT, HD_PLATFORMS_CONTENT } from '@/content/section
 import {
   HD_BEFORE_AFTER,
   HD_BOUNDARIES,
-  HD_CAPABILITIES,
   HD_DEPLOYMENT,
   HD_DIRECT_ANSWER,
   HD_FAQ,
@@ -56,6 +55,7 @@ import { IntegrationWorkflow } from '@/components/integration/IntegrationWorkflo
 import { EditableVisual } from '@/components/common/EditableVisual'
 import { readMediaSlot } from '@/lib/gcallsContent/media'
 import { HD_HERO_CONTENT } from '@/content/mediaSlots'
+import { HELPDESKINTEGRATION_CAPABILITIES_CONTENT } from '@/content/mediaSlots'
 
 /**
  * `/tong-dai-tich-hop-helpdesk/` — Gcalls Call Center + Helpdesk (S02).
@@ -87,7 +87,7 @@ export function HelpdeskIntegrationPage() {
   const problems = useGcallsContent(R, 'problems', HD_PROBLEMS)
   const overview = useGcallsContent(R, 'overview', HD_OVERVIEW)
   const howItWorks = useGcallsContent(R, 'howItWorks', HD_HOW_IT_WORKS_CONTENT)
-  const capabilities = useGcallsContent(R, 'capabilities', HD_CAPABILITIES)
+  const capabilities = useGcallsContent(R, 'capabilities', HELPDESKINTEGRATION_CAPABILITIES_CONTENT)
   const supportContext = useGcallsContent(R, 'supportContext', HD_SUPPORT_CONTEXT)
   const beforeAfter = useGcallsContent(R, 'beforeAfter', HD_BEFORE_AFTER)
   const platforms = useGcallsContent(R, 'platforms', HD_PLATFORMS_CONTENT)
@@ -235,7 +235,9 @@ export function HelpdeskIntegrationPage() {
         points={supportContext.points}
         visual={
           <ProductVisual maxWidth="380px">
-            <SupportContextMockup />
+            <EditableVisual media={readMediaSlot(capabilities, 'visual')}>
+              <SupportContextMockup />
+            </EditableVisual>
           </ProductVisual>
         }
       />

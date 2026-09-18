@@ -1,30 +1,30 @@
 import { ROUTES } from '@/config/navigation'
 import { DEFAULT_HERO_CONTENT } from '@/components/home/HeroSection'
 import {
-  HOME_ANALYTICS,
-  HOME_CALL_TIMELINE,
-  HOME_CALL_WIDGET,
-  HOME_CLOUD,
-  HOME_CRM,
-  HOME_CUSTOMER_POPUP,
   HOME_ECOSYSTEM,
-  HOME_INTEGRATION_CTA,
   HOME_PAIN_POINTS,
   HOME_SOLUTION_BRIDGE,
   HOME_USE_CASES_FINAL_CTA,
-  HOME_WORK_FROM_ANYWHERE,
 } from '@/components/home/homeContent'
 import type { SectionDef } from '../types'
 import { mediaFieldsFor } from '../mediaFields'
 import {
   HOME_ANALYTICS_CONTENT,
   HOME_ANALYTICS_SLOTS,
+  HOME_CALLWIDGET_CONTENT,
+  HOME_CALLWIDGET_SLOTS,
   HOME_CALL_TIMELINE_CONTENT,
   HOME_CALL_TIMELINE_SLOTS,
   HOME_CLOUD_CONTENT,
   HOME_CLOUD_SLOTS,
   HOME_CRM_CONTENT,
   HOME_CRM_SLOTS,
+  HOME_CUSTOMERPOPUP_CONTENT,
+  HOME_CUSTOMERPOPUP_SLOTS,
+  HOME_INTEGRATIONCTA_CONTENT,
+  HOME_INTEGRATIONCTA_SLOTS,
+  HOME_WORKFROMANYWHERE_CONTENT,
+  HOME_WORKFROMANYWHERE_SLOTS,
 } from '../mediaSlots'
 
 /**
@@ -75,12 +75,14 @@ export const HOME_SECTIONS: SectionDef[] = [
     fields: { ...mediaFieldsFor(HOME_ANALYTICS_SLOTS), useCases: { type: 'cards', label: 'Dành cho', maxItems: 4 } } },
   { key: 'cloud', label: 'Cloud Call Center', previewSelector: 'main > section:nth-of-type(8)', defaults: HOME_CLOUD_CONTENT,
     fields: { ...mediaFieldsFor(HOME_CLOUD_SLOTS), gridItems: { type: 'cards', label: 'Tính năng Cloud PBX', maxItems: 8 }, flowSteps: { type: 'cards', label: 'Hành trình cuộc gọi', maxItems: 7 } } },
-  { key: 'customerPopup', label: 'Customer popup', previewSelector: 'section[aria-labelledby="home-customer-popup-heading"]', defaults: HOME_CUSTOMER_POPUP },
-  { key: 'callWidget', label: 'Call button widget & hệ sinh thái', previewSelector: 'section[aria-labelledby="home-call-widget-heading"]', defaults: HOME_CALL_WIDGET },
-  { key: 'integrationCta', label: 'Integration CTA', previewSelector: 'section[aria-labelledby="home-integration-cta-heading"]', defaults: HOME_INTEGRATION_CTA,
-    fields: { features: { type: 'cards', label: 'Năng lực tích hợp', maxItems: 6 } } },
-  { key: 'workFromAnywhere', label: 'Work from anywhere', previewSelector: 'section[aria-labelledby="home-wfa-heading"]', defaults: HOME_WORK_FROM_ANYWHERE,
-    fields: { features: { type: 'cards', maxItems: 4 }, statusBenefits: { type: 'cards', maxItems: 4 }, quickBenefits: { maxItems: 4 } } },
+  { key: 'customerPopup', label: 'Customer popup', previewSelector: 'section[aria-labelledby="home-customer-popup-heading"]', defaults: HOME_CUSTOMERPOPUP_CONTENT,
+    fields: mediaFieldsFor(HOME_CUSTOMERPOPUP_SLOTS) },
+  { key: 'callWidget', label: 'Call button widget & hệ sinh thái', previewSelector: 'section[aria-labelledby="home-call-widget-heading"]', defaults: HOME_CALLWIDGET_CONTENT,
+    fields: mediaFieldsFor(HOME_CALLWIDGET_SLOTS) },
+  { key: 'integrationCta', label: 'Integration CTA', previewSelector: 'section[aria-labelledby="home-integration-cta-heading"]', defaults: HOME_INTEGRATIONCTA_CONTENT,
+    fields: { ...mediaFieldsFor(HOME_INTEGRATIONCTA_SLOTS), features: { type: 'cards', label: 'Năng lực tích hợp', maxItems: 6 } } },
+  { key: 'workFromAnywhere', label: 'Work from anywhere', previewSelector: 'section[aria-labelledby="home-wfa-heading"]', defaults: HOME_WORKFROMANYWHERE_CONTENT,
+    fields: { ...mediaFieldsFor(HOME_WORKFROMANYWHERE_SLOTS), features: { type: 'cards', maxItems: 4 }, statusBenefits: { type: 'cards', maxItems: 4 }, quickBenefits: { maxItems: 4 } } },
   { key: 'useCasesFinalCta', label: 'Use cases & CTA cuối trang', previewSelector: 'section[aria-labelledby="home-final-cta-heading"]', defaults: HOME_USE_CASES_FINAL_CTA,
     fields: { useCases: { type: 'cards', label: 'Use case', maxItems: 4 } } },
 ]

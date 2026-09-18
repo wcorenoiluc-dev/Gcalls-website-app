@@ -45,7 +45,6 @@ import {
   SF_RELATIONSHIPS,
   SF_SETUP,
   SF_TRUST,
-  SF_UI_PREVIEW,
   SF_USE_CASES,
   SF_VS_CRM,
   SF_WORKFLOW,
@@ -54,6 +53,7 @@ import {
 import { EditableVisual } from '@/components/common/EditableVisual'
 import { readMediaSlot } from '@/lib/gcallsContent/media'
 import { SF_HERO_CONTENT } from '@/content/mediaSlots'
+import { SALESFORCE_UIPREVIEW_CONTENT } from '@/content/mediaSlots'
 
 /**
  * `/tich-hop/salesforce/` — Salesforce platform integration (INT-02).
@@ -101,7 +101,7 @@ export function SalesforceIntegrationPage() {
   const benefits = useGcallsContent(SALESFORCE_ROUTE, 'benefits', SF_BENEFITS)
   const useCases = useGcallsContent(SALESFORCE_ROUTE, 'useCases', SF_USE_CASES)
   const setup = useGcallsContent(SALESFORCE_ROUTE, 'setup', SF_SETUP)
-  const uiPreview = useGcallsContent(SALESFORCE_ROUTE, 'uiPreview', SF_UI_PREVIEW)
+  const uiPreview = useGcallsContent(SALESFORCE_ROUTE, 'uiPreview', SALESFORCE_UIPREVIEW_CONTENT)
   const vsCrm = useGcallsContent(SALESFORCE_ROUTE, 'vsCrm', SF_VS_CRM)
   const related = useGcallsContent(SALESFORCE_ROUTE, 'related', SF_RELATED)
   const relationships = useGcallsContent(SALESFORCE_ROUTE, 'relationships', SF_RELATIONSHIPS)
@@ -333,10 +333,14 @@ export function SalesforceIntegrationPage() {
           */}
           <div className="mt-10 grid grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-10">
             <ProductVisual maxWidth="300px" note={false}>
-              <CustomerPopupMockup />
+              <EditableVisual media={readMediaSlot(uiPreview, 'visual')}>
+                <CustomerPopupMockup />
+              </EditableVisual>
             </ProductVisual>
             <ProductVisual maxWidth="440px" note={false}>
-              <CallTimelineMockup />
+              <EditableVisual media={readMediaSlot(uiPreview, 'timelineVisual')}>
+                <CallTimelineMockup />
+              </EditableVisual>
             </ProductVisual>
           </div>
 

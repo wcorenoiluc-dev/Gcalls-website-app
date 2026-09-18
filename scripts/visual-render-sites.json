@@ -1,0 +1,900 @@
+{
+  "rows": [
+    {
+      "route": "home",
+      "file": "src/components/home/AnalyticsSection.tsx",
+      "line": 310,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "AnalyticsDashboardMockup"
+    },
+    {
+      "route": "home",
+      "file": "src/components/home/CRMSection.tsx",
+      "line": 340,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "CRMMockup"
+    },
+    {
+      "route": "home",
+      "file": "src/components/home/CallTimelineSection.tsx",
+      "line": 451,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "CallTimelineMockup"
+    },
+    {
+      "route": "home",
+      "file": "src/components/home/CallWidgetSection.tsx",
+      "line": 44,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "WidgetMockup"
+    },
+    {
+      "route": "home",
+      "file": "src/components/home/CloudSection.tsx",
+      "line": 366,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "(non-mockup default)"
+    },
+    {
+      "route": "home",
+      "file": "src/components/home/CustomerPopupSection.tsx",
+      "line": 108,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "CustomerPopupMockup"
+    },
+    {
+      "route": "home",
+      "file": "src/components/home/IntegrationsSection.tsx",
+      "line": 405,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "APIManagerMockup"
+    },
+    {
+      "route": "home",
+      "file": "src/components/home/WorkFromAnywhereSection.tsx",
+      "line": 435,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "DialpadMockup"
+    },
+    {
+      "route": "home",
+      "file": "src/components/home/WorkFromAnywhereSection.tsx",
+      "line": 440,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "SoftphoneMockup"
+    },
+    {
+      "route": "home",
+      "file": "src/components/home/WorkFromAnywhereSection.tsx",
+      "line": 505,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "UserStatusDashboard"
+    },
+    {
+      "route": "gcallsPlus",
+      "file": "src/components/gcalls-plus/CustomerContext.tsx",
+      "line": 42,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "CustomerContextMockup"
+    },
+    {
+      "route": "gcallsPlus",
+      "file": "src/components/gcalls-plus/GcallsPlusHero.tsx",
+      "line": 109,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "(non-mockup default)"
+    },
+    {
+      "route": "gcallsPlus",
+      "file": "src/components/gcalls-plus/IntegrationSection.tsx",
+      "line": 46,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "(non-mockup default)"
+    },
+    {
+      "route": "gcallsPlus",
+      "file": "src/components/gcalls-plus/InteractionHistory.tsx",
+      "line": 39,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "FramedCapture"
+    },
+    {
+      "route": "gcallsPlus",
+      "file": "src/components/gcalls-plus/PerformanceSection.tsx",
+      "line": 35,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "AnalyticsDashboardMockup"
+    },
+    {
+      "route": "gcallsPlus",
+      "file": "src/components/gcalls-plus/PerformanceSection.tsx",
+      "line": 44,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "UserStatusDashboard"
+    },
+    {
+      "route": "qcCenter",
+      "file": "src/components/qa-qc/sections.tsx",
+      "line": 152,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "ReviewWorkspaceMockup"
+    },
+    {
+      "route": "qcCenter",
+      "file": "src/components/qa-qc/sections.tsx",
+      "line": 280,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "TranscriptMockup"
+    },
+    {
+      "route": "qcCenter",
+      "file": "src/components/qa-qc/sections.tsx",
+      "line": 384,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "ScoreCardMockup"
+    },
+    {
+      "route": "qcCenter",
+      "file": "src/components/qa-qc/sections.tsx",
+      "line": 411,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "SignalsMockup"
+    },
+    {
+      "route": "qcCenter",
+      "file": "src/components/qa-qc/sections.tsx",
+      "line": 478,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "QualityDashboardMockup"
+    },
+    {
+      "route": "gcallsCx",
+      "file": "src/components/gcalls-cx/sections.tsx",
+      "line": 161,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "OmnichannelInboxMockup"
+    },
+    {
+      "route": "gcallsCx",
+      "file": "src/components/gcalls-cx/sections.tsx",
+      "line": 279,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "CustomerContextMockup"
+    },
+    {
+      "route": "gcallsCx",
+      "file": "src/components/gcalls-cx/sections.tsx",
+      "line": 341,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "OmnichannelInboxMockup"
+    },
+    {
+      "route": "gcallsCx",
+      "file": "src/components/gcalls-cx/sections.tsx",
+      "line": 369,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "TicketPanelMockup"
+    },
+    {
+      "route": "gcallsCx",
+      "file": "src/components/gcalls-cx/sections.tsx",
+      "line": 395,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "CustomerContextMockup"
+    },
+    {
+      "route": "gcallsCx",
+      "file": "src/components/gcalls-cx/sections.tsx",
+      "line": 461,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "CxReportingMockup"
+    },
+    {
+      "route": "voicebotAi",
+      "file": "src/components/voicebot/sections.tsx",
+      "line": 132,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "VoicebotCampaignMockup"
+    },
+    {
+      "route": "voicebotAi",
+      "file": "src/components/voicebot/sections.tsx",
+      "line": 286,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "VoicebotHandoffMockup"
+    },
+    {
+      "route": "crmIntegration",
+      "file": "src/pages/CRMIntegrationPage.tsx",
+      "line": 136,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "CRMMockup"
+    },
+    {
+      "route": "crmIntegration",
+      "file": "src/pages/CRMIntegrationPage.tsx",
+      "line": 141,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "DialpadMockup"
+    },
+    {
+      "route": "crmIntegration",
+      "file": "src/pages/CRMIntegrationPage.tsx",
+      "line": 167,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "CustomerPopupMockup"
+    },
+    {
+      "route": "crmIntegration",
+      "file": "src/pages/CRMIntegrationPage.tsx",
+      "line": 263,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "WidgetMockup"
+    },
+    {
+      "route": "crmIntegration",
+      "file": "src/pages/CRMIntegrationPage.tsx",
+      "line": 299,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "CRMMockup"
+    },
+    {
+      "route": "crmIntegration",
+      "file": "src/pages/CRMIntegrationPage.tsx",
+      "line": 318,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "CallTimelineMockup"
+    },
+    {
+      "route": "helpdeskIntegration",
+      "file": "src/pages/HelpdeskIntegrationPage.tsx",
+      "line": 126,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "HelpdeskFlowMockup"
+    },
+    {
+      "route": "helpdeskIntegration",
+      "file": "src/pages/HelpdeskIntegrationPage.tsx",
+      "line": 239,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "SupportContextMockup"
+    },
+    {
+      "route": "posIntegration",
+      "file": "src/pages/POSIntegrationPage.tsx",
+      "line": 123,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "PosContextMockup"
+    },
+    {
+      "route": "posIntegration",
+      "file": "src/pages/POSIntegrationPage.tsx",
+      "line": 236,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "SalesContextMockup"
+    },
+    {
+      "route": "posIntegration",
+      "file": "src/pages/POSIntegrationPage.tsx",
+      "line": 300,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "PosContextMockup"
+    },
+    {
+      "route": "hubspot",
+      "file": "src/pages/HubspotIntegrationPage.tsx",
+      "line": 130,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "CrmRecordClickToCallMockup"
+    },
+    {
+      "route": "hubspot",
+      "file": "src/pages/HubspotIntegrationPage.tsx",
+      "line": 302,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "CustomerPopupMockup"
+    },
+    {
+      "route": "hubspot",
+      "file": "src/pages/HubspotIntegrationPage.tsx",
+      "line": 307,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "CallTimelineMockup"
+    },
+    {
+      "route": "salesforce",
+      "file": "src/pages/SalesforceIntegrationPage.tsx",
+      "line": 141,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "CrmRecordClickToCallMockup"
+    },
+    {
+      "route": "salesforce",
+      "file": "src/pages/SalesforceIntegrationPage.tsx",
+      "line": 337,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "CustomerPopupMockup"
+    },
+    {
+      "route": "salesforce",
+      "file": "src/pages/SalesforceIntegrationPage.tsx",
+      "line": 342,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "CallTimelineMockup"
+    },
+    {
+      "route": "zohoCrm",
+      "file": "src/pages/ZohoCrmIntegrationPage.tsx",
+      "line": 145,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "CrmModuleContextMockup"
+    },
+    {
+      "route": "zohoCrm",
+      "file": "src/pages/ZohoCrmIntegrationPage.tsx",
+      "line": 314,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "CustomerContextPanelMockup"
+    },
+    {
+      "route": "freshdesk",
+      "file": "src/pages/FreshdeskIntegrationPage.tsx",
+      "line": 151,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "HelpdeskFlowMockup"
+    },
+    {
+      "route": "freshdesk",
+      "file": "src/pages/FreshdeskIntegrationPage.tsx",
+      "line": 307,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "SupportContextMockup"
+    },
+    {
+      "route": "freshdesk",
+      "file": "src/pages/FreshdeskIntegrationPage.tsx",
+      "line": 366,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "HelpdeskFlowMockup"
+    },
+    {
+      "route": "zendesk",
+      "file": "src/pages/ZendeskIntegrationPage.tsx",
+      "line": 152,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "SupportHandoverMockup"
+    },
+    {
+      "route": "zendesk",
+      "file": "src/pages/ZendeskIntegrationPage.tsx",
+      "line": 361,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "SupportHandoverMockup"
+    },
+    {
+      "route": "blog",
+      "file": "src/components/blog/BlogHero.tsx",
+      "line": 88,
+      "component": "EditableVisual",
+      "wrapped": true,
+      "visual": "(non-mockup default)"
+    }
+  ],
+  "byRoute": {
+    "home": [
+      {
+        "route": "home",
+        "file": "src/components/home/AnalyticsSection.tsx",
+        "line": 310,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "AnalyticsDashboardMockup"
+      },
+      {
+        "route": "home",
+        "file": "src/components/home/CRMSection.tsx",
+        "line": 340,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "CRMMockup"
+      },
+      {
+        "route": "home",
+        "file": "src/components/home/CallTimelineSection.tsx",
+        "line": 451,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "CallTimelineMockup"
+      },
+      {
+        "route": "home",
+        "file": "src/components/home/CallWidgetSection.tsx",
+        "line": 44,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "WidgetMockup"
+      },
+      {
+        "route": "home",
+        "file": "src/components/home/CloudSection.tsx",
+        "line": 366,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "(non-mockup default)"
+      },
+      {
+        "route": "home",
+        "file": "src/components/home/CustomerPopupSection.tsx",
+        "line": 108,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "CustomerPopupMockup"
+      },
+      {
+        "route": "home",
+        "file": "src/components/home/IntegrationsSection.tsx",
+        "line": 405,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "APIManagerMockup"
+      },
+      {
+        "route": "home",
+        "file": "src/components/home/WorkFromAnywhereSection.tsx",
+        "line": 435,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "DialpadMockup"
+      },
+      {
+        "route": "home",
+        "file": "src/components/home/WorkFromAnywhereSection.tsx",
+        "line": 440,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "SoftphoneMockup"
+      },
+      {
+        "route": "home",
+        "file": "src/components/home/WorkFromAnywhereSection.tsx",
+        "line": 505,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "UserStatusDashboard"
+      }
+    ],
+    "products": [],
+    "gcallsPlus": [
+      {
+        "route": "gcallsPlus",
+        "file": "src/components/gcalls-plus/CustomerContext.tsx",
+        "line": 42,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "CustomerContextMockup"
+      },
+      {
+        "route": "gcallsPlus",
+        "file": "src/components/gcalls-plus/GcallsPlusHero.tsx",
+        "line": 109,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "(non-mockup default)"
+      },
+      {
+        "route": "gcallsPlus",
+        "file": "src/components/gcalls-plus/IntegrationSection.tsx",
+        "line": 46,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "(non-mockup default)"
+      },
+      {
+        "route": "gcallsPlus",
+        "file": "src/components/gcalls-plus/InteractionHistory.tsx",
+        "line": 39,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "FramedCapture"
+      },
+      {
+        "route": "gcallsPlus",
+        "file": "src/components/gcalls-plus/PerformanceSection.tsx",
+        "line": 35,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "AnalyticsDashboardMockup"
+      },
+      {
+        "route": "gcallsPlus",
+        "file": "src/components/gcalls-plus/PerformanceSection.tsx",
+        "line": 44,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "UserStatusDashboard"
+      }
+    ],
+    "qcCenter": [
+      {
+        "route": "qcCenter",
+        "file": "src/components/qa-qc/sections.tsx",
+        "line": 152,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "ReviewWorkspaceMockup"
+      },
+      {
+        "route": "qcCenter",
+        "file": "src/components/qa-qc/sections.tsx",
+        "line": 280,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "TranscriptMockup"
+      },
+      {
+        "route": "qcCenter",
+        "file": "src/components/qa-qc/sections.tsx",
+        "line": 384,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "ScoreCardMockup"
+      },
+      {
+        "route": "qcCenter",
+        "file": "src/components/qa-qc/sections.tsx",
+        "line": 411,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "SignalsMockup"
+      },
+      {
+        "route": "qcCenter",
+        "file": "src/components/qa-qc/sections.tsx",
+        "line": 478,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "QualityDashboardMockup"
+      }
+    ],
+    "gcallsCx": [
+      {
+        "route": "gcallsCx",
+        "file": "src/components/gcalls-cx/sections.tsx",
+        "line": 161,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "OmnichannelInboxMockup"
+      },
+      {
+        "route": "gcallsCx",
+        "file": "src/components/gcalls-cx/sections.tsx",
+        "line": 279,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "CustomerContextMockup"
+      },
+      {
+        "route": "gcallsCx",
+        "file": "src/components/gcalls-cx/sections.tsx",
+        "line": 341,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "OmnichannelInboxMockup"
+      },
+      {
+        "route": "gcallsCx",
+        "file": "src/components/gcalls-cx/sections.tsx",
+        "line": 369,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "TicketPanelMockup"
+      },
+      {
+        "route": "gcallsCx",
+        "file": "src/components/gcalls-cx/sections.tsx",
+        "line": 395,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "CustomerContextMockup"
+      },
+      {
+        "route": "gcallsCx",
+        "file": "src/components/gcalls-cx/sections.tsx",
+        "line": 461,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "CxReportingMockup"
+      }
+    ],
+    "voicebotAi": [
+      {
+        "route": "voicebotAi",
+        "file": "src/components/voicebot/sections.tsx",
+        "line": 132,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "VoicebotCampaignMockup"
+      },
+      {
+        "route": "voicebotAi",
+        "file": "src/components/voicebot/sections.tsx",
+        "line": 286,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "VoicebotHandoffMockup"
+      }
+    ],
+    "solutions": [],
+    "crmIntegration": [
+      {
+        "route": "crmIntegration",
+        "file": "src/pages/CRMIntegrationPage.tsx",
+        "line": 136,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "CRMMockup"
+      },
+      {
+        "route": "crmIntegration",
+        "file": "src/pages/CRMIntegrationPage.tsx",
+        "line": 141,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "DialpadMockup"
+      },
+      {
+        "route": "crmIntegration",
+        "file": "src/pages/CRMIntegrationPage.tsx",
+        "line": 167,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "CustomerPopupMockup"
+      },
+      {
+        "route": "crmIntegration",
+        "file": "src/pages/CRMIntegrationPage.tsx",
+        "line": 263,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "WidgetMockup"
+      },
+      {
+        "route": "crmIntegration",
+        "file": "src/pages/CRMIntegrationPage.tsx",
+        "line": 299,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "CRMMockup"
+      },
+      {
+        "route": "crmIntegration",
+        "file": "src/pages/CRMIntegrationPage.tsx",
+        "line": 318,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "CallTimelineMockup"
+      }
+    ],
+    "helpdeskIntegration": [
+      {
+        "route": "helpdeskIntegration",
+        "file": "src/pages/HelpdeskIntegrationPage.tsx",
+        "line": 126,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "HelpdeskFlowMockup"
+      },
+      {
+        "route": "helpdeskIntegration",
+        "file": "src/pages/HelpdeskIntegrationPage.tsx",
+        "line": 239,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "SupportContextMockup"
+      }
+    ],
+    "posIntegration": [
+      {
+        "route": "posIntegration",
+        "file": "src/pages/POSIntegrationPage.tsx",
+        "line": 123,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "PosContextMockup"
+      },
+      {
+        "route": "posIntegration",
+        "file": "src/pages/POSIntegrationPage.tsx",
+        "line": 236,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "SalesContextMockup"
+      },
+      {
+        "route": "posIntegration",
+        "file": "src/pages/POSIntegrationPage.tsx",
+        "line": 300,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "PosContextMockup"
+      }
+    ],
+    "hubspot": [
+      {
+        "route": "hubspot",
+        "file": "src/pages/HubspotIntegrationPage.tsx",
+        "line": 130,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "CrmRecordClickToCallMockup"
+      },
+      {
+        "route": "hubspot",
+        "file": "src/pages/HubspotIntegrationPage.tsx",
+        "line": 302,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "CustomerPopupMockup"
+      },
+      {
+        "route": "hubspot",
+        "file": "src/pages/HubspotIntegrationPage.tsx",
+        "line": 307,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "CallTimelineMockup"
+      }
+    ],
+    "salesforce": [
+      {
+        "route": "salesforce",
+        "file": "src/pages/SalesforceIntegrationPage.tsx",
+        "line": 141,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "CrmRecordClickToCallMockup"
+      },
+      {
+        "route": "salesforce",
+        "file": "src/pages/SalesforceIntegrationPage.tsx",
+        "line": 337,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "CustomerPopupMockup"
+      },
+      {
+        "route": "salesforce",
+        "file": "src/pages/SalesforceIntegrationPage.tsx",
+        "line": 342,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "CallTimelineMockup"
+      }
+    ],
+    "zohoCrm": [
+      {
+        "route": "zohoCrm",
+        "file": "src/pages/ZohoCrmIntegrationPage.tsx",
+        "line": 145,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "CrmModuleContextMockup"
+      },
+      {
+        "route": "zohoCrm",
+        "file": "src/pages/ZohoCrmIntegrationPage.tsx",
+        "line": 314,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "CustomerContextPanelMockup"
+      }
+    ],
+    "freshdesk": [
+      {
+        "route": "freshdesk",
+        "file": "src/pages/FreshdeskIntegrationPage.tsx",
+        "line": 151,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "HelpdeskFlowMockup"
+      },
+      {
+        "route": "freshdesk",
+        "file": "src/pages/FreshdeskIntegrationPage.tsx",
+        "line": 307,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "SupportContextMockup"
+      },
+      {
+        "route": "freshdesk",
+        "file": "src/pages/FreshdeskIntegrationPage.tsx",
+        "line": 366,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "HelpdeskFlowMockup"
+      }
+    ],
+    "zendesk": [
+      {
+        "route": "zendesk",
+        "file": "src/pages/ZendeskIntegrationPage.tsx",
+        "line": 152,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "SupportHandoverMockup"
+      },
+      {
+        "route": "zendesk",
+        "file": "src/pages/ZendeskIntegrationPage.tsx",
+        "line": 361,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "SupportHandoverMockup"
+      }
+    ],
+    "blog": [
+      {
+        "route": "blog",
+        "file": "src/components/blog/BlogHero.tsx",
+        "line": 88,
+        "component": "EditableVisual",
+        "wrapped": true,
+        "visual": "(non-mockup default)"
+      }
+    ]
+  }
+}

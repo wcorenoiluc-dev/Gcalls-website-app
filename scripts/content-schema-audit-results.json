@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-09-18T04:46:32.664Z",
+  "breakCase": null,
+  "editableRoutes": 16,
+  "totalRoutes": 38,
+  "checks": 129,
+  "passed": 129,
+  "failed": 0,
+  "report": [
+    {
+      "route": "home",
+      "file": "src/pages/HomePage.tsx",
+      "sections": 13,
+      "bound": 13
+    },
+    {
+      "route": "products",
+      "file": "src/pages/ProductsHubPage.tsx",
+      "sections": 6,
+      "bound": 6
+    },
+    {
+      "route": "gcallsPlus",
+      "file": "src/pages/GcallsPlusPage.tsx",
+      "sections": 18,
+      "bound": 18
+    },
+    {
+      "route": "qcCenter",
+      "file": "src/pages/QaQcCenterPage.tsx",
+      "sections": 18,
+      "bound": 18
+    },
+    {
+      "route": "gcallsCx",
+      "file": "src/pages/GcallsCxPage.tsx",
+      "sections": 19,
+      "bound": 19
+    },
+    {
+      "route": "voicebotAi",
+      "file": "src/pages/VoicebotAiPage.tsx",
+      "sections": 12,
+      "bound": 12
+    },
+    {
+      "route": "solutions",
+      "file": "src/pages/SolutionsHubPage.tsx",
+      "sections": 6,
+      "bound": 6
+    },
+    {
+      "route": "crmIntegration",
+      "file": "src/pages/CRMIntegrationPage.tsx",
+      "sections": 18,
+      "bound": 23
+    },
+    {
+      "route": "helpdeskIntegration",
+      "file": "src/pages/HelpdeskIntegrationPage.tsx",
+      "sections": 16,
+      "bound": 16
+    },
+    {
+      "route": "posIntegration",
+      "file": "src/pages/POSIntegrationPage.tsx",
+      "sections": 16,
+      "bound": 16
+    },
+    {
+      "route": "hubspot",
+      "file": "src/pages/HubspotIntegrationPage.tsx",
+      "sections": 15,
+      "bound": 20
+    },
+    {
+      "route": "salesforce",
+      "file": "src/pages/SalesforceIntegrationPage.tsx",
+      "sections": 17,
+      "bound": 22
+    },
+    {
+      "route": "zohoCrm",
+      "file": "src/pages/ZohoCrmIntegrationPage.tsx",
+      "sections": 17,
+      "bound": 17
+    },
+    {
+      "route": "freshdesk",
+      "file": "src/pages/FreshdeskIntegrationPage.tsx",
+      "sections": 18,
+      "bound": 18
+    },
+    {
+      "route": "zendesk",
+      "file": "src/pages/ZendeskIntegrationPage.tsx",
+      "sections": 18,
+      "bound": 18
+    },
+    {
+      "route": "blog",
+      "file": "src/pages/BlogPage.tsx",
+      "sections": 4,
+      "bound": 4
+    }
+  ],
+  "failures": []
+}

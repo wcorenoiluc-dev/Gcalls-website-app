@@ -4,7 +4,6 @@ import { Link } from "react-router";
 import { ctaAttrs } from "@/components/common/Button";
 import { ArrowRight, Check, Clock, Download, FileText, Mic, Pause, PhoneCall, PhoneIncoming, PhoneMissed, PhoneOutgoing, Play, Search, SlidersHorizontal, Star, Tag, Voicemail, Volume2 } from "lucide-react";
 import { stageClass, stageMainClass, stageFloatClass } from "@/components/common/ResponsiveProductVisual";
-import { HOME_CALL_TIMELINE } from "./homeContent";
 import { useGcallsContent } from "@/lib/gcallsContent/useGcallsContent";
 import { EditableVisual } from "@/components/common/EditableVisual";
 import { readMediaSlot } from "@/lib/gcallsContent/media";

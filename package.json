@@ -57,7 +57,8 @@
     "content:inventory": "node scripts/content-route-inventory.mjs",
     "test:route-roundtrip": "node wordpress/scripts/content-route-roundtrip.mjs",
     "test:blog-loading": "node scripts/blog-loading-ui-audit.mjs",
-    "test:media-contract": "node scripts/media-contract-audit.mjs"
+    "test:media-contract": "node scripts/media-contract-audit.mjs",
+    "test:visual-sites": "node scripts/visual-render-site-inventory.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "1.2.3",

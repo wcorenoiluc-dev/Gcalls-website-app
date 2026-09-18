@@ -33,17 +33,12 @@ import {
   QQ_BENEFITS,
   QQ_BOUNDARIES,
   QQ_CAPABILITIES,
-  QQ_DASHBOARD,
   QQ_DEMO_LEAD,
   QQ_DIRECT_ANSWER,
-  QQ_HERO,
   QQ_HOW_IT_WORKS,
   QQ_HUMAN_LOOP,
   QQ_INTEGRATION,
-  QQ_OVERVIEW,
   QQ_PROBLEMS,
-  QQ_SCORING,
-  QQ_SIGNALS,
   QQ_STORY,
   QQ_USE_CASES,
 } from '@/data/qaQcCenter'
@@ -56,6 +51,9 @@ import {
 } from './visuals'
 import { ROUTES } from '@/config/navigation'
 import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { QCCENTER_DASHBOARD_CONTENT, QCCENTER_HERO_CONTENT, QCCENTER_OVERVIEW_CONTENT, QCCENTER_SCORING_CONTENT, QCCENTER_SIGNALS_CONTENT } from '@/content/mediaSlots'
 
 const INLINE_LINK =
   'inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
@@ -90,7 +88,7 @@ export function DemoCta({
 /* ── 01 Hero ─────────────────────────────────────────────────────────────── */
 
 export function QaQcHero() {
-  const cHero = useGcallsContent(ROUTES.qcCenter, 'hero', QQ_HERO)
+  const cHero = useGcallsContent(ROUTES.qcCenter, 'hero', QCCENTER_HERO_CONTENT)
   return (
     <section
       className="w-full pt-24 pb-14 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24"
@@ -146,7 +144,9 @@ export function QaQcHero() {
 
           {/* Visual second. */}
           <ProductVisual maxWidth="580px">
-            <ReviewWorkspaceMockup />
+            <EditableVisual media={readMediaSlot(cHero, 'visual')}>
+              <ReviewWorkspaceMockup />
+            </EditableVisual>
           </ProductVisual>
         </div>
       </Container>
@@ -231,7 +231,7 @@ export function QaQcProblems() {
 /* ── 04 Overview ─────────────────────────────────────────────────────────── */
 
 export function QaQcOverview() {
-  const cOverview = useGcallsContent(ROUTES.qcCenter, 'overview', QQ_OVERVIEW)
+  const cOverview = useGcallsContent(ROUTES.qcCenter, 'overview', QCCENTER_OVERVIEW_CONTENT)
   return (
     <Section ariaLabelledBy="tong-quan-qa-qc">
       <Container>
@@ -272,7 +272,9 @@ export function QaQcOverview() {
           </div>
 
           <ProductVisual maxWidth="560px">
-            <TranscriptMockup />
+            <EditableVisual media={readMediaSlot(cOverview, 'visual')}>
+              <TranscriptMockup />
+            </EditableVisual>
           </ProductVisual>
         </div>
       </Container>
@@ -359,7 +361,7 @@ export function QaQcCapabilities() {
 /* ── 07 Scoring ──────────────────────────────────────────────────────────── */
 
 export function QaQcScoring() {
-  const cScoring = useGcallsContent(ROUTES.qcCenter, 'scoring', QQ_SCORING)
+  const cScoring = useGcallsContent(ROUTES.qcCenter, 'scoring', QCCENTER_SCORING_CONTENT)
   return (
     <FeatureSplit
       tinted
@@ -374,7 +376,9 @@ export function QaQcScoring() {
           maxWidth="480px"
           note="Giao diện minh họa. Tiêu chí, trọng số và điểm hiển thị là dữ liệu mẫu, không phải kết quả đánh giá thực tế."
         >
-          <ScoreCardMockup />
+          <EditableVisual media={readMediaSlot(cScoring, 'visual')}>
+            <ScoreCardMockup />
+          </EditableVisual>
         </ProductVisual>
       }
     />
@@ -384,7 +388,7 @@ export function QaQcScoring() {
 /* ── 08 Conversation signals ─────────────────────────────────────────────── */
 
 export function QaQcSignals() {
-  const cSignals = useGcallsContent(ROUTES.qcCenter, 'signals', QQ_SIGNALS)
+  const cSignals = useGcallsContent(ROUTES.qcCenter, 'signals', QCCENTER_SIGNALS_CONTENT)
   return (
     <FeatureSplit
       reverse
@@ -399,7 +403,9 @@ export function QaQcSignals() {
           maxWidth="480px"
           note="Giao diện minh họa. Mã cuộc gọi và tín hiệu hiển thị là dữ liệu mẫu."
         >
-          <SignalsMockup />
+          <EditableVisual media={readMediaSlot(cSignals, 'visual')}>
+            <SignalsMockup />
+          </EditableVisual>
         </ProductVisual>
       }
     />
@@ -451,7 +457,7 @@ export function QaQcHumanLoop() {
 /* ── 10 Quality dashboard ────────────────────────────────────────────────── */
 
 export function QaQcDashboard() {
-  const cDashboard = useGcallsContent(ROUTES.qcCenter, 'dashboard', QQ_DASHBOARD)
+  const cDashboard = useGcallsContent(ROUTES.qcCenter, 'dashboard', QCCENTER_DASHBOARD_CONTENT)
   return (
     <FeatureSplit
       eyebrow={cDashboard.eyebrow}
@@ -464,7 +470,9 @@ export function QaQcDashboard() {
           maxWidth="520px"
           note="Giao diện minh họa. Toàn bộ chỉ số, điểm số và xu hướng hiển thị là dữ liệu mẫu, không phải kết quả vận hành của khách hàng Gcalls."
         >
-          <QualityDashboardMockup />
+          <EditableVisual media={readMediaSlot(cDashboard, 'visual')}>
+            <QualityDashboardMockup />
+          </EditableVisual>
         </ProductVisual>
       }
     />

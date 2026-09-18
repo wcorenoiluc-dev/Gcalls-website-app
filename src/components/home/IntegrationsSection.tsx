@@ -4,10 +4,12 @@ import { Link } from "react-router";
 import { ctaAttrs } from "@/components/common/Button";
 import { leadCtaHref } from "@/lib/leads/ctaLink";
 import { stageClass, stageMainClass, stageFloatClass } from "@/components/common/ResponsiveProductVisual";
-import { HOME_INTEGRATION_CTA } from "./homeContent";
 import { useGcallsContent } from "@/lib/gcallsContent/useGcallsContent";
 import { ecosystemGroups } from "./sectionData";
 import { darkSection } from "@/lib/theme/darkSection";
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { HOME_INTEGRATIONCTA_CONTENT } from '@/content/mediaSlots'
 
 // ─── Section 11: Integration CTA (+ shared integration mockups) ──────────────
 
@@ -341,7 +343,7 @@ aria-label={widgetOpen ? "Đóng nút gọi minh họa" : "Mở nút gọi minh 
 }
 
 export function IntegrationCtaSection() {
-  const content = useGcallsContent('/', 'integrationCta', HOME_INTEGRATION_CTA);
+  const content = useGcallsContent('/', 'integrationCta', HOME_INTEGRATIONCTA_CONTENT);
   const integrationFeatures = content.features.map((f, i) => ({ ...integrationFeatureStyles[i % integrationFeatureStyles.length], ...f }));
   return (
     <section
@@ -399,7 +401,9 @@ export function IntegrationCtaSection() {
           <div className={`${stageClass} flex items-center justify-center order-1 lg:order-2`} style={{ minHeight: "480px" }}>
             <div className="absolute rounded-full pointer-events-none" style={{ width: "460px", height: "460px", background: "radial-gradient(circle, rgba(103,58,183,0.07) 0%, transparent 70%)", top: "50%", left: "50%", transform: "translate(-50%,-50%)" }} />
             <div className={stageMainClass} style={{ maxWidth: "540px", zIndex: 2 }}>
-              <APIManagerMockup />
+              <EditableVisual media={readMediaSlot(content, 'visual')}>
+                <APIManagerMockup />
+              </EditableVisual>
             </div>
             {/* Floating integration badges */}
             {[

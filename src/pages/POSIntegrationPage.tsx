@@ -24,7 +24,6 @@ import { leadCtaHref } from '@/lib/leads/ctaLink'
 import {
   POS_BEFORE_AFTER,
   POS_BOUNDARIES,
-  POS_CAPABILITIES,
   POS_DEPLOYMENT,
   POS_DIRECT_ANSWER,
   POS_ECOMMERCE,
@@ -36,7 +35,6 @@ import {
   POS_PLUS_RELATION,
   POS_PRICING,
   POS_PROBLEMS,
-  POS_RETAIL,
   POS_SALES_CONTEXT,
   POS_TRUST,
   buildPosJsonLd,
@@ -51,6 +49,7 @@ import { IntegrationWorkflow } from '@/components/integration/IntegrationWorkflo
 import { EditableVisual } from '@/components/common/EditableVisual'
 import { readMediaSlot } from '@/lib/gcallsContent/media'
 import { POS_HERO_CONTENT } from '@/content/mediaSlots'
+import { POSINTEGRATION_CAPABILITIES_CONTENT, POSINTEGRATION_RETAIL_CONTENT } from '@/content/mediaSlots'
 
 /**
  * `/tong-dai-tich-hop-pos/` — Gcalls Call Center + POS / sales systems (S03).
@@ -82,10 +81,10 @@ export function POSIntegrationPage() {
   const directAnswer = useGcallsContent(POS_ROUTE, 'directAnswer', POS_DIRECT_ANSWER)
   const problems = useGcallsContent(POS_ROUTE, 'problems', POS_PROBLEMS)
   const overview = useGcallsContent(POS_ROUTE, 'overview', POS_OVERVIEW)
-  const capabilities = useGcallsContent(POS_ROUTE, 'capabilities', POS_CAPABILITIES)
+  const capabilities = useGcallsContent(POS_ROUTE, 'capabilities', POSINTEGRATION_CAPABILITIES_CONTENT)
   const salesContext = useGcallsContent(POS_ROUTE, 'salesContext', POS_SALES_CONTEXT)
   const beforeAfter = useGcallsContent(POS_ROUTE, 'beforeAfter', POS_BEFORE_AFTER)
-  const retail = useGcallsContent(POS_ROUTE, 'retail', POS_RETAIL)
+  const retail = useGcallsContent(POS_ROUTE, 'retail', POSINTEGRATION_RETAIL_CONTENT)
   const ecommerce = useGcallsContent(POS_ROUTE, 'ecommerce', POS_ECOMMERCE)
   const boundaries = useGcallsContent(POS_ROUTE, 'boundaries', POS_BOUNDARIES)
   const plusRelation = useGcallsContent(POS_ROUTE, 'plusRelation', POS_PLUS_RELATION)
@@ -232,7 +231,9 @@ export function POSIntegrationPage() {
         points={salesContext.points}
         visual={
           <ProductVisual maxWidth="380px">
-            <SalesContextMockup />
+            <EditableVisual media={readMediaSlot(capabilities, 'visual')}>
+              <SalesContextMockup />
+            </EditableVisual>
           </ProductVisual>
         }
       >
@@ -294,7 +295,9 @@ export function POSIntegrationPage() {
         description={plusRelation.description}
         visual={
           <ProductVisual maxWidth="360px">
-            <PosContextMockup />
+            <EditableVisual media={readMediaSlot(retail, 'visual')}>
+              <PosContextMockup />
+            </EditableVisual>
           </ProductVisual>
         }
       >

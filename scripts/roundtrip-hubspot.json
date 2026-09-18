@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-09-17T17:20:13.049Z",
+  "base": "http://127.0.0.1:9600",
+  "route": "hubspot",
+  "section": "hero",
+  "field": "eyebrow",
+  "checks": 13,
+  "passed": 13,
+  "failed": 0,
+  "failures": []
+}

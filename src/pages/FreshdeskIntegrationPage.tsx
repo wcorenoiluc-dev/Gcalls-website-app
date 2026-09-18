@@ -44,9 +44,7 @@ import {
   FD_PROBLEMS,
   FD_RELATED,
   FD_SETUP,
-  FD_SUPPORT_CONTEXT,
   FD_TRUST,
-  FD_UI_PREVIEW,
   FD_USE_CASES,
   FD_VS_HELPDESK,
   FD_WORKFLOW,
@@ -57,6 +55,7 @@ import {
 import { EditableVisual } from '@/components/common/EditableVisual'
 import { readMediaSlot } from '@/lib/gcallsContent/media'
 import { FD_HERO_CONTENT } from '@/content/mediaSlots'
+import { FRESHDESK_SUPPORTCONTEXT_CONTENT, FRESHDESK_UIPREVIEW_CONTENT } from '@/content/mediaSlots'
 
 /**
  * `/tich-hop/freshdesk/` — Freshdesk platform integration (INT-04).
@@ -107,11 +106,11 @@ export function FreshdeskIntegrationPage() {
   const capabilities = useGcallsContent(FRESHDESK_ROUTE, 'capabilities', FD_CAPABILITIES)
   const workflow = useGcallsContent(FRESHDESK_ROUTE, 'workflow', FD_WORKFLOW)
   const beforeAfter = useGcallsContent(FRESHDESK_ROUTE, 'beforeAfter', FD_BEFORE_AFTER)
-  const supportContext = useGcallsContent(FRESHDESK_ROUTE, 'supportContext', FD_SUPPORT_CONTEXT)
+  const supportContext = useGcallsContent(FRESHDESK_ROUTE, 'supportContext', FRESHDESK_SUPPORTCONTEXT_CONTENT)
   const benefits = useGcallsContent(FRESHDESK_ROUTE, 'benefits', FD_BENEFITS)
   const useCases = useGcallsContent(FRESHDESK_ROUTE, 'useCases', FD_USE_CASES)
   const setup = useGcallsContent(FRESHDESK_ROUTE, 'setup', FD_SETUP)
-  const uiPreview = useGcallsContent(FRESHDESK_ROUTE, 'uiPreview', FD_UI_PREVIEW)
+  const uiPreview = useGcallsContent(FRESHDESK_ROUTE, 'uiPreview', FRESHDESK_UIPREVIEW_CONTENT)
   const vsHelpdesk = useGcallsContent(FRESHDESK_ROUTE, 'vsHelpdesk', FD_VS_HELPDESK)
   const related = useGcallsContent(FRESHDESK_ROUTE, 'related', FD_RELATED)
   const boundary = useGcallsContent(FRESHDESK_ROUTE, 'boundary', FD_BOUNDARY)
@@ -303,7 +302,9 @@ export function FreshdeskIntegrationPage() {
             </div>
 
             <ProductVisual maxWidth="380px" note={false}>
-              <SupportContextMockup />
+              <EditableVisual media={readMediaSlot(supportContext, 'visual')}>
+                <SupportContextMockup />
+              </EditableVisual>
             </ProductVisual>
           </div>
         </Container>
@@ -360,7 +361,9 @@ export function FreshdeskIntegrationPage() {
 
           <div className="mt-10">
             <ProductVisual maxWidth="360px" note={false}>
-              <HelpdeskFlowMockup />
+              <EditableVisual media={readMediaSlot(uiPreview, 'visual')}>
+                <HelpdeskFlowMockup />
+              </EditableVisual>
             </ProductVisual>
           </div>
 

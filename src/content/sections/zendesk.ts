@@ -6,7 +6,6 @@ import {
   ZD_CAPABILITIES,
   ZD_DIRECT_ANSWER,
   ZD_FINAL_CTA,
-  ZD_HERO,
   ZD_LINKS,
   ZD_OVERVIEW,
   ZD_PROBLEMS,
@@ -14,14 +13,18 @@ import {
   ZD_SETUP,
   ZD_SUPPORT_CONTEXT,
   ZD_TRUST,
-  ZD_UI_PREVIEW,
   ZD_USE_CASES,
   ZD_VS_HELPDESK,
   ZD_WORKFLOW,
 } from '@/data/zendeskIntegration'
 import type { SectionDef } from '../types'
 import { mediaFieldsFor } from '../mediaFields'
-import { ZD_HERO_CONTENT, ZENDESK_HERO_SLOTS } from '../mediaSlots'
+import {
+  ZD_HERO_CONTENT,
+  ZENDESK_HERO_SLOTS,
+  ZENDESK_UIPREVIEW_CONTENT,
+  ZENDESK_UIPREVIEW_SLOTS,
+} from '../mediaSlots'
 
 /**
  * `/tich-hop/zendesk/` — every content section in page order.
@@ -83,7 +86,8 @@ export const ZENDESK_SECTIONS: SectionDef[] = [
     defaults: ZD_SETUP },
   { key: 'uiPreview', label: 'Giao diện Gcalls',
     previewSelector: 'section[aria-labelledby="giao-dien-zendesk"]',
-    defaults: ZD_UI_PREVIEW },
+    defaults: ZENDESK_UIPREVIEW_CONTENT,
+    fields: mediaFieldsFor(ZENDESK_UIPREVIEW_SLOTS) },
   { key: 'vsHelpdesk', label: 'So với tổng đài tích hợp Helpdesk',
     previewSelector: 'section[aria-labelledby="zendesk-vs-helpdesk"]',
     defaults: ZD_VS_HELPDESK },

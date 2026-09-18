@@ -2,15 +2,12 @@ import { ROUTES } from '@/config/navigation'
 import {
   CRM_BEFORE_AFTER,
   CRM_BOUNDARIES,
-  CRM_CAPABILITIES,
   CRM_CONTEXT,
   CRM_DATA_SYNC,
   CRM_DEPLOYMENT,
-  CRM_DIRECT_ANSWER,
   CRM_FAQ,
   CRM_FAQ_SECTION,
   CRM_FINAL_CTA,
-  CRM_HERO,
   CRM_HOW_IT_WORKS,
   CRM_OVERVIEW,
   CRM_PLATFORMS,
@@ -24,7 +21,14 @@ import {
 } from '@/data/crmIntegration'
 import type { SectionDef } from '../types'
 import { mediaFieldsFor } from '../mediaFields'
-import { CRM_HERO_CONTENT, CRM_HERO_SLOTS } from '../mediaSlots'
+import {
+  CRMINTEGRATION_CAPABILITIES_CONTENT,
+  CRMINTEGRATION_CAPABILITIES_SLOTS,
+  CRMINTEGRATION_DIRECTANSWER_CONTENT,
+  CRMINTEGRATION_DIRECTANSWER_SLOTS,
+  CRM_HERO_CONTENT,
+  CRM_HERO_SLOTS,
+} from '../mediaSlots'
 
 /**
  * `/tong-dai-tich-hop-crm/` — every content section in page order; defaults
@@ -51,15 +55,16 @@ const N = { n: { label: 'Số thứ tự' } }
 export const CRM_SECTIONS: SectionDef[] = [
   { key: 'hero', label: 'Hero', previewSelector: 'main > section:first-of-type', defaults: CRM_HERO_CONTENT,
     fields: { ...mediaFieldsFor(CRM_HERO_SLOTS),  valuePoints: { type: 'cards', label: 'Điểm giá trị' }, 'secondaryCta.href': { label: 'Nút phụ · Liên kết', help: 'Neo trong trang (#…) hoặc route.' } } },
-  { key: 'directAnswer', label: 'Định nghĩa (Direct answer)', previewSelector: 'section[aria-labelledby="tong-dai-crm-la-gi"]', defaults: CRM_DIRECT_ANSWER },
+  { key: 'directAnswer', label: 'Định nghĩa (Direct answer)', previewSelector: 'section[aria-labelledby="tong-dai-crm-la-gi"]', defaults: CRMINTEGRATION_DIRECTANSWER_CONTENT,
+    fields: mediaFieldsFor(CRMINTEGRATION_DIRECTANSWER_SLOTS) },
   { key: 'problems', label: 'Bài toán vận hành', previewSelector: 'section[aria-labelledby="bai-toan-crm"]', defaults: CRM_PROBLEMS,
     fields: { items: { type: 'cards', label: 'Các bài toán', item: N } } },
   { key: 'overview', label: 'CRM + Calling (luồng cốt lõi)', previewSelector: 'section[aria-labelledby="tong-quan-crm"]', defaults: CRM_OVERVIEW,
     fields: { flow: { type: 'cards', label: 'Các bước trong luồng', item: { n: { label: 'Số thứ tự' }, label: { type: 'text', label: 'Tên bước' } } } } },
   { key: 'howItWorks', label: 'Cách tích hợp hoạt động', previewSelector: 'section[aria-labelledby="cach-hoat-dong-heading"]', defaults: CRM_HOW_IT_WORKS_CONTENT,
     fields: { steps: { type: 'cards', label: 'Các bước', item: N } } },
-  { key: 'capabilities', label: 'Năng lực tích hợp', previewSelector: 'section[aria-labelledby="nang-luc-tich-hop"]', defaults: CRM_CAPABILITIES,
-    fields: { items: { type: 'cards', label: 'Ba năng lực', help: 'Năng lực 01 cũng được dùng cho khối Click-to-Call bên dưới.', item: N } } },
+  { key: 'capabilities', label: 'Năng lực tích hợp', previewSelector: 'section[aria-labelledby="nang-luc-tich-hop"]', defaults: CRMINTEGRATION_CAPABILITIES_CONTENT,
+    fields: { ...mediaFieldsFor(CRMINTEGRATION_CAPABILITIES_SLOTS), items: { type: 'cards', label: 'Ba năng lực', help: 'Năng lực 01 cũng được dùng cho khối Click-to-Call bên dưới.', item: N } } },
   { key: 'beforeAfter', label: 'Trước & sau tích hợp', previewSelector: 'section[aria-labelledby="truoc-sau-tich-hop"]', defaults: CRM_BEFORE_AFTER,
     fields: { 'before.steps': { label: 'Trước · Các bước' }, 'after.steps': { label: 'Sau · Các bước' } } },
   { key: 'platforms', label: 'CRM ecosystem', previewSelector: 'section[aria-labelledby="he-sinh-thai-crm"]', defaults: CRM_PLATFORMS_CONTENT,

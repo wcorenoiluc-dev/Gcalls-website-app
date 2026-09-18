@@ -4,21 +4,24 @@ import {
   HS_CAPABILITIES,
   HS_DIRECT_ANSWER,
   HS_FINAL_CTA,
-  HS_HERO,
   HS_LINKS,
   HS_OVERVIEW,
   HS_PROBLEMS,
   HS_RELATED,
   HS_SETUP,
   HS_TRUST,
-  HS_UI_PREVIEW,
   HS_USE_CASES,
   HS_VS_CRM,
   HS_WORKFLOW,
 } from '@/data/hubspotIntegration'
 import type { SectionDef } from '../types'
 import { mediaFieldsFor } from '../mediaFields'
-import { HS_HERO_CONTENT, HUBSPOT_HERO_SLOTS } from '../mediaSlots'
+import {
+  HS_HERO_CONTENT,
+  HUBSPOT_HERO_SLOTS,
+  HUBSPOT_UIPREVIEW_CONTENT,
+  HUBSPOT_UIPREVIEW_SLOTS,
+} from '../mediaSlots'
 
 /**
  * `/tich-hop/hubspot/` — every content section in page order.
@@ -124,7 +127,8 @@ export const HUBSPOT_SECTIONS: SectionDef[] = [
     key: 'uiPreview',
     label: 'Giao diện Gcalls',
     previewSelector: 'section[aria-labelledby="giao-dien-hubspot"]',
-    defaults: HS_UI_PREVIEW,
+    defaults: HUBSPOT_UIPREVIEW_CONTENT,
+    fields: mediaFieldsFor(HUBSPOT_UIPREVIEW_SLOTS)
   },
   {
     key: 'vsCrm',

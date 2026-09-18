@@ -43,7 +43,6 @@ import {
   ZD_SETUP,
   ZD_SUPPORT_CONTEXT,
   ZD_TRUST,
-  ZD_UI_PREVIEW,
   ZD_USE_CASES,
   ZD_VS_HELPDESK,
   ZD_WORKFLOW,
@@ -54,6 +53,7 @@ import {
 import { EditableVisual } from '@/components/common/EditableVisual'
 import { readMediaSlot } from '@/lib/gcallsContent/media'
 import { ZD_HERO_CONTENT } from '@/content/mediaSlots'
+import { ZENDESK_UIPREVIEW_CONTENT } from '@/content/mediaSlots'
 
 /**
  * `/tich-hop/zendesk/` — Zendesk platform integration (INT-05).
@@ -111,7 +111,7 @@ export function ZendeskIntegrationPage() {
   const benefits = useGcallsContent(ZENDESK_ROUTE, 'benefits', ZD_BENEFITS)
   const useCases = useGcallsContent(ZENDESK_ROUTE, 'useCases', ZD_USE_CASES)
   const setup = useGcallsContent(ZENDESK_ROUTE, 'setup', ZD_SETUP)
-  const uiPreview = useGcallsContent(ZENDESK_ROUTE, 'uiPreview', ZD_UI_PREVIEW)
+  const uiPreview = useGcallsContent(ZENDESK_ROUTE, 'uiPreview', ZENDESK_UIPREVIEW_CONTENT)
   const vsHelpdesk = useGcallsContent(ZENDESK_ROUTE, 'vsHelpdesk', ZD_VS_HELPDESK)
   const related = useGcallsContent(ZENDESK_ROUTE, 'related', ZD_RELATED)
   const boundary = useGcallsContent(ZENDESK_ROUTE, 'boundary', ZD_BOUNDARY)
@@ -357,7 +357,9 @@ export function ZendeskIntegrationPage() {
 
           <div className="mt-10">
             <ProductVisual maxWidth="360px" note={false}>
-              <SupportHandoverMockup />
+              <EditableVisual media={readMediaSlot(uiPreview, 'visual')}>
+                <SupportHandoverMockup />
+              </EditableVisual>
             </ProductVisual>
           </div>
 

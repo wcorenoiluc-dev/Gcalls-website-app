@@ -4,7 +4,6 @@ import { Link } from "react-router";
 import { ctaAttrs } from "@/components/common/Button";
 import { ArrowRight, BarChart2, Check, ChevronRight, Cloud, GitBranch, Globe, HeadphonesIcon, Layers, Mic, MoreHorizontal, Network, Phone, PhoneForwarded, PhoneIncoming, Plus, RefreshCw, Server, Settings, Users, Voicemail, Wifi, Zap } from "lucide-react";
 import { stageClass, stageMainClass, stageFloatClass } from "@/components/common/ResponsiveProductVisual";
-import { HOME_CLOUD } from "./homeContent";
 import { useGcallsContent } from "@/lib/gcallsContent/useGcallsContent";
 import { darkSection } from "@/lib/theme/darkSection";
 import { EditableVisual } from "@/components/common/EditableVisual";

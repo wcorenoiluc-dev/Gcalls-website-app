@@ -34,18 +34,12 @@ import {
   CX_BENEFITS,
   CX_BOUNDARIES,
   CX_CHANNELS,
-  CX_CONTEXT,
   CX_DEMO_LEAD,
   CX_DEPLOYMENT,
   CX_DIRECT_ANSWER,
-  CX_HERO,
   CX_HOW_IT_WORKS,
-  CX_INBOX,
   CX_INTEGRATION,
-  CX_OVERVIEW,
   CX_PROBLEMS,
-  CX_REPORTING,
-  CX_TICKETS,
   CX_TRUST,
   CX_USE_CASES,
 } from '@/data/gcallsCx'
@@ -57,6 +51,9 @@ import {
 } from './visuals'
 import { ROUTES } from '@/config/navigation'
 import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { GCALLSCX_CONTEXT_CONTENT, GCALLSCX_HERO_CONTENT, GCALLSCX_INBOX_CONTENT, GCALLSCX_OVERVIEW_CONTENT, GCALLSCX_REPORTING_CONTENT, GCALLSCX_TICKETS_CONTENT } from '@/content/mediaSlots'
 
 const INLINE_LINK =
   'inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-brand underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand'
@@ -101,7 +98,7 @@ export function CxDemoCta({
 /* ── 01 Hero ─────────────────────────────────────────────────────────────── */
 
 export function CxHero() {
-  const cHero = useGcallsContent(ROUTES.gcallsCx, 'hero', CX_HERO)
+  const cHero = useGcallsContent(ROUTES.gcallsCx, 'hero', GCALLSCX_HERO_CONTENT)
   return (
     <section
       className="w-full pt-24 pb-14 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24"
@@ -155,7 +152,9 @@ export function CxHero() {
           </div>
 
           <ProductVisual maxWidth="560px">
-            <OmnichannelInboxMockup />
+            <EditableVisual media={readMediaSlot(cHero, 'visual')}>
+              <OmnichannelInboxMockup />
+            </EditableVisual>
           </ProductVisual>
         </div>
       </Container>
@@ -235,7 +234,7 @@ export function CxProblems() {
 /* ── 04 Overview ─────────────────────────────────────────────────────────── */
 
 export function CxOverview() {
-  const cOverview = useGcallsContent(ROUTES.gcallsCx, 'overview', CX_OVERVIEW)
+  const cOverview = useGcallsContent(ROUTES.gcallsCx, 'overview', GCALLSCX_OVERVIEW_CONTENT)
   return (
     <Section ariaLabelledBy="omnichannel-workspace">
       <Container>
@@ -271,7 +270,9 @@ export function CxOverview() {
           </div>
 
           <ProductVisual maxWidth="520px">
-            <CustomerContextMockup />
+            <EditableVisual media={readMediaSlot(cOverview, 'visual')}>
+              <CustomerContextMockup />
+            </EditableVisual>
           </ProductVisual>
         </div>
       </Container>
@@ -317,7 +318,7 @@ export function CxChannels() {
 /* ── 06 Omnichannel inbox ────────────────────────────────────────────────── */
 
 export function CxInbox() {
-  const cInbox = useGcallsContent(ROUTES.gcallsCx, 'inbox', CX_INBOX)
+  const cInbox = useGcallsContent(ROUTES.gcallsCx, 'inbox', GCALLSCX_INBOX_CONTENT)
   return (
     <FeatureSplit
       eyebrow={cInbox.eyebrow}
@@ -331,7 +332,9 @@ export function CxInbox() {
           maxWidth="520px"
           note="Giao diện minh họa. Mã khách hàng, hội thoại và trạng thái hiển thị là dữ liệu mẫu."
         >
-          <OmnichannelInboxMockup />
+          <EditableVisual media={readMediaSlot(cInbox, 'visual')}>
+            <OmnichannelInboxMockup />
+          </EditableVisual>
         </ProductVisual>
       }
     />
@@ -341,7 +344,7 @@ export function CxInbox() {
 /* ── 07 Ticket & workflow ────────────────────────────────────────────────── */
 
 export function CxTickets() {
-  const cTickets = useGcallsContent(ROUTES.gcallsCx, 'tickets', CX_TICKETS)
+  const cTickets = useGcallsContent(ROUTES.gcallsCx, 'tickets', GCALLSCX_TICKETS_CONTENT)
   return (
     <FeatureSplit
       reverse
@@ -357,7 +360,9 @@ export function CxTickets() {
           maxWidth="480px"
           note="Giao diện minh họa. Mã ticket, người phụ trách và lịch sử hiển thị là dữ liệu mẫu."
         >
-          <TicketPanelMockup />
+          <EditableVisual media={readMediaSlot(cTickets, 'visual')}>
+            <TicketPanelMockup />
+          </EditableVisual>
         </ProductVisual>
       }
     />
@@ -367,7 +372,7 @@ export function CxTickets() {
 /* ── 08 Customer context ─────────────────────────────────────────────────── */
 
 export function CxCustomerContext() {
-  const cContext = useGcallsContent(ROUTES.gcallsCx, 'context', CX_CONTEXT)
+  const cContext = useGcallsContent(ROUTES.gcallsCx, 'context', GCALLSCX_CONTEXT_CONTENT)
   return (
     <FeatureSplit
       eyebrow={cContext.eyebrow}
@@ -381,7 +386,9 @@ export function CxCustomerContext() {
           maxWidth="480px"
           note="Giao diện minh họa. Thông tin khách hàng hiển thị là dữ liệu mẫu, không phải dữ liệu thật."
         >
-          <CustomerContextMockup />
+          <EditableVisual media={readMediaSlot(cContext, 'visual')}>
+            <CustomerContextMockup />
+          </EditableVisual>
         </ProductVisual>
       }
     />
@@ -430,7 +437,7 @@ export function CxHowItWorks() {
 /* ── 10 Reporting ────────────────────────────────────────────────────────── */
 
 export function CxReporting() {
-  const cReporting = useGcallsContent(ROUTES.gcallsCx, 'reporting', CX_REPORTING)
+  const cReporting = useGcallsContent(ROUTES.gcallsCx, 'reporting', GCALLSCX_REPORTING_CONTENT)
   return (
     <FeatureSplit
       reverse
@@ -445,7 +452,9 @@ export function CxReporting() {
           maxWidth="460px"
           note="Giao diện minh họa. Toàn bộ số liệu, trạng thái và phân bổ kênh hiển thị là dữ liệu mẫu, không phải kết quả vận hành của khách hàng Gcalls."
         >
-          <CxReportingMockup />
+          <EditableVisual media={readMediaSlot(cReporting, 'visual')}>
+            <CxReportingMockup />
+          </EditableVisual>
         </ProductVisual>
       }
     />

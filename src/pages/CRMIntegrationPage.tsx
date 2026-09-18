@@ -36,11 +36,9 @@ import {
 import {
   CRM_BEFORE_AFTER,
   CRM_BOUNDARIES,
-  CRM_CAPABILITIES,
   CRM_CONTEXT,
   CRM_DATA_SYNC,
   CRM_DEPLOYMENT,
-  CRM_DIRECT_ANSWER,
   CRM_FAQ,
   CRM_FAQ_SECTION,
   CRM_FINAL_CTA,
@@ -64,6 +62,7 @@ import { IntegrationWorkflow } from '@/components/integration/IntegrationWorkflo
 import { EditableVisual } from '@/components/common/EditableVisual'
 import { readMediaSlot } from '@/lib/gcallsContent/media'
 import { CRM_HERO_CONTENT } from '@/content/mediaSlots'
+import { CRMINTEGRATION_CAPABILITIES_CONTENT, CRMINTEGRATION_DIRECTANSWER_CONTENT } from '@/content/mediaSlots'
 
 /**
  * `/tong-dai-tich-hop-crm/` — Gcalls Call Center + CRM integration (S01).
@@ -90,11 +89,11 @@ export function CRMIntegrationPage() {
   const leadHref = leadCtaHref(CRM_LEAD)
   const R = ROUTES.crmIntegration
   const hero = useGcallsContent(R, 'hero', CRM_HERO_CONTENT)
-  const directAnswer = useGcallsContent(R, 'directAnswer', CRM_DIRECT_ANSWER)
+  const directAnswer = useGcallsContent(R, 'directAnswer', CRMINTEGRATION_DIRECTANSWER_CONTENT)
   const problems = useGcallsContent(R, 'problems', CRM_PROBLEMS)
   const overview = useGcallsContent(R, 'overview', CRM_OVERVIEW)
   const howItWorks = useGcallsContent(R, 'howItWorks', CRM_HOW_IT_WORKS_CONTENT)
-  const capabilities = useGcallsContent(R, 'capabilities', CRM_CAPABILITIES)
+  const capabilities = useGcallsContent(R, 'capabilities', CRMINTEGRATION_CAPABILITIES_CONTENT)
   const beforeAfter = useGcallsContent(R, 'beforeAfter', CRM_BEFORE_AFTER)
   const platforms = useGcallsContent(R, 'platforms', CRM_PLATFORMS_CONTENT)
   const context = useGcallsContent(R, 'context', CRM_CONTEXT)
@@ -136,7 +135,11 @@ export function CRMIntegrationPage() {
                 <CRMMockup />
               </EditableVisual>
             }
-            support={<DialpadMockup />}
+            support={
+              <EditableVisual media={readMediaSlot(hero, 'supportVisual')}>
+                <DialpadMockup />
+              </EditableVisual>
+            }
             mainMaxWidth="580px"
           />
         }
@@ -159,7 +162,9 @@ export function CRMIntegrationPage() {
             </div>
 
             <ProductVisual maxWidth="320px">
-              <CustomerPopupMockup />
+              <EditableVisual media={readMediaSlot(directAnswer, 'visual')}>
+                <CustomerPopupMockup />
+              </EditableVisual>
             </ProductVisual>
           </div>
         </Container>
@@ -253,7 +258,9 @@ export function CRMIntegrationPage() {
         description={capabilities.items[0].detail}
         visual={
           <ProductVisual maxWidth="360px">
-            <WidgetMockup />
+            <EditableVisual media={readMediaSlot(capabilities, 'visual')}>
+              <WidgetMockup />
+            </EditableVisual>
           </ProductVisual>
         }
       />
@@ -287,7 +294,9 @@ export function CRMIntegrationPage() {
         points={context.points}
         visual={
           <ProductVisual maxWidth="560px">
-            <CRMMockup />
+            <EditableVisual media={readMediaSlot(capabilities, 'crmVisual')}>
+              <CRMMockup />
+            </EditableVisual>
           </ProductVisual>
         }
       />
@@ -304,7 +313,9 @@ export function CRMIntegrationPage() {
         points={dataSync.points}
         visual={
           <ProductVisual maxWidth="560px">
-            <CallTimelineMockup />
+            <EditableVisual media={readMediaSlot(capabilities, 'timelineVisual')}>
+              <CallTimelineMockup />
+            </EditableVisual>
           </ProductVisual>
         }
       />

@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { Activity, BarChart2, Check, Clock, Cloud, Globe, MapPin, Mic, MicOff, Phone, PhoneCall, PhoneForwarded, PhoneIncoming, PhoneOff, RefreshCw, ShieldCheck, Volume2, Wifi, X, Zap } from "lucide-react";
-import { HOME_WORK_FROM_ANYWHERE } from "./homeContent";
 import { useGcallsContent } from "@/lib/gcallsContent/useGcallsContent";
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { HOME_WORKFROMANYWHERE_CONTENT } from '@/content/mediaSlots'
 
 // ─── Section 9: Work From Anywhere ───────────────────────────────────────────
 
@@ -372,7 +374,7 @@ export function UserStatusDashboard() {
 }
 
 export function WorkFromAnywhereSection() {
-  const content = useGcallsContent('/', 'workFromAnywhere', HOME_WORK_FROM_ANYWHERE);
+  const content = useGcallsContent('/', 'workFromAnywhere', HOME_WORKFROMANYWHERE_CONTENT);
   const remoteFeatures2 = content.features.map((f, i) => ({ ...remoteFeatureStyles[i % remoteFeatureStyles.length], ...f }));
   const quickBenefits = content.quickBenefits.map((label, i) => ({ ...quickBenefitStyles[i % quickBenefitStyles.length], label }));
   const statusBenefits = content.statusBenefits.map((b, i) => ({ ...statusBenefitStyles[i % statusBenefitStyles.length], ...b }));
@@ -429,10 +431,14 @@ export function WorkFromAnywhereSection() {
           >
             <div className="absolute rounded-full pointer-events-none" style={{ width: "480px", height: "480px", background: "radial-gradient(circle, rgba(103,58,183,0.08) 0%, transparent 70%)", top: "50%", left: "50%", transform: "translate(-50%,-50%)" }} />
             <div className="relative max-lg:transform-none!" style={{ zIndex: 2, transform: "rotate(-2deg) translateY(-12px)" }}>
-              <DialpadMockup />
+              <EditableVisual media={readMediaSlot(content, 'visual')}>
+                <DialpadMockup />
+              </EditableVisual>
             </div>
             <div className="relative max-lg:transform-none!" style={{ zIndex: 3, transform: "rotate(1.5deg) translateY(12px)" }}>
-              <SoftphoneMockup />
+              <EditableVisual media={readMediaSlot(content, 'supportVisual')}>
+                <SoftphoneMockup />
+              </EditableVisual>
             </div>
             {/* Floating stat chips */}
             {[
@@ -495,7 +501,9 @@ export function WorkFromAnywhereSection() {
             </p>
           </div>
           <div className="px-8 pb-8 flex justify-center">
-            <UserStatusDashboard />
+            <EditableVisual media={readMediaSlot(content, 'statusVisual')}>
+              <UserStatusDashboard />
+            </EditableVisual>
           </div>
 
           {/* Block 4 benefits */}

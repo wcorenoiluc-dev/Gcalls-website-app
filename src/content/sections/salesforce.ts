@@ -5,7 +5,6 @@ import {
   SF_CAPABILITIES,
   SF_DIRECT_ANSWER,
   SF_FINAL_CTA,
-  SF_HERO,
   SF_LINKS,
   SF_OVERVIEW,
   SF_PROBLEMS,
@@ -13,14 +12,18 @@ import {
   SF_RELATIONSHIPS,
   SF_SETUP,
   SF_TRUST,
-  SF_UI_PREVIEW,
   SF_USE_CASES,
   SF_VS_CRM,
   SF_WORKFLOW,
 } from '@/data/salesforceIntegration'
 import type { SectionDef } from '../types'
 import { mediaFieldsFor } from '../mediaFields'
-import { SF_HERO_CONTENT, SALESFORCE_HERO_SLOTS } from '../mediaSlots'
+import {
+  SALESFORCE_HERO_SLOTS,
+  SALESFORCE_UIPREVIEW_CONTENT,
+  SALESFORCE_UIPREVIEW_SLOTS,
+  SF_HERO_CONTENT,
+} from '../mediaSlots'
 
 /**
  * `/tich-hop/salesforce/` — every content section in page order.
@@ -79,7 +82,8 @@ export const SALESFORCE_SECTIONS: SectionDef[] = [
     defaults: SF_SETUP },
   { key: 'uiPreview', label: 'Giao diện Gcalls',
     previewSelector: 'section[aria-labelledby="giao-dien-salesforce"]',
-    defaults: SF_UI_PREVIEW },
+    defaults: SALESFORCE_UIPREVIEW_CONTENT,
+    fields: mediaFieldsFor(SALESFORCE_UIPREVIEW_SLOTS) },
   { key: 'vsCrm', label: 'So với tổng đài tích hợp CRM',
     previewSelector: 'section[aria-labelledby="salesforce-vs-crm"]',
     defaults: SF_VS_CRM },

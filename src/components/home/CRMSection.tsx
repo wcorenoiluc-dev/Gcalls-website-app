@@ -2,7 +2,6 @@ import { useState } from "react";
 import { ctaAttrs } from '@/components/common/Button'
 import { Activity, Briefcase, Building2, Check, ExternalLink, FileText, Filter, HeadphonesIcon, Mail, MoreHorizontal, Phone, PhoneCall, PhoneIncoming, PhoneOutgoing, Plug, Plus, Search, ShieldCheck, Tag, Users } from "lucide-react";
 import { stageClass, stageMainClass, stageFloatClass } from "@/components/common/ResponsiveProductVisual";
-import { HOME_CRM } from "./homeContent";
 import { useGcallsContent } from "@/lib/gcallsContent/useGcallsContent";
 import { EditableVisual } from "@/components/common/EditableVisual";
 import { readMediaSlot } from "@/lib/gcallsContent/media";

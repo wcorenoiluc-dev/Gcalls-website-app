@@ -2,24 +2,28 @@ import { ROUTES } from '@/config/navigation'
 import {
   POS_BEFORE_AFTER,
   POS_BOUNDARIES,
-  POS_CAPABILITIES,
   POS_DEPLOYMENT,
   POS_DIRECT_ANSWER,
   POS_ECOMMERCE,
   POS_FINAL_CTA,
-  POS_HERO,
   POS_HOW_IT_WORKS,
   POS_OVERVIEW,
   POS_PLUS_RELATION,
   POS_PRICING,
   POS_PROBLEMS,
-  POS_RETAIL,
   POS_SALES_CONTEXT,
   POS_TRUST,
 } from '@/data/posIntegration'
 import type { SectionDef } from '../types'
 import { mediaFieldsFor } from '../mediaFields'
-import { POS_HERO_CONTENT, POS_HERO_SLOTS } from '../mediaSlots'
+import {
+  POSINTEGRATION_CAPABILITIES_CONTENT,
+  POSINTEGRATION_CAPABILITIES_SLOTS,
+  POSINTEGRATION_RETAIL_CONTENT,
+  POSINTEGRATION_RETAIL_SLOTS,
+  POS_HERO_CONTENT,
+  POS_HERO_SLOTS,
+} from '../mediaSlots'
 
 /**
  * `/tong-dai-tich-hop-pos/` — every content section in page order.
@@ -76,7 +80,8 @@ export const POS_SECTIONS: SectionDef[] = [
     defaults: POS_HOW_IT_WORKS_CONTENT },
   { key: 'capabilities', label: 'Năng lực tích hợp',
     previewSelector: 'section[aria-labelledby="nang-luc-pos"]',
-    defaults: POS_CAPABILITIES },
+    defaults: POSINTEGRATION_CAPABILITIES_CONTENT,
+    fields: mediaFieldsFor(POSINTEGRATION_CAPABILITIES_SLOTS) },
   { key: 'salesContext', label: 'Bối cảnh bán hàng',
     previewSelector: 'section[aria-labelledby="sales-context"]',
     defaults: POS_SALES_CONTEXT },
@@ -85,7 +90,8 @@ export const POS_SECTIONS: SectionDef[] = [
     defaults: POS_BEFORE_AFTER },
   { key: 'retail', label: 'Tình huống bán lẻ',
     previewSelector: 'section[aria-labelledby="use-case-ban-le"]',
-    defaults: POS_RETAIL },
+    defaults: POSINTEGRATION_RETAIL_CONTENT,
+    fields: mediaFieldsFor(POSINTEGRATION_RETAIL_SLOTS) },
   { key: 'ecommerce', label: 'Tình huống thương mại điện tử',
     previewSelector: 'section[aria-labelledby="use-case-tmdt"]',
     defaults: POS_ECOMMERCE },

@@ -41,7 +41,6 @@ import {
   HS_RELATED,
   HS_SETUP,
   HS_TRUST,
-  HS_UI_PREVIEW,
   HS_USE_CASES,
   HS_VS_CRM,
   HS_WORKFLOW,
@@ -52,6 +51,7 @@ import {
 import { EditableVisual } from '@/components/common/EditableVisual'
 import { readMediaSlot } from '@/lib/gcallsContent/media'
 import { HS_HERO_CONTENT } from '@/content/mediaSlots'
+import { HUBSPOT_UIPREVIEW_CONTENT } from '@/content/mediaSlots'
 
 /**
  * `/tich-hop/hubspot/` — HubSpot platform integration (INT-01).
@@ -95,7 +95,7 @@ export function HubspotIntegrationPage() {
   const benefits = useGcallsContent(HUBSPOT_ROUTE, 'benefits', HS_BENEFITS)
   const useCases = useGcallsContent(HUBSPOT_ROUTE, 'useCases', HS_USE_CASES)
   const setup = useGcallsContent(HUBSPOT_ROUTE, 'setup', HS_SETUP)
-  const uiPreview = useGcallsContent(HUBSPOT_ROUTE, 'uiPreview', HS_UI_PREVIEW)
+  const uiPreview = useGcallsContent(HUBSPOT_ROUTE, 'uiPreview', HUBSPOT_UIPREVIEW_CONTENT)
   const vsCrm = useGcallsContent(HUBSPOT_ROUTE, 'vsCrm', HS_VS_CRM)
   const related = useGcallsContent(HUBSPOT_ROUTE, 'related', HS_RELATED)
   const trust = useGcallsContent(HUBSPOT_ROUTE, 'trust', HS_TRUST)
@@ -297,8 +297,16 @@ export function HubspotIntegrationPage() {
 
           <div className="mt-10">
             <ProductVisualWithSupport
-              main={<CustomerPopupMockup />}
-              support={<CallTimelineMockup />}
+              main={
+                <EditableVisual media={readMediaSlot(uiPreview, 'visual')}>
+                  <CustomerPopupMockup />
+                </EditableVisual>
+              }
+              support={
+                <EditableVisual media={readMediaSlot(uiPreview, 'timelineVisual')}>
+                  <CallTimelineMockup />
+                </EditableVisual>
+              }
               mainMaxWidth="300px"
               note={false}
             />

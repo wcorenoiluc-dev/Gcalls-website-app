@@ -1,17 +1,12 @@
 import { ROUTES } from '@/config/navigation'
 import {
   GP_BOUNDARIES,
-  GP_CONTEXT,
   GP_DEPLOYMENT,
   GP_DIRECT_ANSWER,
   GP_FAQ,
   GP_FEATURES,
   GP_FINAL_CTA,
-  GP_HERO,
-  GP_HISTORY,
-  GP_INTEGRATION,
   GP_OVERVIEW,
-  GP_PERFORMANCE,
   GP_PRICING,
   GP_PROBLEMS,
   GP_STORY,
@@ -22,6 +17,8 @@ import { TESTIMONIALS_CONTENT } from '@/data/testimonials'
 import type { SectionDef } from '../types'
 import { mediaFieldsFor } from '../mediaFields'
 import {
+  GCALLSPLUS_PERFORMANCE_CONTENT,
+  GCALLSPLUS_PERFORMANCE_SLOTS,
   GP_CONTEXT_CONTENT,
   GP_CONTEXT_SLOTS,
   GP_HERO_CONTENT,
@@ -52,7 +49,8 @@ export const GCALLS_PLUS_SECTIONS: SectionDef[] = [
   { key: 'context', label: 'Customer context', previewSelector: 'section[aria-labelledby="ngu-canh-khach-hang"]', defaults: GP_CONTEXT_CONTENT,
     fields: mediaFieldsFor(GP_CONTEXT_SLOTS) },
   { key: 'workflow', label: 'Quy trình', previewSelector: 'section[aria-labelledby="quy-trinh"]', defaults: GP_WORKFLOW, fields: { steps: { type: 'cards' } } },
-  { key: 'performance', label: 'Hiệu suất đội ngũ', previewSelector: 'section[aria-labelledby="hieu-suat-doi-ngu"]', defaults: GP_PERFORMANCE },
+  { key: 'performance', label: 'Hiệu suất đội ngũ', previewSelector: 'section[aria-labelledby="hieu-suat-doi-ngu"]', defaults: GCALLSPLUS_PERFORMANCE_CONTENT,
+    fields: mediaFieldsFor(GCALLSPLUS_PERFORMANCE_SLOTS) },
   { key: 'integration', label: 'Kết nối hệ thống', previewSelector: 'section[aria-labelledby="tich-hop-he-thong"]', defaults: GP_INTEGRATION_CONTENT,
     fields: mediaFieldsFor(GP_INTEGRATION_SLOTS) },
   { key: 'useCases', label: 'Tình huống sử dụng', previewSelector: 'section[aria-labelledby="phu-hop-voi"]', defaults: GP_USE_CASES, fields: { items: { type: 'cards' } } },

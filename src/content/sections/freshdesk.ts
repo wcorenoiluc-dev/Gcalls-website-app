@@ -6,22 +6,26 @@ import {
   FD_CAPABILITIES,
   FD_DIRECT_ANSWER,
   FD_FINAL_CTA,
-  FD_HERO,
   FD_LINKS,
   FD_OVERVIEW,
   FD_PROBLEMS,
   FD_RELATED,
   FD_SETUP,
-  FD_SUPPORT_CONTEXT,
   FD_TRUST,
-  FD_UI_PREVIEW,
   FD_USE_CASES,
   FD_VS_HELPDESK,
   FD_WORKFLOW,
 } from '@/data/freshdeskIntegration'
 import type { SectionDef } from '../types'
 import { mediaFieldsFor } from '../mediaFields'
-import { FD_HERO_CONTENT, FRESHDESK_HERO_SLOTS } from '../mediaSlots'
+import {
+  FD_HERO_CONTENT,
+  FRESHDESK_HERO_SLOTS,
+  FRESHDESK_SUPPORTCONTEXT_CONTENT,
+  FRESHDESK_SUPPORTCONTEXT_SLOTS,
+  FRESHDESK_UIPREVIEW_CONTENT,
+  FRESHDESK_UIPREVIEW_SLOTS,
+} from '../mediaSlots'
 
 /**
  * `/tich-hop/freshdesk/` — every content section in page order.
@@ -71,7 +75,8 @@ export const FRESHDESK_SECTIONS: SectionDef[] = [
     defaults: FD_BEFORE_AFTER },
   { key: 'supportContext', label: 'Bối cảnh hỗ trợ',
     previewSelector: 'section[aria-labelledby="context-freshdesk"]',
-    defaults: FD_SUPPORT_CONTEXT },
+    defaults: FRESHDESK_SUPPORTCONTEXT_CONTENT,
+    fields: mediaFieldsFor(FRESHDESK_SUPPORTCONTEXT_SLOTS) },
   { key: 'benefits', label: 'Giá trị mang lại',
     previewSelector: 'section[aria-labelledby="gia-tri-freshdesk"]',
     defaults: FD_BENEFITS },
@@ -83,7 +88,8 @@ export const FRESHDESK_SECTIONS: SectionDef[] = [
     defaults: FD_SETUP },
   { key: 'uiPreview', label: 'Giao diện Gcalls',
     previewSelector: 'section[aria-labelledby="giao-dien-freshdesk"]',
-    defaults: FD_UI_PREVIEW },
+    defaults: FRESHDESK_UIPREVIEW_CONTENT,
+    fields: mediaFieldsFor(FRESHDESK_UIPREVIEW_SLOTS) },
   { key: 'vsHelpdesk', label: 'So với tổng đài tích hợp Helpdesk',
     previewSelector: 'section[aria-labelledby="freshdesk-vs-helpdesk"]',
     defaults: FD_VS_HELPDESK },
