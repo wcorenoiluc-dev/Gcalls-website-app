@@ -577,3 +577,33 @@ add_action( 'wp_loaded', static function (): void {
 	echo wp_json_encode( array( 'pagesMatched' => $total, 'duplicates' => $dupes, 'duplicateCount' => count( $dupes ) ), JSON_PRETTY_PRINT );
 	exit;
 } );
+
+/**
+ * Restores a route's published content to manifest defaults.
+ *
+ * The Unicode round-trip publishes as part of its flow, so the fixture ends the
+ * run holding test data. Restoring is done through the same Store the editor
+ * uses — not by deleting rows — so the restore exercises the real code path and
+ * leaves the revision history it would normally leave.
+ */
+add_action( 'wp_loaded', static function (): void {
+	if ( ! isset( $_GET['gcalls_fixture_restore'] ) ) { return; }
+	header( 'Content-Type: application/json; charset=utf-8' );
+	// Namespaced FUNCTION — the `use` statements at the top import classes only.
+	$route = \Gcalls\ContentStudio\sanitize_content_key( (string) $_GET['gcalls_fixture_restore'] );
+	$store = new Store();
+	$published = $store->published( $route );
+	$sections = array_keys( $published['sections'] ?? array() );
+	foreach ( $sections as $section ) {
+		$store->restore_defaults( $route, (string) $section, 1 );
+	}
+	$store->discard_draft( $route, 1 );
+	$after = $store->published( $route );
+	echo wp_json_encode( array(
+		'route'            => $route,
+		'restoredSections' => $sections,
+		'remaining'        => array_keys( $after['sections'] ?? array() ),
+		'hasDraft'         => null !== $store->draft( $route ),
+	), JSON_PRETTY_PRINT );
+	exit;
+} );
