@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "name": "1-wrapper-and-fallback-not-double-counted",
+      "verdict": "OK",
+      "note": "one site, not two"
+    },
+    {
+      "name": "2-unmounted-component-excluded",
+      "verdict": "OK",
+      "note": "declared-only 0, mounted +1"
+    },
+    {
+      "name": "3-home-page-level-composite-detected",
+      "verdict": "OK",
+      "note": "home hero composite 5 -> 4"
+    },
+    {
+      "name": "4-shared-component-across-routes-mapped-per-route",
+      "verdict": "OK",
+      "note": "per-route ids, no duplicates, no cross-route reachability"
+    },
+    {
+      "name": "5-blog-dynamic-image-stays-category-C",
+      "verdict": "OK",
+      "note": "dynamic +1, authored +0"
+    },
+    {
+      "name": "6-review-only-authored-visual-is-editability-work",
+      "verdict": "OK",
+      "note": "review-only visual reported as media-editability work"
+    },
+    {
+      "name": "7-system-decorative-asset-excluded-and-counted",
+      "verdict": "OK",
+      "note": "excluded +1, mounted +0"
+    },
+    {
+      "name": "8-ownerless-mounted-layer-appears-in-VISUALS_WITHOUT_OWNER",
+      "verdict": "OK",
+      "note": "ownerless visual named in the implementation backlog"
+    }
+  ],
+  "ok": 8,
+  "inert": 0
+}

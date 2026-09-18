@@ -1,0 +1,2160 @@
+{
+  "summary": {
+    "ROUTES_SCANNED": 38,
+    "ROUTES_EDITABLE": 16,
+    "ROUTES_REVIEW_ONLY": 22,
+    "SOURCE_VISUAL_REFERENCES": 205,
+    "MOUNTED_VISUAL_SITES": 71,
+    "AUTHORED_SINGLE_VISUALS": 47,
+    "COMPOSITE_MOCKUPS": 9,
+    "COMPOSITE_LAYERS": 24,
+    "DYNAMIC_WORDPRESS_VISUALS": 2,
+    "EXCLUDED_SYSTEM_ASSETS": 1085,
+    "NON_VISUAL_ELEMENTS": 2744,
+    "UNRESOLVED_SECTION_IDENTITIES": 0,
+    "UNCLASSIFIED_VISUALS": 0,
+    "EXISTING_MEDIA_SLOTS": 55,
+    "REQUIRED_MEDIA_SLOTS": 80,
+    "VISUALS_WITHOUT_OWNER": 9,
+    "BLOCKED_BY_ROUTE_EDITABILITY": 8,
+    "DUPLICATE_SLOT_IDS": 0
+  },
+  "excluded": {
+    "navigation/chrome icon": 636,
+    "mockup micro-detail": 93,
+    "brand/chrome glyph": 350,
+    "content section (not a picture)": 1,
+    "decorative svg/background": 5
+  },
+  "excludedSamples": {
+    "navigation/chrome icon": [
+      "Wifi @ src/components/home/HeroSection.tsx:85",
+      "PhoneIncoming @ src/components/home/HeroSection.tsx:100",
+      "ArrowUpRight @ src/components/home/HeroSection.tsx:126"
+    ],
+    "mockup micro-detail": [
+      "Play @ src/components/home/HeroSection.tsx:186",
+      "Voicemail @ src/components/home/HeroSection.tsx:363",
+      "SlidersHorizontal @ src/components/home/CallTimelineSection.tsx:157"
+    ],
+    "brand/chrome glyph": [
+      "Check @ src/components/home/HeroSection.tsx:775",
+      "Icon @ src/components/home/PainPointsSection.tsx:60",
+      "ArrowRight @ src/components/home/SolutionBridgeSection.tsx:149"
+    ],
+    "content section (not a picture)": [
+      "QaQcDashboard @ src/pages/QaQcCenterPage.tsx:82"
+    ],
+    "decorative svg/background": [
+      "ResourceItemGrid @ src/pages/CaseStudiesPage.tsx:32",
+      "CompanyItemGrid @ src/pages/CustomersPage.tsx:36"
+    ]
+  },
+  "rows": [
+    {
+      "routeKey": "home",
+      "routePath": "/",
+      "editable": true,
+      "sectionKey": "hero",
+      "sourceFile": "src/components/home/HeroSection.tsx",
+      "componentName": "DashboardMain + FloatingTimeline + FloatingAnalytics + FloatingCustomerPopup + FloatingDialpad",
+      "layoutRole": "page-assembled stage",
+      "category": "B",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "heroImage"
+      ],
+      "proposedWholeSlotId": "hero.stageVisual",
+      "mountedSlotId": "home.hero.stageVisual",
+      "proposedLayerSlotIds": [
+        "hero.dashboardMain",
+        "hero.floatingTimeline",
+        "hero.floatingAnalytics",
+        "hero.floatingCustomerPopup",
+        "hero.floatingDialpad"
+      ],
+      "mountedLayerSlotIds": [
+        "home.hero.dashboardMain",
+        "home.hero.floatingTimeline",
+        "home.hero.floatingAnalytics",
+        "home.hero.floatingCustomerPopup",
+        "home.hero.floatingDialpad"
+      ],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "DashboardMain",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "DashboardMain",
+          "line": 849
+        },
+        {
+          "component": "FloatingTimeline",
+          "line": 858
+        },
+        {
+          "component": "FloatingAnalytics",
+          "line": 866
+        },
+        {
+          "component": "FloatingCustomerPopup",
+          "line": 878
+        },
+        {
+          "component": "FloatingDialpad",
+          "line": 886
+        }
+      ]
+    },
+    {
+      "routeKey": "home",
+      "routePath": "/",
+      "editable": true,
+      "sectionKey": "callTimeline",
+      "sourceFile": "src/components/home/CallTimelineSection.tsx",
+      "componentName": "CallTimelineMockup",
+      "layoutRole": "EditableVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "callTimeline.visual",
+      "mountedSlotId": "home.callTimeline.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "CallTimelineMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "CallTimelineMockup",
+          "line": 450
+        }
+      ]
+    },
+    {
+      "routeKey": "home",
+      "routePath": "/",
+      "editable": true,
+      "sectionKey": "crm",
+      "sourceFile": "src/components/home/CRMSection.tsx",
+      "componentName": "CRMMockup",
+      "layoutRole": "EditableVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "crm.visual",
+      "mountedSlotId": "home.crm.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "CRMMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "CRMMockup",
+          "line": 339
+        }
+      ]
+    },
+    {
+      "routeKey": "home",
+      "routePath": "/",
+      "editable": true,
+      "sectionKey": "analytics",
+      "sourceFile": "src/components/home/AnalyticsSection.tsx",
+      "componentName": "AnalyticsDashboardMockup",
+      "layoutRole": "EditableVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "analytics.visual",
+      "mountedSlotId": "home.analytics.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "AnalyticsDashboardMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "AnalyticsDashboardMockup",
+          "line": 309
+        }
+      ]
+    },
+    {
+      "routeKey": "home",
+      "routePath": "/",
+      "editable": true,
+      "sectionKey": "cloud",
+      "sourceFile": "src/components/home/CloudSection.tsx",
+      "componentName": "EditableVisual",
+      "layoutRole": "EditableVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "cloud.visual",
+      "mountedSlotId": "home.cloud.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "EditableVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "EditableVisual",
+          "line": 365
+        }
+      ]
+    },
+    {
+      "routeKey": "home",
+      "routePath": "/",
+      "editable": true,
+      "sectionKey": "customerPopup",
+      "sourceFile": "src/components/home/CustomerPopupSection.tsx",
+      "componentName": "CustomerPopupMockup",
+      "layoutRole": "EditableVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "customerPopup.visual",
+      "mountedSlotId": "home.customerPopup.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "CustomerPopupMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "CustomerPopupMockup",
+          "line": 107
+        }
+      ]
+    },
+    {
+      "routeKey": "home",
+      "routePath": "/",
+      "editable": true,
+      "sectionKey": "callWidget",
+      "sourceFile": "src/components/home/CallWidgetSection.tsx",
+      "componentName": "WidgetMockup",
+      "layoutRole": "EditableVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "callWidget.visual",
+      "mountedSlotId": "home.callWidget.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "WidgetMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "WidgetMockup",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "routeKey": "home",
+      "routePath": "/",
+      "editable": true,
+      "sectionKey": "integrationCta",
+      "sourceFile": "src/components/home/IntegrationsSection.tsx",
+      "componentName": "APIManagerMockup",
+      "layoutRole": "EditableVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "integrationCta.visual",
+      "mountedSlotId": "home.integrationCta.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "APIManagerMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "APIManagerMockup",
+          "line": 404
+        }
+      ]
+    },
+    {
+      "routeKey": "home",
+      "routePath": "/",
+      "editable": true,
+      "sectionKey": "workFromAnywhere",
+      "sourceFile": "src/components/home/WorkFromAnywhereSection.tsx",
+      "componentName": "DialpadMockup + SoftphoneMockup + UserStatusDashboard",
+      "layoutRole": "page-assembled stage",
+      "category": "B",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual",
+        "supportVisual",
+        "statusVisual"
+      ],
+      "proposedWholeSlotId": "workFromAnywhere.stageVisual",
+      "mountedSlotId": "home.workFromAnywhere.stageVisual",
+      "proposedLayerSlotIds": [
+        "workFromAnywhere.dialpadMockup",
+        "workFromAnywhere.softphoneMockup",
+        "workFromAnywhere.userStatusDashboard"
+      ],
+      "mountedLayerSlotIds": [
+        "home.workFromAnywhere.dialpadMockup",
+        "home.workFromAnywhere.softphoneMockup",
+        "home.workFromAnywhere.userStatusDashboard"
+      ],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "DialpadMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "DialpadMockup",
+          "line": 434
+        },
+        {
+          "component": "SoftphoneMockup",
+          "line": 439
+        },
+        {
+          "component": "UserStatusDashboard",
+          "line": 504
+        }
+      ]
+    },
+    {
+      "routeKey": "gcallsPlus",
+      "routePath": "/gcalls-plus-webphone/",
+      "editable": true,
+      "sectionKey": "hero",
+      "sourceFile": "src/components/gcalls-plus/GcallsPlusHero.tsx",
+      "componentName": "WebphoneWorkspaceMockup",
+      "layoutRole": "page-assembled stage",
+      "category": "B",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "hero.stageVisual",
+      "mountedSlotId": "gcallsPlus.hero.stageVisual",
+      "proposedLayerSlotIds": [
+        "hero.contactListPanel",
+        "hero.callWorkspacePanel",
+        "hero.rightRailPanel"
+      ],
+      "mountedLayerSlotIds": [
+        "gcallsPlus.hero.contactListPanel",
+        "gcallsPlus.hero.callWorkspacePanel",
+        "gcallsPlus.hero.rightRailPanel"
+      ],
+      "declaredCompositeEvidence": "ProductInterfaceMockup.tsx grid-cols-[132px_1fr_150px]: aside + workspace + docked call panel",
+      "fallbackComponent": "WebphoneWorkspaceMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "WebphoneWorkspaceMockup",
+          "line": 101
+        }
+      ]
+    },
+    {
+      "routeKey": "gcallsPlus",
+      "routePath": "/gcalls-plus-webphone/",
+      "editable": true,
+      "sectionKey": "overview",
+      "sourceFile": "src/components/gcalls-plus/GcallsPlusOverview.tsx",
+      "componentName": "DashboardMain",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "overview.dashboardMain",
+      "mountedSlotId": "gcallsPlus.overview.dashboardMain",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "DashboardMain",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "DashboardMain",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "routeKey": "gcallsPlus",
+      "routePath": "/gcalls-plus-webphone/",
+      "editable": true,
+      "sectionKey": "history",
+      "sourceFile": "src/components/gcalls-plus/InteractionHistory.tsx",
+      "componentName": "FramedCapture",
+      "layoutRole": "ProductMediaFrame wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "history.visual",
+      "mountedSlotId": "gcallsPlus.history.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "FramedCapture",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "FramedCapture",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "routeKey": "gcallsPlus",
+      "routePath": "/gcalls-plus-webphone/",
+      "editable": true,
+      "sectionKey": "context",
+      "sourceFile": "src/components/gcalls-plus/CustomerContext.tsx",
+      "componentName": "CustomerContextMockup",
+      "layoutRole": "ProductMediaFrame wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "context.visual",
+      "mountedSlotId": "gcallsPlus.context.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "CustomerContextMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "CustomerContextMockup",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "routeKey": "gcallsPlus",
+      "routePath": "/gcalls-plus-webphone/",
+      "editable": true,
+      "sectionKey": "performance",
+      "sourceFile": "src/components/gcalls-plus/PerformanceSection.tsx",
+      "componentName": "AnalyticsDashboardMockup + UserStatusDashboard",
+      "layoutRole": "page-assembled stage",
+      "category": "B",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual",
+        "statusVisual"
+      ],
+      "proposedWholeSlotId": "performance.stageVisual",
+      "mountedSlotId": "gcallsPlus.performance.stageVisual",
+      "proposedLayerSlotIds": [
+        "performance.analyticsDashboardMockup",
+        "performance.userStatusDashboard"
+      ],
+      "mountedLayerSlotIds": [
+        "gcallsPlus.performance.analyticsDashboardMockup",
+        "gcallsPlus.performance.userStatusDashboard"
+      ],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "AnalyticsDashboardMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "AnalyticsDashboardMockup",
+          "line": 33
+        },
+        {
+          "component": "UserStatusDashboard",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "routeKey": "gcallsPlus",
+      "routePath": "/gcalls-plus-webphone/",
+      "editable": true,
+      "sectionKey": "integration",
+      "sourceFile": "src/components/gcalls-plus/IntegrationSection.tsx",
+      "componentName": "IntegrationMapMockup",
+      "layoutRole": "ProductMediaFrame wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "integration.visual",
+      "mountedSlotId": "gcallsPlus.integration.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "IntegrationMapMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "IntegrationMapMockup",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "routeKey": "qcCenter",
+      "routePath": "/qc-bot-ai/",
+      "editable": true,
+      "sectionKey": "hero",
+      "sourceFile": "src/components/qa-qc/sections.tsx",
+      "componentName": "ReviewWorkspaceMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "hero.visual",
+      "mountedSlotId": "qcCenter.hero.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "ReviewWorkspaceMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "ReviewWorkspaceMockup",
+          "line": 146
+        }
+      ]
+    },
+    {
+      "routeKey": "qcCenter",
+      "routePath": "/qc-bot-ai/",
+      "editable": true,
+      "sectionKey": "overview",
+      "sourceFile": "src/components/qa-qc/sections.tsx",
+      "componentName": "TranscriptMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "overview.visual",
+      "mountedSlotId": "qcCenter.overview.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "TranscriptMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "TranscriptMockup",
+          "line": 274
+        }
+      ]
+    },
+    {
+      "routeKey": "qcCenter",
+      "routePath": "/qc-bot-ai/",
+      "editable": true,
+      "sectionKey": "scoring",
+      "sourceFile": "src/components/qa-qc/sections.tsx",
+      "componentName": "ScoreCardMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "scoring.visual",
+      "mountedSlotId": "qcCenter.scoring.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "ScoreCardMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "ScoreCardMockup",
+          "line": 375
+        }
+      ]
+    },
+    {
+      "routeKey": "qcCenter",
+      "routePath": "/qc-bot-ai/",
+      "editable": true,
+      "sectionKey": "signals",
+      "sourceFile": "src/components/qa-qc/sections.tsx",
+      "componentName": "SignalsMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "signals.visual",
+      "mountedSlotId": "qcCenter.signals.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "SignalsMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "SignalsMockup",
+          "line": 402
+        }
+      ]
+    },
+    {
+      "routeKey": "qcCenter",
+      "routePath": "/qc-bot-ai/",
+      "editable": true,
+      "sectionKey": "dashboard",
+      "sourceFile": "src/components/qa-qc/sections.tsx",
+      "componentName": "QualityDashboardMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "dashboard.visual",
+      "mountedSlotId": "qcCenter.dashboard.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "QualityDashboardMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "QualityDashboardMockup",
+          "line": 469
+        }
+      ]
+    },
+    {
+      "routeKey": "gcallsCx",
+      "routePath": "/gcalls-cx/",
+      "editable": true,
+      "sectionKey": "hero",
+      "sourceFile": "src/components/gcalls-cx/sections.tsx",
+      "componentName": "OmnichannelInboxMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "hero.visual",
+      "mountedSlotId": "gcallsCx.hero.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "OmnichannelInboxMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "OmnichannelInboxMockup",
+          "line": 154
+        }
+      ]
+    },
+    {
+      "routeKey": "gcallsCx",
+      "routePath": "/gcalls-cx/",
+      "editable": true,
+      "sectionKey": "overview",
+      "sourceFile": "src/components/gcalls-cx/sections.tsx",
+      "componentName": "CustomerContextMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "overview.visual",
+      "mountedSlotId": "gcallsCx.overview.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "CustomerContextMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "CustomerContextMockup",
+          "line": 272
+        }
+      ]
+    },
+    {
+      "routeKey": "gcallsCx",
+      "routePath": "/gcalls-cx/",
+      "editable": true,
+      "sectionKey": "inbox",
+      "sourceFile": "src/components/gcalls-cx/sections.tsx",
+      "componentName": "OmnichannelInboxMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "inbox.visual",
+      "mountedSlotId": "gcallsCx.inbox.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "OmnichannelInboxMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "OmnichannelInboxMockup",
+          "line": 331
+        }
+      ]
+    },
+    {
+      "routeKey": "gcallsCx",
+      "routePath": "/gcalls-cx/",
+      "editable": true,
+      "sectionKey": "tickets",
+      "sourceFile": "src/components/gcalls-cx/sections.tsx",
+      "componentName": "TicketPanelMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "tickets.visual",
+      "mountedSlotId": "gcallsCx.tickets.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "TicketPanelMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "TicketPanelMockup",
+          "line": 359
+        }
+      ]
+    },
+    {
+      "routeKey": "gcallsCx",
+      "routePath": "/gcalls-cx/",
+      "editable": true,
+      "sectionKey": "context",
+      "sourceFile": "src/components/gcalls-cx/sections.tsx",
+      "componentName": "CustomerContextMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "context.visual",
+      "mountedSlotId": "gcallsCx.context.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "CustomerContextMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "CustomerContextMockup",
+          "line": 385
+        }
+      ]
+    },
+    {
+      "routeKey": "gcallsCx",
+      "routePath": "/gcalls-cx/",
+      "editable": true,
+      "sectionKey": "reporting",
+      "sourceFile": "src/components/gcalls-cx/sections.tsx",
+      "componentName": "CxReportingMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "reporting.visual",
+      "mountedSlotId": "gcallsCx.reporting.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "CxReportingMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "CxReportingMockup",
+          "line": 451
+        }
+      ]
+    },
+    {
+      "routeKey": "voicebotAi",
+      "routePath": "/voicebot-ai/",
+      "editable": true,
+      "sectionKey": "hero",
+      "sourceFile": "src/components/voicebot/sections.tsx",
+      "componentName": "VoicebotCampaignMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "hero.visual",
+      "mountedSlotId": "voicebotAi.hero.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "VoicebotCampaignMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "VoicebotCampaignMockup",
+          "line": 126
+        }
+      ]
+    },
+    {
+      "routeKey": "voicebotAi",
+      "routePath": "/voicebot-ai/",
+      "editable": true,
+      "sectionKey": "capabilities",
+      "sourceFile": "src/components/voicebot/sections.tsx",
+      "componentName": "VoicebotHandoffMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "capabilities.visual",
+      "mountedSlotId": "voicebotAi.capabilities.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "VoicebotHandoffMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "VoicebotHandoffMockup",
+          "line": 280
+        }
+      ]
+    },
+    {
+      "routeKey": "crmIntegration",
+      "routePath": "/tong-dai-tich-hop-crm/",
+      "editable": true,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/CRMIntegrationPage.tsx",
+      "componentName": "CRMMockup + DialpadMockup",
+      "layoutRole": "page-assembled stage",
+      "category": "B",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual",
+        "supportVisual"
+      ],
+      "proposedWholeSlotId": "hero.stageVisual",
+      "mountedSlotId": "crmIntegration.hero.stageVisual",
+      "proposedLayerSlotIds": [
+        "hero.cRMMockup",
+        "hero.dialpadMockup"
+      ],
+      "mountedLayerSlotIds": [
+        "crmIntegration.hero.cRMMockup",
+        "crmIntegration.hero.dialpadMockup"
+      ],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "CRMMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "CRMMockup",
+          "line": 132
+        },
+        {
+          "component": "DialpadMockup",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "routeKey": "crmIntegration",
+      "routePath": "/tong-dai-tich-hop-crm/",
+      "editable": true,
+      "sectionKey": "directAnswer",
+      "sourceFile": "src/pages/CRMIntegrationPage.tsx",
+      "componentName": "CustomerPopupMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "directAnswer.visual",
+      "mountedSlotId": "crmIntegration.directAnswer.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "CustomerPopupMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "CustomerPopupMockup",
+          "line": 164
+        }
+      ]
+    },
+    {
+      "routeKey": "crmIntegration",
+      "routePath": "/tong-dai-tich-hop-crm/",
+      "editable": true,
+      "sectionKey": "capabilities",
+      "sourceFile": "src/pages/CRMIntegrationPage.tsx",
+      "componentName": "WidgetMockup + CRMMockup + CallTimelineMockup",
+      "layoutRole": "page-assembled stage",
+      "category": "B",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual",
+        "crmVisual",
+        "timelineVisual"
+      ],
+      "proposedWholeSlotId": "capabilities.stageVisual",
+      "mountedSlotId": "crmIntegration.capabilities.stageVisual",
+      "proposedLayerSlotIds": [
+        "capabilities.widgetMockup",
+        "capabilities.cRMMockup",
+        "capabilities.callTimelineMockup"
+      ],
+      "mountedLayerSlotIds": [
+        "crmIntegration.capabilities.widgetMockup",
+        "crmIntegration.capabilities.cRMMockup",
+        "crmIntegration.capabilities.callTimelineMockup"
+      ],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "WidgetMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "WidgetMockup",
+          "line": 260
+        },
+        {
+          "component": "CRMMockup",
+          "line": 296
+        },
+        {
+          "component": "CallTimelineMockup",
+          "line": 315
+        }
+      ]
+    },
+    {
+      "routeKey": "helpdeskIntegration",
+      "routePath": "/tong-dai-tich-hop-helpdesk/",
+      "editable": true,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/HelpdeskIntegrationPage.tsx",
+      "componentName": "HelpdeskFlowMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "hero.visual",
+      "mountedSlotId": "helpdeskIntegration.hero.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "HelpdeskFlowMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "HelpdeskFlowMockup",
+          "line": 124
+        }
+      ]
+    },
+    {
+      "routeKey": "helpdeskIntegration",
+      "routePath": "/tong-dai-tich-hop-helpdesk/",
+      "editable": true,
+      "sectionKey": "capabilities",
+      "sourceFile": "src/pages/HelpdeskIntegrationPage.tsx",
+      "componentName": "SupportContextMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "capabilities.visual",
+      "mountedSlotId": "helpdeskIntegration.capabilities.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "SupportContextMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "SupportContextMockup",
+          "line": 237
+        }
+      ]
+    },
+    {
+      "routeKey": "posIntegration",
+      "routePath": "/tong-dai-tich-hop-pos/",
+      "editable": true,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/POSIntegrationPage.tsx",
+      "componentName": "PosContextMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "hero.visual",
+      "mountedSlotId": "posIntegration.hero.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "PosContextMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "PosContextMockup",
+          "line": 120
+        }
+      ]
+    },
+    {
+      "routeKey": "posIntegration",
+      "routePath": "/tong-dai-tich-hop-pos/",
+      "editable": true,
+      "sectionKey": "capabilities",
+      "sourceFile": "src/pages/POSIntegrationPage.tsx",
+      "componentName": "SalesContextMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "capabilities.visual",
+      "mountedSlotId": "posIntegration.capabilities.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "SalesContextMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "SalesContextMockup",
+          "line": 233
+        }
+      ]
+    },
+    {
+      "routeKey": "posIntegration",
+      "routePath": "/tong-dai-tich-hop-pos/",
+      "editable": true,
+      "sectionKey": "retail",
+      "sourceFile": "src/pages/POSIntegrationPage.tsx",
+      "componentName": "PosContextMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "retail.visual",
+      "mountedSlotId": "posIntegration.retail.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "PosContextMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "PosContextMockup",
+          "line": 297
+        }
+      ]
+    },
+    {
+      "routeKey": "internationalCalling",
+      "routePath": "/tong-dai-quoc-te/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/InternationalCallingPage.tsx",
+      "componentName": "InternationalNumbersMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.internationalNumbersMockup",
+      "mountedSlotId": "internationalCalling.hero.internationalNumbersMockup",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "InternationalNumbersMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "InternationalNumbersMockup",
+          "line": 101
+        }
+      ]
+    },
+    {
+      "routeKey": "internationalCalling",
+      "routePath": "/tong-dai-quoc-te/",
+      "editable": false,
+      "sectionKey": "cachTrienKhai",
+      "sourceFile": "src/pages/InternationalCallingPage.tsx",
+      "componentName": "CallRoutingMockup + NumberDirectoryMockup",
+      "layoutRole": "page-assembled stage",
+      "category": "B",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "cachTrienKhai.stageVisual",
+      "mountedSlotId": "internationalCalling.cachTrienKhai.stageVisual",
+      "proposedLayerSlotIds": [
+        "cachTrienKhai.callRoutingMockup",
+        "cachTrienKhai.numberDirectoryMockup"
+      ],
+      "mountedLayerSlotIds": [
+        "internationalCalling.cachTrienKhai.callRoutingMockup",
+        "internationalCalling.cachTrienKhai.numberDirectoryMockup"
+      ],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "CallRoutingMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "CallRoutingMockup",
+          "line": 287
+        },
+        {
+          "component": "NumberDirectoryMockup",
+          "line": 307
+        }
+      ]
+    },
+    {
+      "routeKey": "hubspot",
+      "routePath": "/tich-hop/hubspot/",
+      "editable": true,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/HubspotIntegrationPage.tsx",
+      "componentName": "CrmRecordClickToCallMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "hero.visual",
+      "mountedSlotId": "hubspot.hero.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "CrmRecordClickToCallMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "CrmRecordClickToCallMockup",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "routeKey": "hubspot",
+      "routePath": "/tich-hop/hubspot/",
+      "editable": true,
+      "sectionKey": "uiPreview",
+      "sourceFile": "src/pages/HubspotIntegrationPage.tsx",
+      "componentName": "CustomerPopupMockup + CallTimelineMockup",
+      "layoutRole": "page-assembled stage",
+      "category": "B",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual",
+        "timelineVisual"
+      ],
+      "proposedWholeSlotId": "uiPreview.stageVisual",
+      "mountedSlotId": "hubspot.uiPreview.stageVisual",
+      "proposedLayerSlotIds": [
+        "uiPreview.customerPopupMockup",
+        "uiPreview.callTimelineMockup"
+      ],
+      "mountedLayerSlotIds": [
+        "hubspot.uiPreview.customerPopupMockup",
+        "hubspot.uiPreview.callTimelineMockup"
+      ],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "CustomerPopupMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "CustomerPopupMockup",
+          "line": 299
+        },
+        {
+          "component": "CallTimelineMockup",
+          "line": 306
+        }
+      ]
+    },
+    {
+      "routeKey": "salesforce",
+      "routePath": "/tich-hop/salesforce/",
+      "editable": true,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/SalesforceIntegrationPage.tsx",
+      "componentName": "CrmRecordClickToCallMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "hero.visual",
+      "mountedSlotId": "salesforce.hero.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "CrmRecordClickToCallMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "CrmRecordClickToCallMockup",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "routeKey": "salesforce",
+      "routePath": "/tich-hop/salesforce/",
+      "editable": true,
+      "sectionKey": "uiPreview",
+      "sourceFile": "src/pages/SalesforceIntegrationPage.tsx",
+      "componentName": "CustomerPopupMockup + CallTimelineMockup",
+      "layoutRole": "page-assembled stage",
+      "category": "B",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual",
+        "timelineVisual"
+      ],
+      "proposedWholeSlotId": "uiPreview.stageVisual",
+      "mountedSlotId": "salesforce.uiPreview.stageVisual",
+      "proposedLayerSlotIds": [
+        "uiPreview.customerPopupMockup",
+        "uiPreview.callTimelineMockup"
+      ],
+      "mountedLayerSlotIds": [
+        "salesforce.uiPreview.customerPopupMockup",
+        "salesforce.uiPreview.callTimelineMockup"
+      ],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "CustomerPopupMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "CustomerPopupMockup",
+          "line": 335
+        },
+        {
+          "component": "CallTimelineMockup",
+          "line": 340
+        }
+      ]
+    },
+    {
+      "routeKey": "zohoCrm",
+      "routePath": "/tich-hop/zoho-crm/",
+      "editable": true,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/ZohoCrmIntegrationPage.tsx",
+      "componentName": "CrmModuleContextMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "hero.visual",
+      "mountedSlotId": "zohoCrm.hero.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "CrmModuleContextMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "CrmModuleContextMockup",
+          "line": 143
+        }
+      ]
+    },
+    {
+      "routeKey": "zohoCrm",
+      "routePath": "/tich-hop/zoho-crm/",
+      "editable": true,
+      "sectionKey": "uiPreview",
+      "sourceFile": "src/pages/ZohoCrmIntegrationPage.tsx",
+      "componentName": "CustomerContextPanelMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "uiPreview.visual",
+      "mountedSlotId": "zohoCrm.uiPreview.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "CustomerContextPanelMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "CustomerContextPanelMockup",
+          "line": 312
+        }
+      ]
+    },
+    {
+      "routeKey": "freshdesk",
+      "routePath": "/tich-hop/freshdesk/",
+      "editable": true,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/FreshdeskIntegrationPage.tsx",
+      "componentName": "HelpdeskFlowMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "hero.visual",
+      "mountedSlotId": "freshdesk.hero.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "HelpdeskFlowMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "HelpdeskFlowMockup",
+          "line": 148
+        }
+      ]
+    },
+    {
+      "routeKey": "freshdesk",
+      "routePath": "/tich-hop/freshdesk/",
+      "editable": true,
+      "sectionKey": "supportContext",
+      "sourceFile": "src/pages/FreshdeskIntegrationPage.tsx",
+      "componentName": "SupportContextMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "supportContext.visual",
+      "mountedSlotId": "freshdesk.supportContext.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "SupportContextMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "SupportContextMockup",
+          "line": 304
+        }
+      ]
+    },
+    {
+      "routeKey": "freshdesk",
+      "routePath": "/tich-hop/freshdesk/",
+      "editable": true,
+      "sectionKey": "uiPreview",
+      "sourceFile": "src/pages/FreshdeskIntegrationPage.tsx",
+      "componentName": "HelpdeskFlowMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "uiPreview.visual",
+      "mountedSlotId": "freshdesk.uiPreview.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "HelpdeskFlowMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "HelpdeskFlowMockup",
+          "line": 363
+        }
+      ]
+    },
+    {
+      "routeKey": "zendesk",
+      "routePath": "/tich-hop/zendesk/",
+      "editable": true,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/ZendeskIntegrationPage.tsx",
+      "componentName": "SupportHandoverMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "hero.visual",
+      "mountedSlotId": "zendesk.hero.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "SupportHandoverMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "SupportHandoverMockup",
+          "line": 150
+        }
+      ]
+    },
+    {
+      "routeKey": "zendesk",
+      "routePath": "/tich-hop/zendesk/",
+      "editable": true,
+      "sectionKey": "uiPreview",
+      "sourceFile": "src/pages/ZendeskIntegrationPage.tsx",
+      "componentName": "SupportHandoverMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "uiPreview.visual",
+      "mountedSlotId": "zendesk.uiPreview.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "SupportHandoverMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "SupportHandoverMockup",
+          "line": 359
+        }
+      ]
+    },
+    {
+      "routeKey": "education",
+      "routePath": "/nganh/giao-duc/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/IndustryPage.tsx",
+      "componentName": "EducationVisual",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.educationVisual",
+      "mountedSlotId": "education.hero.educationVisual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "EducationVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "EducationVisual",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "routeKey": "finance",
+      "routePath": "/nganh/tai-chinh/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/IndustryPage.tsx",
+      "componentName": "FinanceVisual",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.financeVisual",
+      "mountedSlotId": "finance.hero.financeVisual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "FinanceVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "FinanceVisual",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "routeKey": "insurance",
+      "routePath": "/nganh/bao-hiem/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/IndustryPage.tsx",
+      "componentName": "InsuranceVisual",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.insuranceVisual",
+      "mountedSlotId": "insurance.hero.insuranceVisual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "InsuranceVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "InsuranceVisual",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "routeKey": "realEstate",
+      "routePath": "/nganh/bat-dong-san/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/IndustryPage.tsx",
+      "componentName": "RealEstateVisual",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.realEstateVisual",
+      "mountedSlotId": "realEstate.hero.realEstateVisual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "RealEstateVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "RealEstateVisual",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "routeKey": "ecommerce",
+      "routePath": "/nganh/thuong-mai-dien-tu/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/IndustryPage.tsx",
+      "componentName": "EcommerceVisual",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.ecommerceVisual",
+      "mountedSlotId": "ecommerce.hero.ecommerceVisual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "EcommerceVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "EcommerceVisual",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "routeKey": "bpo",
+      "routePath": "/nganh/bpo/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/IndustryPage.tsx",
+      "componentName": "BpoVisual",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.bpoVisual",
+      "mountedSlotId": "bpo.hero.bpoVisual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "BpoVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "BpoVisual",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "routeKey": "blog",
+      "routePath": "/blog/",
+      "editable": true,
+      "sectionKey": "hero",
+      "sourceFile": "src/components/blog/BlogHero.tsx",
+      "componentName": "BlogHeroVisual",
+      "layoutRole": "EditableVisual wrapper",
+      "category": "A",
+      "currentOwner": "content-studio",
+      "currentMediaSlotIds": [
+        "visual"
+      ],
+      "proposedWholeSlotId": "hero.visual",
+      "mountedSlotId": "blog.hero.visual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "BlogHeroVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "BlogHeroVisual",
+          "line": 88
+        }
+      ]
+    }
+  ],
+  "dynamicRows": [
+    {
+      "routeKey": "blog",
+      "routePath": "/blog/",
+      "editable": true,
+      "sectionKey": null,
+      "sourceFile": "src/components/blog/WpBlogArchive.tsx",
+      "componentName": "PostVisual",
+      "layoutRole": "dynamic post image",
+      "category": "C",
+      "currentOwner": "wordpress-post",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": null,
+      "proposedLayerSlotIds": [],
+      "fallbackComponent": null,
+      "dynamicDataSource": "wp:featuredmedia (post)",
+      "reasonExcluded": "featured image belongs to the post; never frozen into a manifest"
+    },
+    {
+      "routeKey": "blog",
+      "routePath": "/blog/",
+      "editable": true,
+      "sectionKey": "hero",
+      "sourceFile": "src/components/blog/BlogHero.tsx",
+      "componentName": "PostVisual",
+      "layoutRole": "dynamic post image",
+      "category": "C",
+      "currentOwner": "wordpress-post",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": null,
+      "proposedLayerSlotIds": [],
+      "fallbackComponent": null,
+      "dynamicDataSource": "wp:featuredmedia (post)",
+      "reasonExcluded": "featured image belongs to the post; never frozen into a manifest"
+    }
+  ],
+  "withoutOwner": [
+    {
+      "routeKey": "gcallsPlus",
+      "routePath": "/gcalls-plus-webphone/",
+      "editable": true,
+      "sectionKey": "overview",
+      "sourceFile": "src/components/gcalls-plus/GcallsPlusOverview.tsx",
+      "componentName": "DashboardMain",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "overview.dashboardMain",
+      "mountedSlotId": "gcallsPlus.overview.dashboardMain",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "DashboardMain",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "DashboardMain",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "routeKey": "internationalCalling",
+      "routePath": "/tong-dai-quoc-te/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/InternationalCallingPage.tsx",
+      "componentName": "InternationalNumbersMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.internationalNumbersMockup",
+      "mountedSlotId": "internationalCalling.hero.internationalNumbersMockup",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "InternationalNumbersMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "InternationalNumbersMockup",
+          "line": 101
+        }
+      ]
+    },
+    {
+      "routeKey": "education",
+      "routePath": "/nganh/giao-duc/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/IndustryPage.tsx",
+      "componentName": "EducationVisual",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.educationVisual",
+      "mountedSlotId": "education.hero.educationVisual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "EducationVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "EducationVisual",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "routeKey": "finance",
+      "routePath": "/nganh/tai-chinh/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/IndustryPage.tsx",
+      "componentName": "FinanceVisual",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.financeVisual",
+      "mountedSlotId": "finance.hero.financeVisual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "FinanceVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "FinanceVisual",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "routeKey": "insurance",
+      "routePath": "/nganh/bao-hiem/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/IndustryPage.tsx",
+      "componentName": "InsuranceVisual",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.insuranceVisual",
+      "mountedSlotId": "insurance.hero.insuranceVisual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "InsuranceVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "InsuranceVisual",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "routeKey": "realEstate",
+      "routePath": "/nganh/bat-dong-san/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/IndustryPage.tsx",
+      "componentName": "RealEstateVisual",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.realEstateVisual",
+      "mountedSlotId": "realEstate.hero.realEstateVisual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "RealEstateVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "RealEstateVisual",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "routeKey": "ecommerce",
+      "routePath": "/nganh/thuong-mai-dien-tu/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/IndustryPage.tsx",
+      "componentName": "EcommerceVisual",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.ecommerceVisual",
+      "mountedSlotId": "ecommerce.hero.ecommerceVisual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "EcommerceVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "EcommerceVisual",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "routeKey": "bpo",
+      "routePath": "/nganh/bpo/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/IndustryPage.tsx",
+      "componentName": "BpoVisual",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.bpoVisual",
+      "mountedSlotId": "bpo.hero.bpoVisual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "BpoVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "BpoVisual",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "routeKey": "internationalCalling",
+      "routePath": "/tong-dai-quoc-te/",
+      "editable": false,
+      "sectionKey": "cachTrienKhai",
+      "sourceFile": "src/pages/InternationalCallingPage.tsx",
+      "componentName": "CallRoutingMockup + NumberDirectoryMockup",
+      "layoutRole": "page-assembled stage",
+      "category": "B",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "cachTrienKhai.stageVisual",
+      "mountedSlotId": "internationalCalling.cachTrienKhai.stageVisual",
+      "proposedLayerSlotIds": [
+        "cachTrienKhai.callRoutingMockup",
+        "cachTrienKhai.numberDirectoryMockup"
+      ],
+      "mountedLayerSlotIds": [
+        "internationalCalling.cachTrienKhai.callRoutingMockup",
+        "internationalCalling.cachTrienKhai.numberDirectoryMockup"
+      ],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "CallRoutingMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "CallRoutingMockup",
+          "line": 287
+        },
+        {
+          "component": "NumberDirectoryMockup",
+          "line": 307
+        }
+      ]
+    }
+  ],
+  "blocked": [
+    {
+      "routeKey": "internationalCalling",
+      "routePath": "/tong-dai-quoc-te/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/InternationalCallingPage.tsx",
+      "componentName": "InternationalNumbersMockup",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.internationalNumbersMockup",
+      "mountedSlotId": "internationalCalling.hero.internationalNumbersMockup",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "InternationalNumbersMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "InternationalNumbersMockup",
+          "line": 101
+        }
+      ]
+    },
+    {
+      "routeKey": "education",
+      "routePath": "/nganh/giao-duc/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/IndustryPage.tsx",
+      "componentName": "EducationVisual",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.educationVisual",
+      "mountedSlotId": "education.hero.educationVisual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "EducationVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "EducationVisual",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "routeKey": "finance",
+      "routePath": "/nganh/tai-chinh/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/IndustryPage.tsx",
+      "componentName": "FinanceVisual",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.financeVisual",
+      "mountedSlotId": "finance.hero.financeVisual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "FinanceVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "FinanceVisual",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "routeKey": "insurance",
+      "routePath": "/nganh/bao-hiem/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/IndustryPage.tsx",
+      "componentName": "InsuranceVisual",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.insuranceVisual",
+      "mountedSlotId": "insurance.hero.insuranceVisual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "InsuranceVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "InsuranceVisual",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "routeKey": "realEstate",
+      "routePath": "/nganh/bat-dong-san/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/IndustryPage.tsx",
+      "componentName": "RealEstateVisual",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.realEstateVisual",
+      "mountedSlotId": "realEstate.hero.realEstateVisual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "RealEstateVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "RealEstateVisual",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "routeKey": "ecommerce",
+      "routePath": "/nganh/thuong-mai-dien-tu/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/IndustryPage.tsx",
+      "componentName": "EcommerceVisual",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.ecommerceVisual",
+      "mountedSlotId": "ecommerce.hero.ecommerceVisual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "EcommerceVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "EcommerceVisual",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "routeKey": "bpo",
+      "routePath": "/nganh/bpo/",
+      "editable": false,
+      "sectionKey": "hero",
+      "sourceFile": "src/pages/IndustryPage.tsx",
+      "componentName": "BpoVisual",
+      "layoutRole": "ProductVisual wrapper",
+      "category": "A",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "hero.bpoVisual",
+      "mountedSlotId": "bpo.hero.bpoVisual",
+      "proposedLayerSlotIds": [],
+      "mountedLayerSlotIds": [],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "BpoVisual",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "BpoVisual",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "routeKey": "internationalCalling",
+      "routePath": "/tong-dai-quoc-te/",
+      "editable": false,
+      "sectionKey": "cachTrienKhai",
+      "sourceFile": "src/pages/InternationalCallingPage.tsx",
+      "componentName": "CallRoutingMockup + NumberDirectoryMockup",
+      "layoutRole": "page-assembled stage",
+      "category": "B",
+      "currentOwner": "code-only",
+      "currentMediaSlotIds": [],
+      "proposedWholeSlotId": "cachTrienKhai.stageVisual",
+      "mountedSlotId": "internationalCalling.cachTrienKhai.stageVisual",
+      "proposedLayerSlotIds": [
+        "cachTrienKhai.callRoutingMockup",
+        "cachTrienKhai.numberDirectoryMockup"
+      ],
+      "mountedLayerSlotIds": [
+        "internationalCalling.cachTrienKhai.callRoutingMockup",
+        "internationalCalling.cachTrienKhai.numberDirectoryMockup"
+      ],
+      "declaredCompositeEvidence": null,
+      "fallbackComponent": "CallRoutingMockup",
+      "dynamicDataSource": null,
+      "members": [
+        {
+          "component": "CallRoutingMockup",
+          "line": 287
+        },
+        {
+          "component": "NumberDirectoryMockup",
+          "line": 307
+        }
+      ]
+    }
+  ]
+}
