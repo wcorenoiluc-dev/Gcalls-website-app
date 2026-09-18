@@ -266,16 +266,6 @@
       "detail": "alt=\"Ảnh zendesk\""
     },
     {
-      "name": "[blog cover] renders at least one editable visual",
-      "pass": false,
-      "detail": "found 0"
-    },
-    {
-      "name": "[blog cover] renders the published attachment",
-      "pass": false,
-      "detail": "(none)"
-    },
-    {
       "name": "[home natural] renders at least one editable visual",
       "pass": true,
       "detail": "found 2"
@@ -287,18 +277,48 @@
     },
     {
       "name": "[home natural] renders in the declared display mode",
-      "pass": false,
-      "detail": "got contain"
+      "pass": true,
+      "detail": "got natural"
     },
     {
       "name": "[home natural] carries alt text",
       "pass": true,
-      "detail": "alt=\"Ảnh home\""
+      "detail": "alt=\"Giao diện CRM\""
+    },
+    {
+      "name": "BLOG_FEATURED_RUNTIME: featured post owns the hero column",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "BLOG_FEATURED_RUNTIME: a featured article is rendered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fixture can reach the no-featured-post state",
+      "pass": true,
+      "detail": "{\"mode\":\"none\",\"changed\":1,\"published\":0}"
+    },
+    {
+      "name": "BLOG_FALLBACK_RUNTIME: the editable visual fills the empty column",
+      "pass": true,
+      "detail": "/2026/09/m7-seed-jpg.jpg"
+    },
+    {
+      "name": "BLOG_FALLBACK_RUNTIME: it renders in cover mode",
+      "pass": true,
+      "detail": "cover"
+    },
+    {
+      "name": "BLOG_FALLBACK_RUNTIME: posts restored, featured takes the column back",
+      "pass": true,
+      "detail": ""
     },
     {
       "name": "reset ran on every seeded section",
-      "pass": false,
-      "detail": "[{\"route\":\"home\",\"section\":\"callTimeline\",\"restored\":false},{\"route\":\"gcallsPlus\",\"section\":\"hero\",\"restored\":false}]"
+      "pass": true,
+      "detail": "[]"
     },
     {
       "name": "[home reset] the seeded attachment is gone",
@@ -431,16 +451,6 @@
       "detail": ""
     },
     {
-      "name": "[blog reset] the seeded attachment is gone",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "[blog reset] the page still renders (mockup restored)",
-      "pass": true,
-      "detail": ""
-    },
-    {
       "name": "[home reset] the seeded attachment is gone",
       "pass": true,
       "detail": ""
@@ -562,14 +572,6 @@
       "rendered": true
     },
     {
-      "route": "blog",
-      "section": "hero",
-      "slot": "visual",
-      "mode": "cover",
-      "visuals": 0,
-      "rendered": false
-    },
-    {
       "route": "home",
       "section": "crm",
       "slot": "visual",
@@ -594,6 +596,6 @@
     "zendesk",
     "blog"
   ],
-  "passed": 87,
-  "total": 91
+  "passed": 93,
+  "total": 93
 }
