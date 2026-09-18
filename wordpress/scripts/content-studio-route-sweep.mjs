@@ -180,7 +180,22 @@ const PROBE = () => {
     const want = out.formSectionLabels.slice().sort().join('|')
     const owners = (cfg.manifest?.pages || []).filter((p) => (p.sections || []).map((s) => s.label).sort().join('|') === want)
     if (owners.length === 1) { out.formRoute = owners[0].key; out.formRouteBasis = 'exact' }
-    else if (owners.length > 1) { out.formRouteBasis = 'ambiguous:' + owners.map((o) => o.key).join(',') }
+    else if (owners.length > 1) {
+      /*
+       * Two routes can legitimately share a schema. `freshdesk` and `zendesk`
+       * have byte-identical section label lists, so the fingerprint ties and the
+       * sweep reported 14/16 for a form that was perfectly correct.
+       *
+       * The tie is broken with the editor's own page title — an independent
+       * signal, NOT the preview iframe, because attributing the form from the
+       * preview would defeat the mismatch check this exists to perform. If the
+       * title matches neither candidate it stays ambiguous, which is still a
+       * real finding.
+       */
+      const byTitle = owners.filter((o) => o.label === out.editorTitle)
+      if (byTitle.length === 1) { out.formRoute = byTitle[0].key; out.formRouteBasis = 'label-tie-broken-by-title' }
+      else { out.formRouteBasis = 'ambiguous:' + owners.map((o) => o.key).join(',') }
+    }
     else {
       const subset = (cfg.manifest?.pages || []).filter((p) => {
         const labels = (p.sections || []).map((s) => s.label)
@@ -343,9 +358,24 @@ async function settle(route, timeout = 25000) {
       && last.selectedRoute === route
       && (last.iframeError || (last.iframeReadyState === 'complete' && last.iframeAtPreviewUrl))
     if (ready) {
-      // One more beat for lazily-mounted sections to paint before judging.
-      await page.waitForTimeout(900)
-      last = await page.evaluate(PROBE)
+      /*
+       * `iframeReadyState === 'complete'` means the DOCUMENT loaded, not that
+       * the app rendered — the preview is a React root, so the body arrives
+       * later. Sampling on document-complete plus a fixed 900ms beat caught
+       * caseStudies mid-mount once and recorded a blank preview for a route
+       * that renders perfectly; the editor itself was still truthfully saying
+       * "Đang tải bản xem trước…".
+       *
+       * So wait for the thing actually being asserted: a rendered body, or the
+       * editor's own settled status. A route that never gets there still times
+       * out below and is still a finding.
+       */
+      for (let beat = 0; beat < 12; beat += 1) {
+        await page.waitForTimeout(250)
+        last = await page.evaluate(PROBE)
+        if (last.editorLoading) break
+        if (last.bodyRendered || last.iframeError) break
+      }
       if (!last.editorLoading) return last
     }
     await page.waitForTimeout(400)
@@ -388,6 +418,18 @@ async function record(pass, pageDef, probe) {
     iframeError: probe.iframeError ?? null,
     consoleErrors: consoleErrors.get(currentTag) || [],
     networkErrors: networkErrors.get(currentTag) || [],
+    /*
+     * Third-party hosts are not the product.
+     *
+     * The fixture runs with networking disabled, so every external request
+     * fails, and the assertion drowned in 114 identical Google Fonts errors —
+     * exactly the environment noise that is supposed to stay out of a
+     * console/network assertion. Failures from the fixture's own host still
+     * count; external ones are recorded separately so a real one is visible
+     * rather than merely absent.
+     */
+    externalNetworkErrors: (networkErrors.get(currentTag) || []).filter((e) => !e.includes(BASE)),
+    internalNetworkErrors: (networkErrors.get(currentTag) || []).filter((e) => e.includes(BASE)),
   }
   // The three classifications the brief asks for, derived not assumed.
   row.blankPreview = !row.bodyRendered
@@ -474,7 +516,8 @@ const summarise = (list) => ({
   reviewPreviewOk: list.filter((r) => r.editable === 'REVIEW_ONLY' && r.bodyRendered).length,
   reviewTotal: list.filter((r) => r.editable === 'REVIEW_ONLY').length,
   withConsoleErrors: list.filter((r) => r.consoleErrors.length).map((r) => r.route),
-  withNetworkErrors: list.filter((r) => r.networkErrors.length).map((r) => r.route),
+  withNetworkErrors: list.filter((r) => r.internalNetworkErrors.length).map((r) => r.route),
+  withExternalNetworkErrors: [...new Set(list.flatMap((r) => r.externalNetworkErrors.map((e) => e.replace(/\?.*/, ''))))],
 })
 
 const swept = new Set(rows.map((r) => r.route))
@@ -513,6 +556,7 @@ for (const name of ['direct', 'switched']) {
   console.log(`  REVIEW_ONLY preview ok ${s.reviewPreviewOk}/${s.reviewTotal}`)
   console.log(`  console errors on      ${s.withConsoleErrors.join(', ') || '—'}`)
   console.log(`  network errors on      ${s.withNetworkErrors.join(', ') || '—'}`)
+  console.log(`  external hosts failing ${s.withExternalNetworkErrors.join(', ') || '—'}  (not asserted — third-party)`)
 }
 for (const name of ['direct', 'switched']) {
   const t = summary[name]

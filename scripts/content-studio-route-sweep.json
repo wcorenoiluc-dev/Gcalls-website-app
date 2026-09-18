@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-09-16T12:47:46.613Z",
-  "base": "http://127.0.0.1:9600",
+  "generatedAt": "2026-09-18T17:50:45.950Z",
+  "base": "http://127.0.0.1:9777",
   "manifestPages": 38,
   "routesSwept": 38,
   "complete": true,
@@ -16,20 +16,22 @@
     "internationalCalling"
   ],
   "spotlightMissing": [],
+  "timedOut": [],
+  "lostClicks": [],
+  "navFailures": [],
   "direct": {
     "routes": 38,
     "blankPreview": [],
     "staleContent": [],
     "routeMismatch": [],
-    "editableSchemaOk": 9,
-    "editableTotal": 9,
-    "reviewPreviewOk": 29,
-    "reviewTotal": 29,
-    "withConsoleErrors": [
-      "guides"
-    ],
-    "withNetworkErrors": [
-      "guides"
+    "editableSchemaOk": 16,
+    "editableTotal": 16,
+    "reviewPreviewOk": 22,
+    "reviewTotal": 22,
+    "withConsoleErrors": [],
+    "withNetworkErrors": [],
+    "withExternalNetworkErrors": [
+      "GET https://fonts.googleapis.com/css2"
     ]
   },
   "switched": {
@@ -37,15 +39,14 @@
     "blankPreview": [],
     "staleContent": [],
     "routeMismatch": [],
-    "editableSchemaOk": 9,
-    "editableTotal": 9,
-    "reviewPreviewOk": 29,
-    "reviewTotal": 29,
-    "withConsoleErrors": [
-      "blog"
-    ],
-    "withNetworkErrors": [
-      "blog"
+    "editableSchemaOk": 16,
+    "editableTotal": 16,
+    "reviewPreviewOk": 22,
+    "reviewTotal": 22,
+    "withConsoleErrors": [],
+    "withNetworkErrors": [],
+    "withExternalNetworkErrors": [
+      "GET https://fonts.googleapis.com/css2"
     ]
   },
   "rows": [
@@ -73,15 +74,21 @@
       "hasMain": true,
       "hasFooter": true,
       "mainSections": 13,
-      "mainTextLength": 20012,
+      "mainTextLength": 19619,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview cập nhật lúc 7:32:29 PM",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -113,12 +120,18 @@
       "mainTextLength": 3701,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview cập nhật lúc 7:32:39 PM",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -150,12 +163,18 @@
       "mainTextLength": 12107,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview cập nhật lúc 7:32:49 PM",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -187,12 +206,18 @@
       "mainTextLength": 10113,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview cập nhật lúc 7:32:59 PM",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -224,12 +249,18 @@
       "mainTextLength": 10757,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview cập nhật lúc 7:33:10 PM",
+      "previewStatus": "Không thể tải bản xem trước (CS-PRV-EMPTY: 0 section(s), 0 chars)Thử lạiMở trang công khai",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -258,15 +289,21 @@
       "hasMain": true,
       "hasFooter": true,
       "mainSections": 12,
-      "mainTextLength": 10275,
+      "mainTextLength": 9926,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview cập nhật lúc 7:33:21 PM",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -295,15 +332,21 @@
       "hasMain": true,
       "hasFooter": true,
       "mainSections": 6,
-      "mainTextLength": 3749,
+      "mainTextLength": 3528,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview cập nhật lúc 7:33:31 PM",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -332,15 +375,21 @@
       "hasMain": true,
       "hasFooter": true,
       "mainSections": 20,
-      "mainTextLength": 11272,
+      "mainTextLength": 10739,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview cập nhật lúc 7:33:42 PM",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -369,15 +418,21 @@
       "hasMain": true,
       "hasFooter": true,
       "mainSections": 16,
-      "mainTextLength": 9042,
+      "mainTextLength": 8477,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview cập nhật lúc 7:33:54 PM",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -387,15 +442,17 @@
       "route": "posIntegration",
       "path": "/tong-dai-tich-hop-pos/",
       "label": "Tích hợp POS",
-      "editable": "REVIEW_ONLY",
-      "declaredSections": 0,
+      "editable": "EDITABLE",
+      "declaredSections": 16,
       "selectedRoute": "posIntegration",
       "formRoute": "posIntegration",
-      "formRouteBasis": "title-only",
-      "formSections": 0,
-      "openSections": [],
+      "formRouteBasis": "exact",
+      "formSections": 16,
+      "openSections": [
+        "hero"
+      ],
       "editorSchemaMatches": true,
-      "reviewBadge": true,
+      "reviewBadge": false,
       "iframeRoute": "posIntegration",
       "iframePathname": "/tong-dai-tich-hop-pos/",
       "shellRouteKey": "posIntegration",
@@ -407,12 +464,18 @@
       "mainTextLength": 8734,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/tong-dai-tich-hop-pos/).",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -442,12 +505,18 @@
       "mainTextLength": 13001,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/tong-dai-quoc-te/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -477,12 +546,18 @@
       "mainTextLength": 3068,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/tich-hop/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -492,15 +567,17 @@
       "route": "hubspot",
       "path": "/tich-hop/hubspot/",
       "label": "HubSpot",
-      "editable": "REVIEW_ONLY",
-      "declaredSections": 0,
+      "editable": "EDITABLE",
+      "declaredSections": 15,
       "selectedRoute": "hubspot",
       "formRoute": "hubspot",
-      "formRouteBasis": "title-only",
-      "formSections": 0,
-      "openSections": [],
+      "formRouteBasis": "exact",
+      "formSections": 15,
+      "openSections": [
+        "hero"
+      ],
       "editorSchemaMatches": true,
-      "reviewBadge": true,
+      "reviewBadge": false,
       "iframeRoute": "hubspot",
       "iframePathname": "/tich-hop/hubspot/",
       "shellRouteKey": "hubspot",
@@ -512,12 +589,18 @@
       "mainTextLength": 8628,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/tich-hop/hubspot/).",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -527,15 +610,17 @@
       "route": "salesforce",
       "path": "/tich-hop/salesforce/",
       "label": "Salesforce",
-      "editable": "REVIEW_ONLY",
-      "declaredSections": 0,
+      "editable": "EDITABLE",
+      "declaredSections": 17,
       "selectedRoute": "salesforce",
       "formRoute": "salesforce",
-      "formRouteBasis": "title-only",
-      "formSections": 0,
-      "openSections": [],
+      "formRouteBasis": "exact",
+      "formSections": 17,
+      "openSections": [
+        "hero"
+      ],
       "editorSchemaMatches": true,
-      "reviewBadge": true,
+      "reviewBadge": false,
       "iframeRoute": "salesforce",
       "iframePathname": "/tich-hop/salesforce/",
       "shellRouteKey": "salesforce",
@@ -547,12 +632,18 @@
       "mainTextLength": 9720,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/tich-hop/salesforce/).",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -562,15 +653,17 @@
       "route": "zohoCrm",
       "path": "/tich-hop/zoho-crm/",
       "label": "Zoho CRM",
-      "editable": "REVIEW_ONLY",
-      "declaredSections": 0,
+      "editable": "EDITABLE",
+      "declaredSections": 17,
       "selectedRoute": "zohoCrm",
       "formRoute": "zohoCrm",
-      "formRouteBasis": "title-only",
-      "formSections": 0,
-      "openSections": [],
+      "formRouteBasis": "exact",
+      "formSections": 17,
+      "openSections": [
+        "hero"
+      ],
       "editorSchemaMatches": true,
-      "reviewBadge": true,
+      "reviewBadge": false,
       "iframeRoute": "zohoCrm",
       "iframePathname": "/tich-hop/zoho-crm/",
       "shellRouteKey": "zohoCrm",
@@ -582,12 +675,18 @@
       "mainTextLength": 8977,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/tich-hop/zoho-crm/).",
+      "previewStatus": "Không thể tải bản xem trước (CS-PRV-EMPTY: 0 section(s), 0 chars)Thử lạiMở trang công khai",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -597,15 +696,17 @@
       "route": "freshdesk",
       "path": "/tich-hop/freshdesk/",
       "label": "Freshdesk",
-      "editable": "REVIEW_ONLY",
-      "declaredSections": 0,
+      "editable": "EDITABLE",
+      "declaredSections": 18,
       "selectedRoute": "freshdesk",
       "formRoute": "freshdesk",
-      "formRouteBasis": "title-only",
-      "formSections": 0,
-      "openSections": [],
+      "formRouteBasis": "label-tie-broken-by-title",
+      "formSections": 18,
+      "openSections": [
+        "hero"
+      ],
       "editorSchemaMatches": true,
-      "reviewBadge": true,
+      "reviewBadge": false,
       "iframeRoute": "freshdesk",
       "iframePathname": "/tich-hop/freshdesk/",
       "shellRouteKey": "freshdesk",
@@ -617,12 +718,18 @@
       "mainTextLength": 10348,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/tich-hop/freshdesk/).",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -632,15 +739,17 @@
       "route": "zendesk",
       "path": "/tich-hop/zendesk/",
       "label": "Zendesk",
-      "editable": "REVIEW_ONLY",
-      "declaredSections": 0,
+      "editable": "EDITABLE",
+      "declaredSections": 18,
       "selectedRoute": "zendesk",
       "formRoute": "zendesk",
-      "formRouteBasis": "title-only",
-      "formSections": 0,
-      "openSections": [],
+      "formRouteBasis": "label-tie-broken-by-title",
+      "formSections": 18,
+      "openSections": [
+        "hero"
+      ],
       "editorSchemaMatches": true,
-      "reviewBadge": true,
+      "reviewBadge": false,
       "iframeRoute": "zendesk",
       "iframePathname": "/tich-hop/zendesk/",
       "shellRouteKey": "zendesk",
@@ -652,12 +761,18 @@
       "mainTextLength": 10679,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/tich-hop/zendesk/).",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -687,12 +802,18 @@
       "mainTextLength": 2310,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/nganh/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -722,12 +843,18 @@
       "mainTextLength": 8307,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/nganh/giao-duc/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -757,12 +884,18 @@
       "mainTextLength": 7930,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/nganh/tai-chinh/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -792,12 +925,18 @@
       "mainTextLength": 7770,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/nganh/bao-hiem/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -827,12 +966,18 @@
       "mainTextLength": 7784,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/nganh/bat-dong-san/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -862,12 +1007,18 @@
       "mainTextLength": 8311,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/nganh/thuong-mai-dien-tu/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -897,12 +1048,18 @@
       "mainTextLength": 7741,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/nganh/bpo/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -932,12 +1089,18 @@
       "mainTextLength": 6222,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/bang-gia/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -967,12 +1130,18 @@
       "mainTextLength": 3148,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/uoc-tinh-chi-phi/).",
+      "previewStatus": "Không thể tải bản xem trước (CS-PRV-EMPTY: 0 section(s), 0 chars)Thử lạiMở trang công khai",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1002,12 +1171,18 @@
       "mainTextLength": 2047,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/tai-nguyen/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1017,15 +1192,17 @@
       "route": "blog",
       "path": "/blog/",
       "label": "Blog",
-      "editable": "REVIEW_ONLY",
-      "declaredSections": 0,
+      "editable": "EDITABLE",
+      "declaredSections": 4,
       "selectedRoute": "blog",
       "formRoute": "blog",
-      "formRouteBasis": "title-only",
-      "formSections": 0,
-      "openSections": [],
+      "formRouteBasis": "exact",
+      "formSections": 4,
+      "openSections": [
+        "hero"
+      ],
       "editorSchemaMatches": true,
-      "reviewBadge": true,
+      "reviewBadge": false,
       "iframeRoute": "blog",
       "iframePathname": "/blog/",
       "shellRouteKey": "blog",
@@ -1033,16 +1210,22 @@
       "hasHeader": true,
       "hasMain": true,
       "hasFooter": true,
-      "mainSections": 8,
-      "mainTextLength": 7515,
+      "mainSections": 6,
+      "mainTextLength": 2717,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/blog/).",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1072,16 +1255,18 @@
       "mainTextLength": 9535,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/tai-nguyen/guides/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
-      "consoleErrors": [
-        "Failed to load resource: the server responded with a status of 404 (Not Found)"
-      ],
+      "consoleErrors": [],
       "networkErrors": [
-        "404 http://127.0.0.1:9600/wp-json/wp/v2/gcalls_hub?per_page=100&_fields=id,name,slug,count"
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
       ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1111,12 +1296,18 @@
       "mainTextLength": 9042,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/tai-nguyen/case-studies/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1146,12 +1337,18 @@
       "mainTextLength": 7111,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/tai-nguyen/ebook/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1181,12 +1378,18 @@
       "mainTextLength": 16536,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/tai-nguyen/glossary/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1216,12 +1419,18 @@
       "mainTextLength": 5555,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/tai-nguyen/faq/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1251,12 +1460,18 @@
       "mainTextLength": 2685,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/cong-ty/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1286,12 +1501,18 @@
       "mainTextLength": 13805,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/cong-ty/khach-hang/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1321,12 +1542,18 @@
       "mainTextLength": 14599,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/cong-ty/doi-tac/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1356,12 +1583,18 @@
       "mainTextLength": 901,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/lien-he/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1391,12 +1624,18 @@
       "mainTextLength": 852,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Preview sẵn sàng (/referral/).",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1425,15 +1664,23 @@
       "hasMain": true,
       "hasFooter": true,
       "mainSections": 13,
-      "mainTextLength": 20007,
+      "mainTextLength": 19619,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1465,12 +1712,20 @@
       "mainTextLength": 3701,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1502,12 +1757,20 @@
       "mainTextLength": 12107,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1539,12 +1802,20 @@
       "mainTextLength": 10113,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Không thể tải bản xem trước (CS-PRV-EMPTY: 0 section(s), 0 chars)Thử lạiMở trang công khai",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1576,12 +1847,20 @@
       "mainTextLength": 10757,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1610,15 +1889,23 @@
       "hasMain": true,
       "hasFooter": true,
       "mainSections": 12,
-      "mainTextLength": 10275,
+      "mainTextLength": 9926,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1647,15 +1934,23 @@
       "hasMain": true,
       "hasFooter": true,
       "mainSections": 6,
-      "mainTextLength": 3749,
+      "mainTextLength": 3528,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Không thể tải bản xem trước (CS-PRV-EMPTY: 0 section(s), 0 chars)Thử lạiMở trang công khai",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1684,15 +1979,23 @@
       "hasMain": true,
       "hasFooter": true,
       "mainSections": 20,
-      "mainTextLength": 11267,
+      "mainTextLength": 10739,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1721,15 +2024,23 @@
       "hasMain": true,
       "hasFooter": true,
       "mainSections": 16,
-      "mainTextLength": 9042,
+      "mainTextLength": 8477,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1739,15 +2050,17 @@
       "route": "posIntegration",
       "path": "/tong-dai-tich-hop-pos/",
       "label": "Tích hợp POS",
-      "editable": "REVIEW_ONLY",
-      "declaredSections": 0,
+      "editable": "EDITABLE",
+      "declaredSections": 16,
       "selectedRoute": "posIntegration",
       "formRoute": "posIntegration",
-      "formRouteBasis": "title-only",
-      "formSections": 0,
-      "openSections": [],
+      "formRouteBasis": "exact",
+      "formSections": 16,
+      "openSections": [
+        "hero"
+      ],
       "editorSchemaMatches": true,
-      "reviewBadge": true,
+      "reviewBadge": false,
       "iframeRoute": "posIntegration",
       "iframePathname": "/tong-dai-tich-hop-pos/",
       "shellRouteKey": "posIntegration",
@@ -1759,12 +2072,20 @@
       "mainTextLength": 8734,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1794,12 +2115,20 @@
       "mainTextLength": 13001,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1829,12 +2158,20 @@
       "mainTextLength": 3068,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1844,15 +2181,17 @@
       "route": "hubspot",
       "path": "/tich-hop/hubspot/",
       "label": "HubSpot",
-      "editable": "REVIEW_ONLY",
-      "declaredSections": 0,
+      "editable": "EDITABLE",
+      "declaredSections": 15,
       "selectedRoute": "hubspot",
       "formRoute": "hubspot",
-      "formRouteBasis": "title-only",
-      "formSections": 0,
-      "openSections": [],
+      "formRouteBasis": "exact",
+      "formSections": 15,
+      "openSections": [
+        "hero"
+      ],
       "editorSchemaMatches": true,
-      "reviewBadge": true,
+      "reviewBadge": false,
       "iframeRoute": "hubspot",
       "iframePathname": "/tich-hop/hubspot/",
       "shellRouteKey": "hubspot",
@@ -1861,15 +2200,23 @@
       "hasMain": true,
       "hasFooter": true,
       "mainSections": 17,
-      "mainTextLength": 8623,
+      "mainTextLength": 8628,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1879,15 +2226,17 @@
       "route": "salesforce",
       "path": "/tich-hop/salesforce/",
       "label": "Salesforce",
-      "editable": "REVIEW_ONLY",
-      "declaredSections": 0,
+      "editable": "EDITABLE",
+      "declaredSections": 17,
       "selectedRoute": "salesforce",
       "formRoute": "salesforce",
-      "formRouteBasis": "title-only",
-      "formSections": 0,
-      "openSections": [],
+      "formRouteBasis": "exact",
+      "formSections": 17,
+      "openSections": [
+        "hero"
+      ],
       "editorSchemaMatches": true,
-      "reviewBadge": true,
+      "reviewBadge": false,
       "iframeRoute": "salesforce",
       "iframePathname": "/tich-hop/salesforce/",
       "shellRouteKey": "salesforce",
@@ -1896,15 +2245,23 @@
       "hasMain": true,
       "hasFooter": true,
       "mainSections": 20,
-      "mainTextLength": 9715,
+      "mainTextLength": 9720,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Không thể tải bản xem trước (CS-PRV-EMPTY: 0 section(s), 0 chars)Thử lạiMở trang công khai",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1914,15 +2271,17 @@
       "route": "zohoCrm",
       "path": "/tich-hop/zoho-crm/",
       "label": "Zoho CRM",
-      "editable": "REVIEW_ONLY",
-      "declaredSections": 0,
+      "editable": "EDITABLE",
+      "declaredSections": 17,
       "selectedRoute": "zohoCrm",
       "formRoute": "zohoCrm",
-      "formRouteBasis": "title-only",
-      "formSections": 0,
-      "openSections": [],
+      "formRouteBasis": "exact",
+      "formSections": 17,
+      "openSections": [
+        "hero"
+      ],
       "editorSchemaMatches": true,
-      "reviewBadge": true,
+      "reviewBadge": false,
       "iframeRoute": "zohoCrm",
       "iframePathname": "/tich-hop/zoho-crm/",
       "shellRouteKey": "zohoCrm",
@@ -1934,12 +2293,20 @@
       "mainTextLength": 8977,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Không thể tải bản xem trước (CS-PRV-EMPTY: 0 section(s), 0 chars)Thử lạiMở trang công khai",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1949,15 +2316,17 @@
       "route": "freshdesk",
       "path": "/tich-hop/freshdesk/",
       "label": "Freshdesk",
-      "editable": "REVIEW_ONLY",
-      "declaredSections": 0,
+      "editable": "EDITABLE",
+      "declaredSections": 18,
       "selectedRoute": "freshdesk",
       "formRoute": "freshdesk",
-      "formRouteBasis": "title-only",
-      "formSections": 0,
-      "openSections": [],
+      "formRouteBasis": "label-tie-broken-by-title",
+      "formSections": 18,
+      "openSections": [
+        "hero"
+      ],
       "editorSchemaMatches": true,
-      "reviewBadge": true,
+      "reviewBadge": false,
       "iframeRoute": "freshdesk",
       "iframePathname": "/tich-hop/freshdesk/",
       "shellRouteKey": "freshdesk",
@@ -1969,12 +2338,20 @@
       "mainTextLength": 10348,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Không thể tải bản xem trước (CS-PRV-EMPTY: 0 section(s), 0 chars)Thử lạiMở trang công khai",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -1984,15 +2361,17 @@
       "route": "zendesk",
       "path": "/tich-hop/zendesk/",
       "label": "Zendesk",
-      "editable": "REVIEW_ONLY",
-      "declaredSections": 0,
+      "editable": "EDITABLE",
+      "declaredSections": 18,
       "selectedRoute": "zendesk",
       "formRoute": "zendesk",
-      "formRouteBasis": "title-only",
-      "formSections": 0,
-      "openSections": [],
+      "formRouteBasis": "label-tie-broken-by-title",
+      "formSections": 18,
+      "openSections": [
+        "hero"
+      ],
       "editorSchemaMatches": true,
-      "reviewBadge": true,
+      "reviewBadge": false,
       "iframeRoute": "zendesk",
       "iframePathname": "/tich-hop/zendesk/",
       "shellRouteKey": "zendesk",
@@ -2004,12 +2383,20 @@
       "mainTextLength": 10679,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2039,12 +2426,20 @@
       "mainTextLength": 2310,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Không thể tải bản xem trước (CS-PRV-EMPTY: 0 section(s), 0 chars)Thử lạiMở trang công khai",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2074,12 +2469,20 @@
       "mainTextLength": 8307,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Không thể tải bản xem trước (CS-PRV-EMPTY: 0 section(s), 0 chars)Thử lạiMở trang công khai",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2109,12 +2512,20 @@
       "mainTextLength": 7930,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2144,12 +2555,20 @@
       "mainTextLength": 7770,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2179,12 +2598,20 @@
       "mainTextLength": 7784,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2214,12 +2641,20 @@
       "mainTextLength": 8311,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2249,12 +2684,20 @@
       "mainTextLength": 7741,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2284,12 +2727,20 @@
       "mainTextLength": 6222,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Không thể tải bản xem trước (CS-PRV-EMPTY: 0 section(s), 0 chars)Thử lạiMở trang công khai",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2319,12 +2770,20 @@
       "mainTextLength": 3148,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2354,12 +2813,20 @@
       "mainTextLength": 2047,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Không thể tải bản xem trước (CS-PRV-EMPTY: 0 section(s), 0 chars)Thử lạiMở trang công khai",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2369,15 +2836,17 @@
       "route": "blog",
       "path": "/blog/",
       "label": "Blog",
-      "editable": "REVIEW_ONLY",
-      "declaredSections": 0,
+      "editable": "EDITABLE",
+      "declaredSections": 4,
       "selectedRoute": "blog",
       "formRoute": "blog",
-      "formRouteBasis": "title-only",
-      "formSections": 0,
-      "openSections": [],
+      "formRouteBasis": "exact",
+      "formSections": 4,
+      "openSections": [
+        "hero"
+      ],
       "editorSchemaMatches": true,
-      "reviewBadge": true,
+      "reviewBadge": false,
       "iframeRoute": "blog",
       "iframePathname": "/blog/",
       "shellRouteKey": "blog",
@@ -2385,20 +2854,24 @@
       "hasHeader": true,
       "hasMain": true,
       "hasFooter": true,
-      "mainSections": 8,
-      "mainTextLength": 7622,
+      "mainSections": 7,
+      "mainTextLength": 2809,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Bản xem trước đã sẵn sàng.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
-      "consoleErrors": [
-        "Failed to load resource: the server responded with a status of 404 (Not Found)"
-      ],
+      "consoleErrors": [],
       "networkErrors": [
-        "404 http://127.0.0.1:9600/wp-json/wp/v2/gcalls_hub?per_page=100&_fields=id,name,slug,count"
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
       ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2428,12 +2901,20 @@
       "mainTextLength": 9535,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2463,12 +2944,20 @@
       "mainTextLength": 9042,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2498,12 +2987,20 @@
       "mainTextLength": 7111,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Không thể tải bản xem trước (CS-PRV-EMPTY: 0 section(s), 0 chars)Thử lạiMở trang công khai",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2533,12 +3030,20 @@
       "mainTextLength": 16536,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Không thể tải bản xem trước (CS-PRV-EMPTY: 0 section(s), 0 chars)Thử lạiMở trang công khai",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2568,12 +3073,20 @@
       "mainTextLength": 5555,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2603,12 +3116,20 @@
       "mainTextLength": 2685,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Không thể tải bản xem trước (CS-PRV-EMPTY: 0 section(s), 0 chars)Thử lạiMở trang công khai",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2638,12 +3159,20 @@
       "mainTextLength": 13805,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2673,12 +3202,20 @@
       "mainTextLength": 14599,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Không thể tải bản xem trước (CS-PRV-EMPTY: 0 section(s), 0 chars)Thử lạiMở trang công khai",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2708,12 +3245,20 @@
       "mainTextLength": 901,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Không thể tải bản xem trước (CS-PRV-EMPTY: 0 section(s), 0 chars)Thử lạiMở trang công khai",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
@@ -2743,12 +3288,20 @@
       "mainTextLength": 852,
       "previewReady": true,
       "bodyRendered": true,
-      "previewStatus": "Đang tải preview…",
+      "previewStatus": "Chưa cấu hình chỉnh sửa — đang hiển thị trang công khai.",
       "iframeReadyState": "complete",
       "timedOut": false,
       "iframeError": null,
       "consoleErrors": [],
-      "networkErrors": [],
+      "networkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "externalNetworkErrors": [
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB",
+        "GET https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap — net::ERR_BLOCKED_BY_ORB"
+      ],
+      "internalNetworkErrors": [],
       "blankPreview": false,
       "routeMismatch": false,
       "staleContent": false
