@@ -18,6 +18,7 @@ export type FieldType =
   | 'image'
   | 'imageAlt'
   | 'decorative'
+  | 'number'
   | 'checklist'
   | 'repeater'
   | 'cards'
@@ -36,6 +37,10 @@ export interface Field {
   maxLen?: number
   maxItems?: number
   options?: SelectOption[]
+  /** `number` only: inclusive bounds and the value an unset field means. */
+  min?: number
+  max?: number
+  default?: number | string
   /** Item schema for repeater/cards/testimonials. Never contains list types. */
   item?: Record<string, Field>
 }
