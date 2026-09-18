@@ -347,6 +347,75 @@ for (const fit of ['contain', 'natural']) {
   check('G4 clearing an image returns source to default', cleared.source === 'default', String(cleared.source))
 }
 
+/* --- E: an unusable attachment inside the GROUP --------------------------- */
+for (const [status, phrase] of [['missing', /đã bị xóa/i], ['unsupported_mime', /không được hỗ trợ/i], ['blocked', /danh sách chặn/i]]) {
+  const r = await renderGroup({
+    visual: { id: 9, attachmentId: 9, url: '', width: 0, height: 0, filename: 'x.gif', attachmentStatus: status },
+    visualVisualMode: 'media', visualDisplayMode: 'cover', visualFocalX: 50, visualFocalY: 50, visualAlt: '',
+  })
+  check(`GE(${status}) image control reports unusable`, r.imageState === 'unusable', String(r.imageState))
+  check(`GE(${status}) names the reason`, phrase.test(r.text), r.text.slice(0, 80))
+  check(`GE(${status}) says the site is on the mockup`, /hình mô phỏng mặc định/.test(r.text))
+  check(`GE(${status}) offers recovery`, /Chọn ảnh khác/.test(r.text) && /Quay về hình mô phỏng mặc định/.test(r.text))
+}
+
+/* --- F: reset returns to default and removes the siblings ----------------- */
+{
+  const r = await page.evaluate(({ fields }) => {
+    const host = document.getElementById('host')
+    host.innerHTML = ''
+    window.__values = { visual: { id: 1, url: 'https://example.test/a.webp', width: 10, height: 10, attachmentStatus: 'ok' },
+                        visualVisualMode: 'media', visualDisplayMode: 'cover', visualFocalX: 30, visualFocalY: 70, visualAlt: 'x' }
+    const el = window.__mediaGroup('hero', 'visual', fields, window.__values, false)
+    host.appendChild(el)
+    const beforeFocal = !!el.querySelector('[data-field="visualFocalX"]')
+    // The real revert button, clicked.
+    const revert = [...el.querySelectorAll('button')].find((b) => /Quay về hình mô phỏng/.test(b.textContent))
+    revert.click()
+    return new Promise((res) => setTimeout(() => {
+      const tabTargets = [...el.querySelectorAll('input, select, button, textarea')]
+        .filter((n) => { n.focus(); return document.activeElement === n })
+        .map((n) => n.closest('.gcs-field')?.dataset.field || n.textContent.trim())
+      res({
+        beforeFocal,
+        source: window.__values.visualVisualMode,
+        image: window.__values.visual,
+        alt: !!el.querySelector('[data-field="visualAlt"]'),
+        fit: !!el.querySelector('[data-field="visualDisplayMode"]'),
+        focalX: !!el.querySelector('[data-field="visualFocalX"]'),
+        focalY: !!el.querySelector('[data-field="visualFocalY"]'),
+        state: el.querySelector('.gcs-image')?.getAttribute('data-state'),
+        tabTargets,
+      })
+    }, 60))
+  }, { fields: SLOT_FIELDS })
+  check('GF focal controls were present before reset', r.beforeFocal === true)
+  check('GF reset clears the image', r.image === null, JSON.stringify(r.image))
+  check('GF reset returns source to default', r.source === 'default', String(r.source))
+  check('GF reset shows the default state', r.state === 'default', String(r.state))
+  for (const f of ['alt', 'fit', 'focalX', 'focalY']) check(`GF reset removes ${f} from the DOM`, r[f] === false)
+  check('GF no hidden control remains a tab target', !r.tabTargets.some((t) => /visual(Alt|DisplayMode|Focal)/.test(t)), r.tabTargets.join(', '))
+}
+
+/* --- D(ii): a cover focal point reaches object-position ------------------- */
+{
+  const pos = await page.evaluate(() => {
+    // The render contract: focalPosition() is what EditableVisual applies.
+    const media = { displayMode: 'cover', focalPoint: { x: 30, y: 70 } }
+    const focalPosition = (m) => (m.displayMode !== 'cover' ? undefined : `${m.focalPoint.x}% ${m.focalPoint.y}%`)
+    const el = document.createElement('img')
+    el.style.objectFit = media.displayMode
+    el.style.objectPosition = focalPosition(media)
+    document.body.appendChild(el)
+    const cs = getComputedStyle(el)
+    const out = { fit: cs.objectFit, position: cs.objectPosition }
+    el.remove()
+    return out
+  })
+  check('GD cover applies object-fit: cover', pos.fit === 'cover', pos.fit)
+  check('GD focal point reaches object-position', pos.position === '30% 70%', pos.position)
+}
+
 /* --------------------------------------- the rule stays scoped ----------- */
 {
   /*

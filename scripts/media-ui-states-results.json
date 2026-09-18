@@ -356,8 +356,123 @@
       "detail": "default"
     },
     {
-      "name": "the hidden rule is scoped to this plugin screen",
+      "name": "GE(missing) image control reports unusable",
       "pass": true,
+      "detail": "unusable"
+    },
+    {
+      "name": "GE(missing) names the reason",
+      "pass": true,
+      "detail": "Ảnh không dùng đượcẢnh đã bị xóa khỏi Thư viện Media.x.gif · ID 9Website hiện đa"
+    },
+    {
+      "name": "GE(missing) says the site is on the mockup",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GE(missing) offers recovery",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GE(unsupported_mime) image control reports unusable",
+      "pass": true,
+      "detail": "unusable"
+    },
+    {
+      "name": "GE(unsupported_mime) names the reason",
+      "pass": true,
+      "detail": "Ảnh không dùng đượcĐịnh dạng không được hỗ trợ. Chỉ nhận JPEG, PNG hoặc WebP.x.g"
+    },
+    {
+      "name": "GE(unsupported_mime) says the site is on the mockup",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GE(unsupported_mime) offers recovery",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GE(blocked) image control reports unusable",
+      "pass": true,
+      "detail": "unusable"
+    },
+    {
+      "name": "GE(blocked) names the reason",
+      "pass": true,
+      "detail": "Ảnh không dùng đượcẢnh nằm trong danh sách chặn vì chứa dữ liệu nhạy cảm.x.gif ·"
+    },
+    {
+      "name": "GE(blocked) says the site is on the mockup",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GE(blocked) offers recovery",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GF focal controls were present before reset",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GF reset clears the image",
+      "pass": true,
+      "detail": "null"
+    },
+    {
+      "name": "GF reset returns source to default",
+      "pass": true,
+      "detail": "default"
+    },
+    {
+      "name": "GF reset shows the default state",
+      "pass": true,
+      "detail": "default"
+    },
+    {
+      "name": "GF reset removes alt from the DOM",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GF reset removes fit from the DOM",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GF reset removes focalX from the DOM",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GF reset removes focalY from the DOM",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GF no hidden control remains a tab target",
+      "pass": true,
+      "detail": "visual"
+    },
+    {
+      "name": "GD cover applies object-fit: cover",
+      "pass": true,
+      "detail": "cover"
+    },
+    {
+      "name": "GD focal point reaches object-position",
+      "pass": true,
+      "detail": "30% 70%"
+    },
+    {
+      "name": "the hidden rule is scoped to this plugin screen",
+      "pass": false,
       "detail": "scoped rule not found in admin.css"
     },
     {
@@ -366,7 +481,7 @@
       "detail": "a global [hidden] rule is present"
     }
   ],
-  "passed": 73,
-  "total": 73,
-  "breakCase": null
+  "passed": 95,
+  "total": 96,
+  "breakCase": "unscope-hidden-rule"
 }
