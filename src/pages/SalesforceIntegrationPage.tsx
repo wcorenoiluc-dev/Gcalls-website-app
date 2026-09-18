@@ -38,7 +38,6 @@ import {
   SF_DIRECT_ANSWER,
   SF_FAQ,
   SF_FINAL_CTA,
-  SF_HERO,
   SF_LINKS,
   SF_OVERVIEW,
   SF_PROBLEMS,
@@ -52,6 +51,9 @@ import {
   SF_WORKFLOW,
   buildSalesforceJsonLd,
 } from '@/data/salesforceIntegration'
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { SF_HERO_CONTENT } from '@/content/mediaSlots'
 
 /**
  * `/tich-hop/salesforce/` — Salesforce platform integration (INT-02).
@@ -89,7 +91,7 @@ export function SalesforceIntegrationPage() {
    * what the page renders. A published override replaces only the fields it
    * carries; anything absent still comes from the data module.
    */
-  const hero = useGcallsContent(SALESFORCE_ROUTE, 'hero', SF_HERO)
+  const hero = useGcallsContent(SALESFORCE_ROUTE, 'hero', SF_HERO_CONTENT)
   const directAnswer = useGcallsContent(SALESFORCE_ROUTE, 'directAnswer', SF_DIRECT_ANSWER)
   const problems = useGcallsContent(SALESFORCE_ROUTE, 'problems', SF_PROBLEMS)
   const overview = useGcallsContent(SALESFORCE_ROUTE, 'overview', SF_OVERVIEW)
@@ -135,7 +137,9 @@ export function SalesforceIntegrationPage() {
         secondaryCta={hero.secondaryCta}
         visual={
           <ProductVisual maxWidth="380px">
-            <CrmRecordClickToCallMockup />
+            <EditableVisual media={readMediaSlot(hero, 'visual')}>
+              <CrmRecordClickToCallMockup />
+            </EditableVisual>
           </ProductVisual>
         }
       />

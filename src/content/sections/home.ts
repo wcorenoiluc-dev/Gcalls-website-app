@@ -15,6 +15,17 @@ import {
   HOME_WORK_FROM_ANYWHERE,
 } from '@/components/home/homeContent'
 import type { SectionDef } from '../types'
+import { mediaFieldsFor } from '../mediaFields'
+import {
+  HOME_ANALYTICS_CONTENT,
+  HOME_ANALYTICS_SLOTS,
+  HOME_CALL_TIMELINE_CONTENT,
+  HOME_CALL_TIMELINE_SLOTS,
+  HOME_CLOUD_CONTENT,
+  HOME_CLOUD_SLOTS,
+  HOME_CRM_CONTENT,
+  HOME_CRM_SLOTS,
+} from '../mediaSlots'
 
 /**
  * `/` — the thirteen homepage sections, in the approved order (see the
@@ -56,13 +67,14 @@ export const HOME_SECTIONS: SectionDef[] = [
     fields: { chips: { label: 'Chip năng lực', maxItems: 4 } } },
   { key: 'ecosystem', label: 'Hệ sinh thái Gcalls', previewSelector: 'section[aria-labelledby="home-ecosystem-heading"]', defaults: HOME_ECOSYSTEM,
     fields: { products: { type: 'cards', label: 'Sản phẩm', maxItems: 3, help: 'Liên kết và biểu tượng cố định theo thứ tự thẻ.' }, solutions: { type: 'cards', label: 'Giải pháp', maxItems: 7 } } },
-  { key: 'callTimeline', label: 'Hoạt động cuộc gọi realtime', previewSelector: 'main > section:nth-of-type(5)', defaults: HOME_CALL_TIMELINE },
-  { key: 'crm', label: 'CRM mini tích hợp', previewSelector: 'main > section:nth-of-type(6)', defaults: HOME_CRM,
-    fields: { useCases: { type: 'cards', label: 'Use case', maxItems: 3 } } },
-  { key: 'analytics', label: 'Analytics & KPI dashboard', previewSelector: 'main > section:nth-of-type(7)', defaults: HOME_ANALYTICS,
-    fields: { useCases: { type: 'cards', label: 'Dành cho', maxItems: 4 } } },
-  { key: 'cloud', label: 'Cloud Call Center', previewSelector: 'main > section:nth-of-type(8)', defaults: HOME_CLOUD,
-    fields: { gridItems: { type: 'cards', label: 'Tính năng Cloud PBX', maxItems: 8 }, flowSteps: { type: 'cards', label: 'Hành trình cuộc gọi', maxItems: 7 } } },
+  { key: 'callTimeline', label: 'Hoạt động cuộc gọi realtime', previewSelector: 'main > section:nth-of-type(5)', defaults: HOME_CALL_TIMELINE_CONTENT,
+    fields: mediaFieldsFor(HOME_CALL_TIMELINE_SLOTS) },
+  { key: 'crm', label: 'CRM mini tích hợp', previewSelector: 'main > section:nth-of-type(6)', defaults: HOME_CRM_CONTENT,
+    fields: { ...mediaFieldsFor(HOME_CRM_SLOTS), useCases: { type: 'cards', label: 'Use case', maxItems: 3 } } },
+  { key: 'analytics', label: 'Analytics & KPI dashboard', previewSelector: 'main > section:nth-of-type(7)', defaults: HOME_ANALYTICS_CONTENT,
+    fields: { ...mediaFieldsFor(HOME_ANALYTICS_SLOTS), useCases: { type: 'cards', label: 'Dành cho', maxItems: 4 } } },
+  { key: 'cloud', label: 'Cloud Call Center', previewSelector: 'main > section:nth-of-type(8)', defaults: HOME_CLOUD_CONTENT,
+    fields: { ...mediaFieldsFor(HOME_CLOUD_SLOTS), gridItems: { type: 'cards', label: 'Tính năng Cloud PBX', maxItems: 8 }, flowSteps: { type: 'cards', label: 'Hành trình cuộc gọi', maxItems: 7 } } },
   { key: 'customerPopup', label: 'Customer popup', previewSelector: 'section[aria-labelledby="home-customer-popup-heading"]', defaults: HOME_CUSTOMER_POPUP },
   { key: 'callWidget', label: 'Call button widget & hệ sinh thái', previewSelector: 'section[aria-labelledby="home-call-widget-heading"]', defaults: HOME_CALL_WIDGET },
   { key: 'integrationCta', label: 'Integration CTA', previewSelector: 'section[aria-labelledby="home-integration-cta-heading"]', defaults: HOME_INTEGRATION_CTA,

@@ -18,6 +18,8 @@ import {
   POS_TRUST,
 } from '@/data/posIntegration'
 import type { SectionDef } from '../types'
+import { mediaFieldsFor } from '../mediaFields'
+import { POS_HERO_CONTENT, POS_HERO_SLOTS } from '../mediaSlots'
 
 /**
  * `/tong-dai-tich-hop-pos/` — every content section in page order.
@@ -58,7 +60,8 @@ export { POS_HOW_IT_WORKS_CONTENT }
 export const POS_SECTIONS: SectionDef[] = [
   { key: 'hero', label: 'Hero',
     previewSelector: 'main > section:first-of-type',
-    defaults: POS_HERO },
+    defaults: POS_HERO_CONTENT,
+    fields: mediaFieldsFor(POS_HERO_SLOTS) },
   { key: 'directAnswer', label: 'Định nghĩa (Direct answer)',
     previewSelector: 'section[aria-labelledby="pos-la-gi"]',
     defaults: POS_DIRECT_ANSWER },

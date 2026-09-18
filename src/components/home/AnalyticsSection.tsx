@@ -6,6 +6,9 @@ import { Activity, ArrowRight, ArrowUpRight, BarChart2, Check, ChevronRight, Clo
 import { stageClass, stageMainClass, stageFloatClass } from "@/components/common/ResponsiveProductVisual";
 import { HOME_ANALYTICS } from "./homeContent";
 import { useGcallsContent } from "@/lib/gcallsContent/useGcallsContent";
+import { EditableVisual } from "@/components/common/EditableVisual";
+import { readMediaSlot } from "@/lib/gcallsContent/media";
+import { HOME_ANALYTICS_CONTENT } from "@/content/mediaSlots";
 
 // ─── Section 6: Analytics ────────────────────────────────────────────────────
 
@@ -228,7 +231,7 @@ export function AnalyticsDashboardMockup() {
 }
 
 export function AnalyticsSection() {
-  const content = useGcallsContent('/', 'analytics', HOME_ANALYTICS);
+  const content = useGcallsContent('/', 'analytics', HOME_ANALYTICS_CONTENT);
   const analyticsFeatures = content.features;
   const analyticUseCases = content.useCases.map((uc, i) => ({ ...analyticUseCaseStyles[i % analyticUseCaseStyles.length], ...uc }));
   return (
@@ -304,7 +307,9 @@ export function AnalyticsSection() {
           <div className={`${stageClass} flex items-center justify-center order-1 lg:order-2`} style={{ minHeight: "520px" }}>
             <div className="absolute rounded-full pointer-events-none" style={{ width: "500px", height: "500px", background: "radial-gradient(circle, rgba(103,58,183,0.08) 0%, transparent 70%)", top: "50%", left: "50%", transform: "translate(-50%, -50%)" }} />
             <div className={stageMainClass} style={{ maxWidth: "580px", zIndex: 2 }}>
-              <AnalyticsDashboardMockup />
+              <EditableVisual media={readMediaSlot(content, 'visual')}>
+                <AnalyticsDashboardMockup />
+              </EditableVisual>
             </div>
             {/* Floating KPI cards */}
             {kpiCards.map((k, i) => {

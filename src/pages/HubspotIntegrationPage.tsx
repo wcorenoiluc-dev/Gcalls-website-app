@@ -35,7 +35,6 @@ import {
   HS_DIRECT_ANSWER,
   HS_FAQ,
   HS_FINAL_CTA,
-  HS_HERO,
   HS_LINKS,
   HS_OVERVIEW,
   HS_PROBLEMS,
@@ -50,6 +49,9 @@ import {
   HUBSPOT_DEMO_LEAD,
   buildHubspotJsonLd,
 } from '@/data/hubspotIntegration'
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { HS_HERO_CONTENT } from '@/content/mediaSlots'
 
 /**
  * `/tich-hop/hubspot/` — HubSpot platform integration (INT-01).
@@ -84,7 +86,7 @@ export function HubspotIntegrationPage() {
    * the page renders. A published override replaces only the fields it carries;
    * anything absent still comes from `@/data/hubspotIntegration`.
    */
-  const hero = useGcallsContent(HUBSPOT_ROUTE, 'hero', HS_HERO)
+  const hero = useGcallsContent(HUBSPOT_ROUTE, 'hero', HS_HERO_CONTENT)
   const directAnswer = useGcallsContent(HUBSPOT_ROUTE, 'directAnswer', HS_DIRECT_ANSWER)
   const problems = useGcallsContent(HUBSPOT_ROUTE, 'problems', HS_PROBLEMS)
   const overview = useGcallsContent(HUBSPOT_ROUTE, 'overview', HS_OVERVIEW)
@@ -124,7 +126,9 @@ export function HubspotIntegrationPage() {
         secondaryCta={hero.secondaryCta}
         visual={
           <ProductVisual maxWidth="380px">
-            <CrmRecordClickToCallMockup />
+            <EditableVisual media={readMediaSlot(hero, 'visual')}>
+              <CrmRecordClickToCallMockup />
+            </EditableVisual>
           </ProductVisual>
         }
       />

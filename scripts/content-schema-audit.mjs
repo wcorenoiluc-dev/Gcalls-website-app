@@ -244,9 +244,31 @@ for (const page of editable) {
    * fields are rendered through a map callback whose parameter name varies, and
    * asserting those by text search would produce noise rather than safety.
    */
+  /*
+   * Media slots are read as a GROUP, not as `.field` each.
+   *
+   * `readMediaSlot(content, 'visual')` consumes `visual` and its six sibling
+   * keys in one call, because the siblings are what the resolver folds into the
+   * media object (and what the live preview needs read client-side). None of
+   * them ever appears as `.visualFocalX` in a component, so the text rule below
+   * reported all seven as unread on eleven routes.
+   *
+   * This stays deliberately narrow: only the exact key named in a
+   * `readMediaSlot(_, '<key>')` call is credited, and only for that key's own
+   * six suffixes. A planted orphan field still fails, which is the point of the
+   * control — the rule is being taught a second way a field can be read, not
+   * relaxed.
+   */
+  const MEDIA_SUFFIXES = ['', 'Alt', 'Decorative', 'DisplayMode', 'FocalX', 'FocalY', 'VisualMode']
+  const mediaSlotKeys = new Set()
+  for (const m of src.matchAll(/readMediaSlot\(\s*[A-Za-z_$][\w$]*\s*,\s*'([A-Za-z_][\w]*)'/g)) {
+    for (const suffix of MEDIA_SUFFIXES) mediaSlotKeys.add(m[1] + suffix)
+  }
+
   const unusedFields = []
   for (const sec of sections) {
     for (const fk of Object.keys(sec.fields || {})) {
+      if (mediaSlotKeys.has(fk)) continue
       /*
        * A nested field is used when its PARENT is read.
        *

@@ -3,7 +3,10 @@ import { Container } from '@/components/common/primitives'
 import { CtaLink } from '@/components/common/Button'
 import { GradientHeading, Eyebrow } from '@/components/common/primitives'
 import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
-import { BLOG_HERO_DEFAULTS, BLOG_ROUTE } from '@/content/sections/blog'
+import { BLOG_HERO_CONTENT, BLOG_ROUTE } from '@/content/sections/blog'
+import { BlogHeroVisual } from './BlogHeroVisual'
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
 import { PostVisual } from './PostVisual'
 import type { WpPost } from '@/lib/wp/posts'
 
@@ -20,10 +23,12 @@ import type { WpPost } from '@/lib/wp/posts'
  * slot on the shared one — which would leave five other pages with an empty
  * right-hand column to fill.
  *
- * The right column always holds a real post (sticky first, newest otherwise),
- * so it is never the blank half it replaced. When the install has no posts at
- * all, or the request failed, the hero collapses to one column instead of
- * showing an empty frame — an absence is better than a lie about what exists.
+ * The right column holds a real post (sticky first, newest otherwise) whenever
+ * WordPress has one, and that post's own image is what appears — the presentation
+ * layer never overrides an article's picture. When the install has no posts at
+ * all, or the request failed, the column falls back to branded furniture (which
+ * an editor may replace with a photograph) rather than to a half-blank row or to
+ * something shaped like an article that does not exist.
  */
 export function BlogHero({
   featured,
@@ -37,7 +42,7 @@ export function BlogHero({
    * The words used to be written out here a second time, so an edit in the
    * editor and the string in this file could disagree.
    */
-  const hero = useGcallsContent(BLOG_ROUTE, 'hero', BLOG_HERO_DEFAULTS)
+  const hero = useGcallsContent(BLOG_ROUTE, 'hero', BLOG_HERO_CONTENT)
 
   return (
     <section
@@ -66,11 +71,28 @@ export function BlogHero({
             </p>
           </div>
 
+          {/*
+            * The featured article owns this column whenever there IS one, and
+            * its image comes from the post — Content Studio never overrides it.
+            * The editable visual is only what stands here when WordPress has no
+            * featured post to give (an empty archive, or a failed request), so
+            * the masthead keeps its two-column composition instead of
+            * collapsing to a half-blank row.
+            */}
           {featured && status === 'ready' ? (
             <FeaturedCard post={featured} />
           ) : status === 'loading' ? (
             <FeaturedSkeleton />
-          ) : null}
+          ) : (
+            <div className="min-w-0">
+              <EditableVisual
+                media={readMediaSlot(hero, 'visual')}
+                className="min-h-[260px] rounded-[20px] sm:min-h-[300px] lg:min-h-[340px]"
+              >
+                <BlogHeroVisual />
+              </EditableVisual>
+            </div>
+          )}
         </div>
       </Container>
     </section>

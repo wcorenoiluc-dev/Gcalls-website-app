@@ -6,6 +6,9 @@ import { ArrowRight, Check, Clock, Download, FileText, Mic, Pause, PhoneCall, Ph
 import { stageClass, stageMainClass, stageFloatClass } from "@/components/common/ResponsiveProductVisual";
 import { HOME_CALL_TIMELINE } from "./homeContent";
 import { useGcallsContent } from "@/lib/gcallsContent/useGcallsContent";
+import { EditableVisual } from "@/components/common/EditableVisual";
+import { readMediaSlot } from "@/lib/gcallsContent/media";
+import { HOME_CALL_TIMELINE_CONTENT } from "@/content/mediaSlots";
 
 // ─── Section 3: Call Timeline ────────────────────────────────────────────────
 
@@ -337,7 +340,7 @@ aria-label={playing ? "Tạm dừng ghi âm minh họa" : "Phát ghi âm minh h�
 }
 
 export function CallTimelineSection() {
-  const content = useGcallsContent('/', 'callTimeline', HOME_CALL_TIMELINE);
+  const content = useGcallsContent('/', 'callTimeline', HOME_CALL_TIMELINE_CONTENT);
   const featureList = content.features;
   return (
     <section
@@ -445,7 +448,9 @@ export function CallTimelineSection() {
 
             {/* Main card */}
             <div className={stageMainClass} style={{ maxWidth: "560px", zIndex: 2 }}>
-              <CallTimelineMockup />
+              <EditableVisual media={readMediaSlot(content, 'visual')}>
+                <CallTimelineMockup />
+              </EditableVisual>
             </div>
 
             {/* Floating stat cards */}

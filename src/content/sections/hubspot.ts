@@ -17,6 +17,8 @@ import {
   HS_WORKFLOW,
 } from '@/data/hubspotIntegration'
 import type { SectionDef } from '../types'
+import { mediaFieldsFor } from '../mediaFields'
+import { HS_HERO_CONTENT, HUBSPOT_HERO_SLOTS } from '../mediaSlots'
 
 /**
  * `/tich-hop/hubspot/` — every content section in page order.
@@ -48,8 +50,8 @@ export const HUBSPOT_SECTIONS: SectionDef[] = [
     key: 'hero',
     label: 'Hero',
     previewSelector: 'main > section:first-of-type',
-    defaults: HS_HERO,
-    fields: {
+    defaults: HS_HERO_CONTENT,
+    fields: { ...mediaFieldsFor(HUBSPOT_HERO_SLOTS), 
       valuePoints: { type: 'cards', label: 'Điểm giá trị' },
       'secondaryCta.href': {
         label: 'Nút phụ · Liên kết',

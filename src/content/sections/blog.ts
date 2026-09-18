@@ -1,6 +1,8 @@
 import { ROUTES } from '@/config/navigation'
 import { BLOG } from '@/data/resources'
 import type { SectionDef } from '../types'
+import { mediaFieldsFor, withMediaSlots } from '../mediaFields'
+import { BLOG_HERO_SLOTS } from '../mediaSlots'
 
 /**
  * `/blog/` — the PRESENTATION around the archive, and nothing else.
@@ -42,6 +44,13 @@ export const BLOG_HERO_DEFAULTS = {
    */
 }
 
+/**
+ * Hero defaults plus the fallback-visual slot. Built here rather than in
+ * mediaSlots.ts because that module would then have to import this one, which
+ * already imports it — a cycle.
+ */
+export const BLOG_HERO_CONTENT = withMediaSlots(BLOG_HERO_DEFAULTS, BLOG_HERO_SLOTS)
+
 /** The heading above the article grid. */
 export const BLOG_ARCHIVE_DEFAULTS = {
   eyebrow: 'BÀI VIẾT',
@@ -70,7 +79,8 @@ export const BLOG_SECTIONS: SectionDef[] = [
     key: 'hero',
     label: 'Hero',
     previewSelector: 'main > section:first-of-type',
-    defaults: BLOG_HERO_DEFAULTS,
+    defaults: BLOG_HERO_CONTENT,
+    fields: mediaFieldsFor(BLOG_HERO_SLOTS),
   },
   {
     key: 'archive',

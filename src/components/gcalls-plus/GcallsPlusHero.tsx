@@ -4,10 +4,13 @@ import { ProductMediaFrame } from '@/components/common/ProductMediaFrame'
 import { WebphoneWorkspaceMockup } from './ProductInterfaceMockup'
 import { track } from '@/lib/analytics'
 import { leadCtaHref } from '@/lib/leads/ctaLink'
-import { GP_HERO, GP_LEAD_CONTEXT, GP_MEDIA } from '@/data/gcallsPlus'
+import { GP_LEAD_CONTEXT, GP_MEDIA } from '@/data/gcallsPlus'
 import { CtaLink } from '@/components/common/Button'
 import { ROUTES } from '@/config/navigation'
 import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { GP_HERO_CONTENT } from '@/content/mediaSlots'
 
 /**
  * Page hero. Carries the page's single H1.
@@ -25,7 +28,8 @@ import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
  * visual second (DOM order is text-first at every breakpoint).
  */
 export function GcallsPlusHero() {
-  const cHero = useGcallsContent(ROUTES.gcallsPlus, 'hero', GP_HERO)
+  const cHero = useGcallsContent(ROUTES.gcallsPlus, 'hero', GP_HERO_CONTENT)
+  const visual = readMediaSlot(cHero, 'visual')
   return (
     <section
       className="w-full pt-24 pb-14 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24"
@@ -102,7 +106,9 @@ export function GcallsPlusHero() {
             padded={false}
             label="Giao diện mô phỏng Gcalls Plus Webphone trên trình duyệt: danh sách liên hệ, hồ sơ khách hàng đang gọi, ghi chú, lịch sử cuộc gọi và bảng điều khiển cuộc gọi; dữ liệu mẫu"
           >
-            <WebphoneWorkspaceMockup />
+            <EditableVisual media={visual}>
+              <WebphoneWorkspaceMockup />
+            </EditableVisual>
           </ProductMediaFrame>
         </div>
       </Container>

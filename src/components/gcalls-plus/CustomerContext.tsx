@@ -1,10 +1,13 @@
 import { Users } from 'lucide-react'
 import { ProductMediaFrame } from '@/components/common/ProductMediaFrame'
 import { CustomerContextMockup } from './ProductInterfaceMockup'
-import { GP_CONTEXT, GP_MEDIA } from '@/data/gcallsPlus'
+import { GP_MEDIA } from '@/data/gcallsPlus'
 import { FeatureSplit } from '@/components/common/FeatureSplit'
 import { ROUTES } from '@/config/navigation'
 import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { GP_CONTEXT_CONTENT } from '@/content/mediaSlots'
 
 /**
  * Customer context — contact profile alongside the call.
@@ -16,7 +19,8 @@ import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
  * Deliberately not labelled "CRM": this is the Gcalls side of the workflow.
  */
 export function CustomerContext() {
-  const cContext = useGcallsContent(ROUTES.gcallsPlus, 'context', GP_CONTEXT)
+  const cContext = useGcallsContent(ROUTES.gcallsPlus, 'context', GP_CONTEXT_CONTENT)
+  const visual = readMediaSlot(cContext, 'visual')
   return (
     <FeatureSplit
       tinted
@@ -35,7 +39,9 @@ export function CustomerContext() {
           padded={false}
           label="Giao diện mô phỏng hồ sơ liên hệ Gcalls Plus: thông tin liên hệ, người phụ trách, trạng thái cuộc gọi, lịch sử cuộc gọi và ghi chú; dữ liệu mẫu"
         >
-          <CustomerContextMockup />
+          <EditableVisual media={visual}>
+            <CustomerContextMockup />
+          </EditableVisual>
         </ProductMediaFrame>
       }
     />

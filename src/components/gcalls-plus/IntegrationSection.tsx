@@ -1,11 +1,14 @@
 import { ArrowRight, Plug } from 'lucide-react'
 import { ProductMediaFrame } from '@/components/common/ProductMediaFrame'
 import { IntegrationMapMockup } from './ProductInterfaceMockup'
-import { GP_INTEGRATION, GP_MEDIA } from '@/data/gcallsPlus'
+import { GP_MEDIA } from '@/data/gcallsPlus'
 import { FeatureSplit } from '@/components/common/FeatureSplit'
 import { CtaLink } from '@/components/common/Button'
 import { ROUTES } from '@/config/navigation'
 import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { GP_INTEGRATION_CONTENT } from '@/content/mediaSlots'
 
 /**
  * CRM / system integration.
@@ -21,7 +24,8 @@ import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
  * landing page (P01-B §10).
  */
 export function IntegrationSection() {
-  const cIntegration = useGcallsContent(ROUTES.gcallsPlus, 'integration', GP_INTEGRATION)
+  const cIntegration = useGcallsContent(ROUTES.gcallsPlus, 'integration', GP_INTEGRATION_CONTENT)
+  const visual = readMediaSlot(cIntegration, 'visual')
   return (
     <FeatureSplit
       tinted
@@ -39,7 +43,9 @@ export function IntegrationSection() {
           padded={false}
           label="Sơ đồ mô phỏng: Gcalls Plus ở trung tâm kết nối với CRM, Helpdesk, POS và SMS/Web để đồng bộ liên hệ và ghi nhận cuộc gọi"
         >
-          <IntegrationMapMockup />
+          <EditableVisual media={visual}>
+            <IntegrationMapMockup />
+          </EditableVisual>
         </ProductMediaFrame>
       }
     >

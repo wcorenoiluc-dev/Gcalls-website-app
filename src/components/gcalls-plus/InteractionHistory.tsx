@@ -1,10 +1,13 @@
 import { History } from 'lucide-react'
 import { FramedCapture, ProductMediaFrame } from '@/components/common/ProductMediaFrame'
 import { GCALLS_PLUS_IMAGES } from '@/data/productImages'
-import { GP_HISTORY, GP_MEDIA } from '@/data/gcallsPlus'
+import { GP_MEDIA } from '@/data/gcallsPlus'
 import { FeatureSplit } from '@/components/common/FeatureSplit'
 import { ROUTES } from '@/config/navigation'
 import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { GP_HISTORY_CONTENT } from '@/content/mediaSlots'
 
 /**
  * Interaction history — timeline, call history and filtering.
@@ -16,7 +19,7 @@ import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
  * bullet list beside it.
  */
 export function InteractionHistory() {
-  const cHistory = useGcallsContent(ROUTES.gcallsPlus, 'history', GP_HISTORY)
+  const cHistory = useGcallsContent(ROUTES.gcallsPlus, 'history', GP_HISTORY_CONTENT)
   return (
     <FeatureSplit
       eyebrow={cHistory.eyebrow}
@@ -33,7 +36,9 @@ export function InteractionHistory() {
           maxWidth="500px"
           maxHeight="500px"
         >
-          <FramedCapture image={GCALLS_PLUS_IMAGES.callHistoryDesktop} />
+          <EditableVisual media={readMediaSlot(cHistory, 'visual')}>
+            <FramedCapture image={GCALLS_PLUS_IMAGES.callHistoryDesktop} />
+          </EditableVisual>
         </ProductMediaFrame>
       }
     />

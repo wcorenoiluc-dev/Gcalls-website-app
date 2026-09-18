@@ -36,7 +36,6 @@ import {
   ZD_DIRECT_ANSWER,
   ZD_FAQ,
   ZD_FINAL_CTA,
-  ZD_HERO,
   ZD_LINKS,
   ZD_OVERVIEW,
   ZD_PROBLEMS,
@@ -52,6 +51,9 @@ import {
   ZENDESK_DEMO_LEAD,
   buildZendeskJsonLd,
 } from '@/data/zendeskIntegration'
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { ZD_HERO_CONTENT } from '@/content/mediaSlots'
 
 /**
  * `/tich-hop/zendesk/` — Zendesk platform integration (INT-05).
@@ -98,7 +100,7 @@ export function ZendeskIntegrationPage() {
    * what the page renders. A published override replaces only the fields it
    * carries; anything absent still comes from the data module.
    */
-  const hero = useGcallsContent(ZENDESK_ROUTE, 'hero', ZD_HERO)
+  const hero = useGcallsContent(ZENDESK_ROUTE, 'hero', ZD_HERO_CONTENT)
   const directAnswer = useGcallsContent(ZENDESK_ROUTE, 'directAnswer', ZD_DIRECT_ANSWER)
   const problems = useGcallsContent(ZENDESK_ROUTE, 'problems', ZD_PROBLEMS)
   const overview = useGcallsContent(ZENDESK_ROUTE, 'overview', ZD_OVERVIEW)
@@ -146,7 +148,9 @@ export function ZendeskIntegrationPage() {
         secondaryCta={hero.secondaryCta}
         visual={
           <ProductVisual maxWidth="360px" note={uiPreview.layerNote}>
-            <SupportHandoverMockup />
+            <EditableVisual media={readMediaSlot(hero, 'visual')}>
+              <SupportHandoverMockup />
+            </EditableVisual>
           </ProductVisual>
         }
       />

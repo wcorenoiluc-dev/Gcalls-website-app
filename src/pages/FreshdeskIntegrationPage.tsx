@@ -39,7 +39,6 @@ import {
   FD_DIRECT_ANSWER,
   FD_FAQ,
   FD_FINAL_CTA,
-  FD_HERO,
   FD_LINKS,
   FD_OVERVIEW,
   FD_PROBLEMS,
@@ -55,6 +54,9 @@ import {
   FRESHDESK_DEMO_LEAD,
   buildFreshdeskJsonLd,
 } from '@/data/freshdeskIntegration'
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { FD_HERO_CONTENT } from '@/content/mediaSlots'
 
 /**
  * `/tich-hop/freshdesk/` — Freshdesk platform integration (INT-04).
@@ -98,7 +100,7 @@ export function FreshdeskIntegrationPage() {
    * what the page renders. A published override replaces only the fields it
    * carries; anything absent still comes from the data module.
    */
-  const hero = useGcallsContent(FRESHDESK_ROUTE, 'hero', FD_HERO)
+  const hero = useGcallsContent(FRESHDESK_ROUTE, 'hero', FD_HERO_CONTENT)
   const directAnswer = useGcallsContent(FRESHDESK_ROUTE, 'directAnswer', FD_DIRECT_ANSWER)
   const problems = useGcallsContent(FRESHDESK_ROUTE, 'problems', FD_PROBLEMS)
   const overview = useGcallsContent(FRESHDESK_ROUTE, 'overview', FD_OVERVIEW)
@@ -145,7 +147,9 @@ export function FreshdeskIntegrationPage() {
         secondaryCta={hero.secondaryCta}
         visual={
           <ProductVisual maxWidth="360px">
-            <HelpdeskFlowMockup />
+            <EditableVisual media={readMediaSlot(hero, 'visual')}>
+              <HelpdeskFlowMockup />
+            </EditableVisual>
           </ProductVisual>
         }
       />

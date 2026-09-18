@@ -90,3 +90,33 @@ export function mediaSlotFields(key: string, options: MediaSlotOptions): Record<
 
   return fields
 }
+
+/** One section's media slots, keyed by slot name. */
+export type MediaSlotSpec = Record<string, MediaSlotOptions>
+
+/**
+ * Merges a section's media-slot defaults into its locked content object.
+ *
+ * Both the manifest AND the React component must pass through here. The
+ * adapter (`mergeKnown`) keeps only keys present in the defaults it is given,
+ * so a slot declared in the manifest but missing from the component's defaults
+ * would be silently dropped on the way to the page — a field the editor can
+ * set that can never render. Deriving both from one spec makes that class of
+ * orphan impossible rather than merely caught by an audit.
+ */
+export function withMediaSlots<T extends object>(defaults: T, slots: MediaSlotSpec): T & Record<string, unknown> {
+  const out: Record<string, unknown> = { ...(defaults as Record<string, unknown>) }
+  for (const [key, options] of Object.entries(slots)) {
+    Object.assign(out, mediaSlotDefaults(key, options))
+  }
+  return out as T & Record<string, unknown>
+}
+
+/** Field overrides for every slot in a spec. */
+export function mediaFieldsFor(slots: MediaSlotSpec): Record<string, FieldOverride | Field> {
+  const out: Record<string, FieldOverride | Field> = {}
+  for (const [key, options] of Object.entries(slots)) {
+    Object.assign(out, mediaSlotFields(key, options))
+  }
+  return out
+}

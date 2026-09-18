@@ -23,6 +23,8 @@ import {
   CRM_TRUST,
 } from '@/data/crmIntegration'
 import type { SectionDef } from '../types'
+import { mediaFieldsFor } from '../mediaFields'
+import { CRM_HERO_CONTENT, CRM_HERO_SLOTS } from '../mediaSlots'
 
 /**
  * `/tong-dai-tich-hop-crm/` — every content section in page order; defaults
@@ -47,8 +49,8 @@ const ROUTE_HELP = 'Đường dẫn phải là route tồn tại trong routes.js
 const N = { n: { label: 'Số thứ tự' } }
 
 export const CRM_SECTIONS: SectionDef[] = [
-  { key: 'hero', label: 'Hero', previewSelector: 'main > section:first-of-type', defaults: CRM_HERO,
-    fields: { valuePoints: { type: 'cards', label: 'Điểm giá trị' }, 'secondaryCta.href': { label: 'Nút phụ · Liên kết', help: 'Neo trong trang (#…) hoặc route.' } } },
+  { key: 'hero', label: 'Hero', previewSelector: 'main > section:first-of-type', defaults: CRM_HERO_CONTENT,
+    fields: { ...mediaFieldsFor(CRM_HERO_SLOTS),  valuePoints: { type: 'cards', label: 'Điểm giá trị' }, 'secondaryCta.href': { label: 'Nút phụ · Liên kết', help: 'Neo trong trang (#…) hoặc route.' } } },
   { key: 'directAnswer', label: 'Định nghĩa (Direct answer)', previewSelector: 'section[aria-labelledby="tong-dai-crm-la-gi"]', defaults: CRM_DIRECT_ANSWER },
   { key: 'problems', label: 'Bài toán vận hành', previewSelector: 'section[aria-labelledby="bai-toan-crm"]', defaults: CRM_PROBLEMS,
     fields: { items: { type: 'cards', label: 'Các bài toán', item: N } } },

@@ -19,6 +19,8 @@ import {
   ZH_WORKFLOW,
 } from '@/data/zohoCrmIntegration'
 import type { SectionDef } from '../types'
+import { mediaFieldsFor } from '../mediaFields'
+import { ZH_HERO_CONTENT, ZOHO_HERO_SLOTS } from '../mediaSlots'
 
 /**
  * `/tich-hop/zoho-crm/` — every content section in page order.
@@ -46,7 +48,8 @@ export const ZOHO_ROUTE = ROUTES.zohoCrm
 export const ZOHO_SECTIONS: SectionDef[] = [
   { key: 'hero', label: 'Hero',
     previewSelector: 'main > section:first-of-type',
-    defaults: ZH_HERO },
+    defaults: ZH_HERO_CONTENT,
+    fields: mediaFieldsFor(ZOHO_HERO_SLOTS) },
   { key: 'directAnswer', label: 'Định nghĩa (Direct answer)',
     previewSelector: 'section[aria-labelledby="zoho-crm-la-gi"]',
     defaults: ZH_DIRECT_ANSWER },

@@ -20,6 +20,8 @@ import {
   ZD_WORKFLOW,
 } from '@/data/zendeskIntegration'
 import type { SectionDef } from '../types'
+import { mediaFieldsFor } from '../mediaFields'
+import { ZD_HERO_CONTENT, ZENDESK_HERO_SLOTS } from '../mediaSlots'
 
 /**
  * `/tich-hop/zendesk/` — every content section in page order.
@@ -47,7 +49,8 @@ export const ZENDESK_ROUTE = ROUTES.zendesk
 export const ZENDESK_SECTIONS: SectionDef[] = [
   { key: 'hero', label: 'Hero',
     previewSelector: 'main > section:first-of-type',
-    defaults: ZD_HERO },
+    defaults: ZD_HERO_CONTENT,
+    fields: mediaFieldsFor(ZENDESK_HERO_SLOTS) },
   { key: 'directAnswer', label: 'Định nghĩa (Direct answer)',
     previewSelector: 'section[aria-labelledby="zendesk-la-gi"]',
     defaults: ZD_DIRECT_ANSWER },

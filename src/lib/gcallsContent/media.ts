@@ -55,7 +55,22 @@ function clamp01to100(value: unknown): number {
  * attachment and an empty field converge on the same safe outcome on screen
  * even though the editor tells them apart.
  */
-export function readMedia(value: unknown, fallbackDisplayMode: DisplayMode = 'natural'): ResolvedMedia | null {
+export function readMedia(
+  value: unknown,
+  fallbackDisplayMode: DisplayMode = 'natural',
+  /**
+   * The section's other fields, so the sibling keys can be read directly.
+   *
+   * WordPress normally folds `<key>Alt`, `<key>DisplayMode`, `<key>FocalX/Y`
+   * and `<key>VisualMode` into the media object before it ever reaches the
+   * browser. The live preview does not: it pushes the editor's UNSAVED field
+   * values straight over postMessage, with no server round trip to fold
+   * anything. Reading the siblings here too is what makes dragging the focal
+   * slider or switching display mode visible in the preview instead of only
+   * after a publish.
+   */
+  siblings?: { alt?: unknown; decorative?: unknown; displayMode?: unknown; focalX?: unknown; focalY?: unknown; visualMode?: unknown },
+): ResolvedMedia | null {
   if (!isRecord(value)) return null
 
   const url = typeof value.url === 'string' ? value.url : ''
@@ -69,18 +84,20 @@ export function readMedia(value: unknown, fallbackDisplayMode: DisplayMode = 'na
   const id = num(value.attachmentId, num(value.id, 0))
   if (id <= 0) return null
 
-  const declaredMode = value.displayMode
-  const displayMode: DisplayMode = DISPLAY_MODES.includes(declaredMode as DisplayMode)
-    ? (declaredMode as DisplayMode)
-    : fallbackDisplayMode
+  // Resolved value first, unresolved sibling second, declared fallback last.
+  const pick = (resolved: unknown, sibling: unknown, allowed: readonly string[]): string | undefined => {
+    if (typeof resolved === 'string' && allowed.includes(resolved)) return resolved
+    if (typeof sibling === 'string' && allowed.includes(sibling)) return sibling
+    return undefined
+  }
 
-  const declaredVisual = value.visualMode
-  const visualMode: VisualMode = VISUAL_MODES.includes(declaredVisual as VisualMode)
-    ? (declaredVisual as VisualMode)
-    : 'media'
+  const displayMode = (pick(value.displayMode, siblings?.displayMode, DISPLAY_MODES) ?? fallbackDisplayMode) as DisplayMode
+  const visualMode = (pick(value.visualMode, siblings?.visualMode, VISUAL_MODES) ?? 'media') as VisualMode
 
   const focal = isRecord(value.focalPoint) ? value.focalPoint : {}
-  const decorative = value.decorative === true
+  const focalX = focal.x !== undefined ? focal.x : siblings?.focalX
+  const focalY = focal.y !== undefined ? focal.y : siblings?.focalY
+  const decorative = value.decorative === true || siblings?.decorative === true
 
   return {
     attachmentId: id,
@@ -95,10 +112,10 @@ export function readMedia(value: unknown, fallbackDisplayMode: DisplayMode = 'na
     // A decorative image carries no alt by policy; the server already blanks
     // it, and blanking again here means a mislabelled row cannot leak a
     // filename into the accessibility tree.
-    alt: decorative ? '' : typeof value.alt === 'string' ? value.alt : '',
+    alt: decorative ? '' : typeof value.alt === 'string' && value.alt !== '' ? value.alt : typeof siblings?.alt === 'string' ? siblings.alt : '',
     decorative,
     displayMode,
-    focalPoint: { x: clamp01to100(focal.x), y: clamp01to100(focal.y) },
+    focalPoint: { x: clamp01to100(focalX), y: clamp01to100(focalY) },
     visualMode,
   }
 }
@@ -117,4 +134,28 @@ export function usesMedia(media: ResolvedMedia | null): media is ResolvedMedia {
 export function focalPosition(media: ResolvedMedia): string | undefined {
   if (media.displayMode !== 'cover') return undefined
   return `${media.focalPoint.x}% ${media.focalPoint.y}%`
+}
+
+/**
+ * Reads the media slot `key` out of a section's content, siblings included.
+ *
+ * This is what components call. Passing the whole section (rather than just
+ * `content[key]`) is what lets the sibling keys reach the reader, which is both
+ * how live preview stays live and how the schema audit can see that every
+ * declared field is genuinely consumed.
+ */
+export function readMediaSlot(
+  content: Record<string, unknown> | object,
+  key: string,
+  fallbackDisplayMode: DisplayMode = 'natural',
+): ResolvedMedia | null {
+  const c = content as Record<string, unknown>
+  return readMedia(c[key], fallbackDisplayMode, {
+    alt: c[`${key}Alt`],
+    decorative: c[`${key}Decorative`],
+    displayMode: c[`${key}DisplayMode`],
+    focalX: c[`${key}FocalX`],
+    focalY: c[`${key}FocalY`],
+    visualMode: c[`${key}VisualMode`],
+  })
 }

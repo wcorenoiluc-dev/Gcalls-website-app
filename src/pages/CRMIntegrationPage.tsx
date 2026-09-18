@@ -44,7 +44,6 @@ import {
   CRM_FAQ,
   CRM_FAQ_SECTION,
   CRM_FINAL_CTA,
-  CRM_HERO,
   CRM_HOW_IT_WORKS,
   CRM_LEAD,
   CRM_OVERVIEW,
@@ -62,6 +61,9 @@ import { IntegrationPlatforms } from '@/components/integration/IntegrationPlatfo
 import { IntegrationProblems } from '@/components/integration/IntegrationProblems'
 import { IntegrationSteps } from '@/components/integration/IntegrationSteps'
 import { IntegrationWorkflow } from '@/components/integration/IntegrationWorkflow'
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { CRM_HERO_CONTENT } from '@/content/mediaSlots'
 
 /**
  * `/tong-dai-tich-hop-crm/` — Gcalls Call Center + CRM integration (S01).
@@ -87,7 +89,7 @@ export function CRMIntegrationPage() {
   const jsonLd = useMemo(() => buildCrmJsonLd(SITE_ORIGIN), [])
   const leadHref = leadCtaHref(CRM_LEAD)
   const R = ROUTES.crmIntegration
-  const hero = useGcallsContent(R, 'hero', CRM_HERO)
+  const hero = useGcallsContent(R, 'hero', CRM_HERO_CONTENT)
   const directAnswer = useGcallsContent(R, 'directAnswer', CRM_DIRECT_ANSWER)
   const problems = useGcallsContent(R, 'problems', CRM_PROBLEMS)
   const overview = useGcallsContent(R, 'overview', CRM_OVERVIEW)
@@ -129,7 +131,11 @@ export function CRMIntegrationPage() {
         secondaryCta={hero.secondaryCta}
         visual={
           <ProductVisualWithSupport
-            main={<CRMMockup />}
+            main={
+              <EditableVisual media={readMediaSlot(hero, 'visual')}>
+                <CRMMockup />
+              </EditableVisual>
+            }
             support={<DialpadMockup />}
             mainMaxWidth="580px"
           />

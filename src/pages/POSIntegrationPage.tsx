@@ -30,7 +30,6 @@ import {
   POS_ECOMMERCE,
   POS_FAQ,
   POS_FINAL_CTA,
-  POS_HERO,
   POS_HOW_IT_WORKS,
   POS_LEAD,
   POS_OVERVIEW,
@@ -49,6 +48,9 @@ import { IntegrationHero } from '@/components/integration/IntegrationHero'
 import { IntegrationProblems } from '@/components/integration/IntegrationProblems'
 import { IntegrationSteps } from '@/components/integration/IntegrationSteps'
 import { IntegrationWorkflow } from '@/components/integration/IntegrationWorkflow'
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { POS_HERO_CONTENT } from '@/content/mediaSlots'
 
 /**
  * `/tong-dai-tich-hop-pos/` — Gcalls Call Center + POS / sales systems (S03).
@@ -76,7 +78,7 @@ export function POSIntegrationPage() {
    * Content Studio overrides, merged over the source defaults per field.
    * Each returns the default untouched until an override is published.
    */
-  const hero = useGcallsContent(POS_ROUTE, 'hero', POS_HERO)
+  const hero = useGcallsContent(POS_ROUTE, 'hero', POS_HERO_CONTENT)
   const directAnswer = useGcallsContent(POS_ROUTE, 'directAnswer', POS_DIRECT_ANSWER)
   const problems = useGcallsContent(POS_ROUTE, 'problems', POS_PROBLEMS)
   const overview = useGcallsContent(POS_ROUTE, 'overview', POS_OVERVIEW)
@@ -117,7 +119,9 @@ export function POSIntegrationPage() {
         secondaryCta={hero.secondaryCta}
         visual={
           <ProductVisual maxWidth="400px">
-            <PosContextMockup />
+            <EditableVisual media={readMediaSlot(hero, 'visual')}>
+              <PosContextMockup />
+            </EditableVisual>
           </ProductVisual>
         }
       />

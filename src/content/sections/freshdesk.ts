@@ -20,6 +20,8 @@ import {
   FD_WORKFLOW,
 } from '@/data/freshdeskIntegration'
 import type { SectionDef } from '../types'
+import { mediaFieldsFor } from '../mediaFields'
+import { FD_HERO_CONTENT, FRESHDESK_HERO_SLOTS } from '../mediaSlots'
 
 /**
  * `/tich-hop/freshdesk/` — every content section in page order.
@@ -47,7 +49,8 @@ export const FRESHDESK_ROUTE = ROUTES.freshdesk
 export const FRESHDESK_SECTIONS: SectionDef[] = [
   { key: 'hero', label: 'Hero',
     previewSelector: 'main > section:first-of-type',
-    defaults: FD_HERO },
+    defaults: FD_HERO_CONTENT,
+    fields: mediaFieldsFor(FRESHDESK_HERO_SLOTS) },
   { key: 'directAnswer', label: 'Định nghĩa (Direct answer)',
     previewSelector: 'section[aria-labelledby="freshdesk-la-gi"]',
     defaults: FD_DIRECT_ANSWER },

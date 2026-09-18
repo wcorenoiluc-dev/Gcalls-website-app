@@ -7,6 +7,9 @@ import { stageClass, stageMainClass, stageFloatClass } from "@/components/common
 import { HOME_CLOUD } from "./homeContent";
 import { useGcallsContent } from "@/lib/gcallsContent/useGcallsContent";
 import { darkSection } from "@/lib/theme/darkSection";
+import { EditableVisual } from "@/components/common/EditableVisual";
+import { readMediaSlot } from "@/lib/gcallsContent/media";
+import { HOME_CLOUD_CONTENT } from "@/content/mediaSlots";
 
 // ─── Section 7: Cloud Call Center ────────────────────────────────────────────
 
@@ -290,7 +293,7 @@ function CloudMockup() {
 }
 
 export function CloudSection() {
-  const content = useGcallsContent('/', 'cloud', HOME_CLOUD);
+  const content = useGcallsContent('/', 'cloud', HOME_CLOUD_CONTENT);
   const cloudFeatures = content.features;
   const featureGrid = content.gridItems.map((f, i) => ({ ...featureGridStyles[i % featureGridStyles.length], ...f }));
   const flowSteps = content.flowSteps.map((step, i) => ({ ...flowStepStyles[i % flowStepStyles.length], ...step }));
@@ -360,7 +363,9 @@ export function CloudSection() {
           <div className={`${stageClass} flex items-center justify-center`} style={{ minHeight: "520px" }}>
             <div className="absolute rounded-full pointer-events-none" style={{ width: "500px", height: "500px", background: "radial-gradient(circle, rgba(103,58,183,0.08) 0%, transparent 70%)", top: "50%", left: "50%", transform: "translate(-50%,-50%)" }} />
             <div className={stageMainClass} style={{ maxWidth: "570px", zIndex: 2 }}>
-              <CloudMockup />
+              <EditableVisual media={readMediaSlot(content, 'visual')}>
+                <CloudMockup />
+              </EditableVisual>
             </div>
             {/* Floating cards */}
             {cloudFloats.map((f, i) => {

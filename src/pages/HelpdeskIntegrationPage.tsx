@@ -32,7 +32,6 @@ import {
   HD_FAQ,
   HD_FAQ_SECTION,
   HD_FINAL_CTA,
-  HD_HERO,
   HD_HOW_IT_WORKS,
   HD_OVERVIEW,
   HD_PRICING,
@@ -54,6 +53,9 @@ import { IntegrationPlatforms } from '@/components/integration/IntegrationPlatfo
 import { IntegrationProblems } from '@/components/integration/IntegrationProblems'
 import { IntegrationSteps } from '@/components/integration/IntegrationSteps'
 import { IntegrationWorkflow } from '@/components/integration/IntegrationWorkflow'
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { HD_HERO_CONTENT } from '@/content/mediaSlots'
 
 /**
  * `/tong-dai-tich-hop-helpdesk/` — Gcalls Call Center + Helpdesk (S02).
@@ -80,7 +82,7 @@ export function HelpdeskIntegrationPage() {
   const jsonLd = useMemo(() => buildHelpdeskJsonLd(SITE_ORIGIN), [])
   const leadHref = leadCtaHref(HELPDESK_LEAD)
   const R = ROUTES.helpdeskIntegration
-  const hero = useGcallsContent(R, 'hero', HD_HERO)
+  const hero = useGcallsContent(R, 'hero', HD_HERO_CONTENT)
   const directAnswer = useGcallsContent(R, 'directAnswer', HD_DIRECT_ANSWER)
   const problems = useGcallsContent(R, 'problems', HD_PROBLEMS)
   const overview = useGcallsContent(R, 'overview', HD_OVERVIEW)
@@ -120,7 +122,9 @@ export function HelpdeskIntegrationPage() {
         secondaryCta={hero.secondaryCta}
         visual={
           <ProductVisual maxWidth="420px">
-            <HelpdeskFlowMockup />
+            <EditableVisual media={readMediaSlot(hero, 'visual')}>
+              <HelpdeskFlowMockup />
+            </EditableVisual>
           </ProductVisual>
         }
       />

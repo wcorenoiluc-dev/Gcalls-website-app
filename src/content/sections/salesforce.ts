@@ -19,6 +19,8 @@ import {
   SF_WORKFLOW,
 } from '@/data/salesforceIntegration'
 import type { SectionDef } from '../types'
+import { mediaFieldsFor } from '../mediaFields'
+import { SF_HERO_CONTENT, SALESFORCE_HERO_SLOTS } from '../mediaSlots'
 
 /**
  * `/tich-hop/salesforce/` — every content section in page order.
@@ -46,7 +48,8 @@ export const SALESFORCE_ROUTE = ROUTES.salesforce
 export const SALESFORCE_SECTIONS: SectionDef[] = [
   { key: 'hero', label: 'Hero',
     previewSelector: 'main > section:first-of-type',
-    defaults: SF_HERO },
+    defaults: SF_HERO_CONTENT,
+    fields: mediaFieldsFor(SALESFORCE_HERO_SLOTS) },
   { key: 'directAnswer', label: 'Định nghĩa (Direct answer)',
     previewSelector: 'section[aria-labelledby="salesforce-la-gi"]',
     defaults: SF_DIRECT_ANSWER },

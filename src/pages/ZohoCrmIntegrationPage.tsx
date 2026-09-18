@@ -39,7 +39,6 @@ import {
   ZH_DIRECT_ANSWER,
   ZH_FAQ,
   ZH_FINAL_CTA,
-  ZH_HERO,
   ZH_LINKS,
   ZH_OVERVIEW,
   ZH_PROBLEMS,
@@ -54,6 +53,9 @@ import {
   ZOHO_DEMO_LEAD,
   buildZohoCrmJsonLd,
 } from '@/data/zohoCrmIntegration'
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { ZH_HERO_CONTENT } from '@/content/mediaSlots'
 
 /**
  * `/tich-hop/zoho-crm/` — Zoho CRM platform integration (INT-03).
@@ -93,7 +95,7 @@ export function ZohoCrmIntegrationPage() {
    * what the page renders. A published override replaces only the fields it
    * carries; anything absent still comes from the data module.
    */
-  const hero = useGcallsContent(ZOHO_ROUTE, 'hero', ZH_HERO)
+  const hero = useGcallsContent(ZOHO_ROUTE, 'hero', ZH_HERO_CONTENT)
   const directAnswer = useGcallsContent(ZOHO_ROUTE, 'directAnswer', ZH_DIRECT_ANSWER)
   const problems = useGcallsContent(ZOHO_ROUTE, 'problems', ZH_PROBLEMS)
   const overview = useGcallsContent(ZOHO_ROUTE, 'overview', ZH_OVERVIEW)
@@ -139,7 +141,9 @@ export function ZohoCrmIntegrationPage() {
         secondaryCta={hero.secondaryCta}
         visual={
           <ProductVisual maxWidth="380px">
-            <CrmModuleContextMockup />
+            <EditableVisual media={readMediaSlot(hero, 'visual')}>
+              <CrmModuleContextMockup />
+            </EditableVisual>
           </ProductVisual>
         }
       />

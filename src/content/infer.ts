@@ -112,6 +112,21 @@ function inferField(key: string, value: unknown, override?: FieldOverrides[strin
   } else {
     field = inferScalar(key, value)
   }
+  /*
+   * Inference covers the value shapes the content files actually use, and a
+   * bare number is not one of them — until focal points arrived, which are
+   * numbers and which inference therefore dropped on the floor, silently, even
+   * though the section declared them. A field the defaults contain but the
+   * manifest omits is invisible to the editor and unfixable from the section
+   * file, so an EXPLICIT override type is allowed to materialise a field that
+   * inference could not derive.
+   *
+   * Deliberately not "infer numbers as editable": that would hand every
+   * incidental numeric default in every section a control nobody asked for.
+   */
+  if (!field && override?.type) {
+    field = { type: override.type, label: override.label ?? humanizeKey(key) }
+  }
   if (!field) return null
   if (override) {
     const { item, ...rest } = override
@@ -180,6 +195,16 @@ export function validateDefaults(fields: FieldMap, defaults: object): string[] {
         case 'toggle':
         case 'decorative':
           return typeof value === 'boolean'
+        case 'number':
+          // Bounds are part of the contract: a default outside min/max would
+          // be clamped on the first save, so the page and the editor would
+          // disagree about the value until someone touched the field.
+          return (
+            typeof value === 'number' &&
+            Number.isFinite(value) &&
+            (field.min === undefined || value >= field.min) &&
+            (field.max === undefined || value <= field.max)
+          )
         case 'image':
           return value === null || isImageLike(value)
         case 'checklist':

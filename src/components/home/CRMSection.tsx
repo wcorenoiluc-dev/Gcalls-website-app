@@ -4,6 +4,9 @@ import { Activity, Briefcase, Building2, Check, ExternalLink, FileText, Filter, 
 import { stageClass, stageMainClass, stageFloatClass } from "@/components/common/ResponsiveProductVisual";
 import { HOME_CRM } from "./homeContent";
 import { useGcallsContent } from "@/lib/gcallsContent/useGcallsContent";
+import { EditableVisual } from "@/components/common/EditableVisual";
+import { readMediaSlot } from "@/lib/gcallsContent/media";
+import { HOME_CRM_CONTENT } from "@/content/mediaSlots";
 
 // ─── Section 4: CRM ──────────────────────────────────────────────────────────
 
@@ -307,7 +310,7 @@ export function CRMMockup() {
 }
 
 export function CRMSection() {
-  const content = useGcallsContent('/', 'crm', HOME_CRM);
+  const content = useGcallsContent('/', 'crm', HOME_CRM_CONTENT);
   const crmFeatures = content.features;
   const useCases = content.useCases.map((uc, i) => ({ ...useCaseStyles[i % useCaseStyles.length], ...uc }));
   return (
@@ -334,7 +337,9 @@ export function CRMSection() {
             />
 
             <div className={stageMainClass} style={{ maxWidth: "580px", zIndex: 2 }}>
-              <CRMMockup />
+              <EditableVisual media={readMediaSlot(content, 'visual')}>
+                <CRMMockup />
+              </EditableVisual>
             </div>
 
             {/* Floating stat cards */}
