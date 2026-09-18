@@ -1,0 +1,1160 @@
+{
+  "checks": [
+    {
+      "name": "[home 1440x1080] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1440 clientW=1440 "
+    },
+    {
+      "name": "[home 1440x1080] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[home 1440x1080] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[home 1440x900] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1440 clientW=1440 "
+    },
+    {
+      "name": "[home 1440x900] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[home 1440x900] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[home 1280x1024] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1280 clientW=1280 "
+    },
+    {
+      "name": "[home 1280x1024] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[home 1280x1024] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[home 1280x800] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1280 clientW=1280 "
+    },
+    {
+      "name": "[home 1280x800] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[home 1280x800] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[home 1100x900] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1100 clientW=1100 "
+    },
+    {
+      "name": "[home 1100x900] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[home 1100x900] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[home 900x900] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=900 clientW=900 "
+    },
+    {
+      "name": "[home 900x900] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[home 900x900] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[home 768x1024] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=768 clientW=768 "
+    },
+    {
+      "name": "[home 768x1024] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[home 768x1024] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[home 390x844] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=390 clientW=390 "
+    },
+    {
+      "name": "[home 390x844] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[home 390x844] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[gcallsPlus 1440x1080] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1440 clientW=1440 "
+    },
+    {
+      "name": "[gcallsPlus 1440x1080] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsPlus 1440x1080] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[gcallsPlus 1440x900] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1440 clientW=1440 "
+    },
+    {
+      "name": "[gcallsPlus 1440x900] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsPlus 1440x900] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[gcallsPlus 1280x1024] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1280 clientW=1280 "
+    },
+    {
+      "name": "[gcallsPlus 1280x1024] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsPlus 1280x1024] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[gcallsPlus 1280x800] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1280 clientW=1280 "
+    },
+    {
+      "name": "[gcallsPlus 1280x800] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsPlus 1280x800] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[gcallsPlus 1100x900] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1100 clientW=1100 "
+    },
+    {
+      "name": "[gcallsPlus 1100x900] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsPlus 1100x900] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[gcallsPlus 900x900] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=900 clientW=900 "
+    },
+    {
+      "name": "[gcallsPlus 900x900] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsPlus 900x900] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[gcallsPlus 768x1024] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=768 clientW=768 "
+    },
+    {
+      "name": "[gcallsPlus 768x1024] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsPlus 768x1024] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[gcallsPlus 390x844] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=390 clientW=390 "
+    },
+    {
+      "name": "[gcallsPlus 390x844] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsPlus 390x844] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[hubspot 1440x1080] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1440 clientW=1440 "
+    },
+    {
+      "name": "[hubspot 1440x1080] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[hubspot 1440x1080] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[hubspot 1440x900] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1440 clientW=1440 "
+    },
+    {
+      "name": "[hubspot 1440x900] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[hubspot 1440x900] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[hubspot 1280x1024] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1280 clientW=1280 "
+    },
+    {
+      "name": "[hubspot 1280x1024] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[hubspot 1280x1024] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[hubspot 1280x800] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1280 clientW=1280 "
+    },
+    {
+      "name": "[hubspot 1280x800] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[hubspot 1280x800] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[hubspot 1100x900] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1100 clientW=1100 "
+    },
+    {
+      "name": "[hubspot 1100x900] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[hubspot 1100x900] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[hubspot 900x900] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=900 clientW=900 "
+    },
+    {
+      "name": "[hubspot 900x900] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[hubspot 900x900] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[hubspot 768x1024] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=768 clientW=768 "
+    },
+    {
+      "name": "[hubspot 768x1024] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[hubspot 768x1024] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[hubspot 390x844] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=390 clientW=390 "
+    },
+    {
+      "name": "[hubspot 390x844] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[hubspot 390x844] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[crmIntegration 1440x1080] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1440 clientW=1440 "
+    },
+    {
+      "name": "[crmIntegration 1440x1080] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[crmIntegration 1440x1080] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[crmIntegration 1440x900] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1440 clientW=1440 "
+    },
+    {
+      "name": "[crmIntegration 1440x900] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[crmIntegration 1440x900] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[crmIntegration 1280x1024] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1280 clientW=1280 "
+    },
+    {
+      "name": "[crmIntegration 1280x1024] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[crmIntegration 1280x1024] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[crmIntegration 1280x800] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1280 clientW=1280 "
+    },
+    {
+      "name": "[crmIntegration 1280x800] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[crmIntegration 1280x800] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[crmIntegration 1100x900] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1100 clientW=1100 "
+    },
+    {
+      "name": "[crmIntegration 1100x900] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[crmIntegration 1100x900] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[crmIntegration 900x900] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=900 clientW=900 "
+    },
+    {
+      "name": "[crmIntegration 900x900] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[crmIntegration 900x900] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[crmIntegration 768x1024] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=768 clientW=768 "
+    },
+    {
+      "name": "[crmIntegration 768x1024] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[crmIntegration 768x1024] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[crmIntegration 390x844] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=390 clientW=390 "
+    },
+    {
+      "name": "[crmIntegration 390x844] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[crmIntegration 390x844] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[gcallsCx 1440x1080] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1440 clientW=1440 "
+    },
+    {
+      "name": "[gcallsCx 1440x1080] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsCx 1440x1080] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[gcallsCx 1440x900] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1440 clientW=1440 "
+    },
+    {
+      "name": "[gcallsCx 1440x900] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsCx 1440x900] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[gcallsCx 1280x1024] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1280 clientW=1280 "
+    },
+    {
+      "name": "[gcallsCx 1280x1024] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsCx 1280x1024] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[gcallsCx 1280x800] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1280 clientW=1280 "
+    },
+    {
+      "name": "[gcallsCx 1280x800] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsCx 1280x800] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[gcallsCx 1100x900] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1100 clientW=1100 "
+    },
+    {
+      "name": "[gcallsCx 1100x900] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsCx 1100x900] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[gcallsCx 900x900] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=900 clientW=900 "
+    },
+    {
+      "name": "[gcallsCx 900x900] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsCx 900x900] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[gcallsCx 768x1024] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=768 clientW=768 "
+    },
+    {
+      "name": "[gcallsCx 768x1024] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsCx 768x1024] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[gcallsCx 390x844] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=390 clientW=390 "
+    },
+    {
+      "name": "[gcallsCx 390x844] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsCx 390x844] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[blog 1440x1080] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1440 clientW=1440 "
+    },
+    {
+      "name": "[blog 1440x1080] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[blog 1440x1080] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[blog 1440x1080] blog is not stuck in skeleton",
+      "pass": true,
+      "detail": "skeletons=0"
+    },
+    {
+      "name": "[blog 1440x900] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1440 clientW=1440 "
+    },
+    {
+      "name": "[blog 1440x900] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[blog 1440x900] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[blog 1440x900] blog is not stuck in skeleton",
+      "pass": true,
+      "detail": "skeletons=0"
+    },
+    {
+      "name": "[blog 1280x1024] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1280 clientW=1280 "
+    },
+    {
+      "name": "[blog 1280x1024] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[blog 1280x1024] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[blog 1280x1024] blog is not stuck in skeleton",
+      "pass": true,
+      "detail": "skeletons=0"
+    },
+    {
+      "name": "[blog 1280x800] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1280 clientW=1280 "
+    },
+    {
+      "name": "[blog 1280x800] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[blog 1280x800] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[blog 1280x800] blog is not stuck in skeleton",
+      "pass": true,
+      "detail": "skeletons=0"
+    },
+    {
+      "name": "[blog 1100x900] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=1100 clientW=1100 "
+    },
+    {
+      "name": "[blog 1100x900] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[blog 1100x900] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[blog 1100x900] blog is not stuck in skeleton",
+      "pass": true,
+      "detail": "skeletons=0"
+    },
+    {
+      "name": "[blog 900x900] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=900 clientW=900 "
+    },
+    {
+      "name": "[blog 900x900] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[blog 900x900] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[blog 900x900] blog is not stuck in skeleton",
+      "pass": true,
+      "detail": "skeletons=0"
+    },
+    {
+      "name": "[blog 768x1024] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=768 clientW=768 "
+    },
+    {
+      "name": "[blog 768x1024] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[blog 768x1024] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[blog 768x1024] blog is not stuck in skeleton",
+      "pass": true,
+      "detail": "skeletons=0"
+    },
+    {
+      "name": "[blog 390x844] no horizontal overflow",
+      "pass": true,
+      "detail": "scrollW=390 clientW=390 "
+    },
+    {
+      "name": "[blog 390x844] no broken images",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[blog 390x844] no empty visual columns",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "[blog 390x844] blog is not stuck in skeleton",
+      "pass": true,
+      "detail": "skeletons=0"
+    },
+    {
+      "name": "media mode actually rendered visuals to measure",
+      "pass": false,
+      "detail": "measured 0 — seed the fixture with ?gcalls_m7_seed=1"
+    }
+  ],
+  "perRoute": [
+    {
+      "route": "home",
+      "vp": "1440x1080",
+      "visuals": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "broken": 0
+    },
+    {
+      "route": "home",
+      "vp": "1440x900",
+      "visuals": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "broken": 0
+    },
+    {
+      "route": "home",
+      "vp": "1280x1024",
+      "visuals": 0,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "broken": 0
+    },
+    {
+      "route": "home",
+      "vp": "1280x800",
+      "visuals": 0,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "broken": 0
+    },
+    {
+      "route": "home",
+      "vp": "1100x900",
+      "visuals": 0,
+      "scrollW": 1100,
+      "clientW": 1100,
+      "broken": 0
+    },
+    {
+      "route": "home",
+      "vp": "900x900",
+      "visuals": 0,
+      "scrollW": 900,
+      "clientW": 900,
+      "broken": 0
+    },
+    {
+      "route": "home",
+      "vp": "768x1024",
+      "visuals": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "broken": 0
+    },
+    {
+      "route": "home",
+      "vp": "390x844",
+      "visuals": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "broken": 0
+    },
+    {
+      "route": "gcallsPlus",
+      "vp": "1440x1080",
+      "visuals": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "broken": 0
+    },
+    {
+      "route": "gcallsPlus",
+      "vp": "1440x900",
+      "visuals": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "broken": 0
+    },
+    {
+      "route": "gcallsPlus",
+      "vp": "1280x1024",
+      "visuals": 0,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "broken": 0
+    },
+    {
+      "route": "gcallsPlus",
+      "vp": "1280x800",
+      "visuals": 0,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "broken": 0
+    },
+    {
+      "route": "gcallsPlus",
+      "vp": "1100x900",
+      "visuals": 0,
+      "scrollW": 1100,
+      "clientW": 1100,
+      "broken": 0
+    },
+    {
+      "route": "gcallsPlus",
+      "vp": "900x900",
+      "visuals": 0,
+      "scrollW": 900,
+      "clientW": 900,
+      "broken": 0
+    },
+    {
+      "route": "gcallsPlus",
+      "vp": "768x1024",
+      "visuals": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "broken": 0
+    },
+    {
+      "route": "gcallsPlus",
+      "vp": "390x844",
+      "visuals": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "broken": 0
+    },
+    {
+      "route": "hubspot",
+      "vp": "1440x1080",
+      "visuals": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "broken": 0
+    },
+    {
+      "route": "hubspot",
+      "vp": "1440x900",
+      "visuals": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "broken": 0
+    },
+    {
+      "route": "hubspot",
+      "vp": "1280x1024",
+      "visuals": 0,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "broken": 0
+    },
+    {
+      "route": "hubspot",
+      "vp": "1280x800",
+      "visuals": 0,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "broken": 0
+    },
+    {
+      "route": "hubspot",
+      "vp": "1100x900",
+      "visuals": 0,
+      "scrollW": 1100,
+      "clientW": 1100,
+      "broken": 0
+    },
+    {
+      "route": "hubspot",
+      "vp": "900x900",
+      "visuals": 0,
+      "scrollW": 900,
+      "clientW": 900,
+      "broken": 0
+    },
+    {
+      "route": "hubspot",
+      "vp": "768x1024",
+      "visuals": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "broken": 0
+    },
+    {
+      "route": "hubspot",
+      "vp": "390x844",
+      "visuals": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "broken": 0
+    },
+    {
+      "route": "crmIntegration",
+      "vp": "1440x1080",
+      "visuals": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "broken": 0
+    },
+    {
+      "route": "crmIntegration",
+      "vp": "1440x900",
+      "visuals": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "broken": 0
+    },
+    {
+      "route": "crmIntegration",
+      "vp": "1280x1024",
+      "visuals": 0,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "broken": 0
+    },
+    {
+      "route": "crmIntegration",
+      "vp": "1280x800",
+      "visuals": 0,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "broken": 0
+    },
+    {
+      "route": "crmIntegration",
+      "vp": "1100x900",
+      "visuals": 0,
+      "scrollW": 1100,
+      "clientW": 1100,
+      "broken": 0
+    },
+    {
+      "route": "crmIntegration",
+      "vp": "900x900",
+      "visuals": 0,
+      "scrollW": 900,
+      "clientW": 900,
+      "broken": 0
+    },
+    {
+      "route": "crmIntegration",
+      "vp": "768x1024",
+      "visuals": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "broken": 0
+    },
+    {
+      "route": "crmIntegration",
+      "vp": "390x844",
+      "visuals": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "broken": 0
+    },
+    {
+      "route": "gcallsCx",
+      "vp": "1440x1080",
+      "visuals": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "broken": 0
+    },
+    {
+      "route": "gcallsCx",
+      "vp": "1440x900",
+      "visuals": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "broken": 0
+    },
+    {
+      "route": "gcallsCx",
+      "vp": "1280x1024",
+      "visuals": 0,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "broken": 0
+    },
+    {
+      "route": "gcallsCx",
+      "vp": "1280x800",
+      "visuals": 0,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "broken": 0
+    },
+    {
+      "route": "gcallsCx",
+      "vp": "1100x900",
+      "visuals": 0,
+      "scrollW": 1100,
+      "clientW": 1100,
+      "broken": 0
+    },
+    {
+      "route": "gcallsCx",
+      "vp": "900x900",
+      "visuals": 0,
+      "scrollW": 900,
+      "clientW": 900,
+      "broken": 0
+    },
+    {
+      "route": "gcallsCx",
+      "vp": "768x1024",
+      "visuals": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "broken": 0
+    },
+    {
+      "route": "gcallsCx",
+      "vp": "390x844",
+      "visuals": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "broken": 0
+    },
+    {
+      "route": "blog",
+      "vp": "1440x1080",
+      "visuals": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "broken": 0
+    },
+    {
+      "route": "blog",
+      "vp": "1440x900",
+      "visuals": 0,
+      "scrollW": 1440,
+      "clientW": 1440,
+      "broken": 0
+    },
+    {
+      "route": "blog",
+      "vp": "1280x1024",
+      "visuals": 0,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "broken": 0
+    },
+    {
+      "route": "blog",
+      "vp": "1280x800",
+      "visuals": 0,
+      "scrollW": 1280,
+      "clientW": 1280,
+      "broken": 0
+    },
+    {
+      "route": "blog",
+      "vp": "1100x900",
+      "visuals": 0,
+      "scrollW": 1100,
+      "clientW": 1100,
+      "broken": 0
+    },
+    {
+      "route": "blog",
+      "vp": "900x900",
+      "visuals": 0,
+      "scrollW": 900,
+      "clientW": 900,
+      "broken": 0
+    },
+    {
+      "route": "blog",
+      "vp": "768x1024",
+      "visuals": 0,
+      "scrollW": 768,
+      "clientW": 768,
+      "broken": 0
+    },
+    {
+      "route": "blog",
+      "vp": "390x844",
+      "visuals": 0,
+      "scrollW": 390,
+      "clientW": 390,
+      "broken": 0
+    }
+  ],
+  "passed": 152,
+  "total": 153,
+  "brokenTotal": 0,
+  "overflowTotal": 0,
+  "breakCase": null
+}

@@ -31,6 +31,25 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
  * the harness was simply asking too early.
  */
 add_action( 'wp_loaded', static function (): void {
+	/*
+	 * Seeding mode: publish real attachments into representative slots so the
+	 * responsive audit can measure MEDIA mode.
+	 *
+	 * Without this the audit measures nothing: in default mode EditableVisual
+	 * renders a bare fragment with no DOM node, so `[data-editable-visual]`
+	 * matches zero elements and every media assertion passes vacuously. An
+	 * audit that reports 152/152 while measuring 0 visuals is not evidence.
+	 */
+	if ( isset( $_GET['gcalls_m7_seed'] ) ) {
+		header( 'Content-Type: application/json; charset=utf-8' );
+		echo wp_json_encode( gcalls_m7_seed_media(), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE );
+		exit;
+	}
+	if ( isset( $_GET['gcalls_m7_unseed'] ) ) {
+		header( 'Content-Type: application/json; charset=utf-8' );
+		echo wp_json_encode( gcalls_m7_unseed_media(), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE );
+		exit;
+	}
 	if ( ! isset( $_GET['gcalls_m7'] ) ) { return; }
 	header( 'Content-Type: application/json; charset=utf-8' );
 	echo wp_json_encode( gcalls_m7_run(), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE );
@@ -390,4 +409,50 @@ function gcalls_m7_run(): array {
 		'failures' => $fail,
 		'checks'   => $results,
 	);
+}
+
+
+/** Slots the responsive audit measures, one per display mode and family. */
+function gcalls_m7_seed_plan(): array {
+	return array(
+		// route, section, slot, displayMode, image kind, alt
+		array( 'home', 'callTimeline', 'visual', 'contain', 'png', 'Giao diện mô phỏng' ),
+		array( 'home', 'crm', 'visual', 'natural', 'webp', 'Giao diện CRM' ),
+		array( 'gcallsPlus', 'hero', 'visual', 'contain', 'png', 'Webphone' ),
+		array( 'hubspot', 'hero', 'visual', 'contain', 'webp', 'HubSpot' ),
+		array( 'crmIntegration', 'hero', 'visual', 'contain', 'png', 'CRM' ),
+		array( 'gcallsCx', 'hero', 'visual', 'contain', 'webp', 'Inbox' ),
+		array( 'blog', 'hero', 'visual', 'cover', 'jpg', 'Ảnh hero blog' ),
+	);
+}
+
+function gcalls_m7_seed_media(): array {
+	$store = new Store();
+	$done  = array();
+	foreach ( gcalls_m7_seed_plan() as list( $route, $section, $slot, $mode, $kind, $alt ) ) {
+		$id = gcalls_m7_attachment( "m7-seed-{$kind}.{$kind}", $kind );
+		list( $clean, $errors ) = Schema::sanitize( $route, $section, array(
+			$slot                  => array( 'id' => $id ),
+			$slot . 'Alt'          => $alt,
+			$slot . 'DisplayMode'  => $mode,
+			$slot . 'VisualMode'   => 'media',
+			$slot . 'FocalX'       => 'cover' === $mode ? 30 : 50,
+			$slot . 'FocalY'       => 'cover' === $mode ? 70 : 50,
+		) );
+		$store->save_draft( $route, $section, $clean, 1, null );
+		list( $ok, $pubErrors ) = $store->publish( $route, 1, null );
+		$done[] = array( 'route' => $route, 'section' => $section, 'slot' => $slot, 'mode' => $mode, 'attachment' => $id, 'published' => (bool) $ok, 'errors' => $pubErrors, 'sanitizeErrors' => $errors );
+	}
+	return array( 'seeded' => $done );
+}
+
+function gcalls_m7_unseed_media(): array {
+	$store = new Store();
+	$done  = array();
+	foreach ( gcalls_m7_seed_plan() as list( $route, $section, $slot ) ) {
+		$store->restore_defaults( $route, $section, 1 );
+		list( $ok ) = $store->publish( $route, 1, null );
+		$done[] = array( 'route' => $route, 'section' => $section, 'restored' => (bool) $ok );
+	}
+	return array( 'unseeded' => $done );
 }

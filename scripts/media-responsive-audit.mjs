@@ -167,6 +167,18 @@ for (const route of ROUTES) {
 
 await browser.close()
 
+/*
+ * An audit that measured no visual has not measured media mode.
+ *
+ * The first run of this file reported 152/152 with `visuals measured 0`,
+ * because a slot on its default renders a bare fragment — no element, no
+ * data attribute, nothing to assert against. Every media-specific check was
+ * vacuously true. Seeding the fixture is what makes the run meaningful, and
+ * this is the assertion that refuses to call it a pass otherwise.
+ */
+const visualsMeasured = perRoute.reduce((n, r) => n + r.visuals, 0)
+check('media mode actually rendered visuals to measure', visualsMeasured > 0, `measured ${visualsMeasured} — seed the fixture with ?gcalls_m7_seed=1`)
+
 const passed = checks.filter((c) => c.pass).length
 const brokenTotal = perRoute.reduce((n, r) => n + r.broken, 0)
 const overflowTotal = perRoute.filter((r) => r.scrollW > r.clientW + 2).length
