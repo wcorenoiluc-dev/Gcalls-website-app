@@ -272,6 +272,43 @@ for (const r of responsive) {
   check(`responsive ${r.width}: no blank visual frame`, r.blankFrames === 0, r.blankFrames)
   check(`responsive ${r.width}: the stage stays inside its section`, r.escapesSection === 0, `${r.escapesSection}px`)
 }
+/*
+ * The Gcalls Plus hero is the one stage P2 physically refactored — one mockup
+ * became three panel components — so its responsive contract is checked
+ * directly rather than inferred from the home hero's. The contact list is
+ * `hidden sm:flex` and must stay that way: splitting a component must not
+ * change which panels a phone shows.
+ */
+const plusPanels = []
+for (const width of [1440, 768, 390, 320]) {
+  await page.setViewportSize({ width, height: 900 })
+  await page.goto(`${BASE}/gcalls-plus-webphone/`, { waitUntil: 'networkidle' })
+  plusPanels.push(
+    await page.evaluate((w) => {
+      const stage = document.querySelector('[data-composite-stage="gcallsPlus.hero"]')
+      const grid = stage?.querySelector('.grid')
+      const cells = grid ? [...grid.children] : []
+      return {
+        width: w,
+        render: stage?.getAttribute('data-composite-render') ?? null,
+        visibleCells: cells.filter((c) => c.getBoundingClientRect().width > 0).length,
+        totalCells: cells.length,
+        overflow: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth),
+        brokenImages: [...document.images].filter((i) => i.complete && i.naturalWidth === 0).length,
+      }
+    }, width),
+  )
+}
+const plusWide = plusPanels.find((p) => p.width === 1440)
+const plusPhone = plusPanels.find((p) => p.width === 390)
+check('Gcalls Plus: the hero still mounts three panels', plusWide.totalCells === 3, `${plusWide.totalCells} cells`)
+check('Gcalls Plus: all three panels show at desktop width', plusWide.visibleCells === 3, plusWide.visibleCells)
+check('Gcalls Plus: the contact list stays hidden at phone width, as before P2',
+  plusPhone.visibleCells === 2, `${plusPhone.visibleCells} of ${plusPhone.totalCells} at 390`)
+for (const p of plusPanels) {
+  check(`Gcalls Plus ${p.width}: no overflow, no broken image`, p.overflow === 0 && p.brokenImages === 0, `${p.overflow}px / ${p.brokenImages}`)
+}
+
 const wide = responsive.find((r) => r.width === 1440)
 const narrow = responsive.find((r) => r.width === 390)
 check('responsive: the desktop-only floats are not forced onto mobile',
@@ -293,6 +330,7 @@ const out = {
   provenance,
   widths: WIDTHS,
   responsive,
+  gcallsPlusPanels: plusPanels,
   networkFailures,
   // Reported, not asserted. See the comment on `record` above.
   thirdPartyFailures: [...new Set(thirdPartyFailures)],
