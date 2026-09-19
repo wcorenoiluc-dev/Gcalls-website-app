@@ -99,6 +99,7 @@ export function IndustryHero({
 
   return (
     <section
+      data-industry-hero
       className="w-full pt-24 pb-14 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24"
       style={{
         background: 'linear-gradient(180deg, #f5f1fc 0%, #faf9fc 55%, #ffffff 100%)',

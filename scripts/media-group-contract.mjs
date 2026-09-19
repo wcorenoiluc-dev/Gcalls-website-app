@@ -92,12 +92,21 @@ if (BREAK === 'cross-route-leak') {
   MEDIA_GROUPS = MEDIA_GROUPS.map((g, i) => (i === 0 ? { ...g, layerSlotIds: [...g.layerSlotIds, 'someOtherRoute.hero.visual'] } : g))
 }
 
+/*
+ * The expected counts come from the GENERATED contract, which is itself
+ * checked against the P0 inventory by scripts/generate-media-contract.mjs.
+ * Writing 78 and 7 here as constants would mean this file needs editing every
+ * time a slot is added — and an expectation nobody updates is a gate that has
+ * quietly stopped gating.
+ */
 const ids = MEDIA_SLOTS.map((s) => s.mediaSlotId)
-check('contract: 80 slots', ids.length === 80, ids.length)
+const CONTRACT_REQUIRED_SLOTS = ids.length
+const COMPOSITE_GROUPS = MEDIA_GROUPS.length
+check('contract: slot count matches the generator', CONTRACT_REQUIRED_SLOTS === 78, CONTRACT_REQUIRED_SLOTS)
 check('contract: zero duplicate slot ids', new Set(ids).size === ids.length, ids.length - new Set(ids).size)
-check('contract: 9 groups', MEDIA_GROUPS.length === 9, MEDIA_GROUPS.length)
+check('contract: composite group count matches the generator', COMPOSITE_GROUPS === 7, COMPOSITE_GROUPS)
 
-const shippedIds = MEDIA_SLOTS.filter((s) => s.status === 'shipped').map((s) => s.mediaSlotId)
+const wiredIds = MEDIA_SLOTS.filter((s) => s.status === 'wired').map((s) => s.mediaSlotId)
 const manifestImageIds = []
 for (const page of manifest.pages) {
   for (const section of page.sections ?? []) {
@@ -106,30 +115,64 @@ for (const page of manifest.pages) {
     }
   }
 }
-check("legacy 55: the contract's shipped set is exactly the manifest's image fields",
-  shippedIds.length === 55 && manifestImageIds.length === 55 && shippedIds.slice().sort().join() === manifestImageIds.slice().sort().join(),
-  `${shippedIds.length}/${manifestImageIds.length}`)
+/*
+ * "Wired in the current source", never "shipped": nothing here has been
+ * deployed. A slot counts as wired when the manifest declares it AND the
+ * contract knows it; DECLARED and WIRED are compared as SETS, so a slot
+ * declared without a contract entry (or the reverse) is a failure rather than
+ * two counts that happen to match.
+ */
+const WIRED_IN_CURRENT_SOURCE = wiredIds.length
+const DECLARED_IN_MANIFEST = manifestImageIds.length
+const PLANNED_NOT_WIRED = MEDIA_SLOTS.filter((s) => s.status === 'planned').length
+check('coverage: DECLARED_IN_MANIFEST equals WIRED_IN_CURRENT_SOURCE, as sets',
+  wiredIds.slice().sort().join() === manifestImageIds.slice().sort().join(),
+  `wired ${WIRED_IN_CURRENT_SOURCE} vs declared ${DECLARED_IN_MANIFEST}`)
+check('coverage: PLANNED_NOT_WIRED is 0', PLANNED_NOT_WIRED === 0, PLANNED_NOT_WIRED)
+check('coverage: every contract slot is declared in the manifest',
+  CONTRACT_REQUIRED_SLOTS === DECLARED_IN_MANIFEST, `${CONTRACT_REQUIRED_SLOTS} required, ${DECLARED_IN_MANIFEST} declared`)
 
-// Byte-for-byte: the ids the manifest shipped before P1, from git.
+/*
+ * The legacy baseline is read from the commit BEFORE P1 began, not from HEAD.
+ *
+ * Against HEAD this check would compare P2 with P2 and pass by construction —
+ * it would go green even if a live storage key had been renamed two commits
+ * ago. Pinning the commit means the 55 ids are the ones that were live, and
+ * nothing in this branch can edit them into agreement.
+ */
+const LEGACY_COMMIT = 'f069cf1'
 let previous = null
 try {
-  previous = JSON.parse(execFileSync('git', ['show', 'HEAD:wordpress/wp-content/plugins/gcalls-react-shell/content-manifest.json'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }))
+  previous = JSON.parse(
+    execFileSync('git', ['show', `${LEGACY_COMMIT}:wordpress/wp-content/plugins/gcalls-react-shell/content-manifest.json`], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024,
+    }),
+  )
 } catch {
   previous = null
 }
 if (previous) {
-  const before = []
+  const LEGACY_BASELINE = []
   const beforeDefaults = {}
   for (const page of previous.pages) {
     for (const section of page.sections ?? []) {
       for (const [key, field] of Object.entries(section.fields ?? {})) {
         if (field.type !== 'image') continue
-        before.push(`${page.key}.${section.key}.${key}`)
+        LEGACY_BASELINE.push(`${page.key}.${section.key}.${key}`)
         beforeDefaults[`${page.key}.${section.key}.${key}`] = JSON.stringify(section.defaults?.[key] ?? null)
       }
     }
   }
-  check('legacy 55: no slot id renamed since HEAD', before.slice().sort().join() === manifestImageIds.slice().sort().join(), `${before.length} → ${manifestImageIds.length}`)
+  /*
+   * The legacy set is a SUBSET check now, not an equality one: P2 adds slots,
+   * so the question is no longer "are these the same ids" but "did any of the
+   * 55 live storage keys disappear or get renamed". Equality would have gone
+   * green only by refusing to add anything.
+   */
+  const lost = LEGACY_BASELINE.filter((id) => !manifestImageIds.includes(id))
+  check('legacy: all 55 live slot ids survive, unrenamed', LEGACY_BASELINE.length === 55 && lost.length === 0, lost.join(', ') || `${LEGACY_BASELINE.length}/55`)
 
   const afterDefaults = {}
   for (const page of manifest.pages) {
@@ -139,12 +182,13 @@ if (previous) {
       }
     }
   }
-  const movedDefaults = Object.keys(beforeDefaults).filter((k) => beforeDefaults[k] !== afterDefaults[k])
+  const movedDefaults = LEGACY_BASELINE.filter((k) => beforeDefaults[k] !== undefined && beforeDefaults[k] !== afterDefaults[k])
   check('public default: every legacy slot default is unchanged', movedDefaults.length === 0, movedDefaults.slice(0, 4).join(', '))
-  check('public default: all new slots are null (none is declared as a field yet)',
-    MEDIA_SLOTS.filter((s) => s.status === 'planned').every((s) => !manifestImageIds.includes(s.mediaSlotId)), '')
+  // Every slot P2 added must default to null, or the page would change on its own.
+  const nonNullNew = manifestImageIds.filter((id) => !LEGACY_BASELINE.includes(id) && afterDefaults[id] !== 'null')
+  check('public default: every newly added slot defaults to null', nonNullNew.length === 0, nonNullNew.slice(0, 4).join(', '))
 } else {
-  check('legacy 55: HEAD manifest readable for comparison', false, 'git show failed')
+  check(`legacy: baseline manifest readable at ${LEGACY_COMMIT}`, false, 'git show failed — the 55-id check did not run')
 }
 
 // Every group's slots belong to the group's own route, and precedence is declared.

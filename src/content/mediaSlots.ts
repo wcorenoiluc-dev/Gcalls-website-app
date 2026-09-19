@@ -61,11 +61,11 @@ const STAGE = (label: string): MediaSlotSpec[string] => ({
  * recording card.
  */
 export const HOME_HERO_SLOTS: MediaSlotSpec = {
-  stageVisual: STAGE('Ảnh thay toàn bộ cụm hình hero'),
-  recordingCard: MOCKUP('Ảnh thay thẻ ghi âm cuộc gọi'),
-  kpiCard: MOCKUP('Ảnh thay thẻ chỉ số KPI'),
-  incomingCallCard: MOCKUP('Ảnh thay thẻ cuộc gọi đến'),
-  dialPad: MOCKUP('Ảnh thay bàn phím gọi'),
+  stageVisual: STAGE('Toàn bộ cụm hero'),
+  recordingCard: MOCKUP('Thẻ ghi âm khách hàng'),
+  kpiCard: MOCKUP('Thẻ KPI'),
+  incomingCallCard: MOCKUP('Thẻ cuộc gọi đến'),
+  dialPad: MOCKUP('Bàn phím gọi'),
 }
 export const HOME_CALL_TIMELINE_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay giao diện cuộc gọi') }
 export const HOME_CRM_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay giao diện CRM') }

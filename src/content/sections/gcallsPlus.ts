@@ -27,6 +27,8 @@ import {
   GP_HISTORY_SLOTS,
   GP_INTEGRATION_CONTENT,
   GP_INTEGRATION_SLOTS,
+  GP_OVERVIEW_CONTENT,
+  GP_OVERVIEW_SLOTS,
 } from '../mediaSlots'
 
 /**
@@ -42,7 +44,13 @@ export const GCALLS_PLUS_SECTIONS: SectionDef[] = [
     fields: { 'secondaryCta.href': { label: 'Nút phụ · Liên kết', help: 'Có thể dùng #anchor trên trang.' }, ...mediaFieldsFor(GP_HERO_SLOTS) } },
   { key: 'directAnswer', label: 'Định nghĩa (Direct answer)', previewSelector: 'section[aria-labelledby="gcalls-plus-la-gi"]', defaults: GP_DIRECT_ANSWER },
   { key: 'problems', label: 'Bài toán', previewSelector: 'section[aria-labelledby="bai-toan"]', defaults: GP_PROBLEMS, fields: { items: { type: 'cards' } } },
-  { key: 'overview', label: 'Tổng quan Webphone', previewSelector: 'section[aria-labelledby="tong-quan-webphone"]', defaults: GP_OVERVIEW },
+  {
+    key: 'overview',
+    label: 'Tổng quan Webphone',
+    previewSelector: 'section[aria-labelledby="tong-quan-webphone"]',
+    defaults: GP_OVERVIEW_CONTENT,
+    fields: mediaFieldsFor(GP_OVERVIEW_SLOTS),
+  },
   { key: 'features', label: 'Tính năng', previewSelector: 'section[aria-labelledby="tinh-nang-heading"]', defaults: GP_FEATURES, fields: { items: { type: 'cards' } } },
   { key: 'history', label: 'Lịch sử tương tác', previewSelector: 'section[aria-labelledby="lich-su-tuong-tac"]', defaults: GP_HISTORY_CONTENT,
     fields: mediaFieldsFor(GP_HISTORY_SLOTS) },

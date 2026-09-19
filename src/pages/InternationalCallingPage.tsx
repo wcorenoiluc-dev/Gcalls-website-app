@@ -72,9 +72,31 @@ import { IntegrationUseCases } from '@/components/integration/IntegrationUseCase
  *
  * Exactly one H1, in IntegrationHero.
  */
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
+import {
+  INTL_HERO_CONTENT,
+  INTL_INBOUND_CONTENT,
+  INTL_OUTBOUND_CONTENT,
+  MEDIA_ONLY_PATHS,
+} from '@/content/sections/mediaOnly'
+
+const INTL_PATH = MEDIA_ONLY_PATHS.internationalCalling
+
 export function InternationalCallingPage() {
   const jsonLd = useMemo(() => buildIntlJsonLd(SITE_ORIGIN), [])
   const leadHref = leadCtaHref(INTL_LEAD)
+
+  /*
+   * Three media-only sections, one per picture. They are separate sections
+   * because they are separate subjects — the hero's number table, the inbound
+   * routing diagram and the outbound directory — and an editor replacing one
+   * has no reason to touch the others.
+   */
+  const cHero = useGcallsContent(INTL_PATH, 'hero', INTL_HERO_CONTENT)
+  const cInbound = useGcallsContent(INTL_PATH, 'inbound', INTL_INBOUND_CONTENT)
+  const cOutbound = useGcallsContent(INTL_PATH, 'outbound', INTL_OUTBOUND_CONTENT)
 
   return (
     /* Page-scoped heading + CTA polish — see src/styles/pages-intl-industries-resources.css. */
@@ -99,7 +121,9 @@ export function InternationalCallingPage() {
         secondaryCta={INTL_HERO.secondaryCta}
         visual={
           <ProductVisual maxWidth="400px">
-            <InternationalNumbersMockup />
+            <EditableVisual media={readMediaSlot(cHero, 'visual')}>
+              <InternationalNumbersMockup />
+            </EditableVisual>
           </ProductVisual>
         }
       />
@@ -285,7 +309,9 @@ export function InternationalCallingPage() {
         points={INTL_INBOUND.points}
         visual={
           <ProductVisual maxWidth="380px">
-            <CallRoutingMockup />
+            <EditableVisual media={readMediaSlot(cInbound, 'visual')}>
+              <CallRoutingMockup />
+            </EditableVisual>
           </ProductVisual>
         }
       >
@@ -305,7 +331,9 @@ export function InternationalCallingPage() {
         points={INTL_OUTBOUND.points}
         visual={
           <ProductVisual maxWidth="380px">
-            <NumberDirectoryMockup />
+            <EditableVisual media={readMediaSlot(cOutbound, 'visual')}>
+              <NumberDirectoryMockup />
+            </EditableVisual>
           </ProductVisual>
         }
       >

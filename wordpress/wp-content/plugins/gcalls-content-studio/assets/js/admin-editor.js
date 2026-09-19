@@ -806,8 +806,27 @@
 			 * anything already owned.
 			 */
 			var owned = mediaOwnedKeys( fields );
+
+			/*
+			 * A COMPOSITE section renders its slots as one governed group
+			 * instead of as a flat list, because on such a section the slots
+			 * are not peers: one of them replaces all the others. Listing them
+			 * side by side would invite an editor to set a layer image and
+			 * wonder why the page ignored it.
+			 *
+			 * Which section is composite, and which of its slots is the whole
+			 * one, is read from the manifest's `mediaGroups` — the same
+			 * declaration the renderer obeys. The admin never infers it from
+			 * field order.
+			 */
+			var composite = compositeGroupFor( s.key );
+			var compositeKeys = composite ? compositeOwnedKeys( composite, fields ) : {};
+			if ( composite ) {
+				panel.appendChild( compositeGroup( s.key, composite, fields, values, readOnly ) );
+			}
+
 			Object.keys( fields ).forEach( function ( name ) {
-				if ( owned[ name ] ) { return; }
+				if ( owned[ name ] || compositeKeys[ name ] ) { return; }
 				if ( 'image' === fields[ name ].type ) {
 					panel.appendChild( mediaGroup( s.key, name, fields, values, readOnly ) );
 					return;
@@ -833,6 +852,21 @@
 		clearFieldError( section, name );
 		schedulePreview( section );
 		refreshDirtyUi();
+
+		/*
+		 * A composite section's layer controls exist only while no whole image
+		 * is active, so setting or clearing one has to redraw them. Announced
+		 * as an event rather than called directly: the composite block owns the
+		 * decision about what that means, and `setSectionValue` has no business
+		 * knowing which sections are composites.
+		 */
+		if ( midEl ) {
+			midEl.dispatchEvent( new CustomEvent( 'gcs:media-changed', { detail: { section: section, name: name }, bubbles: false } ) );
+			var blocks = midEl.querySelectorAll( '.gcs-composite[data-section="' + section + '"]' );
+			for ( var i = 0; i < blocks.length; i++ ) {
+				blocks[ i ].dispatchEvent( new CustomEvent( 'gcs:media-changed', { detail: { section: section, name: name } } ) );
+			}
+		}
 	}
 
 	function refreshDirtyUi() {
@@ -1098,6 +1132,133 @@
 			} );
 		} );
 		return owned;
+	}
+
+	/* ─────────────────── composite groups (P2) ─────────────────── */
+
+	/** The manifest's group declaration for a section, or null. */
+	function compositeGroupFor( sectionKey ) {
+		var groups = ( state.page && state.page.mediaGroups ) || [];
+		for ( var i = 0; i < groups.length; i++ ) {
+			if ( groups[ i ].section === sectionKey ) { return groups[ i ]; }
+		}
+		return null;
+	}
+
+	/** Slot id -> its field key inside the section. */
+	function slotKey( slotId ) {
+		var parts = String( slotId ).split( '.' );
+		return parts[ parts.length - 1 ];
+	}
+
+	/** Every field key the composite group owns, so the flat loop skips them. */
+	function compositeOwnedKeys( group, fields ) {
+		var owned = {};
+		var ids = [ group.wholeSlotId ].concat( group.layerSlotIds || [] );
+		ids.forEach( function ( id ) {
+			var key = slotKey( id );
+			if ( ! fields[ key ] ) { return; }
+			owned[ key ] = true;
+			MEDIA_SUFFIXES.forEach( function ( sfx ) {
+				if ( fields[ key + sfx ] ) { owned[ key + sfx ] = true; }
+			} );
+		} );
+		return owned;
+	}
+
+	/**
+	 * True when the whole slot currently holds a usable image — the one
+	 * condition under which the layer controls must not exist.
+	 *
+	 * "Usable" is the server's answer, not the browser's: a value whose
+	 * attachment WordPress reported as missing, blocked or an unpublishable
+	 * MIME type renders the layered composition, so the layer controls have to
+	 * be there to edit. Reading `attachmentStatus` here is what keeps the form
+	 * agreeing with the page.
+	 */
+	function wholeIsActive( group, fields, values ) {
+		var key = slotKey( group.wholeSlotId );
+		if ( ! fields[ key ] ) { return false; }
+		var value = values[ key ];
+		if ( ! value || ! value.url ) { return false; }
+		if ( value.attachmentStatus && 'ok' !== value.attachmentStatus ) { return false; }
+		// A mockup slot also has to be switched to the image explicitly.
+		if ( fields[ key + 'VisualMode' ] && 'media' !== values[ key + 'VisualMode' ] ) { return false; }
+		return true;
+	}
+
+	/**
+	 * One composite section's media controls.
+	 *
+	 * Two headed blocks — replace the whole cluster, or tune its parts — and a
+	 * hard rule between them: while a usable whole image is active the child
+	 * controls are NOT RENDERED. Not disabled, not visually hidden — absent, so
+	 * they are out of the tab order and out of the accessibility tree, because
+	 * a focusable control that changes nothing on screen is the exact defect
+	 * 0.2.11 shipped and 0.2.12 fixed for single slots.
+	 *
+	 * The stored child values are untouched by any of this. The note says so,
+	 * because an editor who cannot see their layer images has no other way to
+	 * know they still exist.
+	 */
+	function compositeGroup( section, group, fields, values, readOnly ) {
+		var wrap = h( 'div', { class: 'gcs-composite', dataset: { compositeGroup: group.groupId, section: section } } );
+
+		function rerender() {
+			clear( wrap );
+			var wholeKey = slotKey( group.wholeSlotId );
+			var active = wholeIsActive( group, fields, values );
+
+			wrap.appendChild( h( 'div', { class: 'gcs-composite__head' }, [
+				h( 'h4', { class: 'gcs-composite__title', text: 'Thay toàn bộ cụm' } ),
+				h( 'p', { class: 'gcs-composite__hint', text: 'Một ảnh duy nhất thay cho cả cụm hình bên dưới.' } ),
+			] ) );
+
+			if ( fields[ wholeKey ] ) {
+				wrap.appendChild( mediaGroup( section, wholeKey, fields, values, readOnly ) );
+			}
+
+			var layerKeys = ( group.layerSlotIds || [] ).map( slotKey ).filter( function ( k ) { return !! fields[ k ]; } );
+			if ( ! layerKeys.length ) { return; }
+
+			wrap.appendChild( h( 'div', { class: 'gcs-composite__head' }, [
+				h( 'h4', { class: 'gcs-composite__title', text: 'Tùy chỉnh từng thành phần' } ),
+			] ) );
+
+			if ( active ) {
+				/*
+				 * The explanation replaces the controls rather than sitting
+				 * beside them: it is the only thing on screen telling the
+				 * editor their per-part images are still stored.
+				 */
+				wrap.appendChild( h( 'p', {
+					class: 'gcs-composite__note',
+					role: 'status',
+					text: 'Đang dùng ảnh cho toàn bộ cụm, nên các ảnh thành phần tạm thời không hiển thị. '
+						+ 'Ảnh và thiết lập của từng thành phần vẫn được lưu nguyên vẹn, và sẽ hiện lại ngay khi bạn gỡ ảnh "'
+						+ ( fields[ wholeKey ] ? fields[ wholeKey ].label : 'toàn bộ cụm' ) + '".',
+				} ) );
+				return;
+			}
+
+			layerKeys.forEach( function ( key ) {
+				wrap.appendChild( mediaGroup( section, key, fields, values, readOnly ) );
+			} );
+		}
+
+		/*
+		 * Setting or clearing the whole image flips which controls exist, so
+		 * this listens for its own section's changes and redraws. Scoped to
+		 * this section: another section's edit must not reset this one.
+		 */
+		wrap.addEventListener( 'gcs:media-changed', function ( event ) {
+			if ( event.detail && event.detail.section === section ) {
+				rerender();
+			}
+		} );
+
+		rerender();
+		return wrap;
 	}
 
 	/** Focal sliders are only meaningful for a cover crop. */

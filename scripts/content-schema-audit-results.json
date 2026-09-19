@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-09-19T03:36:06.937Z",
+  "generatedAt": "2026-09-19T04:05:58.265Z",
   "breakCase": null,
-  "editableRoutes": 16,
+  "editableRoutes": 23,
   "totalRoutes": 38,
-  "checks": 129,
-  "passed": 129,
+  "checks": 185,
+  "passed": 185,
   "failed": 0,
   "report": [
     {
@@ -68,6 +68,12 @@
       "bound": 16
     },
     {
+      "route": "internationalCalling",
+      "file": "src/pages/InternationalCallingPage.tsx",
+      "sections": 3,
+      "bound": 3
+    },
+    {
       "route": "hubspot",
       "file": "src/pages/HubspotIntegrationPage.tsx",
       "sections": 15,
@@ -96,6 +102,42 @@
       "file": "src/pages/ZendeskIntegrationPage.tsx",
       "sections": 18,
       "bound": 18
+    },
+    {
+      "route": "education",
+      "file": "src/pages/IndustryPage.tsx",
+      "sections": 1,
+      "bound": 1
+    },
+    {
+      "route": "finance",
+      "file": "src/pages/IndustryPage.tsx",
+      "sections": 1,
+      "bound": 1
+    },
+    {
+      "route": "insurance",
+      "file": "src/pages/IndustryPage.tsx",
+      "sections": 1,
+      "bound": 1
+    },
+    {
+      "route": "realEstate",
+      "file": "src/pages/IndustryPage.tsx",
+      "sections": 1,
+      "bound": 1
+    },
+    {
+      "route": "ecommerce",
+      "file": "src/pages/IndustryPage.tsx",
+      "sections": 1,
+      "bound": 1
+    },
+    {
+      "route": "bpo",
+      "file": "src/pages/IndustryPage.tsx",
+      "sections": 1,
+      "bound": 1
     },
     {
       "route": "blog",

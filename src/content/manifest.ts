@@ -14,6 +14,7 @@ import { getEntry } from '@/config/sitemap'
 import { PII_BLOCKED_IMAGE_FILENAMES } from './piiBlocked'
 import { inferFields, validateDefaults } from './infer'
 import { MEDIA_GROUPS, MEDIA_SLOTS } from './mediaContract'
+import { MEDIA_ONLY_SECTIONS } from './sections/mediaOnly'
 import { HOME_SECTIONS } from './sections/home'
 import { PRODUCTS_SECTIONS } from './sections/products'
 import { GCALLS_PLUS_SECTIONS } from './sections/gcallsPlus'
@@ -148,7 +149,14 @@ function buildSection(def: SectionDef, order: number, where: string, route: stri
 export function buildManifest(routes: RouteEntry[]): ContentManifest {
   const pages: ManifestPage[] = routes.map((route, order) => {
     const entry = getEntry(route.path)
-    const defs = EDITABLE[route.key]
+    /*
+     * A route is content-editable, media-only, or read-only, and the three are
+     * decided here in that order. A media-only route has sections like any
+     * other — it simply has nothing but pictures in them, which is what makes
+     * the server's media-key guard enforceable instead of decorative.
+     */
+    const mediaOnly = MEDIA_ONLY_SECTIONS[route.key]
+    const defs = EDITABLE[route.key] ?? mediaOnly
     const editable = Array.isArray(defs)
     const seen = new Set<string>()
     const sections = editable
@@ -181,25 +189,54 @@ export function buildManifest(routes: RouteEntry[]): ContentManifest {
       plannedSlotIds: [g.wholeSlotId, ...g.layerSlotIds].filter((id) => !exposedSet.has(id)),
     }))
 
-    const capability: RouteCapability = editable
-      ? 'content'
-      : MEDIA_SLOTS.some((s) => s.route === route.key && s.routeCapability === 'media')
-        ? 'media'
-        : 'review'
+    const capability: RouteCapability = Array.isArray(mediaOnly)
+      ? 'media'
+      : editable
+        ? 'content'
+        : MEDIA_SLOTS.some((s) => s.route === route.key && s.routeCapability === 'media')
+          ? 'media'
+          : 'review'
+
+    /*
+     * A media-only route may not declare a single non-media field. Caught at
+     * BUILD time rather than by the server refusing writes later: the manifest
+     * is generated from these section files, so a text field here is an author
+     * mistake with an obvious fix, not a runtime condition to degrade around.
+     */
+    if (capability === 'media') {
+      const MEDIA_TYPES = new Set(['image', 'imageAlt', 'decorative'])
+      const MEDIA_SIBLING = /(DisplayMode|FocalX|FocalY|VisualMode)$/
+      for (const section of sections) {
+        for (const [key, field] of Object.entries(section.fields)) {
+          if (!MEDIA_TYPES.has(field.type) && !MEDIA_SIBLING.test(key)) {
+            throw new Error(`content manifest: media-only route "${route.key}" declares non-media field ${section.key}.${key}`)
+          }
+        }
+      }
+    }
 
     return {
       key: route.key,
       path: route.path,
       label: entry?.label ?? route.path,
       order,
+      // `status` stays the 0.2.x vocabulary Content Studio 0.2.12 understands;
+      // `capability` is what P1 made authoritative. A media-only route is
+      // `editable` so an older admin lists it, and the server still refuses
+      // every non-media key on it.
       status: editable ? 'editable' : 'review',
       // A media-only route earns its badge by exposing a media field, not by
       // being nominated for one. See MEDIA_ONLY_STATUS_LABEL.
-      statusLabel: editable
-        ? EDITABLE_STATUS_LABEL
-        : capability === 'media' && exposed.length > 0
-          ? MEDIA_ONLY_STATUS_LABEL
-          : REVIEW_STATUS_LABEL,
+      // The badge follows CAPABILITY, and a media-only route earns it by
+      // actually exposing a media field — see MEDIA_ONLY_STATUS_LABEL.
+      statusLabel:
+        capability === 'media'
+          ? exposed.length > 0
+            ? MEDIA_ONLY_STATUS_LABEL
+            : REVIEW_STATUS_LABEL
+          : editable
+            ? EDITABLE_STATUS_LABEL
+            : REVIEW_STATUS_LABEL,
       capability,
       sections,
       mediaGroups,

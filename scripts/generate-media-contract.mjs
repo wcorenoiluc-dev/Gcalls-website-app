@@ -197,7 +197,7 @@ const push = (slotId, { route, section, kind, groupId, fallbackOwner, fallbackOw
     fallbackOwner,
     fallbackOwnerSource,
     routeCapability: capabilityOf(route),
-    status: known ? 'shipped' : 'planned',
+    status: known ? 'wired' : 'planned',
   })
 }
 
@@ -307,8 +307,8 @@ const expectedTotal = reconciliation.reconciliation.REQUIRED_MEDIA_SLOTS - WITHD
 if (ids.length !== expectedTotal) {
   problems.push(`slot count ${ids.length} ≠ ${expectedTotal} (P0 required ${reconciliation.reconciliation.REQUIRED_MEDIA_SLOTS} − ${WITHDRAWN.length} withdrawn)`)
 }
-const shippedIds = slots.filter((s) => s.status === 'shipped').map((s) => s.mediaSlotId)
-if (shippedIds.length !== shipped.size) problems.push(`shipped ${shippedIds.length} ≠ manifest image fields ${shipped.size}`)
+const wiredIds = slots.filter((s) => s.status === 'wired').map((s) => s.mediaSlotId)
+if (wiredIds.length !== shipped.size) problems.push(`wired ${wiredIds.length} ≠ manifest image fields ${shipped.size}`)
 /*
  * The P0 missing list is compared through the same corrections, so a rename is
  * checked rather than waved through: every id P0 found missing must still
@@ -388,11 +388,16 @@ const source = `/**
  *      render-site rollout, mounted and consumed in the same change, so no
  *      editor is ever handed a control that does nothing.
  *
- * SLOT_COUNT ${slots.length} = SHIPPED ${shippedIds.length} + PLANNED ${plannedIds.size}    GROUPS ${groups.length}
+ * CONTRACT_REQUIRED_SLOTS ${slots.length} = WIRED_IN_CURRENT_SOURCE ${wiredIds.length} + PLANNED_NOT_WIRED ${plannedIds.size}
+ * COMPOSITE_GROUPS ${groups.length}
+ *
+ * "Wired in the current source", never "shipped": none of this is deployed.
+ * LIVE_AVAILABLE_SLOTS is whatever the deployed React Shell declares, which is
+ * a different number until a release says otherwise.
  */
 
 export type SlotKind = 'single' | 'whole' | 'layer'
-export type SlotStatus = 'shipped' | 'planned'
+export type SlotStatus = 'wired' | 'planned'
 export type RouteCapability = 'content' | 'media' | 'review'
 export type GroupPrecedence = 'whole-over-layers'
 
@@ -460,8 +465,8 @@ if (CHECK) {
     console.error('generate-media-contract: src/content/mediaContract.ts is stale — run `npm run media:contract`')
     process.exit(1)
   }
-  console.log(`generate-media-contract: up to date — ${slots.length} slots (${shippedIds.length} shipped, ${plannedIds.size} planned), ${groups.length} groups`)
+  console.log(`generate-media-contract: up to date — ${slots.length} slots (${wiredIds.length} wired, ${plannedIds.size} planned), ${groups.length} groups`)
 } else {
   fs.writeFileSync(OUT, source)
-  console.log(`generate-media-contract: wrote ${OUT} — ${slots.length} slots (${shippedIds.length} shipped, ${plannedIds.size} planned), ${groups.length} groups`)
+  console.log(`generate-media-contract: wrote ${OUT} — ${slots.length} slots (${wiredIds.length} wired, ${plannedIds.size} planned), ${groups.length} groups`)
 }

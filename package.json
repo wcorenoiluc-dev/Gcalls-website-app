@@ -66,7 +66,8 @@
     "test:fixture-routes": "node scripts/fixture-route-verify.mjs",
     "test:media-ui": "node scripts/media-ui-states.mjs",
     "media:contract": "node scripts/generate-media-contract.mjs",
-    "test:media-groups": "node scripts/media-group-contract.mjs"
+    "test:media-groups": "node scripts/media-group-contract.mjs",
+    "test:media-gates": "node scripts/media-coverage-gates.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "1.2.3",

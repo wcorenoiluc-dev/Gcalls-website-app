@@ -1,15 +1,15 @@
 {
   "suite": "P1 media-group contract",
-  "total": 28,
-  "passed": 25,
-  "failed": 3,
+  "total": 30,
+  "passed": 30,
+  "failed": 0,
   "phpLayer": "skipped (--no-php)",
   "control": null,
   "checks": [
     {
-      "name": "contract: 80 slots",
-      "pass": false,
-      "detail": "79"
+      "name": "contract: slot count matches the generator",
+      "pass": true,
+      "detail": "78"
     },
     {
       "name": "contract: zero duplicate slot ids",
@@ -17,19 +17,29 @@
       "detail": "0"
     },
     {
-      "name": "contract: 9 groups",
-      "pass": false,
-      "detail": "8"
-    },
-    {
-      "name": "legacy 55: the contract's shipped set is exactly the manifest's image fields",
-      "pass": false,
-      "detail": "68/68"
-    },
-    {
-      "name": "legacy 55: no slot id renamed since HEAD",
+      "name": "contract: composite group count matches the generator",
       "pass": true,
-      "detail": "68 → 68"
+      "detail": "7"
+    },
+    {
+      "name": "coverage: DECLARED_IN_MANIFEST equals WIRED_IN_CURRENT_SOURCE, as sets",
+      "pass": true,
+      "detail": "wired 78 vs declared 78"
+    },
+    {
+      "name": "coverage: PLANNED_NOT_WIRED is 0",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "coverage: every contract slot is declared in the manifest",
+      "pass": true,
+      "detail": "78 required, 78 declared"
+    },
+    {
+      "name": "legacy: all 55 live slot ids survive, unrenamed",
+      "pass": true,
+      "detail": "55/55"
     },
     {
       "name": "public default: every legacy slot default is unchanged",
@@ -37,7 +47,7 @@
       "detail": ""
     },
     {
-      "name": "public default: all new slots are null (none is declared as a field yet)",
+      "name": "public default: every newly added slot defaults to null",
       "pass": true,
       "detail": ""
     },

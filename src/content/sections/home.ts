@@ -57,9 +57,14 @@ export const HOME_SECTIONS: SectionDef[] = [
       secondaryCtaUrl: { label: 'Nút phụ · Liên kết' },
       checklist: { label: 'Checklist', maxItems: 6, maxLen: 100 },
       ...mediaFieldsFor(HOME_HERO_SLOTS),
-      heroImage: { label: 'Ảnh hero', help: IMAGE_HELP },
-      heroImageAlt: { type: 'imageAlt', label: 'Alt ảnh hero', maxLen: 160 },
-      heroImageDecorative: { type: 'decorative', label: 'Ảnh hero chỉ trang trí' },
+      /*
+       * The storage key stays `heroImage` — it is live and published. Only the
+       * LABEL changes, to say what the slot actually is: the hero's main
+       * dashboard, one layer of the stage rather than the whole of it.
+       */
+      heroImage: { label: 'Dashboard chính', help: IMAGE_HELP },
+      heroImageAlt: { type: 'imageAlt', label: 'Dashboard chính · Alt', maxLen: 160 },
+      heroImageDecorative: { type: 'decorative', label: 'Dashboard chính · Chỉ trang trí' },
       disclaimerText: { label: 'Dòng lưu ý', maxLen: 220 },
     },
   },

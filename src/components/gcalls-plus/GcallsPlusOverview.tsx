@@ -1,6 +1,9 @@
 import { Check, Layers } from 'lucide-react'
 import { Container, Eyebrow, GradientHeading, Section } from '@/components/common/primitives'
 import { ProductVisual } from '@/components/common/ProductVisual'
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { GP_OVERVIEW_CONTENT } from '@/content/mediaSlots'
 import { DashboardMain } from '@/components/product-ui'
 import { GP_OVERVIEW } from '@/data/gcallsPlus'
 import { ROUTES } from '@/config/navigation'
@@ -13,7 +16,7 @@ import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
  * desktop; text-then-visual in one column on mobile.
  */
 export function GcallsPlusOverview() {
-  const cOverview = useGcallsContent(ROUTES.gcallsPlus, 'overview', GP_OVERVIEW)
+  const cOverview = useGcallsContent(ROUTES.gcallsPlus, 'overview', GP_OVERVIEW_CONTENT)
   return (
     <Section ariaLabelledBy="tong-quan-webphone">
       <Container>
@@ -49,7 +52,9 @@ export function GcallsPlusOverview() {
           </div>
 
           <ProductVisual maxWidth="560px">
-            <DashboardMain />
+            <EditableVisual media={readMediaSlot(cOverview, 'dashboardMain')}>
+              <DashboardMain />
+            </EditableVisual>
           </ProductVisual>
         </div>
       </Container>

@@ -268,3 +268,54 @@ body.gcalls-cs-screen .gcs-image__mockup {
 body.gcalls-cs-screen .gcs-media { border: 1px solid var(--gcs-line); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
 body.gcalls-cs-screen .gcs-media__note { margin: 4px 0 10px; color: var(--gcs-muted); font-size: 12px; line-height: 1.5; }
 body.gcalls-cs-screen .gcs-focal__ends { display: flex; justify-content: space-between; color: var(--gcs-muted); font-size: 11px; margin-top: 2px; }
+
+/* ── Composite media groups (P2) ─────────────────────────────────────────
+ *
+ * A composite section's controls are two blocks, not a flat list: one image
+ * that replaces the cluster, and the per-part images underneath. The rule the
+ * styling has to support is that while a whole image is active the per-part
+ * controls are ABSENT from the DOM — so there is no "disabled" state to style
+ * here, deliberately. What remains is the explanation, which must read as
+ * information rather than as an error.
+ */
+.gcs-composite {
+	border: 1px solid var(--gcs-line, #dcdcde);
+	border-radius: 8px;
+	padding: 12px;
+	margin-bottom: 16px;
+	background: var(--gcs-surface, #fff);
+}
+
+.gcs-composite__head {
+	margin: 4px 0 8px;
+}
+
+.gcs-composite__head + .gcs-composite__head {
+	margin-top: 18px;
+	padding-top: 14px;
+	border-top: 1px solid var(--gcs-line, #dcdcde);
+}
+
+.gcs-composite__title {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--gcs-ink, #1d2327);
+}
+
+.gcs-composite__hint {
+	margin: 2px 0 0;
+	font-size: 12px;
+	color: var(--gcs-muted, #646970);
+}
+
+.gcs-composite__note {
+	margin: 0;
+	padding: 10px 12px;
+	border-radius: 6px;
+	font-size: 12px;
+	line-height: 1.6;
+	color: var(--gcs-ink, #1d2327);
+	background: var(--gcs-info-bg, #f0f6fc);
+	border: 1px solid var(--gcs-info-line, #c5d9ed);
+}

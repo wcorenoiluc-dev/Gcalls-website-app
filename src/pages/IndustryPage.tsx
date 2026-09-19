@@ -6,6 +6,10 @@ import { JsonLd } from '@/components/common/JsonLd'
 import { FaqAccordion } from '@/components/common/FaqAccordion'
 import { FinalCtaBand } from '@/components/common/FinalCtaBand'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
+import { EditableVisual } from '@/components/common/EditableVisual'
+import { readMediaSlot } from '@/lib/gcallsContent/media'
+import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
+import { INDUSTRY_HERO_CONTENT, MEDIA_ONLY_PATHS } from '@/content/sections/mediaOnly'
 import { ROUTES } from '@/config/navigation'
 import { SITE_ORIGIN } from '@/config/seo'
 import {
@@ -98,6 +102,16 @@ export function IndustryPage({ industry }: { industry: IndustryKey }) {
   const jsonLd = useMemo(() => buildIndustryJsonLd(content, SITE_ORIGIN), [content])
   const visual = HERO_VISUALS[industry]
 
+  /*
+   * One component draws all six routes, so it asks for the content of the
+   * route it is currently drawing. `industry` is the router's key with a
+   * hyphen ('real-estate'); the manifest route key is camelCase, and
+   * MEDIA_ONLY_PATHS is keyed by the latter — converting here keeps the two
+   * vocabularies from leaking into each other.
+   */
+  const routeKey = industry === 'real-estate' ? 'realEstate' : industry
+  const cHero = useGcallsContent(MEDIA_ONLY_PATHS[routeKey], 'hero', INDUSTRY_HERO_CONTENT)
+
   return (
     /* Page-scoped heading + CTA polish — see src/styles/pages-intl-industries-resources.css. */
     <div data-page={`nganh-${content.id}`}>
@@ -119,9 +133,11 @@ export function IndustryPage({ industry }: { industry: IndustryKey }) {
         content={content}
         visual={
           <ProductVisual maxWidth="520px" note={MOCKUP_CAPTION}>
-            <div role="img" aria-label={visual.alt}>
-              {visual.render()}
-            </div>
+            <EditableVisual media={readMediaSlot(cHero, 'visual')}>
+              <div role="img" aria-label={visual.alt}>
+                {visual.render()}
+              </div>
+            </EditableVisual>
           </ProductVisual>
         }
       />

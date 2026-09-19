@@ -1,0 +1,26 @@
+{
+  "suite": "P2 media coverage gates",
+  "provenance": {
+    "sourceCommit": "21cbf304ba8b457964a01a97145dca88834bd88b",
+    "branch": "feature/international-industries-resources-content",
+    "dirty": true,
+    "fixture": null,
+    "measuredAt": "2026-09-19T04:08:58.435Z"
+  },
+  "gates": {
+    "CONTRACT_REQUIRED_SLOTS": 78,
+    "DECLARED_IN_MANIFEST": 78,
+    "MATCHED_RENDER_CONSUMERS": 78,
+    "WIRED_IN_CURRENT_SOURCE": 78,
+    "PLANNED_NOT_WIRED": 0,
+    "ORPHAN_MEDIA_SLOTS": 0,
+    "MISSING_MEDIA_SLOTS": 0,
+    "COMPOSITE_GROUPS": 7,
+    "DUPLICATE_SLOT_IDS": 0,
+    "MEDIA_ONLY_ROUTES": 7,
+    "DYNAMIC_POSTVISUAL_OVERRIDES": 0,
+    "INERT_CONTROLS": 0,
+    "LIVE_AVAILABLE_SLOTS": "not measured — nothing deployed"
+  },
+  "failures": []
+}
