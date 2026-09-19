@@ -1,9 +1,9 @@
 {
   "suite": "P1 media-group contract",
-  "total": 30,
-  "passed": 30,
+  "total": 84,
+  "passed": 84,
   "failed": 0,
-  "phpLayer": "skipped (--no-php)",
+  "phpLayer": "ran",
   "control": null,
   "checks": [
     {
@@ -155,6 +155,276 @@
       "name": "single slot: falls back to its own component",
       "pass": true,
       "detail": "CallTimelineMockup"
+    },
+    {
+      "name": "php: the fixture is THIS working tree",
+      "pass": true,
+      "detail": "gcfx-1789791482-4195-15810 vs gcfx-1789791482-4195-15810"
+    },
+    {
+      "name": "php: manifest: the server sees every declared image slot",
+      "pass": true,
+      "detail": "78"
+    },
+    {
+      "name": "php: legacy: no duplicate slot ids",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "php: legacy: every shipped slot carries complete metadata",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "php: legacy: content route still accepts its text fields",
+      "pass": true,
+      "detail": "Tổng Đài Ảo Tích Hợp CRM — Bứt Phá"
+    },
+    {
+      "name": "php: legacy: Unicode survives sanitize",
+      "pass": true,
+      "detail": "Bứt Phá Doanh Số"
+    },
+    {
+      "name": "php: legacy: no capability error on a content route",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: legacy: home is capability content",
+      "pass": true,
+      "detail": "content"
+    },
+    {
+      "name": "php: capability: 16 content routes",
+      "pass": true,
+      "detail": "16"
+    },
+    {
+      "name": "php: capability: 7 media-only routes",
+      "pass": true,
+      "detail": "internationalCalling,education,finance,insurance,realEstate,ecommerce,bpo"
+    },
+    {
+      "name": "php: capability: 15 review-only routes",
+      "pass": true,
+      "detail": "15"
+    },
+    {
+      "name": "php: capability: every route is accounted for",
+      "pass": true,
+      "detail": "38"
+    },
+    {
+      "name": "php: capability: a review route with no visuals is review",
+      "pass": true,
+      "detail": "review"
+    },
+    {
+      "name": "php: capability: a content route without visuals is content",
+      "pass": true,
+      "detail": "content"
+    },
+    {
+      "name": "php: capability: a content route without visuals exposes no media slot",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: groups: every declared group is well-formed",
+      "pass": true,
+      "detail": "7"
+    },
+    {
+      "name": "php: groups: zero cross-route slot leakage",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "php: media-only: synthetic route is capability media",
+      "pass": true,
+      "detail": "media"
+    },
+    {
+      "name": "php: media-only: exposes 12 media keys and nothing else",
+      "pass": true,
+      "detail": "visual,visualAlt,visualDecorative,visualDisplayMode,visualFocalX,visualFocalY,supportVisual,supportVisualAlt,supportVisualDecorative,supportVisualDisplayMode,supportVisualFocalX,supportVisualFocalY"
+    },
+    {
+      "name": "php: media-only: clean schema has no violations",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: accepts a media write",
+      "pass": true,
+      "detail": "[{\"visualAlt\":\"\\u1ea2nh minh ho\\u1ea1\",\"visualDisplayMode\":\"cover\",\"visualFocalX\":20},[]]"
+    },
+    {
+      "name": "php: media-only: Unicode round-trip on a media key",
+      "pass": true,
+      "detail": "Ảnh minh hoạ"
+    },
+    {
+      "name": "php: media-only: rejects a text write",
+      "pass": true,
+      "detail": "[\"not_media_key:heading\"]"
+    },
+    {
+      "name": "php: media-only: rejected write stores nothing",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: a text field on a media route is a schema violation",
+      "pass": true,
+      "detail": "[\"hero.heading\"]"
+    },
+    {
+      "name": "php: media-only: an unknown key is dropped, not named",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: education declares nothing but media",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: education/hero drops an undeclared text key",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: education/hero accepts a media key",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: finance declares nothing but media",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: finance/hero drops an undeclared text key",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: finance/hero accepts a media key",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: insurance declares nothing but media",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: insurance/hero drops an undeclared text key",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: insurance/hero accepts a media key",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: realEstate declares nothing but media",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: realEstate/hero drops an undeclared text key",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: realEstate/hero accepts a media key",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: ecommerce declares nothing but media",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: ecommerce/hero drops an undeclared text key",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: ecommerce/hero accepts a media key",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: bpo declares nothing but media",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: bpo/hero drops an undeclared text key",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: bpo/hero accepts a media key",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: internationalCalling declares nothing but media",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: internationalCalling/hero drops an undeclared text key",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: internationalCalling/hero accepts a media key",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: internationalCalling/inbound drops an undeclared text key",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: internationalCalling/inbound accepts a media key",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: internationalCalling/outbound drops an undeclared text key",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: media-only: internationalCalling/outbound accepts a media key",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: reorder: capabilities, media keys and sanitize output are identical",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "php: reorder: the same keys are written, in the manifest's order",
+      "pass": true,
+      "detail": "heading,heroImageAlt | heroImageAlt,heading"
+    },
+    {
+      "name": "php: reorder: the planted reorder is real",
+      "pass": true,
+      "detail": "page order differs"
     }
   ]
 }

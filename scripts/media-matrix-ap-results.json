@@ -1,0 +1,369 @@
+{
+  "suite": "P2 A–P media matrix + responsive sweep",
+  "provenance": {
+    "base": "http://127.0.0.1:9777",
+    "marker": "gcfx-1789791195-10456-13406",
+    "pid": 13416,
+    "sourceCommit": "e75b4d393bd2b1b949f5f940cd40cd78c6a2ba19",
+    "fixtureCommit": "e75b4d3",
+    "versions": {
+      "contentStudio": "0.2.12",
+      "reactShell": "0.3.14",
+      "core": "0.9.7",
+      "theme": "0.8.8",
+      "wordpress": "7.1.1",
+      "php": "8.3.0-dev"
+    },
+    "measuredAt": "2026-09-19T04:16:02.961Z"
+  },
+  "widths": [
+    1440,
+    1100,
+    900,
+    768,
+    390,
+    360,
+    320
+  ],
+  "responsive": [
+    {
+      "width": 1440,
+      "overflow": 0,
+      "brokenImages": 0,
+      "blankFrames": 0,
+      "escapesSection": 0,
+      "visibleFloats": 5
+    },
+    {
+      "width": 1100,
+      "overflow": 0,
+      "brokenImages": 0,
+      "blankFrames": 0,
+      "escapesSection": 0,
+      "visibleFloats": 5
+    },
+    {
+      "width": 900,
+      "overflow": 0,
+      "brokenImages": 0,
+      "blankFrames": 0,
+      "escapesSection": 0,
+      "visibleFloats": 2
+    },
+    {
+      "width": 768,
+      "overflow": 0,
+      "brokenImages": 0,
+      "blankFrames": 0,
+      "escapesSection": 0,
+      "visibleFloats": 2
+    },
+    {
+      "width": 390,
+      "overflow": 0,
+      "brokenImages": 0,
+      "blankFrames": 0,
+      "escapesSection": 0,
+      "visibleFloats": 2
+    },
+    {
+      "width": 360,
+      "overflow": 0,
+      "brokenImages": 0,
+      "blankFrames": 0,
+      "escapesSection": 0,
+      "visibleFloats": 2
+    },
+    {
+      "width": 320,
+      "overflow": 0,
+      "brokenImages": 0,
+      "blankFrames": 0,
+      "escapesSection": 0,
+      "visibleFloats": 2
+    }
+  ],
+  "networkFailures": [],
+  "thirdPartyFailures": [
+    "net::ERR_BLOCKED_BY_ORB https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap"
+  ],
+  "total": 55,
+  "passed": 54,
+  "checks": [
+    {
+      "name": "provenance: the fixture is THIS working tree",
+      "pass": true,
+      "detail": "e75b4d3"
+    },
+    {
+      "name": "A: defaults render the layered composition with no editor images",
+      "pass": true,
+      "detail": "layers, 0 img"
+    },
+    {
+      "name": "A: no blank visual frame at the default",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "B: a valid whole image replaces the composite",
+      "pass": false,
+      "detail": "layers, 0 img"
+    },
+    {
+      "name": "B: the whole image actually loaded",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "C: removing the whole restores the configured children",
+      "pass": true,
+      "detail": "layers, 5 img"
+    },
+    {
+      "name": "D: one child image replaces only that child",
+      "pass": true,
+      "detail": "layers, 1 img"
+    },
+    {
+      "name": "E: three child images render three replacements",
+      "pass": true,
+      "detail": "layers, 3 img"
+    },
+    {
+      "name": "F: mixed custom and default children",
+      "pass": true,
+      "detail": "layers, 2 img"
+    },
+    {
+      "name": "G: contain does not crop",
+      "pass": true,
+      "detail": "contain"
+    },
+    {
+      "name": "H: cover crops to the declared focal point",
+      "pass": true,
+      "detail": "cover @ 25% 75%"
+    },
+    {
+      "name": "I: natural keeps the image at its own proportions",
+      "pass": true,
+      "detail": "natural/fill"
+    },
+    {
+      "name": "J: a whole with a deleted attachment falls back to the layered composition",
+      "pass": true,
+      "detail": "layers, 5 img"
+    },
+    {
+      "name": "J: nothing broken is rendered",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "K: a whole with a unsupported MIME falls back to the layered composition",
+      "pass": true,
+      "detail": "layers, 5 img"
+    },
+    {
+      "name": "K: nothing broken is rendered",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "L: a whole with a blocked attachment falls back to the layered composition",
+      "pass": true,
+      "detail": "layers, 5 img"
+    },
+    {
+      "name": "L: nothing broken is rendered",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "J–L: the children stored under an unusable whole are intact",
+      "pass": true,
+      "detail": "5"
+    },
+    {
+      "name": "M: resetting one child restores its mockup and leaves the rest",
+      "pass": true,
+      "detail": "layers, 4 img"
+    },
+    {
+      "name": "N: resetting the group returns every slot to its default",
+      "pass": true,
+      "detail": "layers, 0 img"
+    },
+    {
+      "name": "O: the server reorder controls all hold",
+      "pass": true,
+      "detail": "3 checks"
+    },
+    {
+      "name": "O: the rendered stage is identical across a manifest reorder",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "P: every route in the walk rendered",
+      "pass": true,
+      "detail": "/:0 /gcalls-plus-webphone/:0 /nganh/giao-duc/:0 /:0"
+    },
+    {
+      "name": "P: returning to the first route reproduces its state exactly",
+      "pass": true,
+      "detail": "home.hero:layers,home.workFromAnywhere:layers vs home.hero:layers,home.workFromAnywhere:layers"
+    },
+    {
+      "name": "responsive 1440: no horizontal overflow",
+      "pass": true,
+      "detail": "0px"
+    },
+    {
+      "name": "responsive 1440: no broken image",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "responsive 1440: no blank visual frame",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "responsive 1440: the stage stays inside its section",
+      "pass": true,
+      "detail": "0px"
+    },
+    {
+      "name": "responsive 1100: no horizontal overflow",
+      "pass": true,
+      "detail": "0px"
+    },
+    {
+      "name": "responsive 1100: no broken image",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "responsive 1100: no blank visual frame",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "responsive 1100: the stage stays inside its section",
+      "pass": true,
+      "detail": "0px"
+    },
+    {
+      "name": "responsive 900: no horizontal overflow",
+      "pass": true,
+      "detail": "0px"
+    },
+    {
+      "name": "responsive 900: no broken image",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "responsive 900: no blank visual frame",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "responsive 900: the stage stays inside its section",
+      "pass": true,
+      "detail": "0px"
+    },
+    {
+      "name": "responsive 768: no horizontal overflow",
+      "pass": true,
+      "detail": "0px"
+    },
+    {
+      "name": "responsive 768: no broken image",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "responsive 768: no blank visual frame",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "responsive 768: the stage stays inside its section",
+      "pass": true,
+      "detail": "0px"
+    },
+    {
+      "name": "responsive 390: no horizontal overflow",
+      "pass": true,
+      "detail": "0px"
+    },
+    {
+      "name": "responsive 390: no broken image",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "responsive 390: no blank visual frame",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "responsive 390: the stage stays inside its section",
+      "pass": true,
+      "detail": "0px"
+    },
+    {
+      "name": "responsive 360: no horizontal overflow",
+      "pass": true,
+      "detail": "0px"
+    },
+    {
+      "name": "responsive 360: no broken image",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "responsive 360: no blank visual frame",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "responsive 360: the stage stays inside its section",
+      "pass": true,
+      "detail": "0px"
+    },
+    {
+      "name": "responsive 320: no horizontal overflow",
+      "pass": true,
+      "detail": "0px"
+    },
+    {
+      "name": "responsive 320: no broken image",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "responsive 320: no blank visual frame",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "responsive 320: the stage stays inside its section",
+      "pass": true,
+      "detail": "0px"
+    },
+    {
+      "name": "responsive: the desktop-only floats are not forced onto mobile",
+      "pass": true,
+      "detail": "2 at 390 vs 5 at 1440"
+    },
+    {
+      "name": "network: no failed or 4xx/5xx request from the fixture itself",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}
