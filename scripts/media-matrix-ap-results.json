@@ -2,8 +2,8 @@
   "suite": "P2 A–P media matrix + responsive sweep",
   "provenance": {
     "base": "http://127.0.0.1:9777",
-    "marker": "gcfx-1789791195-10456-13406",
-    "pid": 13416,
+    "marker": "gcfx-1789791544-1121-16174",
+    "pid": 16197,
     "sourceCommit": "e75b4d393bd2b1b949f5f940cd40cd78c6a2ba19",
     "fixtureCommit": "e75b4d3",
     "versions": {
@@ -14,7 +14,7 @@
       "wordpress": "7.1.1",
       "php": "8.3.0-dev"
     },
-    "measuredAt": "2026-09-19T04:16:02.961Z"
+    "measuredAt": "2026-09-19T04:19:23.437Z"
   },
   "widths": [
     1440,
@@ -88,7 +88,7 @@
     "net::ERR_BLOCKED_BY_ORB https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap"
   ],
   "total": 55,
-  "passed": 54,
+  "passed": 55,
   "checks": [
     {
       "name": "provenance: the fixture is THIS working tree",
@@ -107,13 +107,13 @@
     },
     {
       "name": "B: a valid whole image replaces the composite",
-      "pass": false,
-      "detail": "layers, 0 img"
+      "pass": true,
+      "detail": "whole, 1 img"
     },
     {
       "name": "B: the whole image actually loaded",
       "pass": true,
-      "detail": "[]"
+      "detail": "[1]"
     },
     {
       "name": "C: removing the whole restores the configured children",

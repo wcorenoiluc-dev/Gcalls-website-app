@@ -138,9 +138,17 @@ function gcalls_p2_apply( string $case ): array {
 			$note = 'every slot at its default';
 			break;
 
-		case 'b': // whole custom image
+		case 'b': // whole custom image, over CONFIGURED children
+			/*
+			 * The children are configured here on purpose. A whole image over
+			 * empty children would render the same picture either way, so it
+			 * would prove nothing about precedence — and case C, which removes
+			 * the whole and expects the children back, would have nothing to
+			 * come back to.
+			 */
+			foreach ( $layers as $key ) { $fields = array_merge( $fields, gcalls_p2_layer_fields( $key, $jpg ) ); }
 			$fields = array_merge( $fields, gcalls_p2_slot( GCALLS_P2_WHOLE, $png ) );
-			$note = 'whole active over default children';
+			$note = 'whole active over five configured children';
 			break;
 
 		case 'c': // remove whole (children configured underneath)

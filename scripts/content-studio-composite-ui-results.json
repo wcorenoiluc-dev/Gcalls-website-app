@@ -1,0 +1,138 @@
+{
+  "suite": "P2 composite editor UI",
+  "provenance": {
+    "base": "http://127.0.0.1:9777",
+    "marker": "gcfx-1789791544-1121-16174",
+    "pid": 16197,
+    "sourceCommit": "15cda9a2668f6b760888a081ecb13a28919188a2",
+    "fixtureCommit": "e75b4d3",
+    "versions": {
+      "contentStudio": "0.2.12",
+      "reactShell": "0.3.14",
+      "core": "0.9.7",
+      "theme": "0.8.8",
+      "wordpress": "7.1.1",
+      "php": "8.3.0-dev"
+    },
+    "measuredAt": "2026-09-19T04:42:50.296Z"
+  },
+  "total": 23,
+  "passed": 18,
+  "checks": [
+    {
+      "name": "provenance: the editor under test is THIS working tree",
+      "pass": false,
+      "detail": "15cda9a vs e75b4d3"
+    },
+    {
+      "name": "layered: the composite block renders for the declared group",
+      "pass": true,
+      "detail": "home.hero"
+    },
+    {
+      "name": "layered: both headings are present, in Vietnamese",
+      "pass": true,
+      "detail": "Thay toàn bộ cụm|Tùy chỉnh từng thành phần"
+    },
+    {
+      "name": "layered: all six home-hero slots are offered",
+      "pass": true,
+      "detail": "stageVisual,heroImage,recordingCard,kpiCard,incomingCallCard,dialPad"
+    },
+    {
+      "name": "layered: the slots appear in contract order, whole first",
+      "pass": true,
+      "detail": "stageVisual,heroImage,recordingCard,kpiCard,incomingCallCard,dialPad"
+    },
+    {
+      "name": "layered: every slot carries its agreed Vietnamese label",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "layered: no \"children are hidden\" note while they are not",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "whole active: only the whole slot remains in the DOM",
+      "pass": false,
+      "detail": "stageVisual,heroImage,recordingCard,kpiCard,incomingCallCard,dialPad"
+    },
+    {
+      "name": "whole active: nothing focusable belongs to a child slot",
+      "pass": false,
+      "detail": "stageVisual,heroImage,recordingCard,kpiCard,incomingCallCard,dialPad"
+    },
+    {
+      "name": "whole active: the heading for the child block still explains what happened",
+      "pass": true,
+      "detail": "Thay toàn bộ cụm|Tùy chỉnh từng thành phần"
+    },
+    {
+      "name": "whole active: the note says the child values are preserved and will return",
+      "pass": false,
+      "detail": "none"
+    },
+    {
+      "name": "whole active: every child value is still stored on the server",
+      "pass": false,
+      "detail": "0"
+    },
+    {
+      "name": "whole removed: the child controls return",
+      "pass": true,
+      "detail": "stageVisual,heroImage,recordingCard,kpiCard,incomingCallCard,dialPad"
+    },
+    {
+      "name": "whole removed: the note is gone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "unusable whole (deleted): the child controls stay available",
+      "pass": true,
+      "detail": "stageVisual,heroImage,recordingCard,kpiCard,incomingCallCard,dialPad"
+    },
+    {
+      "name": "unusable whole (unsupported MIME): the child controls stay available",
+      "pass": true,
+      "detail": "stageVisual,heroImage,recordingCard,kpiCard,incomingCallCard,dialPad"
+    },
+    {
+      "name": "unusable whole (blocked): the child controls stay available",
+      "pass": true,
+      "detail": "stageVisual,heroImage,recordingCard,kpiCard,incomingCallCard,dialPad"
+    },
+    {
+      "name": "media-only education: the badge reads CÓ THỂ CHỈNH ẢNH",
+      "pass": true,
+      "detail": "CÓ THỂ CHỈNH ẢNH"
+    },
+    {
+      "name": "media-only education: no text, CTA or array control is offered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "media-only education: no composite block (these routes have no stage)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "media-only internationalCalling: the badge reads CÓ THỂ CHỈNH ẢNH",
+      "pass": true,
+      "detail": "CÓ THỂ CHỈNH ẢNH"
+    },
+    {
+      "name": "media-only internationalCalling: no text, CTA or array control is offered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "media-only internationalCalling: no composite block (these routes have no stage)",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}
