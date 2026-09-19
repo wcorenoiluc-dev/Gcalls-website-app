@@ -182,6 +182,27 @@ if (previous) {
       }
     }
   }
+  /*
+   * The home hero's `heroImage` has a bespoke 0.2.9 shape — three keys, no
+   * display mode, no focal point, no visual mode — and P2 turns it into a
+   * LAYER of a composite group. The temptation is to normalise it through the
+   * slot helper while wiring the group, which would rename its siblings and
+   * change how a published hero image renders. Its key set is therefore
+   * compared against the pre-P1 manifest directly.
+   */
+  const heroKeys = (m) => {
+    const home = m.pages.find((p) => p.key === 'home')
+    const hero = home.sections.find((x) => x.key === 'hero')
+    return Object.keys(hero.fields).filter((k) => k.startsWith('heroImage')).sort()
+  }
+  check('legacy: heroImage keeps its exact 0.2.9 key set — no sibling invented',
+    heroKeys(previous).join(',') === heroKeys(manifest).join(','),
+    `${heroKeys(previous).join(',')} → ${heroKeys(manifest).join(',')}`)
+  const heroMeta = manifest.pages.find((p) => p.key === 'home').sections.find((x) => x.key === 'hero').fields.heroImage.media
+  check('legacy: heroImage is declared a LAYER of the hero group, resolving natural',
+    heroMeta.slotKind === 'layer' && heroMeta.groupId === 'home.hero' && heroMeta.defaultDisplayMode === 'natural',
+    `${heroMeta.slotKind}/${heroMeta.groupId}/${heroMeta.defaultDisplayMode}`)
+
   const movedDefaults = LEGACY_BASELINE.filter((k) => beforeDefaults[k] !== undefined && beforeDefaults[k] !== afterDefaults[k])
   check('public default: every legacy slot default is unchanged', movedDefaults.length === 0, movedDefaults.slice(0, 4).join(', '))
   // Every slot P2 added must default to null, or the page would change on its own.

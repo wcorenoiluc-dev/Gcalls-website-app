@@ -1,26 +1,17 @@
 {
-  "generatedAt": "2026-09-19T04:43:58.921Z",
+  "generatedAt": "2026-09-19T04:50:15.500Z",
   "base": "http://127.0.0.1:9777",
   "breakCase": null,
   "cases": 12,
   "checks": 83,
-  "passed": 81,
-  "failed": 2,
+  "passed": 83,
+  "failed": 0,
   "publicDom": {
     "artifacts": 0,
     "literalEscapes": 0,
     "replacement": 0
   },
-  "failures": [
-    {
-      "name": "[mixed-vi-en-num/heading] publish accepted",
-      "detail": "HTTP 409 {\"code\":\"gcalls_cs_conflict\",\"message\":\"Someone else updated this page. Reload to get the latest version.\",\"data\":{\"status\":409,\"meta\":{\"version\":56,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\""
-    },
-    {
-      "name": "[mixed-vi-en-num/heading] INPUT = STORED PUBLISHED",
-      "detail": "at 0: expected U+47 got U+54"
-    }
-  ],
+  "failures": [],
   "escaped": [],
   "skipped": [],
   "corrupted": []
