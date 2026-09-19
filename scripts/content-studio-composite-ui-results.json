@@ -2,10 +2,10 @@
   "suite": "P2 composite editor UI",
   "provenance": {
     "base": "http://127.0.0.1:9777",
-    "marker": "gcfx-1789793143-1279-18903",
-    "pid": 18913,
-    "sourceCommit": "2efb70b7c10d743358e9d5c1fcf1f8198602af61",
-    "fixtureCommit": "2efb70b",
+    "marker": "gcfx-1789793714-6966-23141",
+    "pid": 23151,
+    "sourceCommit": "b858472cceccc48c23e46c5e43a7740068064580",
+    "fixtureCommit": "b858472",
     "versions": {
       "contentStudio": "0.2.12",
       "reactShell": "0.3.14",
@@ -14,15 +14,15 @@
       "wordpress": "7.1.1",
       "php": "8.3.0-dev"
     },
-    "measuredAt": "2026-09-19T04:47:45.964Z"
+    "measuredAt": "2026-09-19T04:55:40.456Z"
   },
   "total": 23,
-  "passed": 19,
+  "passed": 23,
   "checks": [
     {
       "name": "provenance: the editor under test is THIS working tree",
       "pass": true,
-      "detail": "2efb70b vs 2efb70b"
+      "detail": "b858472 vs b858472"
     },
     {
       "name": "layered: the composite block renders for the declared group",
@@ -36,23 +36,23 @@
     },
     {
       "name": "layered: all six home-hero slots are offered",
-      "pass": false,
-      "detail": "stageVisual"
+      "pass": true,
+      "detail": "stageVisual,heroImage,recordingCard,kpiCard,incomingCallCard,dialPad"
     },
     {
       "name": "layered: the slots appear in contract order, whole first",
-      "pass": false,
-      "detail": "stageVisual"
+      "pass": true,
+      "detail": "stageVisual,heroImage,recordingCard,kpiCard,incomingCallCard,dialPad"
     },
     {
       "name": "layered: every slot carries its agreed Vietnamese label",
-      "pass": false,
-      "detail": "Dashboard chính, Thẻ ghi âm khách hàng, Thẻ KPI, Thẻ cuộc gọi đến, Bàn phím gọi"
+      "pass": true,
+      "detail": ""
     },
     {
       "name": "layered: no \"children are hidden\" note while they are not",
-      "pass": false,
-      "detail": "Đang dùng ảnh cho toàn bộ cụm, nên các ảnh thành phần tạm thời không hiển thị. Ảnh và thiết lập của từng thành phần vẫn được lưu nguyên vẹn, và sẽ hiện lại ngay khi bạn gỡ ảnh \"Toàn bộ cụm hero\"."
+      "pass": true,
+      "detail": ""
     },
     {
       "name": "whole active: only the whole slot remains in the DOM",

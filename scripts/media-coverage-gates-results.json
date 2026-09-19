@@ -1,11 +1,19 @@
 {
   "suite": "P2 media coverage gates",
   "provenance": {
-    "sourceCommit": "67f85a92e4eb87dd81daecf4e203a0b77e63071c",
+    "sourceCommit": "b858472cceccc48c23e46c5e43a7740068064580",
     "branch": "feature/international-industries-resources-content",
-    "dirty": false,
-    "fixture": null,
-    "measuredAt": "2026-09-19T04:51:05.698Z"
+    "dirty": true,
+    "fixture": {
+      "base": "http://127.0.0.1:9777",
+      "pid": 23151,
+      "startedAt": "2026-09-19T04:55:14Z",
+      "marker": "gcfx-1789793714-6966-23141",
+      "commit": "b858472",
+      "branch": "feature/international-industries-resources-content",
+      "log": "/Users/macos/Desktop/Gcalls/App/Gcalls-website-app/wordpress/fixture/.run/fixture-9777.log"
+    },
+    "measuredAt": "2026-09-19T04:55:38.801Z"
   },
   "gates": {
     "CONTRACT_REQUIRED_SLOTS": 78,
