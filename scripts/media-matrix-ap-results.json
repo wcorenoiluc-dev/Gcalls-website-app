@@ -2,10 +2,10 @@
   "suite": "P2 A–P media matrix + responsive sweep",
   "provenance": {
     "base": "http://127.0.0.1:9777",
-    "marker": "gcfx-1789793143-1279-18903",
-    "pid": 18913,
-    "sourceCommit": "2efb70b7c10d743358e9d5c1fcf1f8198602af61",
-    "fixtureCommit": "2efb70b",
+    "marker": "gcfx-1789793714-6966-23141",
+    "pid": 23151,
+    "sourceCommit": "b858472cceccc48c23e46c5e43a7740068064580",
+    "fixtureCommit": "b858472",
     "versions": {
       "contentStudio": "0.2.12",
       "reactShell": "0.3.14",
@@ -14,7 +14,7 @@
       "wordpress": "7.1.1",
       "php": "8.3.0-dev"
     },
-    "measuredAt": "2026-09-19T04:50:27.381Z"
+    "measuredAt": "2026-09-19T04:57:51.142Z"
   },
   "widths": [
     1440,
@@ -83,17 +83,51 @@
       "visibleFloats": 2
     }
   ],
+  "gcallsPlusPanels": [
+    {
+      "width": 1440,
+      "render": "layers",
+      "visibleCells": 3,
+      "totalCells": 3,
+      "overflow": 0,
+      "brokenImages": 0
+    },
+    {
+      "width": 768,
+      "render": "layers",
+      "visibleCells": 3,
+      "totalCells": 3,
+      "overflow": 0,
+      "brokenImages": 0
+    },
+    {
+      "width": 390,
+      "render": "layers",
+      "visibleCells": 2,
+      "totalCells": 3,
+      "overflow": 0,
+      "brokenImages": 0
+    },
+    {
+      "width": 320,
+      "render": "layers",
+      "visibleCells": 2,
+      "totalCells": 3,
+      "overflow": 0,
+      "brokenImages": 0
+    }
+  ],
   "networkFailures": [],
   "thirdPartyFailures": [
     "net::ERR_BLOCKED_BY_ORB https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800|DM+Mono:wght@400;500&display=swap"
   ],
-  "total": 55,
-  "passed": 55,
+  "total": 62,
+  "passed": 62,
   "checks": [
     {
       "name": "provenance: the fixture is THIS working tree",
       "pass": true,
-      "detail": "2efb70b"
+      "detail": "b858472"
     },
     {
       "name": "A: defaults render the layered composition with no editor images",
@@ -354,6 +388,41 @@
       "name": "responsive 320: the stage stays inside its section",
       "pass": true,
       "detail": "0px"
+    },
+    {
+      "name": "Gcalls Plus: the hero still mounts three panels",
+      "pass": true,
+      "detail": "3 cells"
+    },
+    {
+      "name": "Gcalls Plus: all three panels show at desktop width",
+      "pass": true,
+      "detail": "3"
+    },
+    {
+      "name": "Gcalls Plus: the contact list stays hidden at phone width, as before P2",
+      "pass": true,
+      "detail": "2 of 3 at 390"
+    },
+    {
+      "name": "Gcalls Plus 1440: no overflow, no broken image",
+      "pass": true,
+      "detail": "0px / 0"
+    },
+    {
+      "name": "Gcalls Plus 768: no overflow, no broken image",
+      "pass": true,
+      "detail": "0px / 0"
+    },
+    {
+      "name": "Gcalls Plus 390: no overflow, no broken image",
+      "pass": true,
+      "detail": "0px / 0"
+    },
+    {
+      "name": "Gcalls Plus 320: no overflow, no broken image",
+      "pass": true,
+      "detail": "0px / 0"
     },
     {
       "name": "responsive: the desktop-only floats are not forced onto mobile",
