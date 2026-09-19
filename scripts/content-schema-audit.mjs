@@ -55,9 +55,21 @@ if (BREAK && !BREAK_CASES.includes(BREAK)) {
   process.exit(2)
 }
 
+/*
+ * The groups are read out of the SHIPPED manifest rather than by bundling the
+ * TypeScript contract: the manifest is what the renderer and Content Studio
+ * both see, so an audit that read the source would be checking a different
+ * artefact from the one that ships.
+ */
+const MEDIA_GROUPS = []
+
 const manifest = JSON.parse(
   fs.readFileSync('wordpress/wp-content/plugins/gcalls-react-shell/content-manifest.json', 'utf8'),
 )
+for (const page of manifest.pages) {
+  for (const group of page.mediaGroups ?? []) MEDIA_GROUPS.push(group)
+}
+
 const routerSrc = fs.readFileSync('src/app/router.tsx', 'utf8')
 
 
@@ -259,10 +271,32 @@ for (const page of editable) {
    * control — the rule is being taught a second way a field can be read, not
    * relaxed.
    */
+  /*
+   * A composite group is the third way a media field is read, and the only one
+   * where the key never appears in the component at all.
+   *
+   * `<CompositeStage groupId="home.hero">` hands the group to the resolver,
+   * which looks its whole slot and its layer slots up in mediaContract.ts and
+   * draws each one. The keys live in the CONTRACT, which is the entire point —
+   * P1 forbade precedence being read off the source — so crediting them here
+   * means asking the same contract the renderer asks, not loosening the rule.
+   *
+   * Still narrow: only groups this component actually MOUNTS are credited, and
+   * only the slots those groups declare. A field outside every mounted group
+   * fails exactly as before.
+   */
   const MEDIA_SUFFIXES = ['', 'Alt', 'Decorative', 'DisplayMode', 'FocalX', 'FocalY', 'VisualMode']
   const mediaSlotKeys = new Set()
   for (const m of src.matchAll(/readMediaSlot\(\s*[A-Za-z_$][\w$]*\s*,\s*'([A-Za-z_][\w]*)'/g)) {
     for (const suffix of MEDIA_SUFFIXES) mediaSlotKeys.add(m[1] + suffix)
+  }
+  for (const m of src.matchAll(/groupId="([^"]+)"/g)) {
+    const group = MEDIA_GROUPS.find((g) => g.groupId === m[1])
+    if (!group) continue
+    for (const slotId of [group.wholeSlotId, ...group.layerSlotIds]) {
+      const key = slotId.split('.').pop()
+      for (const suffix of MEDIA_SUFFIXES) mediaSlotKeys.add(key + suffix)
+    }
   }
 
   const unusedFields = []

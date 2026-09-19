@@ -1,15 +1,15 @@
 {
   "suite": "P1 media-group contract",
-  "total": 56,
-  "passed": 56,
-  "failed": 0,
-  "phpLayer": "ran",
+  "total": 28,
+  "passed": 23,
+  "failed": 5,
+  "phpLayer": "skipped (--no-php)",
   "control": null,
   "checks": [
     {
       "name": "contract: 80 slots",
-      "pass": true,
-      "detail": "80"
+      "pass": false,
+      "detail": "79"
     },
     {
       "name": "contract: zero duplicate slot ids",
@@ -18,18 +18,18 @@
     },
     {
       "name": "contract: 9 groups",
-      "pass": true,
-      "detail": "9"
+      "pass": false,
+      "detail": "8"
     },
     {
       "name": "legacy 55: the contract's shipped set is exactly the manifest's image fields",
-      "pass": true,
-      "detail": "55/55"
+      "pass": false,
+      "detail": "55/68"
     },
     {
       "name": "legacy 55: no slot id renamed since HEAD",
-      "pass": true,
-      "detail": "55 → 55"
+      "pass": false,
+      "detail": "55 → 68"
     },
     {
       "name": "public default: every legacy slot default is unchanged",
@@ -38,7 +38,7 @@
     },
     {
       "name": "public default: all new slots are null (none is declared as a field yet)",
-      "pass": true,
+      "pass": false,
       "detail": ""
     },
     {
@@ -69,7 +69,7 @@
     {
       "name": "content route: still exposes all its existing fields",
       "pass": true,
-      "detail": "14"
+      "detail": "39"
     },
     {
       "name": "content route without visuals: unchanged, capability content, no media slots",
@@ -99,7 +99,7 @@
     {
       "name": "rule 4: removing one layer restores only that layer",
       "pass": true,
-      "detail": "dashboardMain:media floatingTimeline:fallback floatingAnalytics:media floatingCustomerPopup:media floatingDialpad:media"
+      "detail": "heroImage:media recordingCard:fallback kpiCard:media incomingCallCard:media dialPad:media"
     },
     {
       "name": "rule 4: the restored layer falls back to its OWN component",
@@ -145,146 +145,6 @@
       "name": "single slot: falls back to its own component",
       "pass": true,
       "detail": "CallTimelineMockup"
-    },
-    {
-      "name": "php: the fixture is THIS working tree",
-      "pass": true,
-      "detail": "gcfx-1789760337-25724-37734 vs gcfx-1789760337-25724-37734"
-    },
-    {
-      "name": "php: legacy: 55 image slots declared",
-      "pass": true,
-      "detail": "55"
-    },
-    {
-      "name": "php: legacy: no duplicate slot ids",
-      "pass": true,
-      "detail": "0"
-    },
-    {
-      "name": "php: legacy: every shipped slot carries complete metadata",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "php: legacy: content route still accepts its text fields",
-      "pass": true,
-      "detail": "Tổng Đài Ảo Tích Hợp CRM — Bứt Phá"
-    },
-    {
-      "name": "php: legacy: Unicode survives sanitize",
-      "pass": true,
-      "detail": "Bứt Phá Doanh Số"
-    },
-    {
-      "name": "php: legacy: no capability error on a content route",
-      "pass": true,
-      "detail": "[]"
-    },
-    {
-      "name": "php: legacy: home is capability content",
-      "pass": true,
-      "detail": "content"
-    },
-    {
-      "name": "php: capability: 16 content routes",
-      "pass": true,
-      "detail": "16"
-    },
-    {
-      "name": "php: capability: 7 media-only routes",
-      "pass": true,
-      "detail": "internationalCalling,education,finance,insurance,realEstate,ecommerce,bpo"
-    },
-    {
-      "name": "php: capability: 15 review-only routes",
-      "pass": true,
-      "detail": "15"
-    },
-    {
-      "name": "php: capability: a review route with no visuals is review",
-      "pass": true,
-      "detail": "review"
-    },
-    {
-      "name": "php: capability: a content route without visuals is content",
-      "pass": true,
-      "detail": "content"
-    },
-    {
-      "name": "php: capability: a content route without visuals exposes no media slot",
-      "pass": true,
-      "detail": "[]"
-    },
-    {
-      "name": "php: groups: 9 composite groups declared",
-      "pass": true,
-      "detail": "9"
-    },
-    {
-      "name": "php: groups: zero cross-route slot leakage",
-      "pass": true,
-      "detail": ""
-    },
-    {
-      "name": "php: media-only: synthetic route is capability media",
-      "pass": true,
-      "detail": "media"
-    },
-    {
-      "name": "php: media-only: exposes 12 media keys and nothing else",
-      "pass": true,
-      "detail": "visual,visualAlt,visualDecorative,visualDisplayMode,visualFocalX,visualFocalY,supportVisual,supportVisualAlt,supportVisualDecorative,supportVisualDisplayMode,supportVisualFocalX,supportVisualFocalY"
-    },
-    {
-      "name": "php: media-only: clean schema has no violations",
-      "pass": true,
-      "detail": "[]"
-    },
-    {
-      "name": "php: media-only: accepts a media write",
-      "pass": true,
-      "detail": "[{\"visualAlt\":\"\\u1ea2nh minh ho\\u1ea1\",\"visualDisplayMode\":\"cover\",\"visualFocalX\":20},[]]"
-    },
-    {
-      "name": "php: media-only: Unicode round-trip on a media key",
-      "pass": true,
-      "detail": "Ảnh minh hoạ"
-    },
-    {
-      "name": "php: media-only: rejects a text write",
-      "pass": true,
-      "detail": "[\"not_media_key:heading\"]"
-    },
-    {
-      "name": "php: media-only: rejected write stores nothing",
-      "pass": true,
-      "detail": "[]"
-    },
-    {
-      "name": "php: media-only: a text field on a media route is a schema violation",
-      "pass": true,
-      "detail": "[\"hero.heading\"]"
-    },
-    {
-      "name": "php: media-only: an unknown key is dropped, not named",
-      "pass": true,
-      "detail": "[]"
-    },
-    {
-      "name": "php: reorder: capabilities, media keys and sanitize output are identical",
-      "pass": true,
-      "detail": "[]"
-    },
-    {
-      "name": "php: reorder: the same keys are written, in the manifest's order",
-      "pass": true,
-      "detail": "heading,heroImageAlt | heroImageAlt,heading"
-    },
-    {
-      "name": "php: reorder: the planted reorder is real",
-      "pass": true,
-      "detail": "page order differs"
     }
   ]
 }

@@ -5,6 +5,7 @@ import { FeatureSplit } from '@/components/common/FeatureSplit'
 import { ROUTES } from '@/config/navigation'
 import { useGcallsContent } from '@/lib/gcallsContent/useGcallsContent'
 import { EditableVisual } from '@/components/common/EditableVisual'
+import { CompositeStage } from '@/components/common/CompositeStage'
 import { readMediaSlot } from '@/lib/gcallsContent/media'
 import { GCALLSPLUS_PERFORMANCE_CONTENT } from '@/content/mediaSlots'
 
@@ -29,22 +30,22 @@ export function PerformanceSection() {
       description={cPerformance.description}
       points={cPerformance.points}
       visual={
-        <div className="flex flex-col gap-5">
-          <ProductVisual maxWidth="560px" note={false}>
-            <EditableVisual media={readMediaSlot(cPerformance, 'visual')}>
-              <AnalyticsDashboardMockup />
-            </EditableVisual>
-          </ProductVisual>
+        <CompositeStage groupId="gcallsPlus.performance" content={cPerformance} className="flex flex-col gap-5">
+          {(layer) => (
+            <>
+              <ProductVisual maxWidth="560px" note={false}>
+                {layer('visual', <AnalyticsDashboardMockup />)}
+              </ProductVisual>
 
-          <ProductVisual
-            maxWidth="560px"
-            note="Giao diện minh họa. Các chỉ số, tên Agent và số liệu hiển thị là dữ liệu mẫu, không phải kết quả vận hành của Gcalls."
-          >
-            <EditableVisual media={readMediaSlot(cPerformance, 'statusVisual')}>
-              <UserStatusDashboard />
-            </EditableVisual>
-          </ProductVisual>
-        </div>
+              <ProductVisual
+                maxWidth="560px"
+                note="Giao diện minh họa. Các chỉ số, tên Agent và số liệu hiển thị là dữ liệu mẫu, không phải kết quả vận hành của Gcalls."
+              >
+                {layer('statusVisual', <UserStatusDashboard />)}
+              </ProductVisual>
+            </>
+          )}
+        </CompositeStage>
       }
     />
   )

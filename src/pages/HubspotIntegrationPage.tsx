@@ -49,6 +49,7 @@ import {
   buildHubspotJsonLd,
 } from '@/data/hubspotIntegration'
 import { EditableVisual } from '@/components/common/EditableVisual'
+import { CompositeStage } from '@/components/common/CompositeStage'
 import { readMediaSlot } from '@/lib/gcallsContent/media'
 import { HS_HERO_CONTENT } from '@/content/mediaSlots'
 import { HUBSPOT_UIPREVIEW_CONTENT } from '@/content/mediaSlots'
@@ -295,22 +296,16 @@ export function HubspotIntegrationPage() {
             lead={uiPreview.description}
           />
 
-          <div className="mt-10">
-            <ProductVisualWithSupport
-              main={
-                <EditableVisual media={readMediaSlot(uiPreview, 'visual')}>
-                  <CustomerPopupMockup />
-                </EditableVisual>
-              }
-              support={
-                <EditableVisual media={readMediaSlot(uiPreview, 'timelineVisual')}>
-                  <CallTimelineMockup />
-                </EditableVisual>
-              }
-              mainMaxWidth="300px"
-              note={false}
-            />
-          </div>
+          <CompositeStage groupId="hubspot.uiPreview" content={uiPreview} className="mt-10">
+            {(layer) => (
+              <ProductVisualWithSupport
+                main={layer('visual', <CustomerPopupMockup />)}
+                support={layer('timelineVisual', <CallTimelineMockup />)}
+                mainMaxWidth="300px"
+                note={false}
+              />
+            )}
+          </CompositeStage>
 
           <Note>{uiPreview.note}</Note>
         </Container>

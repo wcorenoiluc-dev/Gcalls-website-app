@@ -26,14 +26,47 @@ import type { MediaSlotSpec } from './mediaFields'
 /** Product UI must never be cropped, so mockup slots contain rather than cover. */
 const MOCKUP = (label: string): MediaSlotSpec[string] => ({ label, kind: 'mockup', displayMode: 'contain' })
 
+/**
+ * The WHOLE slot of a composite group (P2): one image standing in for the
+ * entire stage, above the per-layer slots.
+ *
+ * It is a mockup slot like any other — the difference is not in the field, it
+ * is in `mediaContract.ts`, which declares this key as the group's
+ * `wholeSlotId`. Nothing about the storage shape marks a slot as the whole
+ * one, deliberately: that would make precedence a naming convention, and a
+ * naming convention is exactly what P1 forbade.
+ */
+const STAGE = (label: string): MediaSlotSpec[string] => ({
+  label,
+  kind: 'mockup',
+  displayMode: 'contain',
+  help:
+    'Thay TOÀN BỘ cụm hình bằng một ảnh duy nhất. Khi ảnh này đang dùng, các ảnh ' +
+    'thành phần bên dưới được giữ nguyên và sẽ hiển thị lại ngay khi bạn gỡ ảnh này.',
+})
+
 /* ---------------------------------------------------------------- home --- */
 
 /**
- * The home hero is NOT declared here. It carries the 0.2.9 `heroImage` slot,
- * which is live, published, and renders at its natural size. Re-declaring it
- * through the helper would rename its sibling keys and change its display
- * mode, silently altering a published page. It keeps its own shape.
+ * The home hero's `heroImage` is NOT declared here. It is live, published, and
+ * renders at its natural size; re-declaring it through the helper would rename
+ * its sibling keys and change its display mode, silently altering a published
+ * page. It keeps its own shape — and P2 keeps its MEANING too: it has always
+ * rendered inside the main-dashboard wrapper with the four floats around it,
+ * so the contract declares it the main-dashboard LAYER, not the whole stage.
+ *
+ * The stage slot and the four float slots are new, and are declared normally.
+ * The float keys name what each card shows: the green-headed "Cuộc gọi đến"
+ * card is the incoming-call card, and the waveform-and-play card is the
+ * recording card.
  */
+export const HOME_HERO_SLOTS: MediaSlotSpec = {
+  stageVisual: STAGE('Ảnh thay toàn bộ cụm hình hero'),
+  recordingCard: MOCKUP('Ảnh thay thẻ ghi âm cuộc gọi'),
+  kpiCard: MOCKUP('Ảnh thay thẻ chỉ số KPI'),
+  incomingCallCard: MOCKUP('Ảnh thay thẻ cuộc gọi đến'),
+  dialPad: MOCKUP('Ảnh thay bàn phím gọi'),
+}
 export const HOME_CALL_TIMELINE_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay giao diện cuộc gọi') }
 export const HOME_CRM_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay giao diện CRM') }
 export const HOME_ANALYTICS_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay giao diện báo cáo') }
@@ -41,7 +74,15 @@ export const HOME_CLOUD_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay giao
 
 /* ---------------------------------------------------------- gcallsPlus --- */
 
-export const GP_HERO_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay giao diện Webphone') }
+export const GP_HERO_SLOTS: MediaSlotSpec = {
+  // `visual` is the group's WHOLE slot — it already replaced the entire
+  // workspace mockup before P2, so its meaning is unchanged. The three panels
+  // below are new and each replaces one region of that mockup.
+  visual: STAGE('Ảnh thay toàn bộ giao diện Webphone'),
+  contactListPanel: MOCKUP('Ảnh thay cột danh bạ'),
+  callWorkspacePanel: MOCKUP('Ảnh thay khu vực cuộc gọi'),
+  rightRailPanel: MOCKUP('Ảnh thay cột thông tin bên phải'),
+}
 export const GP_HISTORY_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay giao diện lịch sử tương tác') }
 export const GP_CONTEXT_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay giao diện hồ sơ khách hàng') }
 export const GP_INTEGRATION_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay sơ đồ kết nối hệ thống') }
@@ -76,6 +117,7 @@ export const ZENDESK_HERO_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay gi
 export const FRESHDESK_HERO_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay giao diện Freshdesk') }
 export const POS_HERO_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay giao diện POS') }
 export const CRM_HERO_SLOTS: MediaSlotSpec = {
+  stageVisual: STAGE('Ảnh thay toàn bộ cụm hình hero'),
   visual: MOCKUP('Ảnh thay giao diện CRM'),
   // The hero renders a main mockup and a supporting dialpad side by side; each
   // is its own authored visual, so each gets its own slot rather than one
@@ -90,12 +132,15 @@ export const HELPDESK_HERO_SLOTS: MediaSlotSpec = { visual: MOCKUP('Ảnh thay g
 /* ------------------------------------------------------------------------ */
 
 import { withMediaSlots } from './mediaFields'
-import { GP_CONTEXT, GP_HERO, GP_HISTORY, GP_INTEGRATION } from '@/data/gcallsPlus'
+import { GP_CONTEXT, GP_HERO, GP_HISTORY, GP_INTEGRATION, GP_OVERVIEW } from '@/data/gcallsPlus'
+
+export const GP_OVERVIEW_SLOTS: MediaSlotSpec = { dashboardMain: MOCKUP('Ảnh thay bảng điều khiển tổng quan') }
 
 export const GP_HERO_CONTENT = withMediaSlots(GP_HERO, GP_HERO_SLOTS)
 export const GP_HISTORY_CONTENT = withMediaSlots(GP_HISTORY, GP_HISTORY_SLOTS)
 export const GP_CONTEXT_CONTENT = withMediaSlots(GP_CONTEXT, GP_CONTEXT_SLOTS)
 export const GP_INTEGRATION_CONTENT = withMediaSlots(GP_INTEGRATION, GP_INTEGRATION_SLOTS)
+export const GP_OVERVIEW_CONTENT = withMediaSlots(GP_OVERVIEW, GP_OVERVIEW_SLOTS)
 
 import { HS_HERO } from '@/data/hubspotIntegration'
 import { SF_HERO } from '@/data/salesforceIntegration'
@@ -153,6 +198,9 @@ export const HOME_INTEGRATIONCTA_SLOTS: MediaSlotSpec = {
 export const HOME_INTEGRATIONCTA_CONTENT = withMediaSlots(HOME_INTEGRATION_CTA, HOME_INTEGRATIONCTA_SLOTS)
 
 export const HOME_WORKFROMANYWHERE_SLOTS: MediaSlotSpec = {
+  // The stage is the dialpad + softphone pair. `statusVisual` is a full-width
+  // dashboard in a later block of the same section and is NOT part of it.
+  stageVisual: STAGE('Ảnh thay cụm hình bàn phím + softphone'),
   visual: MOCKUP('Ảnh thay giao diện chính'),
   supportVisual: MOCKUP('Ảnh thay giao diện phụ'),
   statusVisual: MOCKUP('Ảnh thay bảng trạng thái agent'),
@@ -160,6 +208,7 @@ export const HOME_WORKFROMANYWHERE_SLOTS: MediaSlotSpec = {
 export const HOME_WORKFROMANYWHERE_CONTENT = withMediaSlots(HOME_WORK_FROM_ANYWHERE, HOME_WORKFROMANYWHERE_SLOTS)
 
 export const GCALLSPLUS_PERFORMANCE_SLOTS: MediaSlotSpec = {
+  stageVisual: STAGE('Ảnh thay toàn bộ cụm hình'),
   visual: MOCKUP('Ảnh thay giao diện chính'),
   statusVisual: MOCKUP('Ảnh thay bảng trạng thái agent'),
 }
@@ -235,6 +284,12 @@ export const CRMINTEGRATION_DIRECTANSWER_SLOTS: MediaSlotSpec = {
 }
 export const CRMINTEGRATION_DIRECTANSWER_CONTENT = withMediaSlots(CRM_DIRECT_ANSWER, CRMINTEGRATION_DIRECTANSWER_SLOTS)
 
+/*
+ * No stage slot here on purpose. This section draws three SEPARATE feature
+ * rows, each with its own visual; one image cannot stand for all three, so
+ * there is no whole-group override to declare. See GROUP_SCOPE in
+ * scripts/generate-media-contract.mjs.
+ */
 export const CRMINTEGRATION_CAPABILITIES_SLOTS: MediaSlotSpec = {
   visual: MOCKUP('Ảnh thay giao diện chính'),
   crmVisual: MOCKUP('Ảnh thay giao diện CRM'),
@@ -258,12 +313,14 @@ export const POSINTEGRATION_RETAIL_SLOTS: MediaSlotSpec = {
 export const POSINTEGRATION_RETAIL_CONTENT = withMediaSlots(POS_RETAIL, POSINTEGRATION_RETAIL_SLOTS)
 
 export const HUBSPOT_UIPREVIEW_SLOTS: MediaSlotSpec = {
+  stageVisual: STAGE('Ảnh thay toàn bộ cụm hình'),
   visual: MOCKUP('Ảnh thay giao diện chính'),
   timelineVisual: MOCKUP('Ảnh thay dòng thời gian cuộc gọi'),
 }
 export const HUBSPOT_UIPREVIEW_CONTENT = withMediaSlots(HS_UI_PREVIEW, HUBSPOT_UIPREVIEW_SLOTS)
 
 export const SALESFORCE_UIPREVIEW_SLOTS: MediaSlotSpec = {
+  stageVisual: STAGE('Ảnh thay toàn bộ cụm hình'),
   visual: MOCKUP('Ảnh thay giao diện chính'),
   timelineVisual: MOCKUP('Ảnh thay dòng thời gian cuộc gọi'),
 }

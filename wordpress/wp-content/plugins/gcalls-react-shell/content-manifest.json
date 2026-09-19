@@ -83,7 +83,7 @@
                 "mediaSlotId": "home.hero.heroImage",
                 "visualRole": "dashboard-main",
                 "groupId": "home.hero",
-                "slotKind": "whole",
+                "slotKind": "layer",
                 "defaultDisplayMode": "natural",
                 "fallbackOwner": "DashboardMain",
                 "routeCapability": "content"
@@ -102,6 +102,381 @@
               "type": "text",
               "label": "Dòng lưu ý",
               "maxLen": 220
+            },
+            "stageVisual": {
+              "type": "image",
+              "label": "Ảnh thay toàn bộ cụm hình hero",
+              "help": "Thay TOÀN BỘ cụm hình bằng một ảnh duy nhất. Khi ảnh này đang dùng, các ảnh thành phần bên dưới được giữ nguyên và sẽ hiển thị lại ngay khi bạn gỡ ảnh này.",
+              "media": {
+                "mediaSlotId": "home.hero.stageVisual",
+                "visualRole": "dashboard-main",
+                "groupId": "home.hero",
+                "slotKind": "whole",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "DashboardMain",
+                "routeCapability": "content"
+              }
+            },
+            "stageVisualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay toàn bộ cụm hình hero · Alt",
+              "maxLen": 160
+            },
+            "stageVisualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay toàn bộ cụm hình hero · Chỉ trang trí"
+            },
+            "stageVisualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay toàn bộ cụm hình hero · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "stageVisualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay toàn bộ cụm hình hero · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "stageVisualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay toàn bộ cụm hình hero · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "stageVisualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay toàn bộ cụm hình hero · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            },
+            "recordingCard": {
+              "type": "image",
+              "label": "Ảnh thay thẻ ghi âm cuộc gọi",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "home.hero.recordingCard",
+                "visualRole": "floating-timeline",
+                "groupId": "home.hero",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "FloatingTimeline",
+                "routeCapability": "content"
+              }
+            },
+            "recordingCardAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay thẻ ghi âm cuộc gọi · Alt",
+              "maxLen": 160
+            },
+            "recordingCardDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay thẻ ghi âm cuộc gọi · Chỉ trang trí"
+            },
+            "recordingCardDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay thẻ ghi âm cuộc gọi · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "recordingCardFocalX": {
+              "type": "number",
+              "label": "Ảnh thay thẻ ghi âm cuộc gọi · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "recordingCardFocalY": {
+              "type": "number",
+              "label": "Ảnh thay thẻ ghi âm cuộc gọi · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "recordingCardVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay thẻ ghi âm cuộc gọi · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            },
+            "kpiCard": {
+              "type": "image",
+              "label": "Ảnh thay thẻ chỉ số KPI",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "home.hero.kpiCard",
+                "visualRole": "floating-analytics",
+                "groupId": "home.hero",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "FloatingAnalytics",
+                "routeCapability": "content"
+              }
+            },
+            "kpiCardAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay thẻ chỉ số KPI · Alt",
+              "maxLen": 160
+            },
+            "kpiCardDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay thẻ chỉ số KPI · Chỉ trang trí"
+            },
+            "kpiCardDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay thẻ chỉ số KPI · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "kpiCardFocalX": {
+              "type": "number",
+              "label": "Ảnh thay thẻ chỉ số KPI · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "kpiCardFocalY": {
+              "type": "number",
+              "label": "Ảnh thay thẻ chỉ số KPI · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "kpiCardVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay thẻ chỉ số KPI · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            },
+            "incomingCallCard": {
+              "type": "image",
+              "label": "Ảnh thay thẻ cuộc gọi đến",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "home.hero.incomingCallCard",
+                "visualRole": "floating-customer-popup",
+                "groupId": "home.hero",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "FloatingCustomerPopup",
+                "routeCapability": "content"
+              }
+            },
+            "incomingCallCardAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay thẻ cuộc gọi đến · Alt",
+              "maxLen": 160
+            },
+            "incomingCallCardDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay thẻ cuộc gọi đến · Chỉ trang trí"
+            },
+            "incomingCallCardDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay thẻ cuộc gọi đến · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "incomingCallCardFocalX": {
+              "type": "number",
+              "label": "Ảnh thay thẻ cuộc gọi đến · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "incomingCallCardFocalY": {
+              "type": "number",
+              "label": "Ảnh thay thẻ cuộc gọi đến · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "incomingCallCardVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay thẻ cuộc gọi đến · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            },
+            "dialPad": {
+              "type": "image",
+              "label": "Ảnh thay bàn phím gọi",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "home.hero.dialPad",
+                "visualRole": "floating-dialpad",
+                "groupId": "home.hero",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "FloatingDialpad",
+                "routeCapability": "content"
+              }
+            },
+            "dialPadAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay bàn phím gọi · Alt",
+              "maxLen": 160
+            },
+            "dialPadDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay bàn phím gọi · Chỉ trang trí"
+            },
+            "dialPadDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay bàn phím gọi · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "dialPadFocalX": {
+              "type": "number",
+              "label": "Ảnh thay bàn phím gọi · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "dialPadFocalY": {
+              "type": "number",
+              "label": "Ảnh thay bàn phím gọi · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "dialPadVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay bàn phím gọi · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
             }
           },
           "defaults": {
@@ -123,7 +498,42 @@
             "heroImage": null,
             "heroImageAlt": "",
             "heroImageDecorative": false,
-            "disclaimerText": "Phạm vi triển khai và cấu hình được xác nhận cùng đội ngũ Gcalls theo hệ thống thực tế của doanh nghiệp."
+            "disclaimerText": "Phạm vi triển khai và cấu hình được xác nhận cùng đội ngũ Gcalls theo hệ thống thực tế của doanh nghiệp.",
+            "stageVisual": null,
+            "stageVisualAlt": "",
+            "stageVisualDecorative": false,
+            "stageVisualDisplayMode": "contain",
+            "stageVisualFocalX": 50,
+            "stageVisualFocalY": 50,
+            "stageVisualVisualMode": "default",
+            "recordingCard": null,
+            "recordingCardAlt": "",
+            "recordingCardDecorative": false,
+            "recordingCardDisplayMode": "contain",
+            "recordingCardFocalX": 50,
+            "recordingCardFocalY": 50,
+            "recordingCardVisualMode": "default",
+            "kpiCard": null,
+            "kpiCardAlt": "",
+            "kpiCardDecorative": false,
+            "kpiCardDisplayMode": "contain",
+            "kpiCardFocalX": 50,
+            "kpiCardFocalY": 50,
+            "kpiCardVisualMode": "default",
+            "incomingCallCard": null,
+            "incomingCallCardAlt": "",
+            "incomingCallCardDecorative": false,
+            "incomingCallCardDisplayMode": "contain",
+            "incomingCallCardFocalX": 50,
+            "incomingCallCardFocalY": 50,
+            "incomingCallCardVisualMode": "default",
+            "dialPad": null,
+            "dialPadAlt": "",
+            "dialPadDecorative": false,
+            "dialPadDisplayMode": "contain",
+            "dialPadFocalX": 50,
+            "dialPadFocalY": 50,
+            "dialPadVisualMode": "default"
           }
         },
         {
@@ -1849,6 +2259,81 @@
                 }
               }
             },
+            "stageVisual": {
+              "type": "image",
+              "label": "Ảnh thay cụm hình bàn phím + softphone",
+              "help": "Thay TOÀN BỘ cụm hình bằng một ảnh duy nhất. Khi ảnh này đang dùng, các ảnh thành phần bên dưới được giữ nguyên và sẽ hiển thị lại ngay khi bạn gỡ ảnh này.",
+              "media": {
+                "mediaSlotId": "home.workFromAnywhere.stageVisual",
+                "visualRole": "dialpad-mockup",
+                "groupId": "home.workFromAnywhere",
+                "slotKind": "whole",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "DialpadMockup",
+                "routeCapability": "content"
+              }
+            },
+            "stageVisualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay cụm hình bàn phím + softphone · Alt",
+              "maxLen": 160
+            },
+            "stageVisualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay cụm hình bàn phím + softphone · Chỉ trang trí"
+            },
+            "stageVisualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay cụm hình bàn phím + softphone · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "stageVisualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay cụm hình bàn phím + softphone · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "stageVisualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay cụm hình bàn phím + softphone · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "stageVisualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay cụm hình bàn phím + softphone · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            },
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
@@ -1930,11 +2415,11 @@
               "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
               "media": {
                 "mediaSlotId": "home.workFromAnywhere.supportVisual",
-                "visualRole": "softphone-mockup",
+                "visualRole": "dialpad-mockup",
                 "groupId": "home.workFromAnywhere",
                 "slotKind": "layer",
                 "defaultDisplayMode": "contain",
-                "fallbackOwner": "SoftphoneMockup",
+                "fallbackOwner": "DialpadMockup",
                 "routeCapability": "content"
               }
             },
@@ -2005,11 +2490,11 @@
               "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
               "media": {
                 "mediaSlotId": "home.workFromAnywhere.statusVisual",
-                "visualRole": "user-status-dashboard",
-                "groupId": "home.workFromAnywhere",
-                "slotKind": "layer",
+                "visualRole": "dialpad-mockup",
+                "groupId": null,
+                "slotKind": "single",
                 "defaultDisplayMode": "contain",
-                "fallbackOwner": "UserStatusDashboard",
+                "fallbackOwner": "DialpadMockup",
                 "routeCapability": "content"
               }
             },
@@ -2127,6 +2612,13 @@
                 "desc": "Mọi hành động đều được ghi nhận"
               }
             ],
+            "stageVisual": null,
+            "stageVisualAlt": "",
+            "stageVisualDecorative": false,
+            "stageVisualDisplayMode": "contain",
+            "stageVisualFocalX": 50,
+            "stageVisualFocalY": 50,
+            "stageVisualVisualMode": "default",
             "visual": null,
             "visualAlt": "",
             "visualDecorative": false,
@@ -2289,23 +2781,17 @@
         {
           "groupId": "home.hero",
           "section": "hero",
-          "wholeSlotId": "home.hero.heroImage",
+          "wholeSlotId": "home.hero.stageVisual",
           "layerSlotIds": [
-            "home.hero.dashboardMain",
-            "home.hero.floatingTimeline",
-            "home.hero.floatingAnalytics",
-            "home.hero.floatingCustomerPopup",
-            "home.hero.floatingDialpad"
+            "home.hero.heroImage",
+            "home.hero.recordingCard",
+            "home.hero.kpiCard",
+            "home.hero.incomingCallCard",
+            "home.hero.dialPad"
           ],
           "precedence": "whole-over-layers",
           "preserveLayerValues": true,
-          "plannedSlotIds": [
-            "home.hero.dashboardMain",
-            "home.hero.floatingTimeline",
-            "home.hero.floatingAnalytics",
-            "home.hero.floatingCustomerPopup",
-            "home.hero.floatingDialpad"
-          ]
+          "plannedSlotIds": []
         },
         {
           "groupId": "home.workFromAnywhere",
@@ -2313,18 +2799,20 @@
           "wholeSlotId": "home.workFromAnywhere.stageVisual",
           "layerSlotIds": [
             "home.workFromAnywhere.visual",
-            "home.workFromAnywhere.supportVisual",
-            "home.workFromAnywhere.statusVisual"
+            "home.workFromAnywhere.supportVisual"
           ],
           "precedence": "whole-over-layers",
           "preserveLayerValues": true,
-          "plannedSlotIds": [
-            "home.workFromAnywhere.stageVisual"
-          ]
+          "plannedSlotIds": []
         }
       ],
       "mediaSlots": [
         "home.hero.heroImage",
+        "home.hero.stageVisual",
+        "home.hero.recordingCard",
+        "home.hero.kpiCard",
+        "home.hero.incomingCallCard",
+        "home.hero.dialPad",
         "home.callTimeline.visual",
         "home.crm.visual",
         "home.analytics.visual",
@@ -2332,6 +2820,7 @@
         "home.customerPopup.visual",
         "home.callWidget.visual",
         "home.integrationCta.visual",
+        "home.workFromAnywhere.stageVisual",
         "home.workFromAnywhere.visual",
         "home.workFromAnywhere.supportVisual",
         "home.workFromAnywhere.statusVisual"
@@ -2795,8 +3284,8 @@
             },
             "visual": {
               "type": "image",
-              "label": "Ảnh thay giao diện Webphone",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "label": "Ảnh thay toàn bộ giao diện Webphone",
+              "help": "Thay TOÀN BỘ cụm hình bằng một ảnh duy nhất. Khi ảnh này đang dùng, các ảnh thành phần bên dưới được giữ nguyên và sẽ hiển thị lại ngay khi bạn gỡ ảnh này.",
               "media": {
                 "mediaSlotId": "gcallsPlus.hero.visual",
                 "visualRole": "webphone-workspace-mockup",
@@ -2809,16 +3298,16 @@
             },
             "visualAlt": {
               "type": "imageAlt",
-              "label": "Ảnh thay giao diện Webphone · Alt",
+              "label": "Ảnh thay toàn bộ giao diện Webphone · Alt",
               "maxLen": 160
             },
             "visualDecorative": {
               "type": "decorative",
-              "label": "Ảnh thay giao diện Webphone · Chỉ trang trí"
+              "label": "Ảnh thay toàn bộ giao diện Webphone · Chỉ trang trí"
             },
             "visualDisplayMode": {
               "type": "select",
-              "label": "Ảnh thay giao diện Webphone · Cách lấp khung",
+              "label": "Ảnh thay toàn bộ giao diện Webphone · Cách lấp khung",
               "maxLen": 240,
               "default": "contain",
               "options": [
@@ -2838,7 +3327,7 @@
             },
             "visualFocalX": {
               "type": "number",
-              "label": "Ảnh thay giao diện Webphone · Tâm ảnh ngang (%)",
+              "label": "Ảnh thay toàn bộ giao diện Webphone · Tâm ảnh ngang (%)",
               "min": 0,
               "max": 100,
               "default": 50,
@@ -2846,7 +3335,7 @@
             },
             "visualFocalY": {
               "type": "number",
-              "label": "Ảnh thay giao diện Webphone · Tâm ảnh dọc (%)",
+              "label": "Ảnh thay toàn bộ giao diện Webphone · Tâm ảnh dọc (%)",
               "min": 0,
               "max": 100,
               "default": 50,
@@ -2854,7 +3343,232 @@
             },
             "visualVisualMode": {
               "type": "select",
-              "label": "Ảnh thay giao diện Webphone · Nguồn hiển thị",
+              "label": "Ảnh thay toàn bộ giao diện Webphone · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            },
+            "contactListPanel": {
+              "type": "image",
+              "label": "Ảnh thay cột danh bạ",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "gcallsPlus.hero.contactListPanel",
+                "visualRole": "webphone-contact-list-panel",
+                "groupId": "gcallsPlus.hero",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "WebphoneContactListPanel",
+                "routeCapability": "content"
+              }
+            },
+            "contactListPanelAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay cột danh bạ · Alt",
+              "maxLen": 160
+            },
+            "contactListPanelDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay cột danh bạ · Chỉ trang trí"
+            },
+            "contactListPanelDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay cột danh bạ · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "contactListPanelFocalX": {
+              "type": "number",
+              "label": "Ảnh thay cột danh bạ · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "contactListPanelFocalY": {
+              "type": "number",
+              "label": "Ảnh thay cột danh bạ · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "contactListPanelVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay cột danh bạ · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            },
+            "callWorkspacePanel": {
+              "type": "image",
+              "label": "Ảnh thay khu vực cuộc gọi",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "gcallsPlus.hero.callWorkspacePanel",
+                "visualRole": "webphone-call-workspace-panel",
+                "groupId": "gcallsPlus.hero",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "WebphoneCallWorkspacePanel",
+                "routeCapability": "content"
+              }
+            },
+            "callWorkspacePanelAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay khu vực cuộc gọi · Alt",
+              "maxLen": 160
+            },
+            "callWorkspacePanelDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay khu vực cuộc gọi · Chỉ trang trí"
+            },
+            "callWorkspacePanelDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay khu vực cuộc gọi · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "callWorkspacePanelFocalX": {
+              "type": "number",
+              "label": "Ảnh thay khu vực cuộc gọi · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "callWorkspacePanelFocalY": {
+              "type": "number",
+              "label": "Ảnh thay khu vực cuộc gọi · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "callWorkspacePanelVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay khu vực cuộc gọi · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            },
+            "rightRailPanel": {
+              "type": "image",
+              "label": "Ảnh thay cột thông tin bên phải",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "gcallsPlus.hero.rightRailPanel",
+                "visualRole": "webphone-right-rail-panel",
+                "groupId": "gcallsPlus.hero",
+                "slotKind": "layer",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "WebphoneRightRailPanel",
+                "routeCapability": "content"
+              }
+            },
+            "rightRailPanelAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay cột thông tin bên phải · Alt",
+              "maxLen": 160
+            },
+            "rightRailPanelDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay cột thông tin bên phải · Chỉ trang trí"
+            },
+            "rightRailPanelDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay cột thông tin bên phải · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "rightRailPanelFocalX": {
+              "type": "number",
+              "label": "Ảnh thay cột thông tin bên phải · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "rightRailPanelFocalY": {
+              "type": "number",
+              "label": "Ảnh thay cột thông tin bên phải · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "rightRailPanelVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay cột thông tin bên phải · Nguồn hiển thị",
               "maxLen": 240,
               "default": "default",
               "options": [
@@ -2900,7 +3614,28 @@
             "visualDisplayMode": "contain",
             "visualFocalX": 50,
             "visualFocalY": 50,
-            "visualVisualMode": "default"
+            "visualVisualMode": "default",
+            "contactListPanel": null,
+            "contactListPanelAlt": "",
+            "contactListPanelDecorative": false,
+            "contactListPanelDisplayMode": "contain",
+            "contactListPanelFocalX": 50,
+            "contactListPanelFocalY": 50,
+            "contactListPanelVisualMode": "default",
+            "callWorkspacePanel": null,
+            "callWorkspacePanelAlt": "",
+            "callWorkspacePanelDecorative": false,
+            "callWorkspacePanelDisplayMode": "contain",
+            "callWorkspacePanelFocalX": 50,
+            "callWorkspacePanelFocalY": 50,
+            "callWorkspacePanelVisualMode": "default",
+            "rightRailPanel": null,
+            "rightRailPanelAlt": "",
+            "rightRailPanelDecorative": false,
+            "rightRailPanelDisplayMode": "contain",
+            "rightRailPanelFocalX": 50,
+            "rightRailPanelFocalY": 50,
+            "rightRailPanelVisualMode": "default"
           }
         },
         {
@@ -3450,6 +4185,81 @@
               "maxItems": 8,
               "maxLen": 200
             },
+            "stageVisual": {
+              "type": "image",
+              "label": "Ảnh thay toàn bộ cụm hình",
+              "help": "Thay TOÀN BỘ cụm hình bằng một ảnh duy nhất. Khi ảnh này đang dùng, các ảnh thành phần bên dưới được giữ nguyên và sẽ hiển thị lại ngay khi bạn gỡ ảnh này.",
+              "media": {
+                "mediaSlotId": "gcallsPlus.performance.stageVisual",
+                "visualRole": "analytics-dashboard-mockup",
+                "groupId": "gcallsPlus.performance",
+                "slotKind": "whole",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "AnalyticsDashboardMockup",
+                "routeCapability": "content"
+              }
+            },
+            "stageVisualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay toàn bộ cụm hình · Alt",
+              "maxLen": 160
+            },
+            "stageVisualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay toàn bộ cụm hình · Chỉ trang trí"
+            },
+            "stageVisualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay toàn bộ cụm hình · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "stageVisualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay toàn bộ cụm hình · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "stageVisualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay toàn bộ cụm hình · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "stageVisualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay toàn bộ cụm hình · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            },
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
@@ -3610,6 +4420,13 @@
               "Dữ liệu hoạt động tập trung",
               "Trạng thái Agent trong quá trình vận hành"
             ],
+            "stageVisual": null,
+            "stageVisualAlt": "",
+            "stageVisualDecorative": false,
+            "stageVisualDisplayMode": "contain",
+            "stageVisualFocalX": 50,
+            "stageVisualFocalY": 50,
+            "stageVisualVisualMode": "default",
             "visual": null,
             "visualAlt": "",
             "visualDecorative": false,
@@ -4283,11 +5100,7 @@
           ],
           "precedence": "whole-over-layers",
           "preserveLayerValues": true,
-          "plannedSlotIds": [
-            "gcallsPlus.hero.contactListPanel",
-            "gcallsPlus.hero.callWorkspacePanel",
-            "gcallsPlus.hero.rightRailPanel"
-          ]
+          "plannedSlotIds": []
         },
         {
           "groupId": "gcallsPlus.performance",
@@ -4299,15 +5112,17 @@
           ],
           "precedence": "whole-over-layers",
           "preserveLayerValues": true,
-          "plannedSlotIds": [
-            "gcallsPlus.performance.stageVisual"
-          ]
+          "plannedSlotIds": []
         }
       ],
       "mediaSlots": [
         "gcallsPlus.hero.visual",
+        "gcallsPlus.hero.contactListPanel",
+        "gcallsPlus.hero.callWorkspacePanel",
+        "gcallsPlus.hero.rightRailPanel",
         "gcallsPlus.history.visual",
         "gcallsPlus.context.visual",
+        "gcallsPlus.performance.stageVisual",
         "gcallsPlus.performance.visual",
         "gcallsPlus.performance.statusVisual",
         "gcallsPlus.integration.visual"
@@ -8937,6 +9752,81 @@
               "maxLen": 500,
               "help": "Neo trong trang (#…) hoặc route."
             },
+            "stageVisual": {
+              "type": "image",
+              "label": "Ảnh thay toàn bộ cụm hình hero",
+              "help": "Thay TOÀN BỘ cụm hình bằng một ảnh duy nhất. Khi ảnh này đang dùng, các ảnh thành phần bên dưới được giữ nguyên và sẽ hiển thị lại ngay khi bạn gỡ ảnh này.",
+              "media": {
+                "mediaSlotId": "crmIntegration.hero.stageVisual",
+                "visualRole": "crmmockup",
+                "groupId": "crmIntegration.hero",
+                "slotKind": "whole",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CRMMockup",
+                "routeCapability": "content"
+              }
+            },
+            "stageVisualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay toàn bộ cụm hình hero · Alt",
+              "maxLen": 160
+            },
+            "stageVisualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay toàn bộ cụm hình hero · Chỉ trang trí"
+            },
+            "stageVisualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay toàn bộ cụm hình hero · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "stageVisualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay toàn bộ cụm hình hero · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "stageVisualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay toàn bộ cụm hình hero · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "stageVisualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay toàn bộ cụm hình hero · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            },
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện CRM",
@@ -9113,6 +10003,13 @@
               "label": "Xem cách tích hợp",
               "href": "#cach-hoat-dong"
             },
+            "stageVisual": null,
+            "stageVisualAlt": "",
+            "stageVisualDecorative": false,
+            "stageVisualDisplayMode": "contain",
+            "stageVisualFocalX": 50,
+            "stageVisualFocalY": 50,
+            "stageVisualVisualMode": "default",
             "visual": null,
             "visualAlt": "",
             "visualDecorative": false,
@@ -9498,8 +10395,8 @@
               "media": {
                 "mediaSlotId": "crmIntegration.capabilities.visual",
                 "visualRole": "widget-mockup",
-                "groupId": "crmIntegration.capabilities",
-                "slotKind": "layer",
+                "groupId": null,
+                "slotKind": "single",
                 "defaultDisplayMode": "contain",
                 "fallbackOwner": "WidgetMockup",
                 "routeCapability": "content"
@@ -9572,11 +10469,11 @@
               "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
               "media": {
                 "mediaSlotId": "crmIntegration.capabilities.crmVisual",
-                "visualRole": "crmmockup",
-                "groupId": "crmIntegration.capabilities",
-                "slotKind": "layer",
+                "visualRole": "widget-mockup",
+                "groupId": null,
+                "slotKind": "single",
                 "defaultDisplayMode": "contain",
-                "fallbackOwner": "CRMMockup",
+                "fallbackOwner": "WidgetMockup",
                 "routeCapability": "content"
               }
             },
@@ -9647,11 +10544,11 @@
               "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
               "media": {
                 "mediaSlotId": "crmIntegration.capabilities.timelineVisual",
-                "visualRole": "call-timeline-mockup",
-                "groupId": "crmIntegration.capabilities",
-                "slotKind": "layer",
+                "visualRole": "widget-mockup",
+                "groupId": null,
+                "slotKind": "single",
                 "defaultDisplayMode": "contain",
-                "fallbackOwner": "CallTimelineMockup",
+                "fallbackOwner": "WidgetMockup",
                 "routeCapability": "content"
               }
             },
@@ -10480,21 +11377,6 @@
       ],
       "mediaGroups": [
         {
-          "groupId": "crmIntegration.capabilities",
-          "section": "capabilities",
-          "wholeSlotId": "crmIntegration.capabilities.stageVisual",
-          "layerSlotIds": [
-            "crmIntegration.capabilities.visual",
-            "crmIntegration.capabilities.crmVisual",
-            "crmIntegration.capabilities.timelineVisual"
-          ],
-          "precedence": "whole-over-layers",
-          "preserveLayerValues": true,
-          "plannedSlotIds": [
-            "crmIntegration.capabilities.stageVisual"
-          ]
-        },
-        {
           "groupId": "crmIntegration.hero",
           "section": "hero",
           "wholeSlotId": "crmIntegration.hero.stageVisual",
@@ -10504,12 +11386,11 @@
           ],
           "precedence": "whole-over-layers",
           "preserveLayerValues": true,
-          "plannedSlotIds": [
-            "crmIntegration.hero.stageVisual"
-          ]
+          "plannedSlotIds": []
         }
       ],
       "mediaSlots": [
+        "crmIntegration.hero.stageVisual",
         "crmIntegration.hero.visual",
         "crmIntegration.hero.supportVisual",
         "crmIntegration.directAnswer.visual",
@@ -13765,6 +14646,81 @@
               "label": "Ghi chú",
               "maxLen": 1200
             },
+            "stageVisual": {
+              "type": "image",
+              "label": "Ảnh thay toàn bộ cụm hình",
+              "help": "Thay TOÀN BỘ cụm hình bằng một ảnh duy nhất. Khi ảnh này đang dùng, các ảnh thành phần bên dưới được giữ nguyên và sẽ hiển thị lại ngay khi bạn gỡ ảnh này.",
+              "media": {
+                "mediaSlotId": "hubspot.uiPreview.stageVisual",
+                "visualRole": "customer-popup-mockup",
+                "groupId": "hubspot.uiPreview",
+                "slotKind": "whole",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CustomerPopupMockup",
+                "routeCapability": "content"
+              }
+            },
+            "stageVisualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay toàn bộ cụm hình · Alt",
+              "maxLen": 160
+            },
+            "stageVisualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay toàn bộ cụm hình · Chỉ trang trí"
+            },
+            "stageVisualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay toàn bộ cụm hình · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "stageVisualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay toàn bộ cụm hình · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "stageVisualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay toàn bộ cụm hình · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "stageVisualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay toàn bộ cụm hình · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            },
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
@@ -13921,6 +14877,13 @@
             "h2": "Giữ customer context gần cuộc gọi",
             "description": "Các giao diện dưới đây là bề mặt phía Gcalls trong luồng tích hợp: thao tác gọi từ hồ sơ khách hàng, call box khi có cuộc gọi đến và hoạt động tương tác được ghi nhận.",
             "note": "Giao diện minh họa phía Gcalls với dữ liệu mẫu. Đây không phải ảnh chụp màn hình HubSpot, và bố cục thực tế phụ thuộc vào cấu hình tích hợp của doanh nghiệp.",
+            "stageVisual": null,
+            "stageVisualAlt": "",
+            "stageVisualDecorative": false,
+            "stageVisualDisplayMode": "contain",
+            "stageVisualFocalX": 50,
+            "stageVisualFocalY": 50,
+            "stageVisualVisualMode": "default",
             "visual": null,
             "visualAlt": "",
             "visualDecorative": false,
@@ -14218,13 +15181,12 @@
           ],
           "precedence": "whole-over-layers",
           "preserveLayerValues": true,
-          "plannedSlotIds": [
-            "hubspot.uiPreview.stageVisual"
-          ]
+          "plannedSlotIds": []
         }
       ],
       "mediaSlots": [
         "hubspot.hero.visual",
+        "hubspot.uiPreview.stageVisual",
         "hubspot.uiPreview.visual",
         "hubspot.uiPreview.timelineVisual"
       ]
@@ -15001,6 +15963,81 @@
               "label": "Ghi chú",
               "maxLen": 1200
             },
+            "stageVisual": {
+              "type": "image",
+              "label": "Ảnh thay toàn bộ cụm hình",
+              "help": "Thay TOÀN BỘ cụm hình bằng một ảnh duy nhất. Khi ảnh này đang dùng, các ảnh thành phần bên dưới được giữ nguyên và sẽ hiển thị lại ngay khi bạn gỡ ảnh này.",
+              "media": {
+                "mediaSlotId": "salesforce.uiPreview.stageVisual",
+                "visualRole": "customer-popup-mockup",
+                "groupId": "salesforce.uiPreview",
+                "slotKind": "whole",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CustomerPopupMockup",
+                "routeCapability": "content"
+              }
+            },
+            "stageVisualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay toàn bộ cụm hình · Alt",
+              "maxLen": 160
+            },
+            "stageVisualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay toàn bộ cụm hình · Chỉ trang trí"
+            },
+            "stageVisualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay toàn bộ cụm hình · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "stageVisualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay toàn bộ cụm hình · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "stageVisualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay toàn bộ cụm hình · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "stageVisualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay toàn bộ cụm hình · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            },
             "visual": {
               "type": "image",
               "label": "Ảnh thay giao diện chính",
@@ -15157,6 +16194,13 @@
             "h2": "Giữ customer context gần hoạt động nghe gọi",
             "description": "Các giao diện dưới đây là bề mặt phía Gcalls trong luồng tích hợp: customer context khi có cuộc gọi đến, thao tác gọi từ customer record và hoạt động tương tác được ghi nhận.",
             "note": "Giao diện minh họa phía Gcalls với dữ liệu mẫu. Đây không phải ảnh chụp màn hình Salesforce, và bố cục thực tế phụ thuộc vào cấu hình tích hợp của doanh nghiệp.",
+            "stageVisual": null,
+            "stageVisualAlt": "",
+            "stageVisualDecorative": false,
+            "stageVisualDisplayMode": "contain",
+            "stageVisualFocalX": 50,
+            "stageVisualFocalY": 50,
+            "stageVisualVisualMode": "default",
             "visual": null,
             "visualAlt": "",
             "visualDecorative": false,
@@ -15517,13 +16561,12 @@
           ],
           "precedence": "whole-over-layers",
           "preserveLayerValues": true,
-          "plannedSlotIds": [
-            "salesforce.uiPreview.stageVisual"
-          ]
+          "plannedSlotIds": []
         }
       ],
       "mediaSlots": [
         "salesforce.hero.visual",
+        "salesforce.uiPreview.stageVisual",
         "salesforce.uiPreview.visual",
         "salesforce.uiPreview.timelineVisual"
       ]

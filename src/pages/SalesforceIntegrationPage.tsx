@@ -51,6 +51,7 @@ import {
   buildSalesforceJsonLd,
 } from '@/data/salesforceIntegration'
 import { EditableVisual } from '@/components/common/EditableVisual'
+import { CompositeStage } from '@/components/common/CompositeStage'
 import { readMediaSlot } from '@/lib/gcallsContent/media'
 import { SF_HERO_CONTENT } from '@/content/mediaSlots'
 import { SALESFORCE_UIPREVIEW_CONTENT } from '@/content/mediaSlots'
@@ -331,18 +332,22 @@ export function SalesforceIntegrationPage() {
             The mobile contract is unchanged: the two visuals stack in column
             order at 390px, never a floating composition.
           */}
-          <div className="mt-10 grid grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-10">
-            <ProductVisual maxWidth="300px" note={false}>
-              <EditableVisual media={readMediaSlot(uiPreview, 'visual')}>
-                <CustomerPopupMockup />
-              </EditableVisual>
-            </ProductVisual>
-            <ProductVisual maxWidth="440px" note={false}>
-              <EditableVisual media={readMediaSlot(uiPreview, 'timelineVisual')}>
-                <CallTimelineMockup />
-              </EditableVisual>
-            </ProductVisual>
-          </div>
+          <CompositeStage
+            groupId="salesforce.uiPreview"
+            content={uiPreview}
+            className="mt-10 grid grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-10"
+          >
+            {(layer) => (
+              <>
+                <ProductVisual maxWidth="300px" note={false}>
+                  {layer('visual', <CustomerPopupMockup />)}
+                </ProductVisual>
+                <ProductVisual maxWidth="440px" note={false}>
+                  {layer('timelineVisual', <CallTimelineMockup />)}
+                </ProductVisual>
+              </>
+            )}
+          </CompositeStage>
 
           <Note>{uiPreview.note}</Note>
         </Container>

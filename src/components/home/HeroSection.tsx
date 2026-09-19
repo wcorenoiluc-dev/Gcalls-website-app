@@ -6,6 +6,9 @@ import { Link } from "react-router";
 import { ctaAttrs } from "@/components/common/Button";
 import { leadCtaHref } from "@/lib/leads/ctaLink";
 import { stageClass, stageMainClass, stageFloatFullClass, hideBelowLgClass } from "@/components/common/ResponsiveProductVisual";
+import { CompositeStage } from "@/components/common/CompositeStage";
+import { withMediaSlots } from "@/content/mediaFields";
+import { HOME_HERO_SLOTS } from "@/content/mediaSlots";
 import { useGcallsContent } from "@/lib/gcallsContent/useGcallsContent";
 import type { HomeHeroContent } from "@/lib/gcallsContent/types";
 
@@ -575,7 +578,7 @@ const highlights = [
  */
 // Exported so src/content/sections/home.ts can reference it as the manifest default.
 // eslint-disable-next-line react-refresh/only-export-components
-export const DEFAULT_HERO_CONTENT: HomeHeroContent = {
+const BASE_HERO_CONTENT: HomeHeroContent = {
   enabled: true,
   badgeText: "GCALLS WEBPHONE",
   heading: "Tổng Đài Ảo Tích Hợp CRM -",
@@ -593,6 +596,20 @@ export const DEFAULT_HERO_CONTENT: HomeHeroContent = {
   disclaimerText:
     "Phạm vi triển khai và cấu hình được xác nhận cùng đội ngũ Gcalls theo hệ thống thực tế của doanh nghiệp.",
 };
+
+/**
+ * The hero's defaults, with the P2 stage and float slots merged in.
+ *
+ * The merge happens HERE rather than in the manifest, because the content
+ * adapter keeps only keys that exist in the defaults it is handed: a slot
+ * declared in the manifest but missing from this object would be an editable
+ * field whose value could never reach the page.
+ *
+ * `heroImage` is untouched by the merge and keeps its 0.2.9 shape — no
+ * displayMode, no focal point, no visualMode — so a published hero image goes
+ * on rendering exactly as it did.
+ */
+export const DEFAULT_HERO_CONTENT = withMediaSlots(BASE_HERO_CONTENT, HOME_HERO_SLOTS);
 
 /**
  * CTA URLs are the one field Content Studio lets an editor override with an
@@ -826,66 +843,59 @@ export function Hero() {
             floats are desktop-only — at 390px they overlapped each other and
             clipped their own internals.
           */}
-          <div
+          <CompositeStage
+            groupId="home.hero"
+            content={content}
             className={`${stageClass} flex items-center justify-center`}
-            style={{ minHeight: "560px" }}
+            priority
           >
-            {/* Main dashboard — a manager-supplied hero image (e.g. a real
-                product screenshot approved for publication) replaces the
-                illustrative mockup; otherwise the safety-labelled mockup
-                below is the default and always what ships out of the box. */}
-            <div className={stageMainClass} style={{ maxWidth: "540px" }}>
-              {content.heroImage ? (
-                <img
-                  src={content.heroImage.url}
-                  width={content.heroImage.width}
-                  height={content.heroImage.height}
-                  alt={content.heroImageDecorative ? "" : content.heroImageAlt}
-                  aria-hidden={content.heroImageDecorative || undefined}
-                  className="w-full h-auto rounded-3xl"
-                  style={{ boxShadow: "0 24px 80px rgba(103,58,183,0.18), 0 2px 8px rgba(0,0,0,0.06)" }}
-                />
-              ) : (
-                <DashboardMain />
-              )}
-            </div>
+            {(layer) => (
+              <>
+                {/* Main dashboard — `heroImage` is this layer's slot and has
+                    been since 0.2.9; it renders here, inside the stage, with
+                    the floats around it. */}
+                <div className={stageMainClass} style={{ maxWidth: "540px" }}>
+                  {layer("heroImage", <DashboardMain />)}
+                </div>
 
-            {/* Timeline/audio — top-right. The one supporting visual kept below lg. */}
-            <div
-              className={stageFloatFullClass}
-              style={{ top: "-30px", right: "-40px", zIndex: 10, transform: "rotate(1.5deg)" }}
-            >
-              <FloatingTimeline />
-            </div>
+                {/* Timeline/audio — top-right. The one supporting visual kept below lg. */}
+                <div
+                  className={stageFloatFullClass}
+                  style={{ top: "-30px", right: "-40px", zIndex: 10, transform: "rotate(1.5deg)" }}
+                >
+                  {layer("recordingCard", <FloatingTimeline />)}
+                </div>
 
-            {/* Analytics — bottom-left */}
-            <div
-              className={`${stageFloatFullClass} ${hideBelowLgClass}`}
-              style={{ bottom: "-20px", left: "-32px", zIndex: 10, transform: "rotate(-1.5deg)" }}
-            >
-              <FloatingAnalytics />
-            </div>
+                {/* Analytics — bottom-left */}
+                <div
+                  className={`${stageFloatFullClass} ${hideBelowLgClass}`}
+                  style={{ bottom: "-20px", left: "-32px", zIndex: 10, transform: "rotate(-1.5deg)" }}
+                >
+                  {layer("kpiCard", <FloatingAnalytics />)}
+                </div>
 
-            {/* Customer popup — mid-left.
-                Replaces the contact-list card that was here: the hero has to
-                show the identification moment (call arrives → who is calling),
-                and a static directory does not. `FloatingCRM` is still exported
-                for the product pages that compose a contact list. */}
-            <div
-              className={`${stageFloatFullClass} ${hideBelowLgClass}`}
-              style={{ top: "50%", left: "-44px", zIndex: 9, transform: "translateY(-50%) rotate(-1deg)" }}
-            >
-              <FloatingCustomerPopup />
-            </div>
+                {/* Customer popup — mid-left.
+                    Replaces the contact-list card that was here: the hero has to
+                    show the identification moment (call arrives → who is calling),
+                    and a static directory does not. `FloatingCRM` is still exported
+                    for the product pages that compose a contact list. */}
+                <div
+                  className={`${stageFloatFullClass} ${hideBelowLgClass}`}
+                  style={{ top: "50%", left: "-44px", zIndex: 9, transform: "translateY(-50%) rotate(-1deg)" }}
+                >
+                  {layer("incomingCallCard", <FloatingCustomerPopup />)}
+                </div>
 
-            {/* Dialpad — bottom-right */}
-            <div
-              className={`${stageFloatFullClass} ${hideBelowLgClass}`}
-              style={{ bottom: "-24px", right: "-20px", zIndex: 10, transform: "rotate(2deg)" }}
-            >
-              <FloatingDialpad />
-            </div>
-          </div>
+                {/* Dialpad — bottom-right */}
+                <div
+                  className={`${stageFloatFullClass} ${hideBelowLgClass}`}
+                  style={{ bottom: "-24px", right: "-20px", zIndex: 10, transform: "rotate(2deg)" }}
+                >
+                  {layer("dialPad", <FloatingDialpad />)}
+                </div>
+              </>
+            )}
+          </CompositeStage>
         </div>
       </div>
     </section>

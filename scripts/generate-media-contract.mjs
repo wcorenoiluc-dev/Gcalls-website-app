@@ -73,8 +73,76 @@ const kebab = (name) =>
     .replace(/^-|-$/g, '')
     .toLowerCase()
 
+/**
+ * Corrections P2 makes to the P0 render graph, each one a fact about a
+ * component the scanner could not see.
+ *
+ * `home.hero`: the scanner called `heroImage` the whole-stage slot. The
+ * component disagrees — `heroImage` is rendered INSIDE the main dashboard
+ * wrapper and the four floats render regardless, so it has always been the
+ * main-dashboard LAYER. Treating it as the whole would silently change what a
+ * stored hero image does on a live page. It stays a layer, keeps its storage
+ * key, and the stage gets a new whole slot of its own.
+ *
+ * The layer names come from what each float actually depicts, read off the
+ * components: `FloatingCustomerPopup` is headed "Cuộc gọi đến", so it is the
+ * incoming-call card; `FloatingTimeline` is a recording with a waveform and a
+ * play button, so it is the recording card, not a second customer card.
+ */
+const RENAMES = {
+  'home.hero.dashboardMain': null, // `heroImage` already is this layer.
+  'home.hero.floatingCustomerPopup': 'home.hero.incomingCallCard',
+  'home.hero.floatingTimeline': 'home.hero.recordingCard',
+  'home.hero.floatingAnalytics': 'home.hero.kpiCard',
+  'home.hero.floatingDialpad': 'home.hero.dialPad',
+}
+
+/** Groups whose whole slot the scanner mis-assigned: route.section -> new whole slot key. */
+const WHOLE_OVERRIDES = { 'home.hero': 'stageVisual' }
+
+/**
+ * Sections P0 called composites that are not stages.
+ *
+ * P0 keyed groups by route+section, which is one level too coarse: a section
+ * can draw several unrelated pictures. Two do.
+ *
+ *   home.workFromAnywhere — `visual` and `supportVisual` share one stage (a
+ *     dialpad and a softphone, side by side). `statusVisual` is a full-width
+ *     agent-status dashboard in a LATER block of the same section. One image
+ *     cannot stand for both, so the group holds the stage and `statusVisual`
+ *     becomes an ordinary single slot.
+ *
+ *   crmIntegration.capabilities — three separate feature rows, each with its
+ *     own visual prop. There is no stage at all, so there is no whole slot: a
+ *     control that blanked three unrelated pictures at once is exactly the
+ *     inert/incoherent control the gates forbid.
+ *
+ * Both are recorded here rather than silently: the slot arithmetic moves, and
+ * a moved number with no reason attached is how the P0 count went wrong.
+ */
+const GROUP_SCOPE = {
+  'home.workFromAnywhere': ['home.workFromAnywhere.visual', 'home.workFromAnywhere.supportVisual'],
+  'crmIntegration.capabilities': [], // no stage → no group, no whole slot
+}
+
+/**
+ * Layers whose own fallback the scanner could not resolve, because they are
+ * REGIONS of one component rather than sibling components. P2 splits
+ * `WebphoneWorkspaceMockup` into three named panels; each panel is the
+ * fallback for its own slot, so naming them here is what makes rule 6 —
+ * an invalid child falls back alone — mean anything on that hero.
+ */
+const LAYER_FALLBACKS = {
+  'gcallsPlus.hero.contactListPanel': 'WebphoneContactListPanel',
+  'gcallsPlus.hero.callWorkspacePanel': 'WebphoneCallWorkspacePanel',
+  'gcallsPlus.hero.rightRailPanel': 'WebphoneRightRailPanel',
+}
+
 const slots = []
 const groups = []
+/** Layers a scope override removed from a group; they become single slots. */
+const demoted = []
+const demotedWhole = []
 
 const push = (slotId, { route, section, kind, groupId, fallbackOwner, fallbackOwnerSource }) => {
   const key = slotId.slice(`${route}.${section}.`.length)
@@ -101,8 +169,24 @@ const push = (slotId, { route, section, kind, groupId, fallbackOwner, fallbackOw
 }
 
 for (const row of inventory.rows) {
-  const { routeKey: route, sectionKey: section, mountedSlotId, mountedLayerSlotIds: layers, fallbackComponent, members } = row
+  const { routeKey: route, sectionKey: section, fallbackComponent, members } = row
+  let { mountedSlotId, mountedLayerSlotIds: layers } = row
   const groupId = layers.length ? `${route}.${section}` : null
+
+  if (groupId && WHOLE_OVERRIDES[groupId]) {
+    // The scanner's whole slot becomes a layer, and a new whole slot is named.
+    layers = [mountedSlotId, ...layers]
+    mountedSlotId = `${groupId}.${WHOLE_OVERRIDES[groupId]}`
+  }
+  layers = layers.map((id) => (id in RENAMES ? RENAMES[id] : id)).filter((id) => id !== null)
+
+  if (groupId && GROUP_SCOPE[groupId]) {
+    const scoped = GROUP_SCOPE[groupId]
+    // Layers the group loses stay slots — they become singles below.
+    demoted.push(...layers.filter((id) => !scoped.includes(id)).map((id) => ({ id, route, section })))
+    layers = scoped
+    if (layers.length === 0) demotedWhole.push({ id: mountedSlotId, route, section, fallbackComponent })
+  }
 
   if (!groupId) {
     push(mountedSlotId, {
@@ -116,6 +200,19 @@ for (const row of inventory.rows) {
     continue
   }
 
+  if (layers.length === 0) {
+    /*
+     * Scoped down to nothing: not a group, so the whole slot is never created.
+     * This is the one place the slot count drops below P0's 80, and it drops
+     * for the reason the gates care about — the alternative was declaring a
+     * control with nothing coherent to do.
+     */
+    for (const d of demoted.filter((x) => x.section === section && x.route === route)) {
+      push(d.id, { route, section, kind: 'single', groupId: null, fallbackOwner: fallbackComponent, fallbackOwnerSource: 'group' })
+    }
+    continue
+  }
+
   push(mountedSlotId, {
     route,
     section,
@@ -124,6 +221,9 @@ for (const row of inventory.rows) {
     fallbackOwner: fallbackComponent,
     fallbackOwnerSource: 'group',
   })
+  for (const d of demoted.filter((x) => x.section === section && x.route === route)) {
+    push(d.id, { route, section, kind: 'single', groupId: null, fallbackOwner: fallbackComponent, fallbackOwnerSource: 'group' })
+  }
 
   /*
    * A layer's own fallback is its member component — but only when the
@@ -134,13 +234,14 @@ for (const row of inventory.rows) {
    */
   const paired = members.length === layers.length
   layers.forEach((layerId, i) => {
+    const named = LAYER_FALLBACKS[layerId]
     push(layerId, {
       route,
       section,
       kind: 'layer',
       groupId,
-      fallbackOwner: paired ? members[i].component : fallbackComponent,
-      fallbackOwnerSource: paired ? 'member' : 'group',
+      fallbackOwner: named ?? (paired ? members[i].component : fallbackComponent),
+      fallbackOwnerSource: named || paired ? 'member' : 'group',
     })
   })
 
@@ -160,20 +261,41 @@ for (const row of inventory.rows) {
 const problems = []
 const ids = slots.map((s) => s.mediaSlotId)
 if (new Set(ids).size !== ids.length) problems.push('duplicate slot ids in the generated contract')
-if (ids.length !== reconciliation.reconciliation.REQUIRED_MEDIA_SLOTS) {
-  problems.push(`slot count ${ids.length} ≠ REQUIRED_MEDIA_SLOTS ${reconciliation.reconciliation.REQUIRED_MEDIA_SLOTS}`)
+/*
+ * P0 required 80. P2 declares 79, and the single missing one is named rather
+ * than absorbed: crmIntegration.capabilities has no stage, so it has no whole
+ * slot. Every other P0 id is still accounted for.
+ */
+const WITHDRAWN = ['crmIntegration.capabilities.stageVisual']
+const expectedTotal = reconciliation.reconciliation.REQUIRED_MEDIA_SLOTS - WITHDRAWN.length
+if (ids.length !== expectedTotal) {
+  problems.push(`slot count ${ids.length} ≠ ${expectedTotal} (P0 required ${reconciliation.reconciliation.REQUIRED_MEDIA_SLOTS} − ${WITHDRAWN.length} withdrawn)`)
 }
 const shippedIds = slots.filter((s) => s.status === 'shipped').map((s) => s.mediaSlotId)
 if (shippedIds.length !== shipped.size) problems.push(`shipped ${shippedIds.length} ≠ manifest image fields ${shipped.size}`)
+/*
+ * The P0 missing list is compared through the same corrections, so a rename is
+ * checked rather than waved through: every id P0 found missing must still be
+ * accounted for, under whatever name P2 gives it, and the COUNT must not move.
+ */
 const plannedIds = new Set(slots.filter((s) => s.status === 'planned').map((s) => s.mediaSlotId))
-for (const id of reconciliation.MISSING_MEDIA_SLOT_IDS) {
-  if (!plannedIds.has(id)) problems.push(`missing slot ${id} is not marked planned`)
+const expectedPlanned = new Set(
+  reconciliation.MISSING_MEDIA_SLOT_IDS.map((id) => (id in RENAMES ? RENAMES[id] : id)).filter((id) => id !== null),
+)
+for (const [groupId, key] of Object.entries(WHOLE_OVERRIDES)) expectedPlanned.add(`${groupId}.${key}`)
+for (const id of WITHDRAWN) expectedPlanned.delete(id)
+for (const id of expectedPlanned) {
+  if (!plannedIds.has(id)) problems.push(`slot ${id} is not marked planned`)
 }
-if (plannedIds.size !== reconciliation.MISSING_MEDIA_SLOT_IDS.length) {
-  problems.push(`planned ${plannedIds.size} ≠ MISSING_MEDIA_SLOT_IDS ${reconciliation.MISSING_MEDIA_SLOT_IDS.length}`)
+for (const id of plannedIds) {
+  if (!expectedPlanned.has(id)) problems.push(`slot ${id} is planned but P0 did not find it missing`)
 }
-if (groups.length !== inventory.summary.COMPOSITE_MOCKUPS) {
-  problems.push(`groups ${groups.length} ≠ COMPOSITE_MOCKUPS ${inventory.summary.COMPOSITE_MOCKUPS}`)
+if (plannedIds.size !== reconciliation.MISSING_MEDIA_SLOT_IDS.length - WITHDRAWN.length) {
+  problems.push(`planned ${plannedIds.size} ≠ ${reconciliation.MISSING_MEDIA_SLOT_IDS.length - WITHDRAWN.length}`)
+}
+const expectedGroups = inventory.summary.COMPOSITE_MOCKUPS - Object.values(GROUP_SCOPE).filter((l) => l.length === 0).length
+if (groups.length !== expectedGroups) {
+  problems.push(`groups ${groups.length} ≠ ${expectedGroups} (P0 found ${inventory.summary.COMPOSITE_MOCKUPS}, ${inventory.summary.COMPOSITE_MOCKUPS - expectedGroups} were not stages)`)
 }
 if (problems.length) {
   console.error('generate-media-contract:\n  - ' + problems.join('\n  - '))

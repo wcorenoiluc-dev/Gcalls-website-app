@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Activity, BarChart2, Check, Clock, Cloud, Globe, MapPin, Mic, MicOff, Phone, PhoneCall, PhoneForwarded, PhoneIncoming, PhoneOff, RefreshCw, ShieldCheck, Volume2, Wifi, X, Zap } from "lucide-react";
 import { useGcallsContent } from "@/lib/gcallsContent/useGcallsContent";
+import { CompositeStage } from '@/components/common/CompositeStage'
 import { EditableVisual } from '@/components/common/EditableVisual'
 import { readMediaSlot } from '@/lib/gcallsContent/media'
 import { HOME_WORKFROMANYWHERE_CONTENT } from '@/content/mediaSlots'
@@ -425,20 +426,19 @@ export function WorkFromAnywhereSection() {
               Their fixed widths (220px + 240px + gap) total 484px, so below
               `lg` they stack instead of overflowing a 350px column. The
               decorative rotations are dropped at the same breakpoint. */}
-          <div
+          <CompositeStage
+            groupId="home.workFromAnywhere"
+            content={content}
             className="relative flex items-center justify-center gap-6 max-lg:flex-col! max-lg:min-h-0!"
-            style={{ minHeight: "520px" }}
           >
+            {(layer) => (
+              <>
             <div className="absolute rounded-full pointer-events-none" style={{ width: "480px", height: "480px", background: "radial-gradient(circle, rgba(103,58,183,0.08) 0%, transparent 70%)", top: "50%", left: "50%", transform: "translate(-50%,-50%)" }} />
             <div className="relative max-lg:transform-none!" style={{ zIndex: 2, transform: "rotate(-2deg) translateY(-12px)" }}>
-              <EditableVisual media={readMediaSlot(content, 'visual')}>
-                <DialpadMockup />
-              </EditableVisual>
+              {layer('visual', <DialpadMockup />)}
             </div>
             <div className="relative max-lg:transform-none!" style={{ zIndex: 3, transform: "rotate(1.5deg) translateY(12px)" }}>
-              <EditableVisual media={readMediaSlot(content, 'supportVisual')}>
-                <SoftphoneMockup />
-              </EditableVisual>
+              {layer('supportVisual', <SoftphoneMockup />)}
             </div>
             {/* Floating stat chips */}
             {[
@@ -456,7 +456,9 @@ export function WorkFromAnywhereSection() {
                 {chip.label}
               </div>
             ))}
-          </div>
+              </>
+            )}
+          </CompositeStage>
         </div>
 
         {/* ── Block 2: Feature cards ── */}

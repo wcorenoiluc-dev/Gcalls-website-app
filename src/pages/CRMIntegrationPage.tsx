@@ -60,6 +60,7 @@ import { IntegrationProblems } from '@/components/integration/IntegrationProblem
 import { IntegrationSteps } from '@/components/integration/IntegrationSteps'
 import { IntegrationWorkflow } from '@/components/integration/IntegrationWorkflow'
 import { EditableVisual } from '@/components/common/EditableVisual'
+import { CompositeStage } from '@/components/common/CompositeStage'
 import { readMediaSlot } from '@/lib/gcallsContent/media'
 import { CRM_HERO_CONTENT } from '@/content/mediaSlots'
 import { CRMINTEGRATION_CAPABILITIES_CONTENT, CRMINTEGRATION_DIRECTANSWER_CONTENT } from '@/content/mediaSlots'
@@ -129,19 +130,15 @@ export function CRMIntegrationPage() {
         primaryCta={{ label: hero.primaryCta.label, path: leadHref }}
         secondaryCta={hero.secondaryCta}
         visual={
-          <ProductVisualWithSupport
-            main={
-              <EditableVisual media={readMediaSlot(hero, 'visual')}>
-                <CRMMockup />
-              </EditableVisual>
-            }
-            support={
-              <EditableVisual media={readMediaSlot(hero, 'supportVisual')}>
-                <DialpadMockup />
-              </EditableVisual>
-            }
-            mainMaxWidth="580px"
-          />
+          <CompositeStage groupId="crmIntegration.hero" content={hero}>
+            {(layer) => (
+              <ProductVisualWithSupport
+                main={layer('visual', <CRMMockup />)}
+                support={layer('supportVisual', <DialpadMockup />)}
+                mainMaxWidth="580px"
+              />
+            )}
+          </CompositeStage>
         }
       />
 

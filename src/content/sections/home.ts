@@ -23,6 +23,7 @@ import {
   HOME_CUSTOMERPOPUP_SLOTS,
   HOME_INTEGRATIONCTA_CONTENT,
   HOME_INTEGRATIONCTA_SLOTS,
+  HOME_HERO_SLOTS,
   HOME_WORKFROMANYWHERE_CONTENT,
   HOME_WORKFROMANYWHERE_SLOTS,
 } from '../mediaSlots'
@@ -55,6 +56,7 @@ export const HOME_SECTIONS: SectionDef[] = [
       secondaryCtaLabel: { label: 'Nút phụ · Nhãn', maxLen: 60 },
       secondaryCtaUrl: { label: 'Nút phụ · Liên kết' },
       checklist: { label: 'Checklist', maxItems: 6, maxLen: 100 },
+      ...mediaFieldsFor(HOME_HERO_SLOTS),
       heroImage: { label: 'Ảnh hero', help: IMAGE_HELP },
       heroImageAlt: { type: 'imageAlt', label: 'Alt ảnh hero', maxLen: 160 },
       heroImageDecorative: { type: 'decorative', label: 'Ảnh hero chỉ trang trí' },

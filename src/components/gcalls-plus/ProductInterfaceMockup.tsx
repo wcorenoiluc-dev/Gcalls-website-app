@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import {
   ArrowLeftRight,
   Building2,
@@ -160,13 +161,17 @@ function CallRow({ call }: { call: (typeof SAMPLE_CALLS)[number] }) {
  * The phone-shaped call panel lives INSIDE the frame, beside the workspace —
  * never floated over a placeholder.
  */
-export function WebphoneWorkspaceMockup() {
+/**
+ * The workspace's three panels, each its own component.
+ *
+ * Splitting them is what lets an editor replace one region of the hero without
+ * touching the others (P2 rule 6): a panel is a slot's fallback owner, and a
+ * fallback owner has to be a thing you can name. The split is presentational
+ * only — the markup inside each panel, including its responsive classes, is
+ * exactly what it was as part of one component.
+ */
+export function WebphoneContactListPanel() {
   return (
-    <div className="flex h-full w-full flex-col overflow-hidden rounded-xl bg-white" style={FONT}>
-      <BrowserChrome title="Gcalls Plus Webphone" />
-
-      <div className="grid min-h-0 flex-1 grid-cols-[1fr_128px] sm:grid-cols-[132px_1fr_150px]">
-        {/* Contact list — hidden at phone width so the two panels that matter stay legible. */}
         <aside
           className="hidden min-h-0 flex-col sm:flex"
           style={{ borderRight: `1px solid ${LINE}`, background: '#faf9fc' }}
@@ -202,8 +207,11 @@ export function WebphoneWorkspaceMockup() {
             ))}
           </ul>
         </aside>
+  )
+}
 
-        {/* Active contact + notes */}
+export function WebphoneCallWorkspacePanel() {
+  return (
         <div className="flex min-h-0 flex-col overflow-hidden">
           <div className="flex items-center gap-2.5 px-3 py-2.5" style={{ borderBottom: `1px solid ${LINE}` }}>
             <span
@@ -265,8 +273,11 @@ export function WebphoneWorkspaceMockup() {
             </ul>
           </div>
         </div>
+  )
+}
 
-        {/* Docked call panel — the "phone" */}
+export function WebphoneRightRailPanel() {
+  return (
         <div
           className="flex min-h-0 flex-col items-center justify-between px-2.5 py-3 text-center"
           style={{ background: 'linear-gradient(180deg,#2a1b4d 0%,#3e2679 100%)' }}
@@ -300,10 +311,32 @@ export function WebphoneWorkspaceMockup() {
             <PhoneOff size={16} color="#fff" aria-hidden="true" />
           </span>
         </div>
+  )
+}
+
+export function WebphoneWorkspaceMockup({
+  /**
+   * Optional per-panel override. `CompositeStage` passes its `layer()` here so
+   * each panel can be replaced on its own; with no renderer the mockup draws
+   * all three itself and is byte-identical to what it rendered before P2.
+   */
+  panel = (_key: string, fallback: ReactNode) => fallback,
+}: {
+  panel?: (key: string, fallback: ReactNode) => ReactNode
+} = {}) {
+  return (
+    <div className="flex h-full w-full flex-col overflow-hidden rounded-xl bg-white" style={FONT}>
+      <BrowserChrome title="Gcalls Plus Webphone" />
+
+      <div className="grid min-h-0 flex-1 grid-cols-[1fr_128px] sm:grid-cols-[132px_1fr_150px]">
+        {panel('contactListPanel', <WebphoneContactListPanel />)}
+        {panel('callWorkspacePanel', <WebphoneCallWorkspacePanel />)}
+        {panel('rightRailPanel', <WebphoneRightRailPanel />)}
       </div>
     </div>
   )
 }
+
 
 /* ---------------------------------------------------------------------- */
 /* 2. Customer context — profile, history, notes, owner, call status       */
