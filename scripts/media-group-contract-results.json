@@ -1,8 +1,8 @@
 {
   "suite": "P1 media-group contract",
   "total": 28,
-  "passed": 23,
-  "failed": 5,
+  "passed": 25,
+  "failed": 3,
   "phpLayer": "skipped (--no-php)",
   "control": null,
   "checks": [
@@ -24,12 +24,12 @@
     {
       "name": "legacy 55: the contract's shipped set is exactly the manifest's image fields",
       "pass": false,
-      "detail": "55/68"
+      "detail": "68/68"
     },
     {
       "name": "legacy 55: no slot id renamed since HEAD",
-      "pass": false,
-      "detail": "55 → 68"
+      "pass": true,
+      "detail": "68 → 68"
     },
     {
       "name": "public default: every legacy slot default is unchanged",
@@ -38,7 +38,7 @@
     },
     {
       "name": "public default: all new slots are null (none is declared as a field yet)",
-      "pass": false,
+      "pass": true,
       "detail": ""
     },
     {
@@ -69,7 +69,7 @@
     {
       "name": "content route: still exposes all its existing fields",
       "pass": true,
-      "detail": "39"
+      "detail": "49"
     },
     {
       "name": "content route without visuals: unchanged, capability content, no media slots",

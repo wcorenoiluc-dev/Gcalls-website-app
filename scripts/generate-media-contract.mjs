@@ -91,6 +91,22 @@ const kebab = (name) =>
  */
 const RENAMES = {
   'home.hero.dashboardMain': null, // `heroImage` already is this layer.
+  /*
+   * The six industry routes are drawn by ONE component, `IndustryPage`,
+   * selected by a prop. P0 named each route's slot after its own visual
+   * (`educationVisual`, `financeVisual`, …), which would force the component to
+   * read a computed key — invisible to the schema audit and impossible to
+   * check. The slot is section-scoped anyway, so the key is simply `visual` on
+   * all six and the route prefix keeps the ids distinct. Free to do: none of
+   * these is a shipped storage key.
+   */
+  'education.hero.educationVisual': 'education.hero.visual',
+  'finance.hero.financeVisual': 'finance.hero.visual',
+  'insurance.hero.insuranceVisual': 'insurance.hero.visual',
+  'realEstate.hero.realEstateVisual': 'realEstate.hero.visual',
+  'ecommerce.hero.ecommerceVisual': 'ecommerce.hero.visual',
+  'bpo.hero.bpoVisual': 'bpo.hero.visual',
+  'internationalCalling.hero.internationalNumbersMockup': 'internationalCalling.hero.visual',
   'home.hero.floatingCustomerPopup': 'home.hero.incomingCallCard',
   'home.hero.floatingTimeline': 'home.hero.recordingCard',
   'home.hero.floatingAnalytics': 'home.hero.kpiCard',
@@ -123,6 +139,23 @@ const WHOLE_OVERRIDES = { 'home.hero': 'stageVisual' }
 const GROUP_SCOPE = {
   'home.workFromAnywhere': ['home.workFromAnywhere.visual', 'home.workFromAnywhere.supportVisual'],
   'crmIntegration.capabilities': [], // no stage → no group, no whole slot
+  /*
+   * internationalCalling.cachTrienKhai — the third and last of these. Its two
+   * "layers" are `CallRoutingMockup` and `NumberDirectoryMockup`, which sit in
+   * two different FeatureSplit sections of the page (inbound and outbound).
+   * They are two pictures on two subjects, not one stage, so they become
+   * single slots on sections named after the ones they actually render in.
+   */
+  'internationalCalling.cachTrienKhai': [],
+}
+
+/**
+ * Slots P0 filed under the wrong section, because it read the manifest's
+ * section list rather than the page's own section boundaries.
+ */
+const SECTION_REMAP = {
+  'internationalCalling.cachTrienKhai.callRoutingMockup': 'internationalCalling.inbound.visual',
+  'internationalCalling.cachTrienKhai.numberDirectoryMockup': 'internationalCalling.outbound.visual',
 }
 
 /**
@@ -189,6 +222,7 @@ for (const row of inventory.rows) {
   }
 
   if (!groupId) {
+    if (mountedSlotId in RENAMES) mountedSlotId = RENAMES[mountedSlotId] ?? mountedSlotId
     push(mountedSlotId, {
       route,
       section,
@@ -208,7 +242,9 @@ for (const row of inventory.rows) {
      * control with nothing coherent to do.
      */
     for (const d of demoted.filter((x) => x.section === section && x.route === route)) {
-      push(d.id, { route, section, kind: 'single', groupId: null, fallbackOwner: fallbackComponent, fallbackOwnerSource: 'group' })
+      const id = SECTION_REMAP[d.id] ?? d.id
+      const [, remappedSection] = id.split('.')
+      push(id, { route, section: remappedSection, kind: 'single', groupId: null, fallbackOwner: fallbackComponent, fallbackOwnerSource: 'group' })
     }
     continue
   }
@@ -266,7 +302,7 @@ if (new Set(ids).size !== ids.length) problems.push('duplicate slot ids in the g
  * than absorbed: crmIntegration.capabilities has no stage, so it has no whole
  * slot. Every other P0 id is still accounted for.
  */
-const WITHDRAWN = ['crmIntegration.capabilities.stageVisual']
+const WITHDRAWN = ['crmIntegration.capabilities.stageVisual', 'internationalCalling.cachTrienKhai.stageVisual']
 const expectedTotal = reconciliation.reconciliation.REQUIRED_MEDIA_SLOTS - WITHDRAWN.length
 if (ids.length !== expectedTotal) {
   problems.push(`slot count ${ids.length} ≠ ${expectedTotal} (P0 required ${reconciliation.reconciliation.REQUIRED_MEDIA_SLOTS} − ${WITHDRAWN.length} withdrawn)`)
@@ -275,24 +311,27 @@ const shippedIds = slots.filter((s) => s.status === 'shipped').map((s) => s.medi
 if (shippedIds.length !== shipped.size) problems.push(`shipped ${shippedIds.length} ≠ manifest image fields ${shipped.size}`)
 /*
  * The P0 missing list is compared through the same corrections, so a rename is
- * checked rather than waved through: every id P0 found missing must still be
- * accounted for, under whatever name P2 gives it, and the COUNT must not move.
+ * checked rather than waved through: every id P0 found missing must still
+ * EXIST in the contract under whatever name P2 gives it. Its `status` is not
+ * asserted here — turning `planned` into `shipped` is precisely what P2 does,
+ * one render consumer at a time, and the render-consumer coverage gate in
+ * scripts/media-group-contract.mjs is what proves each one arrived with a
+ * consumer rather than on its own.
  */
+const allIds = new Set(ids)
 const plannedIds = new Set(slots.filter((s) => s.status === 'planned').map((s) => s.mediaSlotId))
-const expectedPlanned = new Set(
+const expectedPresent = new Set(
   reconciliation.MISSING_MEDIA_SLOT_IDS.map((id) => (id in RENAMES ? RENAMES[id] : id)).filter((id) => id !== null),
 )
-for (const [groupId, key] of Object.entries(WHOLE_OVERRIDES)) expectedPlanned.add(`${groupId}.${key}`)
-for (const id of WITHDRAWN) expectedPlanned.delete(id)
-for (const id of expectedPlanned) {
-  if (!plannedIds.has(id)) problems.push(`slot ${id} is not marked planned`)
+for (const [groupId, key] of Object.entries(WHOLE_OVERRIDES)) expectedPresent.add(`${groupId}.${key}`)
+for (const id of WITHDRAWN) expectedPresent.delete(id)
+for (const [from, to] of Object.entries(SECTION_REMAP)) {
+  if (expectedPresent.delete(from)) expectedPresent.add(to)
 }
-for (const id of plannedIds) {
-  if (!expectedPlanned.has(id)) problems.push(`slot ${id} is planned but P0 did not find it missing`)
+for (const id of expectedPresent) {
+  if (!allIds.has(id)) problems.push(`slot ${id} is missing from the contract`)
 }
-if (plannedIds.size !== reconciliation.MISSING_MEDIA_SLOT_IDS.length - WITHDRAWN.length) {
-  problems.push(`planned ${plannedIds.size} ≠ ${reconciliation.MISSING_MEDIA_SLOT_IDS.length - WITHDRAWN.length}`)
-}
+
 const expectedGroups = inventory.summary.COMPOSITE_MOCKUPS - Object.values(GROUP_SCOPE).filter((l) => l.length === 0).length
 if (groups.length !== expectedGroups) {
   problems.push(`groups ${groups.length} ≠ ${expectedGroups} (P0 found ${inventory.summary.COMPOSITE_MOCKUPS}, ${inventory.summary.COMPOSITE_MOCKUPS - expectedGroups} were not stages)`)
