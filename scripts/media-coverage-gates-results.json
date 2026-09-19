@@ -1,11 +1,11 @@
 {
   "suite": "P2 media coverage gates",
   "provenance": {
-    "sourceCommit": "21cbf304ba8b457964a01a97145dca88834bd88b",
+    "sourceCommit": "67f85a92e4eb87dd81daecf4e203a0b77e63071c",
     "branch": "feature/international-industries-resources-content",
-    "dirty": true,
+    "dirty": false,
     "fixture": null,
-    "measuredAt": "2026-09-19T04:08:58.435Z"
+    "measuredAt": "2026-09-19T04:51:05.698Z"
   },
   "gates": {
     "CONTRACT_REQUIRED_SLOTS": 78,

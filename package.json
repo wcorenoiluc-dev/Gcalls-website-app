@@ -67,7 +67,9 @@
     "test:media-ui": "node scripts/media-ui-states.mjs",
     "media:contract": "node scripts/generate-media-contract.mjs",
     "test:media-groups": "node scripts/media-group-contract.mjs",
-    "test:media-gates": "node scripts/media-coverage-gates.mjs"
+    "test:media-gates": "node scripts/media-coverage-gates.mjs",
+    "test:composite-ui": "node scripts/content-studio-composite-ui.mjs",
+    "test:media-matrix": "node scripts/media-matrix-ap.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "1.2.3",
