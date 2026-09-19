@@ -21,6 +21,7 @@
  */
 import fs from 'node:fs'
 import { chromium } from 'playwright-core'
+import { auditProvenance } from './lib/audit-provenance.mjs'
 
 const CSS = 'wordpress/wp-content/plugins/gcalls-content-studio/assets/css/admin.css'
 const JS = 'wordpress/wp-content/plugins/gcalls-content-studio/assets/js/admin-editor.js'
@@ -435,7 +436,10 @@ await browser.close()
 
 const passed = checks.filter((c) => c.pass).length
 console.log(`media-ui-states: ${passed}/${checks.length} checks`)
-fs.writeFileSync('scripts/media-ui-states-results.json', JSON.stringify({ checks, passed, total: checks.length, breakCase: BREAK }, null, 2))
+// This suite loads the editor assets from DISK rather than from a fixture,
+// so it stamps the source tree and leaves the fixture fields null — which is
+// itself the useful fact about what it measured.
+fs.writeFileSync('scripts/media-ui-states-results.json', JSON.stringify({ provenance: auditProvenance(null), checks, passed, total: checks.length, breakCase: BREAK }, null, 2))
 
 if (failures.length) {
   console.log(`\nFAIL — ${failures.length}:`)

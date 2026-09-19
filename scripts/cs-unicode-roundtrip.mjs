@@ -27,6 +27,7 @@ import { chromium } from 'playwright-core'
 import fs from 'node:fs'
 import path from 'node:path'
 import { assertFixture, INCONCLUSIVE } from '../wordpress/scripts/lib/fixture-guard.mjs'
+import { auditProvenance } from './lib/audit-provenance.mjs'
 
 const args = process.argv.slice(2)
 const opt = (n, d) => {
@@ -349,7 +350,7 @@ const summary = {
   publicDom, failures, escaped, skipped, corrupted,
 }
 fs.mkdirSync(path.dirname(OUT), { recursive: true })
-fs.writeFileSync(OUT, JSON.stringify(summary, null, 2))
+fs.writeFileSync(OUT, JSON.stringify({ provenance: auditProvenance(BASE), ...summary }, null, 2))
 
 if (BREAK) {
   console.log(`cs-unicode-roundtrip --break ${BREAK}: ${corrupted.length} corrupted, ${skipped.length} unaffected by this breaker, ${escaped.length} escaped`)

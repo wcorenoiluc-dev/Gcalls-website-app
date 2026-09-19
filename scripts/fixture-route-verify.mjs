@@ -22,6 +22,7 @@
  */
 import fs from 'node:fs'
 import { assertFixture, INCONCLUSIVE } from '../wordpress/scripts/lib/fixture-guard.mjs'
+import { auditProvenance } from './lib/audit-provenance.mjs'
 
 /*
  * One base convention across every fixture audit: --base, or
@@ -113,7 +114,7 @@ if (bad.length) {
 }
 
 if (process.argv.includes('--json')) {
-  fs.writeFileSync('scripts/fixture-route-results.json', JSON.stringify({ base: BASE, expected, ok200, rootPass, notFound, rows }, null, 2))
+  fs.writeFileSync('scripts/fixture-route-results.json', JSON.stringify({ provenance: auditProvenance(BASE), base: BASE, expected, ok200, rootPass, notFound, rows }, null, 2))
 }
 
 if (dupeCount !== 0) {

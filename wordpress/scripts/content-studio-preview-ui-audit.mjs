@@ -29,6 +29,7 @@ import { chromium } from 'playwright-core'
 import fs from 'node:fs'
 import path from 'node:path'
 import { assertFixture, INCONCLUSIVE } from './lib/fixture-guard.mjs'
+import { auditProvenance } from '../../scripts/lib/audit-provenance.mjs'
 
 const args = process.argv.slice(2)
 const opt = (n, d) => {
@@ -380,7 +381,7 @@ const summary = {
   netFailures, perRoute, failures,
 }
 fs.mkdirSync(path.dirname(OUT), { recursive: true })
-fs.writeFileSync(OUT, JSON.stringify(summary, null, 2))
+fs.writeFileSync(OUT, JSON.stringify({ provenance: auditProvenance(BASE, { root: process.cwd() }), ...summary }, null, 2))
 
 /*
  * Under --break the question inverts: the defect is deliberate, and the only
