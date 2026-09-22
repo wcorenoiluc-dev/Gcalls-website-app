@@ -20,6 +20,16 @@ declare( strict_types = 1 );
 
 defined( 'ABSPATH' ) || exit;
 
+/*
+ * The per-boot marker is mounted into THIS instance only, by boot.sh. It used
+ * to be written into this shared mu-plugins dir, where a second boot on
+ * another port overwrote the running fixture's identity and its teardown
+ * deleted it.
+ */
+if ( is_readable( WP_CONTENT_DIR . '/gcalls-fixture-marker/marker.php' ) ) {
+	require_once WP_CONTENT_DIR . '/gcalls-fixture-marker/marker.php';
+}
+
 add_action( 'wp_loaded', static function (): void {
 	if ( ! isset( $_GET['gcalls_fixture_identity'] ) ) { return; }
 	header( 'Content-Type: application/json; charset=utf-8' );
@@ -32,12 +42,16 @@ add_action( 'wp_loaded', static function (): void {
 	};
 
 	$theme = wp_get_theme( 'gcalls-theme' );
+	// The mounted per-boot identity wins; the legacy constants are a fallback
+	// for an instance booted before the marker had its own mount.
+	$id = is_array( $GLOBALS['gcalls_fixture_identity'] ?? null ) ? $GLOBALS['gcalls_fixture_identity'] : array();
 
 	echo wp_json_encode(
 		array(
-			'marker'        => defined( 'GCALLS_FIXTURE_MARKER' ) ? GCALLS_FIXTURE_MARKER : null,
-			'sourceCommit'  => defined( 'GCALLS_FIXTURE_COMMIT' ) ? GCALLS_FIXTURE_COMMIT : null,
-			'sourceBranch'  => defined( 'GCALLS_FIXTURE_BRANCH' ) ? GCALLS_FIXTURE_BRANCH : null,
+			'marker'        => $id['marker'] ?? ( defined( 'GCALLS_FIXTURE_MARKER' ) ? GCALLS_FIXTURE_MARKER : null ),
+			'sourceCommit'  => $id['commit'] ?? ( defined( 'GCALLS_FIXTURE_COMMIT' ) ? GCALLS_FIXTURE_COMMIT : null ),
+			'sourceBranch'  => $id['branch'] ?? ( defined( 'GCALLS_FIXTURE_BRANCH' ) ? GCALLS_FIXTURE_BRANCH : null ),
+			'port'          => $id['port'] ?? null,
 			'wordpressRoot' => ABSPATH,
 			'pluginDir'     => WP_PLUGIN_DIR,
 			'versions'      => array(

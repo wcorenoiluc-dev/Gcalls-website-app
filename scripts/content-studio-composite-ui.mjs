@@ -44,8 +44,8 @@ const identity = json(`${BASE}/?gcalls_fixture_identity=1`)
 const provenance = {
   base: BASE,
   marker: identity.marker,
-  pid: fs.existsSync(path.join(ROOT, 'wordpress/fixture/.run/fixture-9777.pid'))
-    ? Number(fs.readFileSync(path.join(ROOT, 'wordpress/fixture/.run/fixture-9777.pid'), 'utf8').trim())
+  pid: fs.existsSync(path.join(ROOT, `wordpress/fixture/.run/fixture-${new URL(BASE).port}.pid`))
+    ? Number(fs.readFileSync(path.join(ROOT, `wordpress/fixture/.run/fixture-${new URL(BASE).port}.pid`), 'utf8').trim())
     : null,
   sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim(),
   fixtureCommit: identity.sourceCommit,

@@ -46,6 +46,7 @@
 		seo: null,
 		seoDirty: false,
 		dirty: {},               // section -> true when unsaved
+		touched: {},             // section -> { key: true } the editor actually changed (see draftPayload)
 		errors: {},              // section -> { field: message }
 		viewport: 'desktop',
 		zoom: 'fit',            // 'fit' | 0.5 | 0.75 | 1
@@ -464,6 +465,7 @@
 		state.published = {};
 		state.draft = {};
 		state.dirty = {};
+		state.touched = {};
 		state.errors = {};
 		state.seo = null;
 		state.seoDirty = false;
@@ -849,6 +851,8 @@
 		state.values[ section ] = state.values[ section ] || {};
 		state.values[ section ][ name ] = value;
 		state.dirty[ section ] = true;
+		state.touched[ section ] = state.touched[ section ] || {};
+		state.touched[ section ][ name ] = true;
 		clearFieldError( section, name );
 		schedulePreview( section );
 		refreshDirtyUi();
@@ -1668,16 +1672,50 @@
 		notice( 'error', describeError( err ), retry ? [ { label: 'Thử lại', onClick: retry } ] : [] );
 	}
 
+	/**
+	 * What a save sends for one section: the keys the stored row already has,
+	 * plus the keys the editor actually changed — never the rest of the
+	 * defaults.
+	 *
+	 * `state.values` is defaults ⊕ published ⊕ draft so the form has something
+	 * to show for every field. Sending all of it wrote every default the row
+	 * did not hold into the row the first time anyone saved the section: a
+	 * child layer the editor never opened came back with `…Decorative: false`
+	 * it had never had. A missing key and its default render the same, but
+	 * they are not the same stored value, and a save must not turn one into
+	 * the other behind the editor's back.
+	 *
+	 * A section with no stored row is the exception: it is being created, and
+	 * the server enforces `required` on the whole payload, so it is sent whole
+	 * exactly as before.
+	 */
+	function draftPayload( key ) {
+		var values = state.values[ key ] || {};
+		var stored = state.draft[ key ] || state.published[ key ];
+		if ( ! stored || ! Object.keys( stored ).length ) {
+			return clone( values );
+		}
+		var out = {};
+		Object.keys( stored ).concat( Object.keys( state.touched[ key ] || {} ) ).forEach( function ( k ) {
+			if ( Object.prototype.hasOwnProperty.call( values, k ) ) {
+				out[ k ] = clone( values[ k ] );
+			}
+		} );
+		return out;
+	}
+
 	/** Saves every dirty section sequentially (draft endpoint is per section). */
 	function saveDirtySections() {
 		var sections = Object.keys( state.dirty );
 		var p = Promise.resolve();
 		sections.forEach( function ( key ) {
 			p = p.then( function () {
-				return api( 'content/' + state.route + '/draft', { method: 'POST', body: { section: key, fields: state.values[ key ], baseVersion: state.version } } ).then( function ( body ) {
+				var fields = draftPayload( key );
+				return api( 'content/' + state.route + '/draft', { method: 'POST', body: { section: key, fields: fields, baseVersion: state.version } } ).then( function ( body ) {
 					applyMeta( body.meta );
-					state.draft[ key ] = clone( state.values[ key ] );
+					state.draft[ key ] = fields;
 					delete state.dirty[ key ];
+					delete state.touched[ key ];
 				} );
 			} );
 		} );
@@ -1733,7 +1771,11 @@
 			.then( function () { return api( 'content/' + state.route + '/publish', { method: 'POST', body: { baseVersion: state.version } } ); } )
 			.then( function ( body ) {
 				applyMeta( body.meta );
-				( state.page.sections || [] ).forEach( function ( s ) { state.published[ s.key ] = clone( state.values[ s.key ] ); } );
+				// What the server now publishes is the stored row, not the form's
+				// defaults-merged view of it — see draftPayload().
+				( state.page.sections || [] ).forEach( function ( s ) {
+					if ( state.draft[ s.key ] ) { state.published[ s.key ] = clone( state.draft[ s.key ] ); }
+				} );
 				state.draft = {};
 				state.dirty = {};
 				setBusy( false );

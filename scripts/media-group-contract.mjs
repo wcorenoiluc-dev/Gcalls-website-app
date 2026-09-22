@@ -18,7 +18,11 @@
  * and the run must FAIL. A guard nobody has seen fail is not a guard.
  *
  * Usage:
- *   node scripts/media-group-contract.mjs [--no-php] [--port=9777] [--break=<case>]
+ *   node scripts/media-group-contract.mjs [--no-php] [--port=<free port>] [--break=<case>]
+ *
+ * The PHP layer boots a fixture of its OWN (scripts/lib/owned-fixture.mjs): a
+ * port from 9800–9899 unless --port names one, a refusal if that port is busy,
+ * and a teardown of exactly the PID it started — never the demo on :9777.
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -27,6 +31,7 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 import { build } from 'esbuild'
+import { bootOwnedFixture, teardownOwnedFixture } from './lib/owned-fixture.mjs'
 
 /*
  * `--flag=value` is parsed by splitting on '=' — an opt() that only matched a
@@ -42,7 +47,7 @@ const arg = (name, fallback = null) => {
 
 const BREAK = typeof arg('break') === 'string' ? arg('break') : null
 const NO_PHP = arg('no-php') === true
-const PORT = String(arg('port', '9777'))
+const PORT = typeof arg('port') === 'string' ? arg('port') : null
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 
 const CONTROLS = [
@@ -356,6 +361,7 @@ await rm(tmpDir, { recursive: true, force: true })
 /* ── Layer 3: real PHP ────────────────────────────────────────────────── */
 
 let phpRan = false
+let lastDescriptor = null
 if (!NO_PHP) {
   if (PORT === '9600') {
     console.error('refusing :9600 — that install belongs to GCALLS-WP-LOCAL')
@@ -363,10 +369,12 @@ if (!NO_PHP) {
   }
   let descriptor = null
   try {
-    descriptor = JSON.parse(execFileSync('bash', [path.join(ROOT, 'wordpress/fixture/boot.sh'), PORT], { cwd: ROOT, encoding: 'utf8', timeout: 600_000 }).trim().split('\n').pop())
+    descriptor = bootOwnedFixture({ port: PORT })
+    console.log(`php layer: own fixture :${descriptor.port} pid ${descriptor.pid} marker ${descriptor.marker}`)
   } catch (error) {
     check('php: fixture booted', false, error instanceof Error ? error.message.slice(0, 200) : String(error))
   }
+  lastDescriptor = descriptor
   if (descriptor) {
     try {
       // Identity first: an audit must prove which tree it is measuring.
@@ -380,13 +388,14 @@ if (!NO_PHP) {
     } catch (error) {
       check('php: harness responded', false, error instanceof Error ? error.message.slice(0, 300) : String(error))
     } finally {
-      try {
-        execFileSync('bash', [path.join(ROOT, 'wordpress/fixture/teardown.sh')], { cwd: ROOT, stdio: 'ignore' })
-      } catch {
-        /* teardown failure must not mask a result */
-      }
+      // Exactly the port and PID this run booted; also runs on exit/signal.
+      teardownOwnedFixture()
     }
   }
+}
+
+function descriptorSummary() {
+  return lastDescriptor ? { port: lastDescriptor.port, pid: lastDescriptor.pid, marker: lastDescriptor.marker, commit: lastDescriptor.commit } : null
 }
 
 /* ── Report ───────────────────────────────────────────────────────────── */
@@ -402,6 +411,7 @@ const summary = {
   failed: failures.length,
   phpLayer: NO_PHP ? 'skipped (--no-php)' : phpRan ? 'ran' : 'did not run',
   control: BREAK,
+  phpFixture: descriptorSummary(),
 }
 fs.writeFileSync(path.join(ROOT, 'scripts/media-group-contract-results.json'), JSON.stringify({ ...summary, checks }, null, 2) + '\n')
 console.log(`${summary.passed}/${summary.total} — PHP layer ${summary.phpLayer}${BREAK ? ` — control ${BREAK}` : ''}`)

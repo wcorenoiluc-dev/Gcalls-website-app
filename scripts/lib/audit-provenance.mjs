@@ -16,7 +16,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 
-export function auditProvenance(base, { root, port = 9777 } = {}) {
+export function auditProvenance(base, { root, port = null } = {}) {
+  // The pidfile is the one for the port actually measured, never a fixed 9777.
+  if (port === null && base) port = new URL(base).port || null
   const repo = root ?? process.cwd()
   const git = (...args) => {
     try {
@@ -35,13 +37,13 @@ export function auditProvenance(base, { root, port = 9777 } = {}) {
     }
   }
 
-  const pidFile = path.join(repo, `wordpress/fixture/.run/fixture-${port}.pid`)
+  const pidFile = port ? path.join(repo, `wordpress/fixture/.run/fixture-${port}.pid`) : null
   const sourceCommit = git('rev-parse', 'HEAD')
 
   return {
     base: base ?? null,
     marker: identity?.marker ?? null,
-    pid: fs.existsSync(pidFile) ? Number(fs.readFileSync(pidFile, 'utf8').trim()) : null,
+    pid: pidFile && fs.existsSync(pidFile) ? Number(fs.readFileSync(pidFile, 'utf8').trim()) : null,
     sourceCommit,
     sourceBranch: git('rev-parse', '--abbrev-ref', 'HEAD'),
     // A dirty tree means the artifact describes something no commit contains.

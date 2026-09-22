@@ -11,7 +11,7 @@
 #
 # Usage:
 #   wordpress/fixture/boot.sh [port]        # prints a JSON descriptor
-#   wordpress/fixture/teardown.sh           # stops the process this started
+#   wordpress/fixture/teardown.sh <port> [pid]   # stops the process this started
 set -euo pipefail
 
 PORT="${1:-9777}"
@@ -24,18 +24,37 @@ if [ "$PORT" = "9600" ]; then
   exit 2
 fi
 
+# A port someone is already listening on is not ours to take. The previous
+# version of this script started a second server on top of the demo fixture
+# and wrote its own PID into the demo's pidfile, after which teardown killed
+# the demo. Refuse instead, and never touch the process that holds the port.
+if lsof -nP -iTCP:"$PORT" -sTCP:LISTEN -t >/dev/null 2>&1; then
+  echo "refusing :$PORT — already in use by pid $(lsof -nP -iTCP:"$PORT" -sTCP:LISTEN -t | head -1); not started by this call" >&2
+  exit 3
+fi
+
 COMMIT="$(git -C "$ROOT" rev-parse --short HEAD)"
 BRANCH="$(git -C "$ROOT" rev-parse --abbrev-ref HEAD)"
 MARKER="gcfx-$(date +%s)-$RANDOM-$$"
 
-# The marker is a constant only this boot knows, written into the mounted
-# mu-plugins dir so the identity endpoint can echo it back.
-cat > "$ROOT/wordpress/fixture/mu/000-fixture-marker.php" <<PHP
+# The marker is a constant only this boot knows. It lives in a directory of
+# its OWN, mounted into this instance alone: the mu-plugins dir is shared by
+# every fixture, so a marker written there was rewritten by any second boot
+# (and deleted by its teardown) under the fixture already running.
+MARKER_DIR="$RUN_DIR/marker-$PORT"
+mkdir -p "$MARKER_DIR"
+# A global, not constants: an instance booted before this layout also has the
+# legacy mu/000-fixture-marker.php defining constants, and a constant cannot be
+# redefined — the mounted identity must win without that file being touched.
+cat > "$MARKER_DIR/marker.php" <<PHP
 <?php
-/** Plugin Name: Gcalls fixture marker (generated per boot — not source) */
-define( 'GCALLS_FIXTURE_MARKER', '$MARKER' );
-define( 'GCALLS_FIXTURE_COMMIT', '$COMMIT' );
-define( 'GCALLS_FIXTURE_BRANCH', '$BRANCH' );
+/* Gcalls fixture marker — generated per boot for :$PORT, never source. */
+\$GLOBALS['gcalls_fixture_identity'] = array(
+	'marker' => '$MARKER',
+	'commit' => '$COMMIT',
+	'branch' => '$BRANCH',
+	'port'   => '$PORT',
+);
 PHP
 
 LOG="$RUN_DIR/fixture-$PORT.log"
@@ -46,6 +65,7 @@ nohup node "$ROOT/node_modules/@wp-playground/cli/wp-playground.js" server \
   --mount "$ROOT/wordpress/wp-content/plugins/gcalls-content-studio:/wordpress/wp-content/plugins/gcalls-content-studio" \
   --mount "$ROOT/wordpress/wp-content/themes/gcalls-theme:/wordpress/wp-content/themes/gcalls-theme" \
   --mount "$ROOT/wordpress/fixture/mu:/wordpress/wp-content/mu-plugins" \
+  --mount "$MARKER_DIR:/wordpress/wp-content/gcalls-fixture-marker" \
   --blueprint "$ROOT/wordpress/fixture/blueprint.json" --login > "$LOG" 2>&1 &
 
 PID=$!
@@ -58,13 +78,25 @@ for _ in $(seq 1 120); do
   grep -q "WordPress is running" "$LOG" 2>/dev/null && break
   sleep 2
 done
+UP=0
 for _ in $(seq 1 60); do
-  curl -fsS "http://127.0.0.1:$PORT/?gcalls_fixture_identity=1" >/dev/null 2>&1 && break
+  kill -0 "$PID" 2>/dev/null || break
+  if curl -fsS "http://127.0.0.1:$PORT/?gcalls_fixture_identity=1" 2>/dev/null | grep -q "\"$MARKER\""; then UP=1; break; fi
   sleep 2
 done
+
+# A boot that never answered with ITS marker is torn down by the PID it
+# started, so a failed boot cannot leave an orphan behind.
+if [ "$UP" != 1 ]; then
+  echo "fixture on :$PORT did not answer with marker $MARKER — stopping pid $PID" >&2
+  "$ROOT/wordpress/fixture/teardown.sh" "$PORT" "$PID" >&2 || true
+  exit 1
+fi
 
 # Route pages, idempotently (the Shell serves by URI but wp_head() needs a page).
 curl -fsS "http://127.0.0.1:$PORT/?gcalls_fixture_routes=1" >/dev/null 2>&1 || true
 
+printf '{"base":"http://127.0.0.1:%s","pid":%s,"startedAt":"%s","marker":"%s","commit":"%s","branch":"%s","log":"%s"}\n' \
+  "$PORT" "$PID" "$STARTED" "$MARKER" "$COMMIT" "$BRANCH" "$LOG" > "$RUN_DIR/fixture-$PORT.json"
 printf '{"base":"http://127.0.0.1:%s","pid":%s,"startedAt":"%s","marker":"%s","commit":"%s","branch":"%s","log":"%s"}\n' \
   "$PORT" "$PID" "$STARTED" "$MARKER" "$COMMIT" "$BRANCH" "$LOG"
