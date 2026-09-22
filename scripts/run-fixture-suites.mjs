@@ -32,19 +32,22 @@ const SUITES = [
   ['composite UI', ['scripts/content-studio-composite-ui.mjs', b]],
   ['child preservation (7 groups, UI)', ['scripts/content-studio-child-preservation.mjs', b]],
   ['child preservation control', ['scripts/content-studio-child-preservation.mjs', b, '--break=materialize-defaults', '--only=home.hero']],
-  ['media responsive (8 viewports)', ['scripts/media-responsive-audit.mjs'], { GCALLS_FIXTURE: '<owned>' }],
+  // Measures media mode only once attachments are published into the slots;
+  // it says so and fails ("measured 0") on an unseeded fixture.
+  ['media responsive (8 viewports)', ['scripts/media-responsive-audit.mjs'], { GCALLS_FIXTURE: '<owned>' }, '/?gcalls_m7_seed=1'],
 ]
 
 const results = []
-const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7)
+const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7).split(',')
 let fx = null
 try {
-  for (const [name, rawArgs, rawEnv] of SUITES) {
-    if (only && !name.startsWith(only)) continue
+  for (const [name, rawArgs, rawEnv, seed] of SUITES) {
+    if (only && !only.some((o) => name.startsWith(o))) continue
     fx = bootOwnedFixture({ port: portArg ? portArg.split('=')[1] : null })
     console.log(`\nowned fixture ${fx.base} pid ${fx.pid} marker ${fx.marker} commit ${fx.commit}`)
     const args = rawArgs.map((a) => (a === b ? `--base=${fx.base}` : a))
     const env = rawEnv ? Object.fromEntries(Object.entries(rawEnv).map(([k, v]) => [k, v === '<owned>' ? fx.base : v])) : null
+    if (seed) spawnSync('curl', ['-fsS', '--max-time', '300', `${fx.base}${seed}`], { stdio: 'ignore' })
     const t0 = Date.now()
     const r = spawnSync('node', args, { cwd: ROOT, encoding: 'utf8', env: { ...process.env, ...(env ?? {}) }, timeout: 1_800_000, maxBuffer: 64 * 1024 * 1024 })
     const tail = `${r.stdout ?? ''}${r.stderr ?? ''}`.trim().split('\n').slice(-6).join('\n')
