@@ -1,0 +1,99 @@
+{
+  "suite": "fixture ownership controls",
+  "total": 14,
+  "passed": 14,
+  "inert": 0,
+  "demo": {
+    "port": 9777,
+    "pid": 15850,
+    "marker": "gcfx-1790042538-25589-15841"
+  },
+  "orphansBefore": [],
+  "orphansAfter": [],
+  "controls": [
+    {
+      "name": "boot.sh refuses the busy demo port",
+      "precondition": true,
+      "pass": true,
+      "detail": "exit 3: refusing :9777 — already in use by pid 15850; not started by this call"
+    },
+    {
+      "name": "the suite helper refuses the busy demo port",
+      "precondition": true,
+      "pass": true,
+      "detail": "exit 3: refusing :9777 — it is in use and is not this suite's (reserved for the demo / a foreign i"
+    },
+    {
+      "name": "the demo keeps its PID, pidfile and marker",
+      "precondition": true,
+      "pass": true,
+      "detail": "pid 15850 marker gcfx-1790042538-25589-15841"
+    },
+    {
+      "name": "teardown refuses a PID it does not own",
+      "precondition": true,
+      "pass": true,
+      "detail": "exit 4"
+    },
+    {
+      "name": "teardown refuses a pidfile naming a foreign process",
+      "precondition": true,
+      "pass": true,
+      "detail": "exit 5: refusing: pid 51982 is not the fixture server for :9899 (sleep 600) — killing nothing"
+    },
+    {
+      "name": "teardown without a port is a usage error, not a 9777 default",
+      "precondition": true,
+      "pass": true,
+      "detail": "exit 2"
+    },
+    {
+      "name": "mutation: the pre-fix teardown kills whatever the 9777 pidfile names (the original defect)",
+      "precondition": true,
+      "pass": true,
+      "detail": "decoy killed"
+    },
+    {
+      "name": "mutation: the fixed teardown refuses the same decoy",
+      "precondition": true,
+      "pass": true,
+      "detail": "exit 5"
+    },
+    {
+      "name": "owned fixture torn down on exit",
+      "precondition": true,
+      "pass": true,
+      "detail": ":9800 pid 52129"
+    },
+    {
+      "name": "owned fixture torn down on throw",
+      "precondition": true,
+      "pass": true,
+      "detail": ":9800 pid 52347"
+    },
+    {
+      "name": "owned fixture torn down on sigint",
+      "precondition": true,
+      "pass": true,
+      "detail": ":9800 pid 52527"
+    },
+    {
+      "name": "allocator never picks the demo port or a busy port",
+      "precondition": true,
+      "pass": true,
+      "detail": "picked 9800"
+    },
+    {
+      "name": "no orphan fixture in the suite range afterwards",
+      "precondition": true,
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "the demo is still the same process, same marker, at the end",
+      "precondition": true,
+      "pass": true,
+      "detail": "pid 15850"
+    }
+  ]
+}

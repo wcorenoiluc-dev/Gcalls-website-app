@@ -1,0 +1,37 @@
+{
+  "provenance": {
+    "base": "http://127.0.0.1:9800",
+    "marker": "gcfx-1790073499-10185-67360",
+    "pid": 67372,
+    "sourceCommit": "19a660cb305769a71c4f1988a91efc858e35e8d9",
+    "sourceBranch": "feature/international-industries-resources-content",
+    "sourceDirty": true,
+    "fixtureCommit": "19a660c",
+    "matchesSource": true,
+    "versions": {
+      "contentStudio": "0.2.12",
+      "reactShell": "0.3.14",
+      "core": "0.9.7",
+      "theme": "0.8.8",
+      "wordpress": "7.1.1",
+      "php": "8.3.0-dev"
+    },
+    "measuredAt": "2026-09-22T10:45:54.446Z"
+  },
+  "routes": 38,
+  "viewports": [
+    "desktop 1440",
+    "tablet 768",
+    "mobile 390"
+  ],
+  "cells": 114,
+  "pass": 114,
+  "status200": 114,
+  "reactRoot": 114,
+  "brokenImages": 0,
+  "horizontalOverflow": 0,
+  "consoleErrors": 0,
+  "failedRequests": 0,
+  "control": null,
+  "failures": []
+}

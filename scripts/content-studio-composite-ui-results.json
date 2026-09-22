@@ -1,11 +1,11 @@
 {
   "suite": "P2 composite editor UI",
   "provenance": {
-    "base": "http://127.0.0.1:9777",
-    "marker": "gcfx-1789793714-6966-23141",
-    "pid": 23151,
-    "sourceCommit": "b858472cceccc48c23e46c5e43a7740068064580",
-    "fixtureCommit": "b858472",
+    "base": "http://127.0.0.1:9800",
+    "marker": "gcfx-1790049639-18378-60115",
+    "pid": 60134,
+    "sourceCommit": "19a660cb305769a71c4f1988a91efc858e35e8d9",
+    "fixtureCommit": "19a660c",
     "versions": {
       "contentStudio": "0.2.12",
       "reactShell": "0.3.14",
@@ -14,7 +14,7 @@
       "wordpress": "7.1.1",
       "php": "8.3.0-dev"
     },
-    "measuredAt": "2026-09-19T04:55:40.456Z"
+    "measuredAt": "2026-09-22T04:00:54.403Z"
   },
   "total": 23,
   "passed": 23,
@@ -22,7 +22,7 @@
     {
       "name": "provenance: the editor under test is THIS working tree",
       "pass": true,
-      "detail": "b858472 vs b858472"
+      "detail": "19a660c vs 19a660c"
     },
     {
       "name": "layered: the composite block renders for the declared group",

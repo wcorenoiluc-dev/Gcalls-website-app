@@ -1,0 +1,799 @@
+{
+  "provenance": {
+    "base": "http://127.0.0.1:9800",
+    "marker": "gcfx-1790049769-12173-60909",
+    "pid": 60925,
+    "sourceCommit": "19a660cb305769a71c4f1988a91efc858e35e8d9",
+    "sourceBranch": "feature/international-industries-resources-content",
+    "sourceDirty": true,
+    "fixtureCommit": "19a660c",
+    "matchesSource": true,
+    "versions": {
+      "contentStudio": "0.2.12",
+      "reactShell": "0.3.14",
+      "core": "0.9.7",
+      "theme": "0.8.8",
+      "wordpress": "7.1.1",
+      "php": "8.3.0-dev"
+    },
+    "measuredAt": "2026-09-22T04:08:47.456Z"
+  },
+  "suite": "content-studio child preservation (UI)",
+  "total": 154,
+  "passed": 154,
+  "groups": "7/7",
+  "byteIdentical": "21/21",
+  "control": null,
+  "checks": [
+    {
+      "name": "crmIntegration.hero: seed published",
+      "pass": true,
+      "detail": "200/200 \"\""
+    },
+    {
+      "name": "crmIntegration.hero: seed holds distinct children with an absent key",
+      "pass": true,
+      "detail": "visual"
+    },
+    {
+      "name": "crmIntegration.hero: whole chosen in UI → only the whole slot in the DOM",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "crmIntegration.hero: whole chosen → nothing focusable belongs to a child",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "crmIntegration.hero: whole chosen → the tab order never reaches a child",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "crmIntegration.hero: whole chosen → the live preview renders the whole",
+      "pass": true,
+      "detail": "whole"
+    },
+    {
+      "name": "crmIntegration.hero: whole chosen → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "crmIntegration.hero: whole stored",
+      "pass": true,
+      "detail": "{\"attachmentId\":43,\"url\":\"http://127.0.0.1:9800/wp-content/uploads/2026/09/cp-1-"
+    },
+    {
+      "name": "crmIntegration.hero: whole active → every child row byte-identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "crmIntegration.hero: fresh editor with whole active → children still absent",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "crmIntegration.hero: the remove button exists",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "crmIntegration.hero: remove → child controls return immediately",
+      "pass": true,
+      "detail": "stageVisual,visual,supportVisual"
+    },
+    {
+      "name": "crmIntegration.hero: remove → the live preview renders the layers",
+      "pass": true,
+      "detail": "layers"
+    },
+    {
+      "name": "crmIntegration.hero: remove → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "crmIntegration.hero: fresh editor after remove → every child control present",
+      "pass": true,
+      "detail": "stageVisual,visual,supportVisual"
+    },
+    {
+      "name": "crmIntegration.hero: after the cycle → every child row byte-identical, presence included",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "crmIntegration.hero: after the cycle → the whole no longer wins",
+      "pass": true,
+      "detail": "null / default"
+    },
+    {
+      "name": "crmIntegration.hero: one child picked → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "crmIntegration.hero: one child picked → exactly that child's image key changed",
+      "pass": true,
+      "detail": "{\"supportVisual\":{\"id\":44},\"supportVisualAlt\":\"Ảnh crmIntegration.hero supportVisual #1\",\"supportVisualDecorative\":true,\"supportVisualDisplayMode\":\"contain\",\"supportVisualFocalX\":20,\"supportVisualFocalY\":72,\"supportVisualVisualMode\":\"media\"} vs {\"supportVisual\":{\"id\":44},\"supportVisualAlt\":\"Ảnh crmIntegration.hero supportVisual #1\",\"supportVisualDecorative\":true,\"supportVisualDisplayMode\":\"contain\",\"supportVisualFocalX\":20,\"supportVisualFocalY\":72,\"supportVisualVisualMode\":\"media\"}"
+    },
+    {
+      "name": "crmIntegration.hero: one child picked → every other child byte-identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "crmIntegration.hero: public page renders the layers",
+      "pass": true,
+      "detail": "layers"
+    },
+    {
+      "name": "crmIntegration.hero: public page shows the replaced child image",
+      "pass": true,
+      "detail": "cp-1-visual.png,cp-1-replacement.png"
+    },
+    {
+      "name": "gcallsPlus.hero: seed published",
+      "pass": true,
+      "detail": "200/200 \"\""
+    },
+    {
+      "name": "gcallsPlus.hero: seed holds distinct children with an absent key",
+      "pass": true,
+      "detail": "contactListPanel"
+    },
+    {
+      "name": "gcallsPlus.hero: whole chosen in UI → only the whole slot in the DOM",
+      "pass": true,
+      "detail": "visual"
+    },
+    {
+      "name": "gcallsPlus.hero: whole chosen → nothing focusable belongs to a child",
+      "pass": true,
+      "detail": "visual"
+    },
+    {
+      "name": "gcallsPlus.hero: whole chosen → the tab order never reaches a child",
+      "pass": true,
+      "detail": "visual"
+    },
+    {
+      "name": "gcallsPlus.hero: whole chosen → the live preview renders the whole",
+      "pass": true,
+      "detail": "whole"
+    },
+    {
+      "name": "gcallsPlus.hero: whole chosen → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gcallsPlus.hero: whole stored",
+      "pass": true,
+      "detail": "{\"attachmentId\":61,\"url\":\"http://127.0.0.1:9800/wp-content/uploads/2026/09/cp-2-"
+    },
+    {
+      "name": "gcallsPlus.hero: whole active → every child row byte-identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gcallsPlus.hero: fresh editor with whole active → children still absent",
+      "pass": true,
+      "detail": "visual"
+    },
+    {
+      "name": "gcallsPlus.hero: the remove button exists",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "gcallsPlus.hero: remove → child controls return immediately",
+      "pass": true,
+      "detail": "visual,contactListPanel,callWorkspacePanel,rightRailPanel"
+    },
+    {
+      "name": "gcallsPlus.hero: remove → the live preview renders the layers",
+      "pass": true,
+      "detail": "layers"
+    },
+    {
+      "name": "gcallsPlus.hero: remove → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gcallsPlus.hero: fresh editor after remove → every child control present",
+      "pass": true,
+      "detail": "visual,contactListPanel,callWorkspacePanel,rightRailPanel"
+    },
+    {
+      "name": "gcallsPlus.hero: after the cycle → every child row byte-identical, presence included",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gcallsPlus.hero: after the cycle → the whole no longer wins",
+      "pass": true,
+      "detail": "null / default"
+    },
+    {
+      "name": "gcallsPlus.hero: one child picked → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gcallsPlus.hero: one child picked → exactly that child's image key changed",
+      "pass": true,
+      "detail": "{\"callWorkspacePanel\":{\"id\":62},\"callWorkspacePanelAlt\":\"Ảnh gcallsPlus.hero callWorkspacePanel #1\",\"callWorkspacePanelDecorative\":true,\"callWorkspacePanelDisplayMode\":\"contain\",\"callWorkspacePanelFocalX\":20,\"callWorkspacePanelFocalY\":72,\"callWorkspacePanelVisualMode\":\"media\"} vs {\"callWorkspacePanel\":{\"id\":62},\"callWorkspacePanelAlt\":\"Ảnh gcallsPlus.hero callWorkspacePanel #1\",\"callWorkspacePanelDecorative\":true,\"callWorkspacePanelDisplayMode\":\"contain\",\"callWorkspacePanelFocalX\":20,\"callWorkspacePanelFocalY\":72,\"callWorkspacePanelVisualMode\":\"media\"}"
+    },
+    {
+      "name": "gcallsPlus.hero: one child picked → every other child byte-identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gcallsPlus.hero: public page renders the layers",
+      "pass": true,
+      "detail": "layers"
+    },
+    {
+      "name": "gcallsPlus.hero: public page shows the replaced child image",
+      "pass": true,
+      "detail": "cp-2-contactListPanel.png,cp-2-replacement.png,cp-2-rightRailPanel.png"
+    },
+    {
+      "name": "gcallsPlus.performance: seed published",
+      "pass": true,
+      "detail": "200/200 \"\""
+    },
+    {
+      "name": "gcallsPlus.performance: seed holds distinct children with an absent key",
+      "pass": true,
+      "detail": "visual"
+    },
+    {
+      "name": "gcallsPlus.performance: whole chosen in UI → only the whole slot in the DOM",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "gcallsPlus.performance: whole chosen → nothing focusable belongs to a child",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "gcallsPlus.performance: whole chosen → the tab order never reaches a child",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "gcallsPlus.performance: whole chosen → the live preview renders the whole",
+      "pass": true,
+      "detail": "whole"
+    },
+    {
+      "name": "gcallsPlus.performance: whole chosen → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gcallsPlus.performance: whole stored",
+      "pass": true,
+      "detail": "{\"attachmentId\":78,\"url\":\"http://127.0.0.1:9800/wp-content/uploads/2026/09/cp-3-"
+    },
+    {
+      "name": "gcallsPlus.performance: whole active → every child row byte-identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gcallsPlus.performance: fresh editor with whole active → children still absent",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "gcallsPlus.performance: the remove button exists",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "gcallsPlus.performance: remove → child controls return immediately",
+      "pass": true,
+      "detail": "stageVisual,visual,statusVisual"
+    },
+    {
+      "name": "gcallsPlus.performance: remove → the live preview renders the layers",
+      "pass": true,
+      "detail": "layers"
+    },
+    {
+      "name": "gcallsPlus.performance: remove → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gcallsPlus.performance: fresh editor after remove → every child control present",
+      "pass": true,
+      "detail": "stageVisual,visual,statusVisual"
+    },
+    {
+      "name": "gcallsPlus.performance: after the cycle → every child row byte-identical, presence included",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gcallsPlus.performance: after the cycle → the whole no longer wins",
+      "pass": true,
+      "detail": "null / default"
+    },
+    {
+      "name": "gcallsPlus.performance: one child picked → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gcallsPlus.performance: one child picked → exactly that child's image key changed",
+      "pass": true,
+      "detail": "{\"statusVisual\":{\"id\":79},\"statusVisualAlt\":\"Ảnh gcallsPlus.performance statusVisual #1\",\"statusVisualDecorative\":true,\"statusVisualDisplayMode\":\"contain\",\"statusVisualFocalX\":20,\"statusVisualFocalY\":72,\"statusVisualVisualMode\":\"media\"} vs {\"statusVisual\":{\"id\":79},\"statusVisualAlt\":\"Ảnh gcallsPlus.performance statusVisual #1\",\"statusVisualDecorative\":true,\"statusVisualDisplayMode\":\"contain\",\"statusVisualFocalX\":20,\"statusVisualFocalY\":72,\"statusVisualVisualMode\":\"media\"}"
+    },
+    {
+      "name": "gcallsPlus.performance: one child picked → every other child byte-identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gcallsPlus.performance: public page renders the layers",
+      "pass": true,
+      "detail": "layers"
+    },
+    {
+      "name": "gcallsPlus.performance: public page shows the replaced child image",
+      "pass": true,
+      "detail": "cp-3-visual.png,cp-3-replacement.png"
+    },
+    {
+      "name": "home.hero: seed published",
+      "pass": true,
+      "detail": "200/200 \"\""
+    },
+    {
+      "name": "home.hero: seed holds distinct children with an absent key",
+      "pass": true,
+      "detail": "heroImage"
+    },
+    {
+      "name": "home.hero: whole chosen in UI → only the whole slot in the DOM",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "home.hero: whole chosen → nothing focusable belongs to a child",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "home.hero: whole chosen → the tab order never reaches a child",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "home.hero: whole chosen → the live preview renders the whole",
+      "pass": true,
+      "detail": "whole"
+    },
+    {
+      "name": "home.hero: whole chosen → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "home.hero: whole stored",
+      "pass": true,
+      "detail": "{\"attachmentId\":97,\"url\":\"http://127.0.0.1:9800/wp-content/uploads/2026/09/cp-4-"
+    },
+    {
+      "name": "home.hero: whole active → every child row byte-identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "home.hero: fresh editor with whole active → children still absent",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "home.hero: the remove button exists",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "home.hero: remove → child controls return immediately",
+      "pass": true,
+      "detail": "stageVisual,heroImage,recordingCard,kpiCard,incomingCallCard,dialPad"
+    },
+    {
+      "name": "home.hero: remove → the live preview renders the layers",
+      "pass": true,
+      "detail": "layers"
+    },
+    {
+      "name": "home.hero: remove → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "home.hero: fresh editor after remove → every child control present",
+      "pass": true,
+      "detail": "stageVisual,heroImage,recordingCard,kpiCard,incomingCallCard,dialPad"
+    },
+    {
+      "name": "home.hero: after the cycle → every child row byte-identical, presence included",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "home.hero: after the cycle → the whole no longer wins",
+      "pass": true,
+      "detail": "null / default"
+    },
+    {
+      "name": "home.hero: one child picked → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "home.hero: one child picked → exactly that child's image key changed",
+      "pass": true,
+      "detail": "{\"recordingCard\":{\"id\":98},\"recordingCardAlt\":\"Ảnh home.hero recordingCard #1\",\"recordingCardDecorative\":true,\"recordingCardDisplayMode\":\"contain\",\"recordingCardFocalX\":20,\"recordingCardFocalY\":72,\"recordingCardVisualMode\":\"media\"} vs {\"recordingCard\":{\"id\":98},\"recordingCardAlt\":\"Ảnh home.hero recordingCard #1\",\"recordingCardDecorative\":true,\"recordingCardDisplayMode\":\"contain\",\"recordingCardFocalX\":20,\"recordingCardFocalY\":72,\"recordingCardVisualMode\":\"media\"}"
+    },
+    {
+      "name": "home.hero: one child picked → every other child byte-identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "home.hero: public page renders the layers",
+      "pass": true,
+      "detail": "layers"
+    },
+    {
+      "name": "home.hero: public page shows the replaced child image",
+      "pass": true,
+      "detail": "cp-4-heroImage.png,cp-4-replacement.png,cp-4-kpiCard.png,cp-4-incomingCallCard.png,cp-4-dialPad.png"
+    },
+    {
+      "name": "home.workFromAnywhere: seed published",
+      "pass": true,
+      "detail": "200/200 \"\""
+    },
+    {
+      "name": "home.workFromAnywhere: seed holds distinct children with an absent key",
+      "pass": true,
+      "detail": "visual"
+    },
+    {
+      "name": "home.workFromAnywhere: whole chosen in UI → only the whole slot in the DOM",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "home.workFromAnywhere: whole chosen → nothing focusable belongs to a child",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "home.workFromAnywhere: whole chosen → the tab order never reaches a child",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "home.workFromAnywhere: whole chosen → the live preview renders the whole",
+      "pass": true,
+      "detail": "whole"
+    },
+    {
+      "name": "home.workFromAnywhere: whole chosen → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "home.workFromAnywhere: whole stored",
+      "pass": true,
+      "detail": "{\"attachmentId\":114,\"url\":\"http://127.0.0.1:9800/wp-content/uploads/2026/09/cp-5"
+    },
+    {
+      "name": "home.workFromAnywhere: whole active → every child row byte-identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "home.workFromAnywhere: fresh editor with whole active → children still absent",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "home.workFromAnywhere: the remove button exists",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "home.workFromAnywhere: remove → child controls return immediately",
+      "pass": true,
+      "detail": "stageVisual,visual,supportVisual"
+    },
+    {
+      "name": "home.workFromAnywhere: remove → the live preview renders the layers",
+      "pass": true,
+      "detail": "layers"
+    },
+    {
+      "name": "home.workFromAnywhere: remove → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "home.workFromAnywhere: fresh editor after remove → every child control present",
+      "pass": true,
+      "detail": "stageVisual,visual,supportVisual"
+    },
+    {
+      "name": "home.workFromAnywhere: after the cycle → every child row byte-identical, presence included",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "home.workFromAnywhere: after the cycle → the whole no longer wins",
+      "pass": true,
+      "detail": "null / default"
+    },
+    {
+      "name": "home.workFromAnywhere: one child picked → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "home.workFromAnywhere: one child picked → exactly that child's image key changed",
+      "pass": true,
+      "detail": "{\"supportVisual\":{\"id\":115},\"supportVisualAlt\":\"Ảnh home.workFromAnywhere supportVisual #1\",\"supportVisualDecorative\":true,\"supportVisualDisplayMode\":\"contain\",\"supportVisualFocalX\":20,\"supportVisualFocalY\":72,\"supportVisualVisualMode\":\"media\"} vs {\"supportVisual\":{\"id\":115},\"supportVisualAlt\":\"Ảnh home.workFromAnywhere supportVisual #1\",\"supportVisualDecorative\":true,\"supportVisualDisplayMode\":\"contain\",\"supportVisualFocalX\":20,\"supportVisualFocalY\":72,\"supportVisualVisualMode\":\"media\"}"
+    },
+    {
+      "name": "home.workFromAnywhere: one child picked → every other child byte-identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "home.workFromAnywhere: public page renders the layers",
+      "pass": true,
+      "detail": "layers"
+    },
+    {
+      "name": "home.workFromAnywhere: public page shows the replaced child image",
+      "pass": true,
+      "detail": "cp-5-visual.png,cp-5-replacement.png"
+    },
+    {
+      "name": "hubspot.uiPreview: seed published",
+      "pass": true,
+      "detail": "200/200 \"\""
+    },
+    {
+      "name": "hubspot.uiPreview: seed holds distinct children with an absent key",
+      "pass": true,
+      "detail": "visual"
+    },
+    {
+      "name": "hubspot.uiPreview: whole chosen in UI → only the whole slot in the DOM",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "hubspot.uiPreview: whole chosen → nothing focusable belongs to a child",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "hubspot.uiPreview: whole chosen → the tab order never reaches a child",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "hubspot.uiPreview: whole chosen → the live preview renders the whole",
+      "pass": true,
+      "detail": "whole"
+    },
+    {
+      "name": "hubspot.uiPreview: whole chosen → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hubspot.uiPreview: whole stored",
+      "pass": true,
+      "detail": "{\"attachmentId\":130,\"url\":\"http://127.0.0.1:9800/wp-content/uploads/2026/09/cp-6"
+    },
+    {
+      "name": "hubspot.uiPreview: whole active → every child row byte-identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hubspot.uiPreview: fresh editor with whole active → children still absent",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "hubspot.uiPreview: the remove button exists",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "hubspot.uiPreview: remove → child controls return immediately",
+      "pass": true,
+      "detail": "stageVisual,visual,timelineVisual"
+    },
+    {
+      "name": "hubspot.uiPreview: remove → the live preview renders the layers",
+      "pass": true,
+      "detail": "layers"
+    },
+    {
+      "name": "hubspot.uiPreview: remove → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hubspot.uiPreview: fresh editor after remove → every child control present",
+      "pass": true,
+      "detail": "stageVisual,visual,timelineVisual"
+    },
+    {
+      "name": "hubspot.uiPreview: after the cycle → every child row byte-identical, presence included",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hubspot.uiPreview: after the cycle → the whole no longer wins",
+      "pass": true,
+      "detail": "null / default"
+    },
+    {
+      "name": "hubspot.uiPreview: one child picked → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hubspot.uiPreview: one child picked → exactly that child's image key changed",
+      "pass": true,
+      "detail": "{\"timelineVisual\":{\"id\":131},\"timelineVisualAlt\":\"Ảnh hubspot.uiPreview timelineVisual #1\",\"timelineVisualDecorative\":true,\"timelineVisualDisplayMode\":\"contain\",\"timelineVisualFocalX\":20,\"timelineVisualFocalY\":72,\"timelineVisualVisualMode\":\"media\"} vs {\"timelineVisual\":{\"id\":131},\"timelineVisualAlt\":\"Ảnh hubspot.uiPreview timelineVisual #1\",\"timelineVisualDecorative\":true,\"timelineVisualDisplayMode\":\"contain\",\"timelineVisualFocalX\":20,\"timelineVisualFocalY\":72,\"timelineVisualVisualMode\":\"media\"}"
+    },
+    {
+      "name": "hubspot.uiPreview: one child picked → every other child byte-identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hubspot.uiPreview: public page renders the layers",
+      "pass": true,
+      "detail": "layers"
+    },
+    {
+      "name": "hubspot.uiPreview: public page shows the replaced child image",
+      "pass": true,
+      "detail": "cp-6-visual.png,cp-6-replacement.png"
+    },
+    {
+      "name": "salesforce.uiPreview: seed published",
+      "pass": true,
+      "detail": "200/200 \"\""
+    },
+    {
+      "name": "salesforce.uiPreview: seed holds distinct children with an absent key",
+      "pass": true,
+      "detail": "visual"
+    },
+    {
+      "name": "salesforce.uiPreview: whole chosen in UI → only the whole slot in the DOM",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "salesforce.uiPreview: whole chosen → nothing focusable belongs to a child",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "salesforce.uiPreview: whole chosen → the tab order never reaches a child",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "salesforce.uiPreview: whole chosen → the live preview renders the whole",
+      "pass": true,
+      "detail": "whole"
+    },
+    {
+      "name": "salesforce.uiPreview: whole chosen → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "salesforce.uiPreview: whole stored",
+      "pass": true,
+      "detail": "{\"attachmentId\":147,\"url\":\"http://127.0.0.1:9800/wp-content/uploads/2026/09/cp-7"
+    },
+    {
+      "name": "salesforce.uiPreview: whole active → every child row byte-identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "salesforce.uiPreview: fresh editor with whole active → children still absent",
+      "pass": true,
+      "detail": "stageVisual"
+    },
+    {
+      "name": "salesforce.uiPreview: the remove button exists",
+      "pass": true,
+      "detail": "1"
+    },
+    {
+      "name": "salesforce.uiPreview: remove → child controls return immediately",
+      "pass": true,
+      "detail": "stageVisual,visual,timelineVisual"
+    },
+    {
+      "name": "salesforce.uiPreview: remove → the live preview renders the layers",
+      "pass": true,
+      "detail": "layers"
+    },
+    {
+      "name": "salesforce.uiPreview: remove → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "salesforce.uiPreview: fresh editor after remove → every child control present",
+      "pass": true,
+      "detail": "stageVisual,visual,timelineVisual"
+    },
+    {
+      "name": "salesforce.uiPreview: after the cycle → every child row byte-identical, presence included",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "salesforce.uiPreview: after the cycle → the whole no longer wins",
+      "pass": true,
+      "detail": "null / default"
+    },
+    {
+      "name": "salesforce.uiPreview: one child picked → publish via UI",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "salesforce.uiPreview: one child picked → exactly that child's image key changed",
+      "pass": true,
+      "detail": "{\"timelineVisual\":{\"id\":148},\"timelineVisualAlt\":\"Ảnh salesforce.uiPreview timelineVisual #1\",\"timelineVisualDecorative\":true,\"timelineVisualDisplayMode\":\"contain\",\"timelineVisualFocalX\":20,\"timelineVisualFocalY\":72,\"timelineVisualVisualMode\":\"media\"} vs {\"timelineVisual\":{\"id\":148},\"timelineVisualAlt\":\"Ảnh salesforce.uiPreview timelineVisual #1\",\"timelineVisualDecorative\":true,\"timelineVisualDisplayMode\":\"contain\",\"timelineVisualFocalX\":20,\"timelineVisualFocalY\":72,\"timelineVisualVisualMode\":\"media\"}"
+    },
+    {
+      "name": "salesforce.uiPreview: one child picked → every other child byte-identical",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "salesforce.uiPreview: public page renders the layers",
+      "pass": true,
+      "detail": "layers"
+    },
+    {
+      "name": "salesforce.uiPreview: public page shows the replaced child image",
+      "pass": true,
+      "detail": "cp-7-visual.png,cp-7-replacement.png"
+    }
+  ]
+}

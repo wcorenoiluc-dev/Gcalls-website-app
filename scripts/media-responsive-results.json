@@ -16,26 +16,6 @@
       "detail": "0"
     },
     {
-      "name": "[home 1440x1080] contain stays contain",
-      "pass": true,
-      "detail": "objectFit=contain"
-    },
-    {
-      "name": "[home 1440x1080] visual does not overflow",
-      "pass": true,
-      "detail": "contain 560px"
-    },
-    {
-      "name": "[home 1440x1080] natural does not force object-fit",
-      "pass": true,
-      "detail": "objectFit=fill"
-    },
-    {
-      "name": "[home 1440x1080] visual does not overflow",
-      "pass": true,
-      "detail": "natural 560px"
-    },
-    {
       "name": "[home 1440x900] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=1440 clientW=1440 "
@@ -49,31 +29,6 @@
       "name": "[home 1440x900] no empty visual columns",
       "pass": true,
       "detail": "0"
-    },
-    {
-      "name": "[home 1440x900] contain stays contain",
-      "pass": true,
-      "detail": "objectFit=contain"
-    },
-    {
-      "name": "[home 1440x900] contain is not cropped",
-      "pass": true,
-      "detail": "box=560x560 intrinsic=1x1"
-    },
-    {
-      "name": "[home 1440x900] visual does not overflow",
-      "pass": true,
-      "detail": "contain 560px"
-    },
-    {
-      "name": "[home 1440x900] natural does not force object-fit",
-      "pass": true,
-      "detail": "objectFit=fill"
-    },
-    {
-      "name": "[home 1440x900] visual does not overflow",
-      "pass": true,
-      "detail": "natural 560px"
     },
     {
       "name": "[home 1280x1024] no horizontal overflow",
@@ -91,31 +46,6 @@
       "detail": "0"
     },
     {
-      "name": "[home 1280x1024] contain stays contain",
-      "pass": true,
-      "detail": "objectFit=contain"
-    },
-    {
-      "name": "[home 1280x1024] contain is not cropped",
-      "pass": true,
-      "detail": "box=560x560 intrinsic=1x1"
-    },
-    {
-      "name": "[home 1280x1024] visual does not overflow",
-      "pass": true,
-      "detail": "contain 560px"
-    },
-    {
-      "name": "[home 1280x1024] natural does not force object-fit",
-      "pass": true,
-      "detail": "objectFit=fill"
-    },
-    {
-      "name": "[home 1280x1024] visual does not overflow",
-      "pass": true,
-      "detail": "natural 560px"
-    },
-    {
       "name": "[home 1280x800] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=1280 clientW=1280 "
@@ -129,31 +59,6 @@
       "name": "[home 1280x800] no empty visual columns",
       "pass": true,
       "detail": "0"
-    },
-    {
-      "name": "[home 1280x800] contain stays contain",
-      "pass": true,
-      "detail": "objectFit=contain"
-    },
-    {
-      "name": "[home 1280x800] contain is not cropped",
-      "pass": true,
-      "detail": "box=560x560 intrinsic=1x1"
-    },
-    {
-      "name": "[home 1280x800] visual does not overflow",
-      "pass": true,
-      "detail": "contain 560px"
-    },
-    {
-      "name": "[home 1280x800] natural does not force object-fit",
-      "pass": true,
-      "detail": "objectFit=fill"
-    },
-    {
-      "name": "[home 1280x800] visual does not overflow",
-      "pass": true,
-      "detail": "natural 560px"
     },
     {
       "name": "[home 1100x900] no horizontal overflow",
@@ -171,31 +76,6 @@
       "detail": "0"
     },
     {
-      "name": "[home 1100x900] contain stays contain",
-      "pass": true,
-      "detail": "objectFit=contain"
-    },
-    {
-      "name": "[home 1100x900] contain is not cropped",
-      "pass": true,
-      "detail": "box=486x486 intrinsic=1x1"
-    },
-    {
-      "name": "[home 1100x900] visual does not overflow",
-      "pass": true,
-      "detail": "contain 486px"
-    },
-    {
-      "name": "[home 1100x900] natural does not force object-fit",
-      "pass": true,
-      "detail": "objectFit=fill"
-    },
-    {
-      "name": "[home 1100x900] visual does not overflow",
-      "pass": true,
-      "detail": "natural 486px"
-    },
-    {
       "name": "[home 900x900] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=900 clientW=900 "
@@ -209,31 +89,6 @@
       "name": "[home 900x900] no empty visual columns",
       "pass": true,
       "detail": "0"
-    },
-    {
-      "name": "[home 900x900] contain stays contain",
-      "pass": true,
-      "detail": "objectFit=contain"
-    },
-    {
-      "name": "[home 900x900] contain is not cropped",
-      "pass": true,
-      "detail": "box=860x860 intrinsic=1x1"
-    },
-    {
-      "name": "[home 900x900] visual does not overflow",
-      "pass": true,
-      "detail": "contain 860px"
-    },
-    {
-      "name": "[home 900x900] natural does not force object-fit",
-      "pass": true,
-      "detail": "objectFit=fill"
-    },
-    {
-      "name": "[home 900x900] visual does not overflow",
-      "pass": true,
-      "detail": "natural 860px"
     },
     {
       "name": "[home 768x1024] no horizontal overflow",
@@ -251,31 +106,6 @@
       "detail": "0"
     },
     {
-      "name": "[home 768x1024] contain stays contain",
-      "pass": true,
-      "detail": "objectFit=contain"
-    },
-    {
-      "name": "[home 768x1024] contain is not cropped",
-      "pass": true,
-      "detail": "box=728x728 intrinsic=1x1"
-    },
-    {
-      "name": "[home 768x1024] visual does not overflow",
-      "pass": true,
-      "detail": "contain 728px"
-    },
-    {
-      "name": "[home 768x1024] natural does not force object-fit",
-      "pass": true,
-      "detail": "objectFit=fill"
-    },
-    {
-      "name": "[home 768x1024] visual does not overflow",
-      "pass": true,
-      "detail": "natural 728px"
-    },
-    {
       "name": "[home 390x844] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=390 clientW=390 div.absolute rounded-full, div.absolute rounded-full"
@@ -289,31 +119,6 @@
       "name": "[home 390x844] no empty visual columns",
       "pass": true,
       "detail": "0"
-    },
-    {
-      "name": "[home 390x844] contain stays contain",
-      "pass": true,
-      "detail": "objectFit=contain"
-    },
-    {
-      "name": "[home 390x844] contain is not cropped",
-      "pass": true,
-      "detail": "box=350x350 intrinsic=1x1"
-    },
-    {
-      "name": "[home 390x844] visual does not overflow",
-      "pass": true,
-      "detail": "contain 350px"
-    },
-    {
-      "name": "[home 390x844] natural does not force object-fit",
-      "pass": true,
-      "detail": "objectFit=fill"
-    },
-    {
-      "name": "[home 390x844] visual does not overflow",
-      "pass": true,
-      "detail": "natural 350px"
     },
     {
       "name": "[gcallsPlus 1440x1080] no horizontal overflow",
@@ -338,12 +143,12 @@
     {
       "name": "[gcallsPlus 1440x1080] contain is not cropped",
       "pass": true,
-      "detail": "box=578x578 intrinsic=1x1"
+      "detail": "box=1x1 intrinsic=1x1"
     },
     {
       "name": "[gcallsPlus 1440x1080] visual does not overflow",
       "pass": true,
-      "detail": "contain 578px"
+      "detail": "contain 1px"
     },
     {
       "name": "[gcallsPlus 1440x900] no horizontal overflow",
@@ -368,12 +173,12 @@
     {
       "name": "[gcallsPlus 1440x900] contain is not cropped",
       "pass": true,
-      "detail": "box=578x578 intrinsic=1x1"
+      "detail": "box=1x1 intrinsic=1x1"
     },
     {
       "name": "[gcallsPlus 1440x900] visual does not overflow",
       "pass": true,
-      "detail": "contain 578px"
+      "detail": "contain 1px"
     },
     {
       "name": "[gcallsPlus 1280x1024] no horizontal overflow",
@@ -398,12 +203,12 @@
     {
       "name": "[gcallsPlus 1280x1024] contain is not cropped",
       "pass": true,
-      "detail": "box=578x578 intrinsic=1x1"
+      "detail": "box=1x1 intrinsic=1x1"
     },
     {
       "name": "[gcallsPlus 1280x1024] visual does not overflow",
       "pass": true,
-      "detail": "contain 578px"
+      "detail": "contain 1px"
     },
     {
       "name": "[gcallsPlus 1280x800] no horizontal overflow",
@@ -428,12 +233,12 @@
     {
       "name": "[gcallsPlus 1280x800] contain is not cropped",
       "pass": true,
-      "detail": "box=578x578 intrinsic=1x1"
+      "detail": "box=1x1 intrinsic=1x1"
     },
     {
       "name": "[gcallsPlus 1280x800] visual does not overflow",
       "pass": true,
-      "detail": "contain 578px"
+      "detail": "contain 1px"
     },
     {
       "name": "[gcallsPlus 1100x900] no horizontal overflow",
@@ -458,12 +263,12 @@
     {
       "name": "[gcallsPlus 1100x900] contain is not cropped",
       "pass": true,
-      "detail": "box=488x488 intrinsic=1x1"
+      "detail": "box=1x1 intrinsic=1x1"
     },
     {
       "name": "[gcallsPlus 1100x900] visual does not overflow",
       "pass": true,
-      "detail": "contain 488px"
+      "detail": "contain 1px"
     },
     {
       "name": "[gcallsPlus 900x900] no horizontal overflow",
@@ -488,12 +293,12 @@
     {
       "name": "[gcallsPlus 900x900] contain is not cropped",
       "pass": true,
-      "detail": "box=618x618 intrinsic=1x1"
+      "detail": "box=1x1 intrinsic=1x1"
     },
     {
       "name": "[gcallsPlus 900x900] visual does not overflow",
       "pass": true,
-      "detail": "contain 618px"
+      "detail": "contain 1px"
     },
     {
       "name": "[gcallsPlus 768x1024] no horizontal overflow",
@@ -518,12 +323,12 @@
     {
       "name": "[gcallsPlus 768x1024] contain is not cropped",
       "pass": true,
-      "detail": "box=618x618 intrinsic=1x1"
+      "detail": "box=1x1 intrinsic=1x1"
     },
     {
       "name": "[gcallsPlus 768x1024] visual does not overflow",
       "pass": true,
-      "detail": "contain 618px"
+      "detail": "contain 1px"
     },
     {
       "name": "[gcallsPlus 390x844] no horizontal overflow",
@@ -548,12 +353,12 @@
     {
       "name": "[gcallsPlus 390x844] contain is not cropped",
       "pass": true,
-      "detail": "box=348x348 intrinsic=1x1"
+      "detail": "box=1x1 intrinsic=1x1"
     },
     {
       "name": "[gcallsPlus 390x844] visual does not overflow",
       "pass": true,
-      "detail": "contain 348px"
+      "detail": "contain 1px"
     },
     {
       "name": "[hubspot 1440x1080] no horizontal overflow",
@@ -1318,14 +1123,14 @@
     {
       "name": "media mode actually rendered visuals to measure",
       "pass": true,
-      "detail": "measured 40 — seed the fixture with ?gcalls_m7_seed=1"
+      "detail": "measured 24 — seed the fixture with ?gcalls_m7_seed=1"
     }
   ],
   "perRoute": [
     {
       "route": "home",
       "vp": "1440x1080",
-      "visuals": 2,
+      "visuals": 0,
       "scrollW": 1440,
       "clientW": 1440,
       "broken": 0
@@ -1333,7 +1138,7 @@
     {
       "route": "home",
       "vp": "1440x900",
-      "visuals": 2,
+      "visuals": 0,
       "scrollW": 1440,
       "clientW": 1440,
       "broken": 0
@@ -1341,7 +1146,7 @@
     {
       "route": "home",
       "vp": "1280x1024",
-      "visuals": 2,
+      "visuals": 0,
       "scrollW": 1280,
       "clientW": 1280,
       "broken": 0
@@ -1349,7 +1154,7 @@
     {
       "route": "home",
       "vp": "1280x800",
-      "visuals": 2,
+      "visuals": 0,
       "scrollW": 1280,
       "clientW": 1280,
       "broken": 0
@@ -1357,7 +1162,7 @@
     {
       "route": "home",
       "vp": "1100x900",
-      "visuals": 2,
+      "visuals": 0,
       "scrollW": 1100,
       "clientW": 1100,
       "broken": 0
@@ -1365,7 +1170,7 @@
     {
       "route": "home",
       "vp": "900x900",
-      "visuals": 2,
+      "visuals": 0,
       "scrollW": 900,
       "clientW": 900,
       "broken": 0
@@ -1373,7 +1178,7 @@
     {
       "route": "home",
       "vp": "768x1024",
-      "visuals": 2,
+      "visuals": 0,
       "scrollW": 768,
       "clientW": 768,
       "broken": 0
@@ -1381,7 +1186,7 @@
     {
       "route": "home",
       "vp": "390x844",
-      "visuals": 2,
+      "visuals": 0,
       "scrollW": 390,
       "clientW": 390,
       "broken": 0
@@ -1707,8 +1512,8 @@
       "broken": 0
     }
   ],
-  "passed": 264,
-  "total": 264,
+  "passed": 225,
+  "total": 225,
   "brokenTotal": 0,
   "overflowTotal": 0,
   "breakCase": null

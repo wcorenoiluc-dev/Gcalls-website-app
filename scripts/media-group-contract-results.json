@@ -5,6 +5,12 @@
   "failed": 0,
   "phpLayer": "ran",
   "control": null,
+  "phpFixture": {
+    "port": 9800,
+    "pid": 50458,
+    "marker": "gcfx-1790047603-7775-50443",
+    "commit": "19a660c"
+  },
   "checks": [
     {
       "name": "contract: slot count matches the generator",
@@ -169,7 +175,7 @@
     {
       "name": "php: the fixture is THIS working tree",
       "pass": true,
-      "detail": "gcfx-1789793680-23611-22851 vs gcfx-1789793680-23611-22851"
+      "detail": "gcfx-1790047603-7775-50443 vs gcfx-1790047603-7775-50443"
     },
     {
       "name": "php: manifest: the server sees every declared image slot",
