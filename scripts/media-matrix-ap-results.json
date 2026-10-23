@@ -2,13 +2,13 @@
   "suite": "P2 A–P media matrix + responsive sweep",
   "provenance": {
     "base": "http://127.0.0.1:9800",
-    "marker": "gcfx-1792776294-13577-70907",
-    "pid": 70921,
-    "sourceCommit": "d72173a41067db7b4856fff8c0fea13720545b7b",
+    "marker": "gcfx-1792789212-16373-48294",
+    "pid": 48314,
+    "sourceCommit": "6b265026febc7ecc8f301158173f64b2e976df0a",
     "sourceBranch": "feature/international-industries-resources-content",
     "sourceDirty": false,
     "dirtyPaths": [],
-    "fixtureCommit": "d72173a",
+    "fixtureCommit": "6b26502",
     "matchesSource": true,
     "versions": {
       "contentStudio": "0.3.0",
@@ -24,7 +24,7 @@
       "theme": "0.8.8",
       "core": "0.9.7"
     },
-    "measuredAt": "2026-10-23T17:25:09.236Z"
+    "measuredAt": "2026-10-23T21:00:24.990Z"
   },
   "widths": [
     1440,
@@ -137,7 +137,7 @@
     {
       "name": "provenance: the fixture is THIS working tree",
       "pass": true,
-      "detail": "d72173a"
+      "detail": "6b26502"
     },
     {
       "name": "A: defaults render the layered composition with no editor images",

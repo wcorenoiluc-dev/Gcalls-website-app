@@ -1,0 +1,991 @@
+{
+  "suite": "url fields contract",
+  "provenance": {
+    "base": null,
+    "marker": null,
+    "pid": null,
+    "sourceCommit": "6b265026febc7ecc8f301158173f64b2e976df0a",
+    "sourceBranch": "feature/international-industries-resources-content",
+    "sourceDirty": false,
+    "dirtyPaths": [],
+    "fixtureCommit": null,
+    "matchesSource": null,
+    "versions": null,
+    "sourceVersions": {
+      "contentStudio": "0.3.0",
+      "reactShell": "0.4.0",
+      "theme": "0.8.8",
+      "core": "0.9.7"
+    },
+    "measuredAt": "2026-10-23T20:10:58.534Z"
+  },
+  "total": 152,
+  "passed": 152,
+  "groups": [
+    {
+      "name": "defaults unchanged",
+      "pass": true,
+      "checks": [
+        {
+          "label": "primary CTA keeps the lead-form href",
+          "pass": true,
+          "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+        },
+        {
+          "label": "current row marked, no self-link",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "label and href change together",
+      "pass": true,
+      "checks": [
+        {
+          "label": "label renders",
+          "pass": true,
+          "detail": "[{\"href\":\"/bang-gia/\",\"text\":\"Nút chính thử nghiệm ợ\"}]"
+        },
+        {
+          "label": "href is the published path",
+          "pass": true,
+          "detail": "/bang-gia/"
+        }
+      ]
+    },
+    {
+      "name": "label and href change independently",
+      "pass": true,
+      "checks": [
+        {
+          "label": "label only → href stays the lead form",
+          "pass": true,
+          "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+        },
+        {
+          "label": "path only → default label, new href",
+          "pass": true,
+          "detail": "[{\"href\":\"/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center\",\"text\":\"Yêu cầu demo QA QC Center\"},{\"href\":\"/bang-gia/\",\"text\":\"Yêu cầu demo QA QC Center\"}]"
+        }
+      ]
+    },
+    {
+      "name": "internal path",
+      "pass": true,
+      "checks": [
+        {
+          "label": "secondary CTA reads its own field",
+          "pass": true,
+          "detail": "/tong-dai-quoc-te/?from=qc"
+        },
+        {
+          "label": "primary internal path kept byte for byte",
+          "pass": true,
+          "detail": "/giai-phap/"
+        }
+      ]
+    },
+    {
+      "name": "external https",
+      "pass": true,
+      "checks": [
+        {
+          "label": "https href exact",
+          "pass": true,
+          "detail": "https://example.com/gcalls?x=1&y=2"
+        }
+      ]
+    },
+    {
+      "name": "fragment anchor",
+      "pass": true,
+      "checks": [
+        {
+          "label": "fragment href exact",
+          "pass": true,
+          "detail": "#bang-gia"
+        }
+      ]
+    },
+    {
+      "name": "mailto and tel",
+      "pass": true,
+      "checks": [
+        {
+          "label": "mailto href exact",
+          "pass": true,
+          "detail": "mailto:sales@example.com"
+        },
+        {
+          "label": "tel href exact",
+          "pass": true,
+          "detail": "tel:+84 1900 0000"
+        }
+      ]
+    },
+    {
+      "name": "empty and null fall back",
+      "pass": true,
+      "checks": [
+        {
+          "label": "'' → the default lead-form href",
+          "pass": true,
+          "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+        },
+        {
+          "label": "null → the default lead-form href",
+          "pass": true,
+          "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+        }
+      ]
+    },
+    {
+      "name": "unicode label and path",
+      "pass": true,
+      "checks": [
+        {
+          "label": "Vietnamese label byte-identical",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "percent-encoded path byte-identical",
+          "pass": true,
+          "detail": "/tin-t%E1%BB%A9c/?q=%C4%91"
+        },
+        {
+          "label": "raw Unicode path kept as given",
+          "pass": true,
+          "detail": "/tin-tức/"
+        }
+      ]
+    },
+    {
+      "name": "nested legacy value",
+      "pass": true,
+      "checks": [
+        {
+          "label": "nested label + path render",
+          "pass": true,
+          "detail": "/bang-gia/"
+        }
+      ]
+    },
+    {
+      "name": "flat wins over nested",
+      "pass": true,
+      "checks": [
+        {
+          "label": "flat label wins",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "flat path wins",
+          "pass": true,
+          "detail": "/moi/"
+        }
+      ]
+    },
+    {
+      "name": "route and section scope",
+      "pass": true,
+      "checks": [
+        {
+          "label": "another route's row is not applied",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "a pricing value does not reach finalCta",
+          "pass": true,
+          "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+        }
+      ]
+    },
+    {
+      "name": "undeclared keys do not reach the DOM",
+      "pass": true,
+      "checks": [
+        {
+          "label": "no undeclared href anywhere",
+          "pass": true,
+          "detail": "[]"
+        },
+        {
+          "label": "declared field still applies",
+          "pass": true,
+          "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+        },
+        {
+          "label": "component renders qaNote.link by default",
+          "pass": true,
+          "detail": "/qc-bot-ai/"
+        },
+        {
+          "label": "undeclared qaNote.link stays inert",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "dangerous schemes refused",
+      "pass": true,
+      "checks": [
+        {
+          "label": "\"javascript:alert(1)\" → default href",
+          "pass": true,
+          "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+        },
+        {
+          "label": "\"JaVaScRiPt:alert(1)\" → default href",
+          "pass": true,
+          "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+        },
+        {
+          "label": "\" javascript:alert(1)\" → default href",
+          "pass": true,
+          "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+        },
+        {
+          "label": "\"\\tjavascript:alert(1)\" → default href",
+          "pass": true,
+          "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+        },
+        {
+          "label": "\"java\\nscript:alert(1)\" → default href",
+          "pass": true,
+          "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+        },
+        {
+          "label": "\"data:text/html,<b>x</b>\" → default href",
+          "pass": true,
+          "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+        },
+        {
+          "label": "\"vbscript:msgbox(1)\" → default href",
+          "pass": true,
+          "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+        },
+        {
+          "label": "\"//evil.example/x\" → default href",
+          "pass": true,
+          "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+        },
+        {
+          "label": "\"/\\\\evil.example\" → default href",
+          "pass": true,
+          "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+        },
+        {
+          "label": "\"http:/missing-host\" → default href",
+          "pass": true,
+          "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+        },
+        {
+          "label": "\"ftp://example.com/\" → default href",
+          "pass": true,
+          "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+        },
+        {
+          "label": "no javascript: href anywhere on the page",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "arrays and media untouched",
+      "pass": true,
+      "checks": [
+        {
+          "label": "input not mutated",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "only the unsafe path dropped",
+          "pass": true,
+          "detail": "[{\"need\":\"Cần ổ\",\"product\":\"P\"},{\"need\":\"Cần 2\",\"product\":\"Q\",\"path\":\"/ok/\"}]"
+        },
+        {
+          "label": "image, list, false, 0, empty string kept",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "nothing to drop → same object back",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "current row follows its path",
+      "pass": true,
+      "checks": [
+        {
+          "label": "edited current-row path becomes a link",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "no row stays marked once the path moved",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "reordered list marks exactly the self row",
+          "pass": true,
+          "detail": "marked=1"
+        },
+        {
+          "label": "integration toggle current:false links the row",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "Salesforce relationship row path becomes a link",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "registry matches the manifest",
+      "pass": true,
+      "checks": [
+        {
+          "label": "/::hero primaryCtaUrl",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/::hero secondaryCtaUrl",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/san-pham/::hero secondaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/san-pham/::cards items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/san-pham/::decisionGuide rows[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/san-pham/::links items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/san-pham/::finalCta primaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/san-pham/::finalCta secondaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/gcalls-plus-webphone/::hero secondaryCta.href",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/gcalls-plus-webphone/::integration cta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/gcalls-plus-webphone/::boundaries expandItems[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/gcalls-plus-webphone/::pricing primaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/gcalls-plus-webphone/::pricing secondaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/gcalls-plus-webphone/::story cta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/gcalls-plus-webphone/::finalCta primaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/gcalls-plus-webphone/::finalCta secondaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/qc-bot-ai/::hero secondaryCta.href",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/qc-bot-ai/::integration links[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/qc-bot-ai/::boundaries items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/qc-bot-ai/::boundaries allSolutions.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/qc-bot-ai/::story link.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/qc-bot-ai/::pricing primaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/qc-bot-ai/::pricing secondaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/qc-bot-ai/::finalCta primaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/qc-bot-ai/::finalCta secondaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/gcalls-cx/::hero secondaryCta.href",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/gcalls-cx/::integration primaryLink.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/gcalls-cx/::integration relatedLinks[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/gcalls-cx/::boundaries items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/gcalls-cx/::boundaries allSolutions.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/gcalls-cx/::pricing primaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/gcalls-cx/::pricing secondaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/gcalls-cx/::trust link.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/gcalls-cx/::finalCta primaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/gcalls-cx/::finalCta secondaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/voicebot-ai/::hero secondaryCta.href",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/voicebot-ai/::integration links[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/voicebot-ai/::integration hubLinks[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/voicebot-ai/::finalCta primaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/giai-phap/::hero secondaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/giai-phap/::cards items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/giai-phap/::decisionGuide rows[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/giai-phap/::links items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/giai-phap/::finalCta primaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/giai-phap/::finalCta secondaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-crm/::hero secondaryCta.href",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-crm/::platforms platforms[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-crm/::boundaries items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-crm/::boundaries related.links[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-crm/::trust link.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-crm/::pricing primaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-crm/::pricing secondaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-crm/::finalCta primaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-crm/::finalCta secondaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-helpdesk/::hero secondaryCta.href",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-helpdesk/::platforms platforms[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-helpdesk/::boundaries items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-helpdesk/::boundaries related.links[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-helpdesk/::trust link.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-helpdesk/::pricing primaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-helpdesk/::pricing secondaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-helpdesk/::finalCta primaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-helpdesk/::finalCta secondaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-pos/::hero secondaryCta.href",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-pos/::ecommerce link.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-pos/::boundaries items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-pos/::boundaries related.links[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-pos/::plusRelation link.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-pos/::trust links[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-pos/::pricing primaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-pos/::pricing secondaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-pos/::finalCta primaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tong-dai-tich-hop-pos/::finalCta secondaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/hubspot/::hero secondaryCta.href",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/hubspot/::vsCrm cta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/hubspot/::related items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/hubspot/::trust links[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/hubspot/::links items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/salesforce/::hero secondaryCta.href",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/salesforce/::useCases qaNote.link.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/salesforce/::vsCrm cta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/salesforce/::related items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/salesforce/::relationships items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/salesforce/::trust links[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/salesforce/::links items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/zoho-crm/::hero secondaryCta.href",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/zoho-crm/::vsCrm cta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/zoho-crm/::related items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/zoho-crm/::boundary items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/zoho-crm/::trust links[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/zoho-crm/::links items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/freshdesk/::hero secondaryCta.href",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/freshdesk/::vsHelpdesk cta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/freshdesk/::related items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/freshdesk/::boundary items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/freshdesk/::trust links[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/freshdesk/::links items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/zendesk/::hero secondaryCta.href",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/zendesk/::vsHelpdesk cta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/zendesk/::related items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/zendesk/::boundary items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/zendesk/::trust links[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/tich-hop/zendesk/::links items[].path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "/blog/::finalCta primaryCta.path",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "registry 104 = manifest 104",
+          "pass": true,
+          "detail": "104/104"
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "name": "no-url-consumer",
+      "target": "label and href change together",
+      "fired": true,
+      "failedGroups": [
+        "label and href change together",
+        "label and href change independently",
+        "internal path",
+        "external https",
+        "fragment anchor",
+        "mailto and tel",
+        "unicode label and path",
+        "nested legacy value",
+        "flat wins over nested"
+      ]
+    },
+    {
+      "name": "wrong-field",
+      "target": "internal path",
+      "fired": true,
+      "failedGroups": [
+        "internal path"
+      ]
+    },
+    {
+      "name": "precedence-reversed",
+      "target": "flat wins over nested",
+      "fired": true,
+      "failedGroups": [
+        "flat wins over nested"
+      ]
+    },
+    {
+      "name": "accepts-javascript",
+      "target": "dangerous schemes refused",
+      "fired": true,
+      "failedGroups": [
+        "dangerous schemes refused",
+        "arrays and media untouched"
+      ]
+    },
+    {
+      "name": "wrong-route",
+      "target": "route and section scope",
+      "fired": true,
+      "failedGroups": [
+        "route and section scope"
+      ]
+    },
+    {
+      "name": "sanitizer-drops-path",
+      "target": "internal path",
+      "fired": true,
+      "failedGroups": [
+        "label and href change together",
+        "label and href change independently",
+        "internal path",
+        "unicode label and path",
+        "nested legacy value",
+        "flat wins over nested",
+        "arrays and media untouched",
+        "current row follows its path"
+      ]
+    },
+    {
+      "name": "href-unchanged",
+      "target": "nested legacy value",
+      "fired": true,
+      "failedGroups": [
+        "label and href change together",
+        "label and href change independently",
+        "internal path",
+        "external https",
+        "fragment anchor",
+        "mailto and tel",
+        "empty and null fall back",
+        "unicode label and path",
+        "nested legacy value",
+        "flat wins over nested",
+        "undeclared keys do not reach the DOM",
+        "dangerous schemes refused",
+        "current row follows its path"
+      ]
+    },
+    {
+      "name": "current-by-index",
+      "target": "current row follows its path",
+      "fired": true,
+      "failedGroups": [
+        "current row follows its path"
+      ]
+    },
+    {
+      "name": "undeclared-accepted",
+      "target": "undeclared keys do not reach the DOM",
+      "fired": true,
+      "failedGroups": [
+        "undeclared keys do not reach the DOM"
+      ]
+    }
+  ],
+  "inert": 0
+}

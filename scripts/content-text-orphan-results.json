@@ -1,14 +1,14 @@
 {
   "suite": "content text-field orphans",
   "provenance": {
-    "base": "http://127.0.0.1:9846",
-    "marker": "gcfx-1792774863-6166-63449",
-    "pid": 63462,
-    "sourceCommit": "d72173a41067db7b4856fff8c0fea13720545b7b",
+    "base": "http://127.0.0.1:9879",
+    "marker": "gcfx-1792786922-30821-34891",
+    "pid": 34907,
+    "sourceCommit": "6b265026febc7ecc8f301158173f64b2e976df0a",
     "sourceBranch": "feature/international-industries-resources-content",
     "sourceDirty": false,
     "dirtyPaths": [],
-    "fixtureCommit": "d72173a",
+    "fixtureCommit": "6b26502",
     "matchesSource": true,
     "versions": {
       "contentStudio": "0.3.0",
@@ -24,7 +24,7 @@
       "theme": "0.8.8",
       "core": "0.9.7"
     },
-    "measuredAt": "2026-10-23T17:03:49.333Z"
+    "measuredAt": "2026-10-23T20:24:41.640Z"
   },
   "control": null,
   "controlTarget": null,
@@ -43,7 +43,7 @@
     "routePaths": [],
     "sectionKeys": []
   },
-  "notRenderedInInitialView": 76,
+  "notRenderedInInitialView": 55,
   "inconclusive": [],
   "rows": [
     {
@@ -99,9 +99,7 @@
       "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 69,
-      "notRendered": [
-        "finalCta.primaryCta.path"
-      ]
+      "notRendered": []
     },
     {
       "route": "gcallsPlus",
@@ -142,8 +140,7 @@
         "faq.items[2].a",
         "faq.items[3].a",
         "faq.items[4].a",
-        "faq.items[5].a",
-        "finalCta.primaryCta.path"
+        "faq.items[5].a"
       ]
     },
     {
@@ -185,14 +182,11 @@
         "benefits.items[1].n",
         "benefits.items[2].n",
         "benefits.items[3].n",
-        "boundaries.items[3].path",
         "faq.items[1].a",
         "faq.items[2].a",
         "faq.items[3].a",
         "faq.items[4].a",
-        "faq.items[5].a",
-        "finalCta.primaryCta.path",
-        "finalCta.secondaryCta.path"
+        "faq.items[5].a"
       ]
     },
     {
@@ -235,14 +229,11 @@
         "benefits.items[1].n",
         "benefits.items[2].n",
         "benefits.items[3].n",
-        "boundaries.items[1].path",
         "faq.items[1].a",
         "faq.items[2].a",
         "faq.items[3].a",
         "faq.items[4].a",
-        "faq.items[5].a",
-        "finalCta.primaryCta.path",
-        "finalCta.secondaryCta.path"
+        "faq.items[5].a"
       ]
     },
     {
@@ -278,8 +269,7 @@
         "faq.items[2].a",
         "faq.items[3].a",
         "faq.items[4].a",
-        "faq.items[5].a",
-        "finalCta.primaryCta.path"
+        "faq.items[5].a"
       ]
     },
     {
@@ -304,9 +294,7 @@
       "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 66,
-      "notRendered": [
-        "finalCta.primaryCta.path"
-      ]
+      "notRendered": []
     },
     {
       "route": "crmIntegration",
@@ -348,13 +336,11 @@
         "platforms.platforms[1].id",
         "platforms.platforms[2].id",
         "platforms.platforms[3].id",
-        "boundaries.items[0].path",
         "faq.items[1].a",
         "faq.items[2].a",
         "faq.items[3].a",
         "faq.items[4].a",
-        "faq.items[5].a",
-        "finalCta.primaryCta.path"
+        "faq.items[5].a"
       ]
     },
     {
@@ -398,13 +384,11 @@
         "useCases.items[1].n",
         "useCases.items[2].n",
         "useCases.items[3].n",
-        "boundaries.items[0].path",
         "faq.items[1].a",
         "faq.items[2].a",
         "faq.items[3].a",
         "faq.items[4].a",
-        "faq.items[5].a",
-        "finalCta.primaryCta.path"
+        "faq.items[5].a"
       ]
     },
     {
@@ -440,9 +424,7 @@
       "orphanConsumers": [],
       "textFields": 174,
       "notRendered": [
-        "overview.description",
-        "boundaries.items[0].path",
-        "finalCta.primaryCta.path"
+        "overview.description"
       ]
     },
     {
@@ -551,9 +533,7 @@
       "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 187,
-      "notRendered": [
-        "relationships.items[2].path"
-      ]
+      "notRendered": []
     },
     {
       "route": "zohoCrm",
@@ -588,9 +568,7 @@
       "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 182,
-      "notRendered": [
-        "boundary.items[2].path"
-      ]
+      "notRendered": []
     },
     {
       "route": "freshdesk",
@@ -626,9 +604,7 @@
       "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 192,
-      "notRendered": [
-        "boundary.items[2].path"
-      ]
+      "notRendered": []
     },
     {
       "route": "zendesk",
@@ -664,9 +640,7 @@
       "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 193,
-      "notRendered": [
-        "boundary.items[2].path"
-      ]
+      "notRendered": []
     },
     {
       "route": "industries",
@@ -872,8 +846,7 @@
       "textFields": 21,
       "notRendered": [
         "archive.allFilterLabel",
-        "faq.h2",
-        "finalCta.primaryCta.path"
+        "faq.h2"
       ]
     },
     {

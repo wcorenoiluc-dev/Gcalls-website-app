@@ -1,0 +1,789 @@
+{
+  "suite": "url fields end to end",
+  "provenance": {
+    "base": "http://127.0.0.1:9877",
+    "marker": "gcfx-1792788014-31369-42167",
+    "pid": 42182,
+    "sourceCommit": "6b265026febc7ecc8f301158173f64b2e976df0a",
+    "sourceBranch": "feature/international-industries-resources-content",
+    "sourceDirty": false,
+    "dirtyPaths": [],
+    "fixtureCommit": "6b26502",
+    "matchesSource": true,
+    "versions": {
+      "contentStudio": "0.3.0",
+      "reactShell": "0.4.0",
+      "core": "0.9.7",
+      "theme": "0.8.8",
+      "wordpress": "7.1.1",
+      "php": "8.3.0-dev"
+    },
+    "sourceVersions": {
+      "contentStudio": "0.3.0",
+      "reactShell": "0.4.0",
+      "theme": "0.8.8",
+      "core": "0.9.7"
+    },
+    "measuredAt": "2026-10-23T20:43:20.988Z"
+  },
+  "total": 151,
+  "passed": 151,
+  "urlFieldsProven": 21,
+  "checks": [
+    {
+      "name": "defaults: lead-form href on products final CTA",
+      "pass": true,
+      "detail": "/lien-he/?intent=product_information&source=consultation"
+    },
+    {
+      "name": "[products.finalCta] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T20:40:47+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[products.finalCta] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T20:40:48+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:40:48+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":43,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9877\\/san-pham\\/\"}"
+    },
+    {
+      "name": "[products.finalCta] stored byte-identical: primaryCta.label",
+      "pass": true,
+      "detail": "\"CTA products primaryCta thử ợ 1\""
+    },
+    {
+      "name": "[products.finalCta] stored byte-identical: primaryCta.path",
+      "pass": true,
+      "detail": "\"/bang-gia/?u=1\""
+    },
+    {
+      "name": "[products] HTTP 200 on its route",
+      "pass": true,
+      "detail": "200 /san-pham/"
+    },
+    {
+      "name": "[products.finalCta.primaryCta.path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"CTA products primaryCta thử ợ 1\",\"href\":\"/bang-gia/?u=1\"}]"
+    },
+    {
+      "name": "[gcallsPlus.finalCta] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T20:40:51+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[gcallsPlus.finalCta] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T20:40:52+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:40:52+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":47,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9877\\/gcalls-plus-webphone"
+    },
+    {
+      "name": "[gcallsPlus.finalCta] stored byte-identical: primaryCta.label",
+      "pass": true,
+      "detail": "\"CTA gcallsPlus primaryCta thử ợ 2\""
+    },
+    {
+      "name": "[gcallsPlus.finalCta] stored byte-identical: primaryCta.path",
+      "pass": true,
+      "detail": "\"/bang-gia/?u=2\""
+    },
+    {
+      "name": "[gcallsPlus] HTTP 200 on its route",
+      "pass": true,
+      "detail": "200 /gcalls-plus-webphone/"
+    },
+    {
+      "name": "[gcallsPlus.finalCta.primaryCta.path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"CTA gcallsPlus primaryCta thử ợ 2\",\"href\":\"/bang-gia/?u=2\"}]"
+    },
+    {
+      "name": "[qcCenter.finalCta] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T20:40:56+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[qcCenter.finalCta] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T20:40:57+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:40:57+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":51,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9877\\/qc-bot-ai\\/\"}"
+    },
+    {
+      "name": "[qcCenter.finalCta] stored byte-identical: primaryCta.label",
+      "pass": true,
+      "detail": "\"CTA qcCenter primaryCta thử ợ 3\""
+    },
+    {
+      "name": "[qcCenter.finalCta] stored byte-identical: primaryCta.path",
+      "pass": true,
+      "detail": "\"/bang-gia/?u=3\""
+    },
+    {
+      "name": "[qcCenter.finalCta] stored byte-identical: secondaryCta.label",
+      "pass": true,
+      "detail": "\"CTA qcCenter secondaryCta thử ợ 4\""
+    },
+    {
+      "name": "[qcCenter.finalCta] stored byte-identical: secondaryCta.path",
+      "pass": true,
+      "detail": "\"/bang-gia/?u=4\""
+    },
+    {
+      "name": "[qcCenter] HTTP 200 on its route",
+      "pass": true,
+      "detail": "200 /qc-bot-ai/"
+    },
+    {
+      "name": "[qcCenter.finalCta.primaryCta.path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"CTA qcCenter primaryCta thử ợ 3\",\"href\":\"/bang-gia/?u=3\"}]"
+    },
+    {
+      "name": "[qcCenter.finalCta.secondaryCta.path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"CTA qcCenter secondaryCta thử ợ 4\",\"href\":\"/bang-gia/?u=4\"}]"
+    },
+    {
+      "name": "[gcallsCx.finalCta] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T20:41:01+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[gcallsCx.finalCta] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T20:41:02+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:41:02+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":55,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9877\\/gcalls-cx\\/\"}"
+    },
+    {
+      "name": "[gcallsCx.finalCta] stored byte-identical: primaryCta.label",
+      "pass": true,
+      "detail": "\"CTA gcallsCx primaryCta thử ợ 5\""
+    },
+    {
+      "name": "[gcallsCx.finalCta] stored byte-identical: primaryCta.path",
+      "pass": true,
+      "detail": "\"/bang-gia/?u=5\""
+    },
+    {
+      "name": "[gcallsCx.finalCta] stored byte-identical: secondaryCta.label",
+      "pass": true,
+      "detail": "\"CTA gcallsCx secondaryCta thử ợ 6\""
+    },
+    {
+      "name": "[gcallsCx.finalCta] stored byte-identical: secondaryCta.path",
+      "pass": true,
+      "detail": "\"/bang-gia/?u=6\""
+    },
+    {
+      "name": "[gcallsCx] HTTP 200 on its route",
+      "pass": true,
+      "detail": "200 /gcalls-cx/"
+    },
+    {
+      "name": "[gcallsCx.finalCta.primaryCta.path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"CTA gcallsCx primaryCta thử ợ 5\",\"href\":\"/bang-gia/?u=5\"}]"
+    },
+    {
+      "name": "[gcallsCx.finalCta.secondaryCta.path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"CTA gcallsCx secondaryCta thử ợ 6\",\"href\":\"/bang-gia/?u=6\"}]"
+    },
+    {
+      "name": "[voicebotAi.finalCta] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T20:41:06+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[voicebotAi.finalCta] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T20:41:07+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:41:07+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":59,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9877\\/voicebot-ai\\/\"}"
+    },
+    {
+      "name": "[voicebotAi.finalCta] stored byte-identical: primaryCta.label",
+      "pass": true,
+      "detail": "\"CTA voicebotAi primaryCta thử ợ 7\""
+    },
+    {
+      "name": "[voicebotAi.finalCta] stored byte-identical: primaryCta.path",
+      "pass": true,
+      "detail": "\"/bang-gia/?u=7\""
+    },
+    {
+      "name": "[voicebotAi] HTTP 200 on its route",
+      "pass": true,
+      "detail": "200 /voicebot-ai/"
+    },
+    {
+      "name": "[voicebotAi.finalCta.primaryCta.path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"CTA voicebotAi primaryCta thử ợ 7\",\"href\":\"/bang-gia/?u=7\"}]"
+    },
+    {
+      "name": "[solutions.finalCta] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T20:41:11+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[solutions.finalCta] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T20:41:12+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:41:12+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":63,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9877\\/giai-phap\\/\"}"
+    },
+    {
+      "name": "[solutions.finalCta] stored byte-identical: primaryCta.label",
+      "pass": true,
+      "detail": "\"CTA solutions primaryCta thử ợ 8\""
+    },
+    {
+      "name": "[solutions.finalCta] stored byte-identical: primaryCta.path",
+      "pass": true,
+      "detail": "\"/bang-gia/?u=8\""
+    },
+    {
+      "name": "[solutions] HTTP 200 on its route",
+      "pass": true,
+      "detail": "200 /giai-phap/"
+    },
+    {
+      "name": "[solutions.finalCta.primaryCta.path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"CTA solutions primaryCta thử ợ 8\",\"href\":\"/bang-gia/?u=8\"}]"
+    },
+    {
+      "name": "[crmIntegration.finalCta] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T20:41:16+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[crmIntegration.finalCta] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T20:41:17+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:41:17+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":67,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9877\\/tong-dai-tich-hop-cr"
+    },
+    {
+      "name": "[crmIntegration.finalCta] stored byte-identical: primaryCta.label",
+      "pass": true,
+      "detail": "\"CTA crmIntegration primaryCta thử ợ 9\""
+    },
+    {
+      "name": "[crmIntegration.finalCta] stored byte-identical: primaryCta.path",
+      "pass": true,
+      "detail": "\"/bang-gia/?u=9\""
+    },
+    {
+      "name": "[crmIntegration] HTTP 200 on its route",
+      "pass": true,
+      "detail": "200 /tong-dai-tich-hop-crm/"
+    },
+    {
+      "name": "[crmIntegration.finalCta.primaryCta.path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"CTA crmIntegration primaryCta thử ợ 9\",\"href\":\"/bang-gia/?u=9\"}]"
+    },
+    {
+      "name": "[helpdeskIntegration.finalCta] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T20:41:21+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[helpdeskIntegration.finalCta] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T20:41:22+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:41:22+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":71,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9877\\/tong-dai-tich-hop-he"
+    },
+    {
+      "name": "[helpdeskIntegration.finalCta] stored byte-identical: primaryCta.label",
+      "pass": true,
+      "detail": "\"CTA helpdeskIntegration primaryCta thử ợ 10\""
+    },
+    {
+      "name": "[helpdeskIntegration.finalCta] stored byte-identical: primaryCta.path",
+      "pass": true,
+      "detail": "\"/bang-gia/?u=10\""
+    },
+    {
+      "name": "[helpdeskIntegration] HTTP 200 on its route",
+      "pass": true,
+      "detail": "200 /tong-dai-tich-hop-helpdesk/"
+    },
+    {
+      "name": "[helpdeskIntegration.finalCta.primaryCta.path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"CTA helpdeskIntegration primaryCta thử ợ 10\",\"href\":\"/bang-gia/?u=10\"}]"
+    },
+    {
+      "name": "[posIntegration.finalCta] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T20:41:26+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[posIntegration.finalCta] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T20:41:27+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:41:27+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":75,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9877\\/tong-dai-tich-hop-po"
+    },
+    {
+      "name": "[posIntegration.finalCta] stored byte-identical: primaryCta.label",
+      "pass": true,
+      "detail": "\"CTA posIntegration primaryCta thử ợ 11\""
+    },
+    {
+      "name": "[posIntegration.finalCta] stored byte-identical: primaryCta.path",
+      "pass": true,
+      "detail": "\"/bang-gia/?u=11\""
+    },
+    {
+      "name": "[posIntegration] HTTP 200 on its route",
+      "pass": true,
+      "detail": "200 /tong-dai-tich-hop-pos/"
+    },
+    {
+      "name": "[posIntegration.finalCta.primaryCta.path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"CTA posIntegration primaryCta thử ợ 11\",\"href\":\"/bang-gia/?u=11\"}]"
+    },
+    {
+      "name": "[blog.finalCta] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T20:41:31+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[blog.finalCta] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T20:41:33+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:41:32+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":79,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9877\\/blog\\/\"}"
+    },
+    {
+      "name": "[blog.finalCta] stored byte-identical: primaryCta.label",
+      "pass": true,
+      "detail": "\"CTA blog primaryCta thử ợ 12\""
+    },
+    {
+      "name": "[blog.finalCta] stored byte-identical: primaryCta.path",
+      "pass": true,
+      "detail": "\"/bang-gia/?u=12\""
+    },
+    {
+      "name": "[blog] HTTP 200 on its route",
+      "pass": true,
+      "detail": "200 /blog/"
+    },
+    {
+      "name": "[blog.finalCta.primaryCta.path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"CTA blog primaryCta thử ợ 12\",\"href\":\"/bang-gia/?u=12\"}]"
+    },
+    {
+      "name": "[blog] WordPress posts still render",
+      "pass": true,
+      "detail": "Hello world!"
+    },
+    {
+      "name": "[blog] post links still come from WordPress",
+      "pass": true,
+      "detail": "http://127.0.0.1:9877/hello-world/"
+    },
+    {
+      "name": "[qcCenter.boundaries] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":3,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T20:41:41+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:40:57+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":51,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[qcCenter.boundaries] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":4,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T20:41:42+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:41:42+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":82,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9877\\/qc-bot-ai\\/\"}"
+    },
+    {
+      "name": "[qcCenter.boundaries] stored byte-identical: items",
+      "pass": true,
+      "detail": "[{\"need\":\"Nghe gọi trên trình duyệt\",\"product\":\"Gcalls Plus Webphone\",\"path\":\"/gcalls-plus-webphone/\"},{\"need\":\"Quản lý giao tiếp đa kênh\",\"product\":\"Gcalls CX\",\"path\":\"/gcalls-cx/\"},{\"need\":\"Tích hợp"
+    },
+    {
+      "name": "[qcCenter] HTTP 200 on its route",
+      "pass": true,
+      "detail": "200 /qc-bot-ai/"
+    },
+    {
+      "name": "[qcCenter.boundaries.items[3].path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"QA QC CenterQC Bot AIQC Bot AI & Quality Management.\",\"href\":\"/qc-bot-ai/\"},{\"text\":\"Yêu cầu demo QA QC Center\",\"href\":\"/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center\"},{\"text\":\"Kiểm soát chất lượng hội thoại QA QC Center\",\"href\":\"/giai-phap/?u=13\"}]"
+    },
+    {
+      "name": "[qcCenter.boundaries.items[3].path] row text unchanged",
+      "pass": true,
+      "detail": "Kiểm soát chất lượng hội thoại"
+    },
+    {
+      "name": "[gcallsCx.boundaries] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":3,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T20:41:46+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:41:02+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":55,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[gcallsCx.boundaries] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":4,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T20:41:47+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:41:47+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":85,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9877\\/gcalls-cx\\/\"}"
+    },
+    {
+      "name": "[gcallsCx.boundaries] stored byte-identical: items",
+      "pass": true,
+      "detail": "[{\"need\":\"Nghe gọi tập trung trên trình duyệt\",\"product\":\"Gcalls Plus Webphone\",\"path\":\"/gcalls-plus-webphone/\"},{\"need\":\"Quản lý giao tiếp đa kênh\",\"product\":\"Gcalls CX\",\"path\":\"/giai-phap/?u=14\"},{\""
+    },
+    {
+      "name": "[gcallsCx] HTTP 200 on its route",
+      "pass": true,
+      "detail": "200 /gcalls-cx/"
+    },
+    {
+      "name": "[gcallsCx.boundaries.items[1].path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"Gcalls CXOmnichannel Contact Center.\",\"href\":\"/gcalls-cx/\"},{\"text\":\"Yêu cầu demo Gcalls CX\",\"href\":\"/lien-he/?intent=demo&source=gcalls_cx&product=Gcalls+CX\"},{\"text\":\"Khám phá cách Gcalls CX hoạt động\",\"href\":\"#cach-hoat-dong\"}]"
+    },
+    {
+      "name": "[gcallsCx.boundaries.items[1].path] row text unchanged",
+      "pass": true,
+      "detail": "Quản lý giao tiếp đa kênh"
+    },
+    {
+      "name": "[crmIntegration.boundaries] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":3,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T20:41:51+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:41:17+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":67,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[crmIntegration.boundaries] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":4,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T20:41:52+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:41:52+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":88,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9877\\/tong-dai-tich-hop-cr"
+    },
+    {
+      "name": "[crmIntegration.boundaries] stored byte-identical: items",
+      "pass": true,
+      "detail": "[{\"product\":\"CRM Integration\",\"need\":\"Sales/CSKH đã vận hành quanh CRM record và dữ liệu khách hàng.\",\"path\":\"/giai-phap/?u=15\",\"current\":true},{\"product\":\"Helpdesk Integration\",\"need\":\"Đội hỗ trợ vận"
+    },
+    {
+      "name": "[crmIntegration] HTTP 200 on its route",
+      "pass": true,
+      "detail": "200 /tong-dai-tich-hop-crm/"
+    },
+    {
+      "name": "[crmIntegration.boundaries.items[0].path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"Tìm hiểu CRM Integration\",\"href\":\"/giai-phap/?u=15\"},{\"text\":\"CRM Integration\",\"href\":\"/tong-dai-tich-hop-crm/\"}]"
+    },
+    {
+      "name": "[crmIntegration.boundaries.items[0].path] row text unchanged",
+      "pass": true,
+      "detail": "Sales/CSKH đã vận hành quanh CRM record và dữ liệu khách hàng."
+    },
+    {
+      "name": "[helpdeskIntegration.boundaries] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":3,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T20:41:56+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:41:22+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":71,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[helpdeskIntegration.boundaries] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":4,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T20:41:57+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:41:57+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":91,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9877\\/tong-dai-tich-hop-he"
+    },
+    {
+      "name": "[helpdeskIntegration.boundaries] stored byte-identical: items",
+      "pass": true,
+      "detail": "[{\"product\":\"Helpdesk Integration\",\"need\":\"Đội hỗ trợ vận hành quanh ticket, case và quy trình xử lý yêu cầu.\",\"path\":\"/giai-phap/?u=16\",\"current\":true},{\"product\":\"CRM Integration\",\"need\":\"Sales/CSKH"
+    },
+    {
+      "name": "[helpdeskIntegration] HTTP 200 on its route",
+      "pass": true,
+      "detail": "200 /tong-dai-tich-hop-helpdesk/"
+    },
+    {
+      "name": "[helpdeskIntegration.boundaries.items[0].path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"Tìm hiểu Helpdesk Integration\",\"href\":\"/giai-phap/?u=16\"},{\"text\":\"Helpdesk Integration\",\"href\":\"/tong-dai-tich-hop-helpdesk/\"}]"
+    },
+    {
+      "name": "[helpdeskIntegration.boundaries.items[0].path] row text unchanged",
+      "pass": true,
+      "detail": "Đội hỗ trợ vận hành quanh ticket, case và quy trình xử lý yêu cầu."
+    },
+    {
+      "name": "[posIntegration.boundaries] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":3,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T20:42:01+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:41:27+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":75,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[posIntegration.boundaries] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":4,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T20:42:02+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:42:02+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":94,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9877\\/tong-dai-tich-hop-po"
+    },
+    {
+      "name": "[posIntegration.boundaries] stored byte-identical: items",
+      "pass": true,
+      "detail": "[{\"product\":\"POS Integration\",\"need\":\"Đội ngũ cần customer context và dữ liệu bán hàng từ workflow bán lẻ hoặc quản lý đơn hàng.\",\"path\":\"/giai-phap/?u=17\",\"current\":true},{\"product\":\"CRM Integration\""
+    },
+    {
+      "name": "[posIntegration] HTTP 200 on its route",
+      "pass": true,
+      "detail": "200 /tong-dai-tich-hop-pos/"
+    },
+    {
+      "name": "[posIntegration.boundaries.items[0].path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"Tìm hiểu POS Integration\",\"href\":\"/giai-phap/?u=17\"},{\"text\":\"POS Integration\",\"href\":\"/tong-dai-tich-hop-pos/\"}]"
+    },
+    {
+      "name": "[posIntegration.boundaries.items[0].path] row text unchanged",
+      "pass": true,
+      "detail": "Đội ngũ cần customer context và dữ liệu bán hàng từ workflow bán lẻ hoặc quản lý đơn hàng."
+    },
+    {
+      "name": "[salesforce.relationships] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T20:42:06+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[salesforce.relationships] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T20:42:07+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:42:07+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":98,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9877\\/tich-hop\\/salesforce"
+    },
+    {
+      "name": "[salesforce.relationships] stored byte-identical: items",
+      "pass": true,
+      "detail": "[{\"product\":\"Gcalls Plus\",\"need\":\"Lớp nghe gọi trên trình duyệt — phần thực hiện cuộc gọi của doanh nghiệp.\",\"path\":\"/gcalls-plus-webphone/\"},{\"product\":\"CRM Integration\",\"need\":\"Giải pháp tích hợp CR"
+    },
+    {
+      "name": "[salesforce] HTTP 200 on its route",
+      "pass": true,
+      "detail": "200 /tich-hop/salesforce/"
+    },
+    {
+      "name": "[salesforce.relationships.items[2].path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"Tìm hiểu Salesforce Integration\",\"href\":\"/giai-phap/?u=18\"}]"
+    },
+    {
+      "name": "[salesforce.relationships.items[2].path] row text unchanged",
+      "pass": true,
+      "detail": "Workflow riêng cho doanh nghiệp đã sử dụng Salesforce làm hệ thống khách hàng."
+    },
+    {
+      "name": "[zohoCrm.boundary] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T20:42:11+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[zohoCrm.boundary] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T20:42:12+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:42:12+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":102,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9877\\/tich-hop\\/zoho-crm\\"
+    },
+    {
+      "name": "[zohoCrm.boundary] stored byte-identical: items",
+      "pass": true,
+      "detail": "[{\"product\":\"Gcalls Plus\",\"need\":\"Lớp nghe gọi trên trình duyệt — phần thực hiện cuộc gọi của doanh nghiệp.\",\"path\":\"/gcalls-plus-webphone/\"},{\"product\":\"CRM Integration\",\"need\":\"Giải pháp tích hợp CR"
+    },
+    {
+      "name": "[zohoCrm] HTTP 200 on its route",
+      "pass": true,
+      "detail": "200 /tich-hop/zoho-crm/"
+    },
+    {
+      "name": "[zohoCrm.boundary.items[2].path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"Tìm hiểu Zoho CRM Integration\",\"href\":\"/giai-phap/?u=19\"}]"
+    },
+    {
+      "name": "[zohoCrm.boundary.items[2].path] row text unchanged",
+      "pass": true,
+      "detail": "Workflow riêng cho doanh nghiệp đã sử dụng Zoho CRM làm hệ thống khách hàng."
+    },
+    {
+      "name": "[freshdesk.boundary] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T20:42:16+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[freshdesk.boundary] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T20:42:17+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:42:17+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":106,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9877\\/tich-hop\\/freshdesk"
+    },
+    {
+      "name": "[freshdesk.boundary] stored byte-identical: items",
+      "pass": true,
+      "detail": "[{\"product\":\"Gcalls Plus\",\"need\":\"Lớp nghe gọi trên trình duyệt — phần thực hiện cuộc gọi của doanh nghiệp.\",\"path\":\"/gcalls-plus-webphone/\"},{\"product\":\"Helpdesk Integration\",\"need\":\"Giải pháp tích h"
+    },
+    {
+      "name": "[freshdesk] HTTP 200 on its route",
+      "pass": true,
+      "detail": "200 /tich-hop/freshdesk/"
+    },
+    {
+      "name": "[freshdesk.boundary.items[2].path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"Tìm hiểu Freshdesk Integration\",\"href\":\"/giai-phap/?u=20\"}]"
+    },
+    {
+      "name": "[freshdesk.boundary.items[2].path] row text unchanged",
+      "pass": true,
+      "detail": "Workflow riêng cho đội Support đã sử dụng Freshdesk để quản lý ticket."
+    },
+    {
+      "name": "[zendesk.boundary] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T20:42:21+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[zendesk.boundary] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T20:42:22+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T20:42:22+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":110,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9877\\/tich-hop\\/zendesk\\/"
+    },
+    {
+      "name": "[zendesk.boundary] stored byte-identical: items",
+      "pass": true,
+      "detail": "[{\"product\":\"Gcalls Plus\",\"need\":\"Lớp nghe gọi trên trình duyệt — phần thực hiện cuộc gọi của doanh nghiệp.\",\"path\":\"/gcalls-plus-webphone/\"},{\"product\":\"Helpdesk Integration\",\"need\":\"Giải pháp tích h"
+    },
+    {
+      "name": "[zendesk] HTTP 200 on its route",
+      "pass": true,
+      "detail": "200 /tich-hop/zendesk/"
+    },
+    {
+      "name": "[zendesk.boundary.items[2].path] href is the published value",
+      "pass": true,
+      "detail": "[{\"text\":\"Tìm hiểu Zendesk Integration\",\"href\":\"/giai-phap/?u=21\"}]"
+    },
+    {
+      "name": "[zendesk.boundary.items[2].path] row text unchanged",
+      "pass": true,
+      "detail": "Workflow riêng cho đội Support đã sử dụng Zendesk để quản lý ticket."
+    },
+    {
+      "name": "[format https] published and stored byte-identical",
+      "pass": true,
+      "detail": "200 \"https://example.com/gcalls?x=1&y=2\""
+    },
+    {
+      "name": "[format https] href https://example.com/gcalls?x=1&y=2",
+      "pass": true,
+      "detail": "https://example.com/gcalls?x=1&y=2"
+    },
+    {
+      "name": "[format fragment] published and stored byte-identical",
+      "pass": true,
+      "detail": "200 \"#cau-hoi-thuong-gap\""
+    },
+    {
+      "name": "[format fragment] href #cau-hoi-thuong-gap",
+      "pass": true,
+      "detail": "#cau-hoi-thuong-gap"
+    },
+    {
+      "name": "[format mailto] published and stored byte-identical",
+      "pass": true,
+      "detail": "200 \"mailto:sales@example.com\""
+    },
+    {
+      "name": "[format mailto] href mailto:sales@example.com",
+      "pass": true,
+      "detail": "mailto:sales@example.com"
+    },
+    {
+      "name": "[format tel] published and stored byte-identical",
+      "pass": true,
+      "detail": "200 \"tel:+84 1900 0000\""
+    },
+    {
+      "name": "[format tel] href tel:+84 1900 0000",
+      "pass": true,
+      "detail": "tel:+84 1900 0000"
+    },
+    {
+      "name": "[format unicode] published and stored byte-identical",
+      "pass": true,
+      "detail": "200 \"/tin-t%E1%BB%A9c/?q=%C4%91%E1%BB%95\""
+    },
+    {
+      "name": "[format unicode] href /tin-t%E1%BB%A9c/?q=%C4%91%E1%BB%95",
+      "pass": true,
+      "detail": "/tin-t%E1%BB%A9c/?q=%C4%91%E1%BB%95"
+    },
+    {
+      "name": "[REST \"javascript:alert(1)\"] never stored",
+      "pass": true,
+      "detail": "save=422 stored=\"/tin-t%E1%BB%A9c/?q=%C4%91%E1%BB%95\""
+    },
+    {
+      "name": "[REST \"javascript:alert(1)\"] page href is safe",
+      "pass": true,
+      "detail": "/tin-t%E1%BB%A9c/?q=%C4%91%E1%BB%95"
+    },
+    {
+      "name": "[REST \"data:text/html,<b>x</b>\"] never stored",
+      "pass": true,
+      "detail": "save=422 stored=\"/tin-t%E1%BB%A9c/?q=%C4%91%E1%BB%95\""
+    },
+    {
+      "name": "[REST \"data:text/html,<b>x</b>\"] page href is safe",
+      "pass": true,
+      "detail": "/tin-t%E1%BB%A9c/?q=%C4%91%E1%BB%95"
+    },
+    {
+      "name": "[REST \"vbscript:msgbox(1)\"] never stored",
+      "pass": true,
+      "detail": "save=422 stored=\"/tin-t%E1%BB%A9c/?q=%C4%91%E1%BB%95\""
+    },
+    {
+      "name": "[REST \"vbscript:msgbox(1)\"] page href is safe",
+      "pass": true,
+      "detail": "/tin-t%E1%BB%A9c/?q=%C4%91%E1%BB%95"
+    },
+    {
+      "name": "[REST \"//evil.example/x\"] never stored",
+      "pass": true,
+      "detail": "save=422 stored=\"/tin-t%E1%BB%A9c/?q=%C4%91%E1%BB%95\""
+    },
+    {
+      "name": "[REST \"//evil.example/x\"] page href is safe",
+      "pass": true,
+      "detail": "/tin-t%E1%BB%A9c/?q=%C4%91%E1%BB%95"
+    },
+    {
+      "name": "[Shell \"javascript:alert(1)\"] falls back to the default href",
+      "pass": true,
+      "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+    },
+    {
+      "name": "[Shell \"javascript:alert(1)\"] no unsafe href anywhere",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[Shell \"data:text/html,x\"] falls back to the default href",
+      "pass": true,
+      "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+    },
+    {
+      "name": "[Shell \"data:text/html,x\"] no unsafe href anywhere",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[Shell \"vbscript:x\"] falls back to the default href",
+      "pass": true,
+      "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+    },
+    {
+      "name": "[Shell \"vbscript:x\"] no unsafe href anywhere",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[Shell \"//evil.example/x\"] falls back to the default href",
+      "pass": true,
+      "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+    },
+    {
+      "name": "[Shell \"//evil.example/x\"] no unsafe href anywhere",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[Shell \" javascript:alert(1)\"] falls back to the default href",
+      "pass": true,
+      "detail": "/lien-he/?intent=demo&source=qa_qc_center&product=QA+QC+Center"
+    },
+    {
+      "name": "[Shell \" javascript:alert(1)\"] no unsafe href anywhere",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}
