@@ -142,8 +142,13 @@ async function pickViaUi(page, g, key, title) {
   const item = modal.locator(`li.attachment[aria-label="${title}"]`)
   await item.waitFor({ timeout: 15000 })
   await item.click()
+  // The editor applies a pick only after its own `media/check` round trip, so
+  // wait for that response rather than a fixed delay: on a loaded fixture it
+  // has taken 953 ms, and a 700 ms sleep then read the form before the pick.
+  const checked = page.waitForResponse((r) => /media(%2F|\/)check/.test(r.url()), { timeout: 15000 })
   await modal.locator('.media-button-select').click()
-  await page.waitForTimeout(700)
+  await checked
+  await page.waitForTimeout(300)
 }
 
 const composite = (page, g) => page.evaluate((gid) => {
