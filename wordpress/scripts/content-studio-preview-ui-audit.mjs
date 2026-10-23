@@ -29,7 +29,7 @@ import { chromium } from 'playwright-core'
 import fs from 'node:fs'
 import path from 'node:path'
 import { assertFixture, INCONCLUSIVE } from './lib/fixture-guard.mjs'
-import { auditProvenance } from '../../scripts/lib/audit-provenance.mjs'
+import { auditProvenance, sourceVersions } from '../../scripts/lib/audit-provenance.mjs'
 
 const args = process.argv.slice(2)
 const opt = (n, d) => {
@@ -66,7 +66,8 @@ const BASE = (opt('--base', null) || process.env.GCALLS_FIXTURE_BASE || '').repl
   const fx = await assertFixture(BASE, {
     marker: process.env.GCALLS_FIXTURE_MARKER || undefined,
     commit: process.env.GCALLS_FIXTURE_COMMIT || undefined,
-    versions: { contentStudio: '0.2.12', reactShell: '0.3.14' },
+    // The versions this tree declares — never a literal that goes stale at a bump.
+    versions: (({ contentStudio, reactShell }) => ({ contentStudio, reactShell }))(sourceVersions()),
   })
   if (!fx.ok) process.exit(INCONCLUSIVE)
 }

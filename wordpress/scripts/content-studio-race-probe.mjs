@@ -37,6 +37,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { assertFixture, INCONCLUSIVE } from './lib/fixture-guard.mjs'
+import { sourceVersions } from '../../scripts/lib/audit-provenance.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const MANIFEST = `${ROOT}/wordpress/wp-content/plugins/gcalls-react-shell/content-manifest.json`
@@ -62,7 +63,8 @@ const BASE = (opt('--base', null) || process.env.GCALLS_FIXTURE_BASE || '').repl
   const fx = await assertFixture(BASE, {
     marker: process.env.GCALLS_FIXTURE_MARKER || undefined,
     commit: process.env.GCALLS_FIXTURE_COMMIT || undefined,
-    versions: { contentStudio: '0.2.12', reactShell: '0.3.14' },
+    // The versions this tree declares — never a literal that goes stale at a bump.
+    versions: (({ contentStudio, reactShell }) => ({ contentStudio, reactShell }))(sourceVersions()),
   })
   if (!fx.ok) process.exit(INCONCLUSIVE)
 }

@@ -26,7 +26,10 @@ const HEADERS = {
   core: 'wordpress/wp-content/plugins/gcalls-core/gcalls-core.php',
 }
 
-function sourceVersions(repo) {
+const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..')
+
+/** CS / Shell / Theme / Core versions as the tree's own headers declare them. */
+export function sourceVersions(repo = REPO) {
   const out = {}
   for (const [key, file] of Object.entries(HEADERS)) {
     try {
