@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { previewStore } from './store';
+import { expandDottedFields } from './dotted';
+import { dottedFieldsFor } from './dottedFields';
 
 /**
  * Shape-guided merge: copies only the keys `defaults` already declares, and
@@ -95,8 +97,11 @@ export function useGcallsContent<T extends object>(route: string, section: strin
   const shellConfig = typeof window !== 'undefined' ? window.__GCALLS_SHELL_CONFIG__ : undefined;
   const bootstrap = shellConfig?.routePath === route ? shellConfig.gcallsContent : undefined;
 
+  // Content Studio stores a dotted key (`primaryCta.label`) flat; the
+  // components declare it nested. Expand only what the manifest declares here.
+  const dotted = dottedFieldsFor(route, section);
   const publishedRaw = bootstrap?.publishedContent?.sections?.[section];
-  const publishedContent = mergeKnown(defaults, publishedRaw);
+  const publishedContent = mergeKnown(defaults, expandDottedFields(publishedRaw, dotted));
 
   const isPreviewTarget = !!bootstrap?.previewMode;
 
@@ -110,5 +115,5 @@ export function useGcallsContent<T extends object>(route: string, section: strin
     return publishedContent;
   }
 
-  return mergeKnown(publishedContent, previewOverride);
+  return mergeKnown(publishedContent, expandDottedFields(previewOverride, dotted));
 }
