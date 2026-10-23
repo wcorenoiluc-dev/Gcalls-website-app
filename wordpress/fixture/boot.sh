@@ -57,9 +57,16 @@ cat > "$MARKER_DIR/marker.php" <<PHP
 );
 PHP
 
+# WordPress is pinned. "latest" moved the fixture from 7.1.1 to 7.1.3 between
+# two runs of the same commit, and on 7.1.3 php-wasm's heap fails (sqlite
+# close, "memory access out of bounds") after a few harness requests — the
+# media matrix and composite suites died on their first cases. Production
+# runs 7.1.3 on real PHP + MariaDB; this pin is about the WASM runtime, and
+# it is the version every P3 gate was measured on.
+WP_VERSION="7.1.1"
 LOG="$RUN_DIR/fixture-$PORT.log"
 nohup node "$ROOT/node_modules/@wp-playground/cli/wp-playground.js" server \
-  --php 8.3 --port "$PORT" \
+  --php 8.3 --wp "$WP_VERSION" --port "$PORT" \
   --mount "$ROOT/wordpress/wp-content/plugins/gcalls-core:/wordpress/wp-content/plugins/gcalls-core" \
   --mount "$ROOT/wordpress/wp-content/plugins/gcalls-react-shell:/wordpress/wp-content/plugins/gcalls-react-shell" \
   --mount "$ROOT/wordpress/wp-content/plugins/gcalls-content-studio:/wordpress/wp-content/plugins/gcalls-content-studio" \

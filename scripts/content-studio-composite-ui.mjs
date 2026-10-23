@@ -42,7 +42,7 @@ const check = (name, pass, detail = '') => checks.push({ name, pass, detail: Str
 const json = (url) => JSON.parse(execFileSync('curl', ['-fsS', url], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }))
 
 const identity = json(`${BASE}/?gcalls_fixture_identity=1`)
-const provenance = auditProvenance(BASE, { root: ROOT })
+const provenance = auditProvenance(BASE, { root: ROOT, identity })
 check('provenance: the editor under test is THIS working tree',
   provenance.sourceCommit.slice(0, 7) === String(identity.sourceCommit).slice(0, 7),
   `${provenance.sourceCommit.slice(0, 7)} vs ${identity.sourceCommit}`)

@@ -52,7 +52,7 @@ const json = async (url) => JSON.parse(execFileSync('curl', ['-fsS', url], { enc
 /* ── Provenance, before anything is measured ──────────────────────────── */
 
 const identity = await json(`${BASE}/?gcalls_fixture_identity=1`)
-const provenance = auditProvenance(BASE, { root: ROOT })
+const provenance = auditProvenance(BASE, { root: ROOT, identity })
 if (provenance.sourceCommit.slice(0, 7) !== String(identity.sourceCommit).slice(0, 7)) {
   check('provenance: the fixture is THIS working tree', false, `${provenance.sourceCommit.slice(0, 7)} vs ${identity.sourceCommit}`)
 } else {

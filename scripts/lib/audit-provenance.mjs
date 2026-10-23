@@ -38,7 +38,7 @@ function sourceVersions(repo) {
   return out
 }
 
-export function auditProvenance(base, { root, port = null } = {}) {
+export function auditProvenance(base, { root, port = null, identity: known = null } = {}) {
   // The pidfile is the one for the port actually measured, never a fixed 9777.
   if (port === null && base) port = new URL(base).port || null
   const repo = root ?? process.cwd()
@@ -50,8 +50,14 @@ export function auditProvenance(base, { root, port = null } = {}) {
     }
   }
 
-  let identity = null
-  if (base) {
+  /*
+   * A suite that has already read the fixture's identity passes it in. On the
+   * Playground fixture an extra request is not free: php-wasm's heap fails at
+   * a request count, and one more identity read moved the media matrix's
+   * crash forward into its own run.
+   */
+  let identity = known
+  if (!identity && base) {
     try {
       identity = JSON.parse(execFileSync('curl', ['-fsS', '--max-time', '20', `${base}/?gcalls_fixture_identity=1`], { encoding: 'utf8' }))
     } catch {
