@@ -75,12 +75,12 @@ const CASES = [
     route: 'blog', section: 'finalCta',
     fields: { 'primaryCta.label': 'Nhận tư vấn từ Blog ợ', 'primaryCta.path': '/referral/' },
     /*
-     * FinalCtaBand routes to the canonical lead form whenever the page passes
-     * a lead context, and Blog does — so primaryCta.path is accepted, stored
-     * and deliberately not the href. The label is the dotted field this
-     * proves; the href proves the lead routing survived.
+     * Blog passes a lead context, so the default path (the contact route)
+     * becomes the lead form with that context. Any other published path is
+     * the href as given — it used to be dropped for the lead form, which is
+     * the defect scripts/url-fields-render.mjs covers for all 21 such fields.
      */
-    expect: [{ kind: 'link', label: 'Blog finalCta (primaryCta.label, lead-form href)', text: 'Nhận tư vấn từ Blog ợ', hrefPrefix: '/lien-he/?intent=', dotted: true }],
+    expect: [{ kind: 'link', label: 'Blog finalCta (primaryCta.label + primaryCta.path → href)', text: 'Nhận tư vấn từ Blog ợ', href: '/referral/', dotted: true }],
   },
 ]
 // home's defaults carry image slots as null; send only what the schema keeps.
