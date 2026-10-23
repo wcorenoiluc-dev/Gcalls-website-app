@@ -28,6 +28,7 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
+import { auditProvenance } from './lib/audit-provenance.mjs'
 
 const args = process.argv.slice(2)
 const opt = (n, d) => {
@@ -360,6 +361,7 @@ for (const page of editable) {
 }
 
 const summary = {
+  provenance: auditProvenance(null),
   generatedAt: new Date().toISOString(), breakCase: BREAK,
   editableRoutes: editable.length, totalRoutes: pages.length,
   checks: checks.length, passed: checks.length - failures.length, failed: failures.length,

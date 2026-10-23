@@ -14,6 +14,7 @@ import { pathToFileURL } from 'node:url'
 import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { auditProvenance } from './lib/audit-provenance.mjs'
 
 const out = join(mkdtempSync(join(tmpdir(), 'gcalls-media-')), 'media.mjs')
 await build({
@@ -142,4 +143,4 @@ if (failures.length) {
   process.exit(1)
 }
 console.log('PASS — default wins on doubt, legacy rows are unchanged, nothing broken ever renders.')
-writeFileSync('scripts/media-contract-results.json', JSON.stringify({ pass, total, failures }, null, 2))
+writeFileSync('scripts/media-contract-results.json', JSON.stringify({ provenance: auditProvenance(null), pass, total, failures }, null, 2))

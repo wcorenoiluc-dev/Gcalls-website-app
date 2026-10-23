@@ -20,6 +20,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { chromium } from 'playwright-core'
+import { auditProvenance } from './lib/audit-provenance.mjs'
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const arg = (name, fallback = null) => {
@@ -51,17 +52,7 @@ const json = async (url) => JSON.parse(execFileSync('curl', ['-fsS', url], { enc
 /* ── Provenance, before anything is measured ──────────────────────────── */
 
 const identity = await json(`${BASE}/?gcalls_fixture_identity=1`)
-const provenance = {
-  base: BASE,
-  marker: identity.marker,
-  pid: fs.existsSync(path.join(ROOT, `wordpress/fixture/.run/fixture-${new URL(BASE).port}.pid`))
-    ? Number(fs.readFileSync(path.join(ROOT, `wordpress/fixture/.run/fixture-${new URL(BASE).port}.pid`), 'utf8').trim())
-    : null,
-  sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim(),
-  fixtureCommit: identity.sourceCommit,
-  versions: identity.versions,
-  measuredAt: new Date().toISOString(),
-}
+const provenance = auditProvenance(BASE, { root: ROOT })
 if (provenance.sourceCommit.slice(0, 7) !== String(identity.sourceCommit).slice(0, 7)) {
   check('provenance: the fixture is THIS working tree', false, `${provenance.sourceCommit.slice(0, 7)} vs ${identity.sourceCommit}`)
 } else {

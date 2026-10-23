@@ -17,7 +17,7 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
-import { execFileSync } from 'node:child_process'
+import { auditProvenance } from './lib/audit-provenance.mjs'
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const arg = (name) => {
@@ -156,13 +156,8 @@ if (MISSING.length) failures.push(`missing: ${MISSING.slice(0, 6).join(', ')}`)
  */
 const identityFile = typeof arg('identity') === 'string' ? arg('identity') : null
 const identity = identityFile && fs.existsSync(identityFile) ? JSON.parse(fs.readFileSync(identityFile, 'utf8')) : null
-const provenance = {
-  sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim(),
-  branch: execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim(),
-  dirty: execFileSync('git', ['status', '--porcelain'], { cwd: ROOT, encoding: 'utf8' }).trim().length > 0,
-  fixture: identity,
-  measuredAt: new Date().toISOString(),
-}
+// `fixture` is the identity file a caller passed, when there was one.
+const provenance = { ...auditProvenance(null, { root: ROOT }), fixture: identity }
 
 const out = { suite: 'P2 media coverage gates', provenance, gates, failures }
 fs.writeFileSync(path.join(ROOT, 'scripts/media-coverage-gates-results.json'), JSON.stringify(out, null, 2) + '\n')

@@ -73,7 +73,8 @@
     "test:fixture-ownership": "node scripts/fixture-ownership-controls.mjs",
     "test:child-preservation": "node scripts/content-studio-child-preservation.mjs",
     "test:responsive-sweep": "node scripts/fixture-responsive-sweep.mjs",
-    "test:fixture-suites": "node scripts/run-fixture-suites.mjs"
+    "test:fixture-suites": "node scripts/run-fixture-suites.mjs",
+    "test:text-orphans": "node scripts/content-text-orphan-audit.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "1.2.3",

@@ -16,6 +16,28 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 
+/** Audit result files: `scripts/<suite>-results.json`. */
+const ARTIFACT = /^scripts\/[^/]+-results\.json$/
+
+const HEADERS = {
+  contentStudio: 'wordpress/wp-content/plugins/gcalls-content-studio/gcalls-content-studio.php',
+  reactShell: 'wordpress/wp-content/plugins/gcalls-react-shell/gcalls-react-shell.php',
+  theme: 'wordpress/wp-content/themes/gcalls-theme/style.css',
+  core: 'wordpress/wp-content/plugins/gcalls-core/gcalls-core.php',
+}
+
+function sourceVersions(repo) {
+  const out = {}
+  for (const [key, file] of Object.entries(HEADERS)) {
+    try {
+      out[key] = fs.readFileSync(path.join(repo, file), 'utf8').match(/^[ \t/*#@]*Version:\s*([0-9][0-9A-Za-z.\-]*)/m)?.[1] ?? null
+    } catch {
+      out[key] = null
+    }
+  }
+  return out
+}
+
 export function auditProvenance(base, { root, port = null } = {}) {
   // The pidfile is the one for the port actually measured, never a fixed 9777.
   if (port === null && base) port = new URL(base).port || null
@@ -39,6 +61,24 @@ export function auditProvenance(base, { root, port = null } = {}) {
 
   const pidFile = port ? path.join(repo, `wordpress/fixture/.run/fixture-${port}.pid`) : null
   const sourceCommit = git('rev-parse', 'HEAD')
+  /*
+   * Result artifacts are what the audits write, not what they measure. Counting
+   * them made every suite after the first in a run report a dirty tree, so a
+   * real uncommitted source change was indistinguishable from a sibling
+   * suite's output. Everything else still counts, untracked files included.
+   */
+  let porcelain = ''
+  try {
+    // Not git(): its trim() would eat the status column of the first line.
+    porcelain = execFileSync('git', ['status', '--porcelain=v1', '-uall'], { cwd: repo, encoding: 'utf8' })
+  } catch {
+    porcelain = '?? <git status failed>'
+  }
+  const dirtyPaths = porcelain
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => line.slice(3))
+    .filter((p) => !ARTIFACT.test(p))
 
   return {
     base: base ?? null,
@@ -47,7 +87,8 @@ export function auditProvenance(base, { root, port = null } = {}) {
     sourceCommit,
     sourceBranch: git('rev-parse', '--abbrev-ref', 'HEAD'),
     // A dirty tree means the artifact describes something no commit contains.
-    sourceDirty: (git('status', '--porcelain') ?? '').length > 0,
+    sourceDirty: dirtyPaths.length > 0,
+    dirtyPaths,
     fixtureCommit: identity?.sourceCommit ?? null,
     /*
      * `null`, not `false`, when there is no fixture to compare against — a
@@ -56,6 +97,8 @@ export function auditProvenance(base, { root, port = null } = {}) {
      */
     matchesSource: identity ? String(identity.sourceCommit).slice(0, 7) === String(sourceCommit).slice(0, 7) : null,
     versions: identity?.versions ?? null,
+    // What the tree itself declares — the only versions a disk audit has.
+    sourceVersions: sourceVersions(repo),
     measuredAt: new Date().toISOString(),
   }
 }
