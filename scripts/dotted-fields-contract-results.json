@@ -1,0 +1,322 @@
+{
+  "suite": "dotted fields contract",
+  "provenance": {
+    "base": null,
+    "marker": null,
+    "pid": null,
+    "sourceCommit": "34882ac936c6614c6161c1688ca7a736d1d6e6b0",
+    "sourceBranch": "feature/international-industries-resources-content",
+    "sourceDirty": false,
+    "dirtyPaths": [],
+    "fixtureCommit": null,
+    "matchesSource": null,
+    "versions": null,
+    "sourceVersions": {
+      "contentStudio": "0.2.12",
+      "reactShell": "0.3.14",
+      "theme": "0.8.8",
+      "core": "0.9.7"
+    },
+    "measuredAt": "2026-10-23T06:00:51.278Z"
+  },
+  "total": 34,
+  "passed": 34,
+  "registry": {
+    "dotted": 193,
+    "consumable": 193,
+    "gaps": []
+  },
+  "controls": [
+    {
+      "name": "no-unflatten",
+      "target": "flat payload renders",
+      "fired": true,
+      "failedGroups": [
+        "flat payload renders",
+        "flat wins over nested",
+        "false, 0, empty string and null survive",
+        "arrays and image objects survive",
+        "prototype pollution refused",
+        "undeclared dotted keys stay flat"
+      ]
+    },
+    {
+      "name": "precedence-reversed",
+      "target": "flat wins over nested",
+      "fired": true,
+      "failedGroups": [
+        "flat wins over nested",
+        "prototype pollution refused",
+        "route and section scope"
+      ]
+    },
+    {
+      "name": "falsy-dropped",
+      "target": "false, 0, empty string and null survive",
+      "fired": true,
+      "failedGroups": [
+        "false, 0, empty string and null survive",
+        "route and section scope"
+      ]
+    },
+    {
+      "name": "array-broken",
+      "target": "arrays and image objects survive",
+      "fired": true,
+      "failedGroups": [
+        "flat payload renders",
+        "arrays and image objects survive",
+        "prototype pollution refused",
+        "route and section scope"
+      ]
+    },
+    {
+      "name": "proto-accepted",
+      "target": "prototype pollution refused",
+      "fired": true,
+      "failedGroups": [
+        "flat wins over nested",
+        "prototype pollution refused",
+        "route and section scope",
+        "key order does not change the result",
+        "input is never mutated"
+      ]
+    },
+    {
+      "name": "wrong-scope",
+      "target": "route and section scope",
+      "fired": true,
+      "failedGroups": [
+        "false, 0, empty string and null survive",
+        "arrays and image objects survive",
+        "route and section scope"
+      ]
+    },
+    {
+      "name": "undeclared-accepted",
+      "target": "undeclared dotted keys stay flat",
+      "fired": true,
+      "failedGroups": [
+        "route and section scope",
+        "undeclared dotted keys stay flat"
+      ]
+    },
+    {
+      "name": "order-dependent",
+      "target": "key order does not change the result",
+      "fired": true,
+      "failedGroups": [
+        "prototype pollution refused",
+        "route and section scope",
+        "key order does not change the result"
+      ]
+    }
+  ],
+  "inertControls": 0,
+  "checks": [
+    {
+      "group": "flat payload renders",
+      "label": "CTA label",
+      "pass": true,
+      "detail": "Đăng ký tư vấn ngay"
+    },
+    {
+      "group": "flat payload renders",
+      "label": "CTA path",
+      "pass": true,
+      "detail": "/bang-gia/"
+    },
+    {
+      "group": "flat payload renders",
+      "label": "before.steps",
+      "pass": true,
+      "detail": "[\"Gọi thủ công\",\"Ghi chú rời rạc\"]"
+    },
+    {
+      "group": "flat payload renders",
+      "label": "untouched siblings keep defaults",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "flat payload renders",
+      "label": "Unicode code points exact",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "flat wins over nested",
+      "label": "flat value wins",
+      "pass": true,
+      "detail": "{\"label\":\"flat\",\"path\":\"/giu-nguyen/\"}"
+    },
+    {
+      "group": "flat wins over nested",
+      "label": "nested sibling kept",
+      "pass": true,
+      "detail": "{\"label\":\"flat\",\"path\":\"/giu-nguyen/\"}"
+    },
+    {
+      "group": "false, 0, empty string and null survive",
+      "label": "false",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "false, 0, empty string and null survive",
+      "label": "0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "false, 0, empty string and null survive",
+      "label": "empty string",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "false, 0, empty string and null survive",
+      "label": "null",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "arrays and image objects survive",
+      "label": "string array",
+      "pass": true,
+      "detail": "[\"một\",\"hai\",\"ba\"]"
+    },
+    {
+      "group": "arrays and image objects survive",
+      "label": "object array",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "arrays and image objects survive",
+      "label": "image object",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "arrays and image objects survive",
+      "label": "repeater through mergeKnown",
+      "pass": true,
+      "detail": "[{\"label\":\"Gcalls CX\",\"path\":\"/gcalls-cx/\"},{\"label\":\"Bảng giá\",\"path\":\"/bang-gia/\"}]"
+    },
+    {
+      "group": "prototype pollution refused",
+      "label": "Object.prototype untouched",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "prototype pollution refused",
+      "label": "result has the ordinary prototype",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "prototype pollution refused",
+      "label": "no own __proto__ key copied",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "prototype pollution refused",
+      "label": "no prototype or constructor path built",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "prototype pollution refused",
+      "label": "unsafe paths refused by dottedPath",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "prototype pollution refused",
+      "label": "the safe key beside them still expands",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "prototype pollution refused",
+      "label": "inherited key not read",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "route and section scope",
+      "label": "registry has /san-pham/ hero",
+      "pass": true,
+      "detail": "[\"primaryCta.label\",\"secondaryCta.label\",\"secondaryCta.path\"]"
+    },
+    {
+      "group": "route and section scope",
+      "label": "a section-exclusive key exists to test with",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "route and section scope",
+      "label": "no route bleeds into home",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "route and section scope",
+      "label": "unknown section is undefined",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "route and section scope",
+      "label": "prototype keys are not registry entries",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "route and section scope",
+      "label": "'primaryCta.path' is not expanded for a section that does not declare it",
+      "pass": true,
+      "detail": "{\"primaryCta.path\":\"khác\"}"
+    },
+    {
+      "group": "route and section scope",
+      "label": "home (no dotted keys) is returned as is",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "undeclared dotted keys stay flat",
+      "label": "declared expanded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "undeclared dotted keys stay flat",
+      "label": "undeclared not expanded",
+      "pass": true,
+      "detail": "{\"foo.bar\":1,\"tracking.id\":\"x\",\"primaryCta\":{\"label\":\"ok\"}}"
+    },
+    {
+      "group": "key order does not change the result",
+      "label": "every order gives one result",
+      "pass": true,
+      "detail": "1 distinct"
+    },
+    {
+      "group": "key order does not change the result",
+      "label": "declared order does not matter either",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "group": "input is never mutated",
+      "label": "source unchanged",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

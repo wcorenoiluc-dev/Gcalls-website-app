@@ -4,7 +4,7 @@
     "base": null,
     "marker": null,
     "pid": null,
-    "sourceCommit": "9d9158b6884fe4c4e2efb22c3074f1b7d28cd581",
+    "sourceCommit": "34882ac936c6614c6161c1688ca7a736d1d6e6b0",
     "sourceBranch": "feature/international-industries-resources-content",
     "sourceDirty": false,
     "dirtyPaths": [],
@@ -17,7 +17,7 @@
       "theme": "0.8.8",
       "core": "0.9.7"
     },
-    "measuredAt": "2026-10-23T04:22:40.827Z",
+    "measuredAt": "2026-10-23T06:00:46.479Z",
     "fixture": null
   },
   "gates": {

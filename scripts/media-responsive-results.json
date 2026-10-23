@@ -1,5 +1,36 @@
 {
+  "provenance": {
+    "base": "http://127.0.0.1:9800",
+    "marker": "gcfx-1792737908-6730-79344",
+    "pid": 79356,
+    "sourceCommit": "34882ac936c6614c6161c1688ca7a736d1d6e6b0",
+    "sourceBranch": "feature/international-industries-resources-content",
+    "sourceDirty": false,
+    "dirtyPaths": [],
+    "fixtureCommit": "34882ac",
+    "matchesSource": true,
+    "versions": {
+      "contentStudio": "0.2.12",
+      "reactShell": "0.3.14",
+      "core": "0.9.7",
+      "theme": "0.8.8",
+      "wordpress": "7.1.1",
+      "php": "8.3.0-dev"
+    },
+    "sourceVersions": {
+      "contentStudio": "0.2.12",
+      "reactShell": "0.3.14",
+      "theme": "0.8.8",
+      "core": "0.9.7"
+    },
+    "measuredAt": "2026-10-23T06:47:46.060Z"
+  },
   "checks": [
+    {
+      "name": "[home 1440x1080] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/"
+    },
     {
       "name": "[home 1440x1080] no horizontal overflow",
       "pass": true,
@@ -14,6 +45,36 @@
       "name": "[home 1440x1080] no empty visual columns",
       "pass": true,
       "detail": "0"
+    },
+    {
+      "name": "[home 1440x1080] contain stays contain",
+      "pass": true,
+      "detail": "objectFit=contain"
+    },
+    {
+      "name": "[home 1440x1080] contain is not cropped",
+      "pass": true,
+      "detail": "box=576x576 intrinsic=1x1"
+    },
+    {
+      "name": "[home 1440x1080] visual does not overflow",
+      "pass": true,
+      "detail": "contain 576px"
+    },
+    {
+      "name": "[home 1440x1080] natural does not force object-fit",
+      "pass": true,
+      "detail": "objectFit=fill"
+    },
+    {
+      "name": "[home 1440x1080] visual does not overflow",
+      "pass": true,
+      "detail": "natural 560px"
+    },
+    {
+      "name": "[home 1440x900] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/"
     },
     {
       "name": "[home 1440x900] no horizontal overflow",
@@ -31,6 +92,36 @@
       "detail": "0"
     },
     {
+      "name": "[home 1440x900] contain stays contain",
+      "pass": true,
+      "detail": "objectFit=contain"
+    },
+    {
+      "name": "[home 1440x900] contain is not cropped",
+      "pass": true,
+      "detail": "box=576x576 intrinsic=1x1"
+    },
+    {
+      "name": "[home 1440x900] visual does not overflow",
+      "pass": true,
+      "detail": "contain 576px"
+    },
+    {
+      "name": "[home 1440x900] natural does not force object-fit",
+      "pass": true,
+      "detail": "objectFit=fill"
+    },
+    {
+      "name": "[home 1440x900] visual does not overflow",
+      "pass": true,
+      "detail": "natural 560px"
+    },
+    {
+      "name": "[home 1280x1024] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/"
+    },
+    {
       "name": "[home 1280x1024] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=1280 clientW=1280 "
@@ -44,6 +135,36 @@
       "name": "[home 1280x1024] no empty visual columns",
       "pass": true,
       "detail": "0"
+    },
+    {
+      "name": "[home 1280x1024] contain stays contain",
+      "pass": true,
+      "detail": "objectFit=contain"
+    },
+    {
+      "name": "[home 1280x1024] contain is not cropped",
+      "pass": true,
+      "detail": "box=576x576 intrinsic=1x1"
+    },
+    {
+      "name": "[home 1280x1024] visual does not overflow",
+      "pass": true,
+      "detail": "contain 576px"
+    },
+    {
+      "name": "[home 1280x1024] natural does not force object-fit",
+      "pass": true,
+      "detail": "objectFit=fill"
+    },
+    {
+      "name": "[home 1280x1024] visual does not overflow",
+      "pass": true,
+      "detail": "natural 560px"
+    },
+    {
+      "name": "[home 1280x800] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/"
     },
     {
       "name": "[home 1280x800] no horizontal overflow",
@@ -61,6 +182,36 @@
       "detail": "0"
     },
     {
+      "name": "[home 1280x800] contain stays contain",
+      "pass": true,
+      "detail": "objectFit=contain"
+    },
+    {
+      "name": "[home 1280x800] contain is not cropped",
+      "pass": true,
+      "detail": "box=576x576 intrinsic=1x1"
+    },
+    {
+      "name": "[home 1280x800] visual does not overflow",
+      "pass": true,
+      "detail": "contain 576px"
+    },
+    {
+      "name": "[home 1280x800] natural does not force object-fit",
+      "pass": true,
+      "detail": "objectFit=fill"
+    },
+    {
+      "name": "[home 1280x800] visual does not overflow",
+      "pass": true,
+      "detail": "natural 560px"
+    },
+    {
+      "name": "[home 1100x900] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/"
+    },
+    {
       "name": "[home 1100x900] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=1100 clientW=1100 "
@@ -74,6 +225,36 @@
       "name": "[home 1100x900] no empty visual columns",
       "pass": true,
       "detail": "0"
+    },
+    {
+      "name": "[home 1100x900] contain stays contain",
+      "pass": true,
+      "detail": "objectFit=contain"
+    },
+    {
+      "name": "[home 1100x900] contain is not cropped",
+      "pass": true,
+      "detail": "box=486x486 intrinsic=1x1"
+    },
+    {
+      "name": "[home 1100x900] visual does not overflow",
+      "pass": true,
+      "detail": "contain 486px"
+    },
+    {
+      "name": "[home 1100x900] natural does not force object-fit",
+      "pass": true,
+      "detail": "objectFit=fill"
+    },
+    {
+      "name": "[home 1100x900] visual does not overflow",
+      "pass": true,
+      "detail": "natural 486px"
+    },
+    {
+      "name": "[home 900x900] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/"
     },
     {
       "name": "[home 900x900] no horizontal overflow",
@@ -91,6 +272,36 @@
       "detail": "0"
     },
     {
+      "name": "[home 900x900] contain stays contain",
+      "pass": true,
+      "detail": "objectFit=contain"
+    },
+    {
+      "name": "[home 900x900] contain is not cropped",
+      "pass": true,
+      "detail": "box=424x424 intrinsic=1x1"
+    },
+    {
+      "name": "[home 900x900] visual does not overflow",
+      "pass": true,
+      "detail": "contain 424px"
+    },
+    {
+      "name": "[home 900x900] natural does not force object-fit",
+      "pass": true,
+      "detail": "objectFit=fill"
+    },
+    {
+      "name": "[home 900x900] visual does not overflow",
+      "pass": true,
+      "detail": "natural 860px"
+    },
+    {
+      "name": "[home 768x1024] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/"
+    },
+    {
       "name": "[home 768x1024] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=768 clientW=768 "
@@ -106,6 +317,36 @@
       "detail": "0"
     },
     {
+      "name": "[home 768x1024] contain stays contain",
+      "pass": true,
+      "detail": "objectFit=contain"
+    },
+    {
+      "name": "[home 768x1024] contain is not cropped",
+      "pass": true,
+      "detail": "box=358x358 intrinsic=1x1"
+    },
+    {
+      "name": "[home 768x1024] visual does not overflow",
+      "pass": true,
+      "detail": "contain 358px"
+    },
+    {
+      "name": "[home 768x1024] natural does not force object-fit",
+      "pass": true,
+      "detail": "objectFit=fill"
+    },
+    {
+      "name": "[home 768x1024] visual does not overflow",
+      "pass": true,
+      "detail": "natural 728px"
+    },
+    {
+      "name": "[home 390x844] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/"
+    },
+    {
       "name": "[home 390x844] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=390 clientW=390 div.absolute rounded-full, div.absolute rounded-full"
@@ -119,6 +360,36 @@
       "name": "[home 390x844] no empty visual columns",
       "pass": true,
       "detail": "0"
+    },
+    {
+      "name": "[home 390x844] contain stays contain",
+      "pass": true,
+      "detail": "objectFit=contain"
+    },
+    {
+      "name": "[home 390x844] contain is not cropped",
+      "pass": true,
+      "detail": "box=169x169 intrinsic=1x1"
+    },
+    {
+      "name": "[home 390x844] visual does not overflow",
+      "pass": true,
+      "detail": "contain 169px"
+    },
+    {
+      "name": "[home 390x844] natural does not force object-fit",
+      "pass": true,
+      "detail": "objectFit=fill"
+    },
+    {
+      "name": "[home 390x844] visual does not overflow",
+      "pass": true,
+      "detail": "natural 350px"
+    },
+    {
+      "name": "[gcallsPlus 1440x1080] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/gcalls-plus-webphone/"
     },
     {
       "name": "[gcallsPlus 1440x1080] no horizontal overflow",
@@ -151,6 +422,11 @@
       "detail": "contain 1px"
     },
     {
+      "name": "[gcallsPlus 1440x900] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/gcalls-plus-webphone/"
+    },
+    {
       "name": "[gcallsPlus 1440x900] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=1440 clientW=1440 "
@@ -179,6 +455,11 @@
       "name": "[gcallsPlus 1440x900] visual does not overflow",
       "pass": true,
       "detail": "contain 1px"
+    },
+    {
+      "name": "[gcallsPlus 1280x1024] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/gcalls-plus-webphone/"
     },
     {
       "name": "[gcallsPlus 1280x1024] no horizontal overflow",
@@ -211,6 +492,11 @@
       "detail": "contain 1px"
     },
     {
+      "name": "[gcallsPlus 1280x800] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/gcalls-plus-webphone/"
+    },
+    {
       "name": "[gcallsPlus 1280x800] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=1280 clientW=1280 "
@@ -239,6 +525,11 @@
       "name": "[gcallsPlus 1280x800] visual does not overflow",
       "pass": true,
       "detail": "contain 1px"
+    },
+    {
+      "name": "[gcallsPlus 1100x900] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/gcalls-plus-webphone/"
     },
     {
       "name": "[gcallsPlus 1100x900] no horizontal overflow",
@@ -271,6 +562,11 @@
       "detail": "contain 1px"
     },
     {
+      "name": "[gcallsPlus 900x900] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/gcalls-plus-webphone/"
+    },
+    {
       "name": "[gcallsPlus 900x900] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=900 clientW=900 "
@@ -299,6 +595,11 @@
       "name": "[gcallsPlus 900x900] visual does not overflow",
       "pass": true,
       "detail": "contain 1px"
+    },
+    {
+      "name": "[gcallsPlus 768x1024] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/gcalls-plus-webphone/"
     },
     {
       "name": "[gcallsPlus 768x1024] no horizontal overflow",
@@ -331,6 +632,11 @@
       "detail": "contain 1px"
     },
     {
+      "name": "[gcallsPlus 390x844] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/gcalls-plus-webphone/"
+    },
+    {
       "name": "[gcallsPlus 390x844] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=390 clientW=390 "
@@ -359,6 +665,11 @@
       "name": "[gcallsPlus 390x844] visual does not overflow",
       "pass": true,
       "detail": "contain 1px"
+    },
+    {
+      "name": "[hubspot 1440x1080] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/tich-hop/hubspot/"
     },
     {
       "name": "[hubspot 1440x1080] no horizontal overflow",
@@ -391,6 +702,11 @@
       "detail": "contain 380px"
     },
     {
+      "name": "[hubspot 1440x900] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/tich-hop/hubspot/"
+    },
+    {
       "name": "[hubspot 1440x900] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=1440 clientW=1440 "
@@ -419,6 +735,11 @@
       "name": "[hubspot 1440x900] visual does not overflow",
       "pass": true,
       "detail": "contain 380px"
+    },
+    {
+      "name": "[hubspot 1280x1024] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/tich-hop/hubspot/"
     },
     {
       "name": "[hubspot 1280x1024] no horizontal overflow",
@@ -451,6 +772,11 @@
       "detail": "contain 380px"
     },
     {
+      "name": "[hubspot 1280x800] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/tich-hop/hubspot/"
+    },
+    {
       "name": "[hubspot 1280x800] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=1280 clientW=1280 "
@@ -479,6 +805,11 @@
       "name": "[hubspot 1280x800] visual does not overflow",
       "pass": true,
       "detail": "contain 380px"
+    },
+    {
+      "name": "[hubspot 1100x900] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/tich-hop/hubspot/"
     },
     {
       "name": "[hubspot 1100x900] no horizontal overflow",
@@ -511,6 +842,11 @@
       "detail": "contain 380px"
     },
     {
+      "name": "[hubspot 900x900] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/tich-hop/hubspot/"
+    },
+    {
       "name": "[hubspot 900x900] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=900 clientW=900 "
@@ -539,6 +875,11 @@
       "name": "[hubspot 900x900] visual does not overflow",
       "pass": true,
       "detail": "contain 380px"
+    },
+    {
+      "name": "[hubspot 768x1024] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/tich-hop/hubspot/"
     },
     {
       "name": "[hubspot 768x1024] no horizontal overflow",
@@ -571,6 +912,11 @@
       "detail": "contain 380px"
     },
     {
+      "name": "[hubspot 390x844] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/tich-hop/hubspot/"
+    },
+    {
       "name": "[hubspot 390x844] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=390 clientW=390 "
@@ -601,6 +947,11 @@
       "detail": "contain 350px"
     },
     {
+      "name": "[crmIntegration 1440x1080] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/tong-dai-tich-hop-crm/"
+    },
+    {
       "name": "[crmIntegration 1440x1080] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=1440 clientW=1440 "
@@ -614,6 +965,26 @@
       "name": "[crmIntegration 1440x1080] no empty visual columns",
       "pass": true,
       "detail": "0"
+    },
+    {
+      "name": "[crmIntegration 1440x1080] contain stays contain",
+      "pass": true,
+      "detail": "objectFit=contain"
+    },
+    {
+      "name": "[crmIntegration 1440x1080] contain is not cropped",
+      "pass": true,
+      "detail": "box=580x580 intrinsic=1x1"
+    },
+    {
+      "name": "[crmIntegration 1440x1080] visual does not overflow",
+      "pass": true,
+      "detail": "contain 580px"
+    },
+    {
+      "name": "[crmIntegration 1440x900] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/tong-dai-tich-hop-crm/"
     },
     {
       "name": "[crmIntegration 1440x900] no horizontal overflow",
@@ -631,6 +1002,26 @@
       "detail": "0"
     },
     {
+      "name": "[crmIntegration 1440x900] contain stays contain",
+      "pass": true,
+      "detail": "objectFit=contain"
+    },
+    {
+      "name": "[crmIntegration 1440x900] contain is not cropped",
+      "pass": true,
+      "detail": "box=580x580 intrinsic=1x1"
+    },
+    {
+      "name": "[crmIntegration 1440x900] visual does not overflow",
+      "pass": true,
+      "detail": "contain 580px"
+    },
+    {
+      "name": "[crmIntegration 1280x1024] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/tong-dai-tich-hop-crm/"
+    },
+    {
       "name": "[crmIntegration 1280x1024] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=1280 clientW=1280 "
@@ -644,6 +1035,26 @@
       "name": "[crmIntegration 1280x1024] no empty visual columns",
       "pass": true,
       "detail": "0"
+    },
+    {
+      "name": "[crmIntegration 1280x1024] contain stays contain",
+      "pass": true,
+      "detail": "objectFit=contain"
+    },
+    {
+      "name": "[crmIntegration 1280x1024] contain is not cropped",
+      "pass": true,
+      "detail": "box=580x580 intrinsic=1x1"
+    },
+    {
+      "name": "[crmIntegration 1280x1024] visual does not overflow",
+      "pass": true,
+      "detail": "contain 580px"
+    },
+    {
+      "name": "[crmIntegration 1280x800] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/tong-dai-tich-hop-crm/"
     },
     {
       "name": "[crmIntegration 1280x800] no horizontal overflow",
@@ -661,6 +1072,26 @@
       "detail": "0"
     },
     {
+      "name": "[crmIntegration 1280x800] contain stays contain",
+      "pass": true,
+      "detail": "objectFit=contain"
+    },
+    {
+      "name": "[crmIntegration 1280x800] contain is not cropped",
+      "pass": true,
+      "detail": "box=580x580 intrinsic=1x1"
+    },
+    {
+      "name": "[crmIntegration 1280x800] visual does not overflow",
+      "pass": true,
+      "detail": "contain 580px"
+    },
+    {
+      "name": "[crmIntegration 1100x900] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/tong-dai-tich-hop-crm/"
+    },
+    {
       "name": "[crmIntegration 1100x900] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=1100 clientW=1100 "
@@ -674,6 +1105,26 @@
       "name": "[crmIntegration 1100x900] no empty visual columns",
       "pass": true,
       "detail": "0"
+    },
+    {
+      "name": "[crmIntegration 1100x900] contain stays contain",
+      "pass": true,
+      "detail": "objectFit=contain"
+    },
+    {
+      "name": "[crmIntegration 1100x900] contain is not cropped",
+      "pass": true,
+      "detail": "box=490x490 intrinsic=1x1"
+    },
+    {
+      "name": "[crmIntegration 1100x900] visual does not overflow",
+      "pass": true,
+      "detail": "contain 490px"
+    },
+    {
+      "name": "[crmIntegration 900x900] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/tong-dai-tich-hop-crm/"
     },
     {
       "name": "[crmIntegration 900x900] no horizontal overflow",
@@ -691,6 +1142,26 @@
       "detail": "0"
     },
     {
+      "name": "[crmIntegration 900x900] contain stays contain",
+      "pass": true,
+      "detail": "objectFit=contain"
+    },
+    {
+      "name": "[crmIntegration 900x900] contain is not cropped",
+      "pass": true,
+      "detail": "box=860x860 intrinsic=1x1"
+    },
+    {
+      "name": "[crmIntegration 900x900] visual does not overflow",
+      "pass": true,
+      "detail": "contain 860px"
+    },
+    {
+      "name": "[crmIntegration 768x1024] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/tong-dai-tich-hop-crm/"
+    },
+    {
       "name": "[crmIntegration 768x1024] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=768 clientW=768 "
@@ -706,6 +1177,26 @@
       "detail": "0"
     },
     {
+      "name": "[crmIntegration 768x1024] contain stays contain",
+      "pass": true,
+      "detail": "objectFit=contain"
+    },
+    {
+      "name": "[crmIntegration 768x1024] contain is not cropped",
+      "pass": true,
+      "detail": "box=728x728 intrinsic=1x1"
+    },
+    {
+      "name": "[crmIntegration 768x1024] visual does not overflow",
+      "pass": true,
+      "detail": "contain 728px"
+    },
+    {
+      "name": "[crmIntegration 390x844] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/tong-dai-tich-hop-crm/"
+    },
+    {
       "name": "[crmIntegration 390x844] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=390 clientW=390 "
@@ -719,6 +1210,26 @@
       "name": "[crmIntegration 390x844] no empty visual columns",
       "pass": true,
       "detail": "0"
+    },
+    {
+      "name": "[crmIntegration 390x844] contain stays contain",
+      "pass": true,
+      "detail": "objectFit=contain"
+    },
+    {
+      "name": "[crmIntegration 390x844] contain is not cropped",
+      "pass": true,
+      "detail": "box=350x350 intrinsic=1x1"
+    },
+    {
+      "name": "[crmIntegration 390x844] visual does not overflow",
+      "pass": true,
+      "detail": "contain 350px"
+    },
+    {
+      "name": "[gcallsCx 1440x1080] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/gcalls-cx/"
     },
     {
       "name": "[gcallsCx 1440x1080] no horizontal overflow",
@@ -751,6 +1262,11 @@
       "detail": "contain 560px"
     },
     {
+      "name": "[gcallsCx 1440x900] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/gcalls-cx/"
+    },
+    {
       "name": "[gcallsCx 1440x900] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=1440 clientW=1440 "
@@ -779,6 +1295,11 @@
       "name": "[gcallsCx 1440x900] visual does not overflow",
       "pass": true,
       "detail": "contain 560px"
+    },
+    {
+      "name": "[gcallsCx 1280x1024] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/gcalls-cx/"
     },
     {
       "name": "[gcallsCx 1280x1024] no horizontal overflow",
@@ -811,6 +1332,11 @@
       "detail": "contain 560px"
     },
     {
+      "name": "[gcallsCx 1280x800] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/gcalls-cx/"
+    },
+    {
       "name": "[gcallsCx 1280x800] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=1280 clientW=1280 "
@@ -839,6 +1365,11 @@
       "name": "[gcallsCx 1280x800] visual does not overflow",
       "pass": true,
       "detail": "contain 560px"
+    },
+    {
+      "name": "[gcallsCx 1100x900] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/gcalls-cx/"
     },
     {
       "name": "[gcallsCx 1100x900] no horizontal overflow",
@@ -871,6 +1402,11 @@
       "detail": "contain 490px"
     },
     {
+      "name": "[gcallsCx 900x900] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/gcalls-cx/"
+    },
+    {
       "name": "[gcallsCx 900x900] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=900 clientW=900 "
@@ -899,6 +1435,11 @@
       "name": "[gcallsCx 900x900] visual does not overflow",
       "pass": true,
       "detail": "contain 560px"
+    },
+    {
+      "name": "[gcallsCx 768x1024] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/gcalls-cx/"
     },
     {
       "name": "[gcallsCx 768x1024] no horizontal overflow",
@@ -931,6 +1472,11 @@
       "detail": "contain 560px"
     },
     {
+      "name": "[gcallsCx 390x844] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/gcalls-cx/"
+    },
+    {
       "name": "[gcallsCx 390x844] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=390 clientW=390 "
@@ -961,6 +1507,11 @@
       "detail": "contain 350px"
     },
     {
+      "name": "[blog 1440x1080] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/blog/"
+    },
+    {
       "name": "[blog 1440x1080] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=1440 clientW=1440 "
@@ -979,6 +1530,11 @@
       "name": "[blog 1440x1080] blog is not stuck in skeleton",
       "pass": true,
       "detail": "skeletons=0"
+    },
+    {
+      "name": "[blog 1440x900] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/blog/"
     },
     {
       "name": "[blog 1440x900] no horizontal overflow",
@@ -1001,6 +1557,11 @@
       "detail": "skeletons=0"
     },
     {
+      "name": "[blog 1280x1024] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/blog/"
+    },
+    {
       "name": "[blog 1280x1024] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=1280 clientW=1280 "
@@ -1019,6 +1580,11 @@
       "name": "[blog 1280x1024] blog is not stuck in skeleton",
       "pass": true,
       "detail": "skeletons=0"
+    },
+    {
+      "name": "[blog 1280x800] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/blog/"
     },
     {
       "name": "[blog 1280x800] no horizontal overflow",
@@ -1041,6 +1607,11 @@
       "detail": "skeletons=0"
     },
     {
+      "name": "[blog 1100x900] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/blog/"
+    },
+    {
       "name": "[blog 1100x900] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=1100 clientW=1100 "
@@ -1059,6 +1630,11 @@
       "name": "[blog 1100x900] blog is not stuck in skeleton",
       "pass": true,
       "detail": "skeletons=0"
+    },
+    {
+      "name": "[blog 900x900] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/blog/"
     },
     {
       "name": "[blog 900x900] no horizontal overflow",
@@ -1081,6 +1657,11 @@
       "detail": "skeletons=0"
     },
     {
+      "name": "[blog 768x1024] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/blog/"
+    },
+    {
       "name": "[blog 768x1024] no horizontal overflow",
       "pass": true,
       "detail": "scrollW=768 clientW=768 "
@@ -1099,6 +1680,11 @@
       "name": "[blog 768x1024] blog is not stuck in skeleton",
       "pass": true,
       "detail": "skeletons=0"
+    },
+    {
+      "name": "[blog 390x844] is the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/blog/"
     },
     {
       "name": "[blog 390x844] no horizontal overflow",
@@ -1123,14 +1709,14 @@
     {
       "name": "media mode actually rendered visuals to measure",
       "pass": true,
-      "detail": "measured 24 — seed the fixture with ?gcalls_m7_seed=1"
+      "detail": "measured 48 — seed the fixture with ?gcalls_m7_seed=1"
     }
   ],
   "perRoute": [
     {
       "route": "home",
       "vp": "1440x1080",
-      "visuals": 0,
+      "visuals": 2,
       "scrollW": 1440,
       "clientW": 1440,
       "broken": 0
@@ -1138,7 +1724,7 @@
     {
       "route": "home",
       "vp": "1440x900",
-      "visuals": 0,
+      "visuals": 2,
       "scrollW": 1440,
       "clientW": 1440,
       "broken": 0
@@ -1146,7 +1732,7 @@
     {
       "route": "home",
       "vp": "1280x1024",
-      "visuals": 0,
+      "visuals": 2,
       "scrollW": 1280,
       "clientW": 1280,
       "broken": 0
@@ -1154,7 +1740,7 @@
     {
       "route": "home",
       "vp": "1280x800",
-      "visuals": 0,
+      "visuals": 2,
       "scrollW": 1280,
       "clientW": 1280,
       "broken": 0
@@ -1162,7 +1748,7 @@
     {
       "route": "home",
       "vp": "1100x900",
-      "visuals": 0,
+      "visuals": 2,
       "scrollW": 1100,
       "clientW": 1100,
       "broken": 0
@@ -1170,7 +1756,7 @@
     {
       "route": "home",
       "vp": "900x900",
-      "visuals": 0,
+      "visuals": 2,
       "scrollW": 900,
       "clientW": 900,
       "broken": 0
@@ -1178,7 +1764,7 @@
     {
       "route": "home",
       "vp": "768x1024",
-      "visuals": 0,
+      "visuals": 2,
       "scrollW": 768,
       "clientW": 768,
       "broken": 0
@@ -1186,7 +1772,7 @@
     {
       "route": "home",
       "vp": "390x844",
-      "visuals": 0,
+      "visuals": 2,
       "scrollW": 390,
       "clientW": 390,
       "broken": 0
@@ -1322,7 +1908,7 @@
     {
       "route": "crmIntegration",
       "vp": "1440x1080",
-      "visuals": 0,
+      "visuals": 1,
       "scrollW": 1440,
       "clientW": 1440,
       "broken": 0
@@ -1330,7 +1916,7 @@
     {
       "route": "crmIntegration",
       "vp": "1440x900",
-      "visuals": 0,
+      "visuals": 1,
       "scrollW": 1440,
       "clientW": 1440,
       "broken": 0
@@ -1338,7 +1924,7 @@
     {
       "route": "crmIntegration",
       "vp": "1280x1024",
-      "visuals": 0,
+      "visuals": 1,
       "scrollW": 1280,
       "clientW": 1280,
       "broken": 0
@@ -1346,7 +1932,7 @@
     {
       "route": "crmIntegration",
       "vp": "1280x800",
-      "visuals": 0,
+      "visuals": 1,
       "scrollW": 1280,
       "clientW": 1280,
       "broken": 0
@@ -1354,7 +1940,7 @@
     {
       "route": "crmIntegration",
       "vp": "1100x900",
-      "visuals": 0,
+      "visuals": 1,
       "scrollW": 1100,
       "clientW": 1100,
       "broken": 0
@@ -1362,7 +1948,7 @@
     {
       "route": "crmIntegration",
       "vp": "900x900",
-      "visuals": 0,
+      "visuals": 1,
       "scrollW": 900,
       "clientW": 900,
       "broken": 0
@@ -1370,7 +1956,7 @@
     {
       "route": "crmIntegration",
       "vp": "768x1024",
-      "visuals": 0,
+      "visuals": 1,
       "scrollW": 768,
       "clientW": 768,
       "broken": 0
@@ -1378,7 +1964,7 @@
     {
       "route": "crmIntegration",
       "vp": "390x844",
-      "visuals": 0,
+      "visuals": 1,
       "scrollW": 390,
       "clientW": 390,
       "broken": 0
@@ -1512,8 +2098,8 @@
       "broken": 0
     }
   ],
-  "passed": 225,
-  "total": 225,
+  "passed": 337,
+  "total": 337,
   "brokenTotal": 0,
   "overflowTotal": 0,
   "breakCase": null

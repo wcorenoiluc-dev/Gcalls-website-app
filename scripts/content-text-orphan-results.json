@@ -1,21 +1,21 @@
 {
   "suite": "content text-field orphans",
   "provenance": {
-    "base": "http://127.0.0.1:9810",
-    "marker": "gcfx-1792728494-12772-25264",
-    "pid": 25283,
-    "sourceCommit": "9d9158b6884fe4c4e2efb22c3074f1b7d28cd581",
+    "base": "http://127.0.0.1:9860",
+    "marker": "gcfx-1792735910-23133-67746",
+    "pid": 67759,
+    "sourceCommit": "34882ac936c6614c6161c1688ca7a736d1d6e6b0",
     "sourceBranch": "feature/international-industries-resources-content",
     "sourceDirty": false,
     "dirtyPaths": [],
-    "fixtureCommit": "9d9158b",
+    "fixtureCommit": "34882ac",
     "matchesSource": true,
     "versions": {
       "contentStudio": "0.2.12",
       "reactShell": "0.3.14",
       "core": "0.9.7",
       "theme": "0.8.8",
-      "wordpress": "7.1.3",
+      "wordpress": "7.1.1",
       "php": "8.3.0-dev"
     },
     "sourceVersions": {
@@ -24,7 +24,7 @@
       "theme": "0.8.8",
       "core": "0.9.7"
     },
-    "measuredAt": "2026-10-23T04:10:58.565Z"
+    "measuredAt": "2026-10-23T06:14:27.248Z"
   },
   "control": null,
   "controlTarget": null,
@@ -34,7 +34,7 @@
   "sectionsConfigured": 240,
   "fieldsConfigured": 1955,
   "textFieldsProbed": 2661,
-  "orphanFields": 199,
+  "orphanFields": 0,
   "orphanConsumers": 0,
   "duplicateKeys": 0,
   "duplicates": {
@@ -43,7 +43,7 @@
     "routePaths": [],
     "sectionKeys": []
   },
-  "notRenderedInInitialView": 64,
+  "notRenderedInInitialView": 76,
   "inconclusive": [],
   "rows": [
     {
@@ -95,19 +95,13 @@
         "finalCta"
       ],
       "fieldsDeclared": 36,
-      "keysRead": 35,
-      "orphanFields": [
-        "hero.primaryCta.label (ctaLabel)",
-        "hero.secondaryCta.label (ctaLabel)",
-        "hero.secondaryCta.path (url)",
-        "finalCta.primaryCta.label (ctaLabel)",
-        "finalCta.primaryCta.path (url)",
-        "finalCta.secondaryCta.label (ctaLabel)",
-        "finalCta.secondaryCta.path (url)"
-      ],
+      "keysRead": 38,
+      "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 69,
-      "notRendered": []
+      "notRendered": [
+        "finalCta.primaryCta.path"
+      ]
     },
     {
       "route": "gcallsPlus",
@@ -139,24 +133,8 @@
         "testimonials"
       ],
       "fieldsDeclared": 177,
-      "keysRead": 176,
-      "orphanFields": [
-        "hero.primaryCta.label (ctaLabel)",
-        "hero.secondaryCta.label (ctaLabel)",
-        "hero.secondaryCta.href (url)",
-        "integration.cta.label (ctaLabel)",
-        "integration.cta.path (url)",
-        "pricing.primaryCta.label (ctaLabel)",
-        "pricing.primaryCta.path (url)",
-        "pricing.secondaryCta.label (ctaLabel)",
-        "pricing.secondaryCta.path (url)",
-        "story.cta.label (ctaLabel)",
-        "story.cta.path (url)",
-        "finalCta.primaryCta.label (ctaLabel)",
-        "finalCta.primaryCta.path (url)",
-        "finalCta.secondaryCta.label (ctaLabel)",
-        "finalCta.secondaryCta.path (url)"
-      ],
+      "keysRead": 183,
+      "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 192,
       "notRendered": [
@@ -164,7 +142,8 @@
         "faq.items[2].a",
         "faq.items[3].a",
         "faq.items[4].a",
-        "faq.items[5].a"
+        "faq.items[5].a",
+        "finalCta.primaryCta.path"
       ]
     },
     {
@@ -197,25 +176,8 @@
         "story"
       ],
       "fieldsDeclared": 135,
-      "keysRead": 133,
-      "orphanFields": [
-        "hero.primaryCta.label (ctaLabel)",
-        "hero.secondaryCta.label (ctaLabel)",
-        "hero.secondaryCta.href (url)",
-        "boundaries.allSolutions.label (ctaLabel)",
-        "boundaries.allSolutions.path (url)",
-        "story.cta.label (ctaLabel)",
-        "story.link.label (ctaLabel)",
-        "story.link.path (url)",
-        "pricing.primaryCta.label (ctaLabel)",
-        "pricing.primaryCta.path (url)",
-        "pricing.secondaryCta.label (ctaLabel)",
-        "pricing.secondaryCta.path (url)",
-        "finalCta.primaryCta.label (ctaLabel)",
-        "finalCta.primaryCta.path (url)",
-        "finalCta.secondaryCta.label (ctaLabel)",
-        "finalCta.secondaryCta.path (url)"
-      ],
+      "keysRead": 140,
+      "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 188,
       "notRendered": [
@@ -228,7 +190,9 @@
         "faq.items[2].a",
         "faq.items[3].a",
         "faq.items[4].a",
-        "faq.items[5].a"
+        "faq.items[5].a",
+        "finalCta.primaryCta.path",
+        "finalCta.secondaryCta.path"
       ]
     },
     {
@@ -262,28 +226,8 @@
         "trust"
       ],
       "fieldsDeclared": 148,
-      "keysRead": 147,
-      "orphanFields": [
-        "hero.primaryCta.label (ctaLabel)",
-        "hero.secondaryCta.label (ctaLabel)",
-        "hero.secondaryCta.href (url)",
-        "integration.primaryLink.label (ctaLabel)",
-        "integration.primaryLink.path (url)",
-        "boundaries.allSolutions.label (ctaLabel)",
-        "boundaries.allSolutions.path (url)",
-        "pricing.primaryCta.label (ctaLabel)",
-        "pricing.primaryCta.path (url)",
-        "pricing.secondaryCta.label (ctaLabel)",
-        "pricing.secondaryCta.path (url)",
-        "trust.cta.label (ctaLabel)",
-        "trust.cta.mobileLabel (ctaLabel)",
-        "trust.link.label (ctaLabel)",
-        "trust.link.path (url)",
-        "finalCta.primaryCta.label (ctaLabel)",
-        "finalCta.primaryCta.path (url)",
-        "finalCta.secondaryCta.label (ctaLabel)",
-        "finalCta.secondaryCta.path (url)"
-      ],
+      "keysRead": 156,
+      "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 204,
       "notRendered": [
@@ -296,7 +240,9 @@
         "faq.items[2].a",
         "faq.items[3].a",
         "faq.items[4].a",
-        "faq.items[5].a"
+        "faq.items[5].a",
+        "finalCta.primaryCta.path",
+        "finalCta.secondaryCta.path"
       ]
     },
     {
@@ -323,15 +269,8 @@
         "outcomes"
       ],
       "fieldsDeclared": 96,
-      "keysRead": 101,
-      "orphanFields": [
-        "hero.primaryCta.label (ctaLabel)",
-        "hero.secondaryCta.label (ctaLabel)",
-        "hero.secondaryCta.href (url)",
-        "deployment.cta.label (ctaLabel)",
-        "finalCta.primaryCta.label (ctaLabel)",
-        "finalCta.primaryCta.path (url)"
-      ],
+      "keysRead": 103,
+      "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 163,
       "notRendered": [
@@ -339,7 +278,8 @@
         "faq.items[2].a",
         "faq.items[3].a",
         "faq.items[4].a",
-        "faq.items[5].a"
+        "faq.items[5].a",
+        "finalCta.primaryCta.path"
       ]
     },
     {
@@ -360,19 +300,13 @@
         "finalCta"
       ],
       "fieldsDeclared": 37,
-      "keysRead": 35,
-      "orphanFields": [
-        "hero.primaryCta.label (ctaLabel)",
-        "hero.secondaryCta.label (ctaLabel)",
-        "hero.secondaryCta.path (url)",
-        "finalCta.primaryCta.label (ctaLabel)",
-        "finalCta.primaryCta.path (url)",
-        "finalCta.secondaryCta.label (ctaLabel)",
-        "finalCta.secondaryCta.path (url)"
-      ],
+      "keysRead": 38,
+      "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 66,
-      "notRendered": []
+      "notRendered": [
+        "finalCta.primaryCta.path"
+      ]
     },
     {
       "route": "crmIntegration",
@@ -404,31 +338,8 @@
         "finalCta"
       ],
       "fieldsDeclared": 156,
-      "keysRead": 148,
-      "orphanFields": [
-        "hero.primaryCta.label (ctaLabel)",
-        "hero.secondaryCta.label (ctaLabel)",
-        "hero.secondaryCta.href (url)",
-        "beforeAfter.before.label (ctaLabel)",
-        "beforeAfter.before.steps (checklist)",
-        "beforeAfter.after.label (ctaLabel)",
-        "beforeAfter.after.steps (checklist)",
-        "boundaries.related.lead (text)",
-        "boundaries.related.links (repeater)",
-        "boundaries.related.links[].label (ctaLabel)",
-        "boundaries.related.links[].path (url)",
-        "trust.cta.label (ctaLabel)",
-        "trust.link.label (ctaLabel)",
-        "trust.link.path (url)",
-        "pricing.primaryCta.label (ctaLabel)",
-        "pricing.primaryCta.path (url)",
-        "pricing.secondaryCta.label (ctaLabel)",
-        "pricing.secondaryCta.path (url)",
-        "finalCta.primaryCta.label (ctaLabel)",
-        "finalCta.primaryCta.path (url)",
-        "finalCta.secondaryCta.label (ctaLabel)",
-        "finalCta.secondaryCta.path (url)"
-      ],
+      "keysRead": 159,
+      "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 198,
       "notRendered": [
@@ -442,7 +353,8 @@
         "faq.items[2].a",
         "faq.items[3].a",
         "faq.items[4].a",
-        "faq.items[5].a"
+        "faq.items[5].a",
+        "finalCta.primaryCta.path"
       ]
     },
     {
@@ -473,31 +385,8 @@
         "finalCta"
       ],
       "fieldsDeclared": 115,
-      "keysRead": 110,
-      "orphanFields": [
-        "hero.primaryCta.label (ctaLabel)",
-        "hero.secondaryCta.label (ctaLabel)",
-        "hero.secondaryCta.href (url)",
-        "beforeAfter.before.label (ctaLabel)",
-        "beforeAfter.before.steps (checklist)",
-        "beforeAfter.after.label (ctaLabel)",
-        "beforeAfter.after.steps (checklist)",
-        "boundaries.related.lead (text)",
-        "boundaries.related.links (repeater)",
-        "boundaries.related.links[].label (ctaLabel)",
-        "boundaries.related.links[].path (url)",
-        "trust.cta.label (ctaLabel)",
-        "trust.link.label (ctaLabel)",
-        "trust.link.path (url)",
-        "pricing.primaryCta.label (ctaLabel)",
-        "pricing.primaryCta.path (url)",
-        "pricing.secondaryCta.label (ctaLabel)",
-        "pricing.secondaryCta.path (url)",
-        "finalCta.primaryCta.label (ctaLabel)",
-        "finalCta.primaryCta.path (url)",
-        "finalCta.secondaryCta.label (ctaLabel)",
-        "finalCta.secondaryCta.path (url)"
-      ],
+      "keysRead": 121,
+      "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 191,
       "notRendered": [
@@ -514,7 +403,8 @@
         "faq.items[2].a",
         "faq.items[3].a",
         "faq.items[4].a",
-        "faq.items[5].a"
+        "faq.items[5].a",
+        "finalCta.primaryCta.path"
       ]
     },
     {
@@ -545,38 +435,14 @@
         "howItWorks"
       ],
       "fieldsDeclared": 119,
-      "keysRead": 107,
-      "orphanFields": [
-        "hero.primaryCta.label (ctaLabel)",
-        "hero.secondaryCta.label (ctaLabel)",
-        "hero.secondaryCta.href (url)",
-        "beforeAfter.before.label (ctaLabel)",
-        "beforeAfter.before.steps (checklist)",
-        "beforeAfter.after.label (ctaLabel)",
-        "beforeAfter.after.steps (checklist)",
-        "ecommerce.link.label (ctaLabel)",
-        "ecommerce.link.path (url)",
-        "boundaries.related.lead (text)",
-        "boundaries.related.links (repeater)",
-        "boundaries.related.links[].label (ctaLabel)",
-        "boundaries.related.links[].path (url)",
-        "plusRelation.link.label (ctaLabel)",
-        "plusRelation.link.path (url)",
-        "trust.cta.label (ctaLabel)",
-        "pricing.primaryCta.label (ctaLabel)",
-        "pricing.primaryCta.path (url)",
-        "pricing.secondaryCta.label (ctaLabel)",
-        "pricing.secondaryCta.path (url)",
-        "finalCta.primaryCta.label (ctaLabel)",
-        "finalCta.primaryCta.path (url)",
-        "finalCta.secondaryCta.label (ctaLabel)",
-        "finalCta.secondaryCta.path (url)"
-      ],
+      "keysRead": 119,
+      "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 174,
       "notRendered": [
         "overview.description",
-        "boundaries.items[0].path"
+        "boundaries.items[0].path",
+        "finalCta.primaryCta.path"
       ]
     },
     {
@@ -644,17 +510,8 @@
         "finalCta"
       ],
       "fieldsDeclared": 112,
-      "keysRead": 111,
-      "orphanFields": [
-        "hero.primaryCta.label (ctaLabel)",
-        "hero.secondaryCta.label (ctaLabel)",
-        "hero.secondaryCta.href (url)",
-        "vsCrm.cta.label (ctaLabel)",
-        "vsCrm.cta.path (url)",
-        "trust.cta.label (ctaLabel)",
-        "finalCta.primaryCta.label (ctaLabel)",
-        "finalCta.secondaryCta.label (ctaLabel)"
-      ],
+      "keysRead": 113,
+      "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 172,
       "notRendered": [
@@ -690,24 +547,8 @@
         "finalCta"
       ],
       "fieldsDeclared": 124,
-      "keysRead": 120,
-      "orphanFields": [
-        "hero.primaryCta.label (ctaLabel)",
-        "hero.secondaryCta.label (ctaLabel)",
-        "hero.secondaryCta.href (url)",
-        "beforeAfter.before.label (ctaLabel)",
-        "beforeAfter.before.steps (checklist)",
-        "beforeAfter.after.label (ctaLabel)",
-        "beforeAfter.after.steps (checklist)",
-        "useCases.qaNote.lead (text)",
-        "useCases.qaNote.link.label (ctaLabel)",
-        "useCases.qaNote.link.path (url)",
-        "vsCrm.cta.label (ctaLabel)",
-        "vsCrm.cta.path (url)",
-        "trust.cta.label (ctaLabel)",
-        "finalCta.primaryCta.label (ctaLabel)",
-        "finalCta.secondaryCta.label (ctaLabel)"
-      ],
+      "keysRead": 126,
+      "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 187,
       "notRendered": [
@@ -743,21 +584,8 @@
         "finalCta"
       ],
       "fieldsDeclared": 107,
-      "keysRead": 105,
-      "orphanFields": [
-        "hero.primaryCta.label (ctaLabel)",
-        "hero.secondaryCta.label (ctaLabel)",
-        "hero.secondaryCta.href (url)",
-        "beforeAfter.before.label (ctaLabel)",
-        "beforeAfter.before.steps (checklist)",
-        "beforeAfter.after.label (ctaLabel)",
-        "beforeAfter.after.steps (checklist)",
-        "vsCrm.cta.label (ctaLabel)",
-        "vsCrm.cta.path (url)",
-        "trust.cta.label (ctaLabel)",
-        "finalCta.primaryCta.label (ctaLabel)",
-        "finalCta.secondaryCta.label (ctaLabel)"
-      ],
+      "keysRead": 109,
+      "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 182,
       "notRendered": [
@@ -794,21 +622,8 @@
         "finalCta"
       ],
       "fieldsDeclared": 119,
-      "keysRead": 117,
-      "orphanFields": [
-        "hero.primaryCta.label (ctaLabel)",
-        "hero.secondaryCta.label (ctaLabel)",
-        "hero.secondaryCta.href (url)",
-        "beforeAfter.before.label (ctaLabel)",
-        "beforeAfter.before.steps (checklist)",
-        "beforeAfter.after.label (ctaLabel)",
-        "beforeAfter.after.steps (checklist)",
-        "vsHelpdesk.cta.label (ctaLabel)",
-        "vsHelpdesk.cta.path (url)",
-        "trust.cta.label (ctaLabel)",
-        "finalCta.primaryCta.label (ctaLabel)",
-        "finalCta.secondaryCta.label (ctaLabel)"
-      ],
+      "keysRead": 121,
+      "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 192,
       "notRendered": [
@@ -845,21 +660,8 @@
         "finalCta"
       ],
       "fieldsDeclared": 113,
-      "keysRead": 111,
-      "orphanFields": [
-        "hero.primaryCta.label (ctaLabel)",
-        "hero.secondaryCta.label (ctaLabel)",
-        "hero.secondaryCta.href (url)",
-        "beforeAfter.before.label (ctaLabel)",
-        "beforeAfter.before.steps (checklist)",
-        "beforeAfter.after.label (ctaLabel)",
-        "beforeAfter.after.steps (checklist)",
-        "vsHelpdesk.cta.label (ctaLabel)",
-        "vsHelpdesk.cta.path (url)",
-        "trust.cta.label (ctaLabel)",
-        "finalCta.primaryCta.label (ctaLabel)",
-        "finalCta.secondaryCta.label (ctaLabel)"
-      ],
+      "keysRead": 115,
+      "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 193,
       "notRendered": [
@@ -1064,16 +866,14 @@
         "archive"
       ],
       "fieldsDeclared": 23,
-      "keysRead": 25,
-      "orphanFields": [
-        "finalCta.primaryCta.label (ctaLabel)",
-        "finalCta.primaryCta.path (url)"
-      ],
+      "keysRead": 26,
+      "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 21,
       "notRendered": [
         "archive.allFilterLabel",
-        "faq.h2"
+        "faq.h2",
+        "finalCta.primaryCta.path"
       ]
     },
     {

@@ -1,12 +1,13 @@
 {
   "provenance": {
     "base": "http://127.0.0.1:9800",
-    "marker": "gcfx-1790049478-9426-58959",
-    "pid": 58971,
-    "sourceCommit": "19a660cb305769a71c4f1988a91efc858e35e8d9",
+    "marker": "gcfx-1792737122-5934-74899",
+    "pid": 74911,
+    "sourceCommit": "34882ac936c6614c6161c1688ca7a736d1d6e6b0",
     "sourceBranch": "feature/international-industries-resources-content",
-    "sourceDirty": true,
-    "fixtureCommit": "19a660c",
+    "sourceDirty": false,
+    "dirtyPaths": [],
+    "fixtureCommit": "34882ac",
     "matchesSource": true,
     "versions": {
       "contentStudio": "0.2.12",
@@ -16,9 +17,15 @@
       "wordpress": "7.1.1",
       "php": "8.3.0-dev"
     },
-    "measuredAt": "2026-09-22T03:59:14.934Z"
+    "sourceVersions": {
+      "contentStudio": "0.2.12",
+      "reactShell": "0.3.14",
+      "theme": "0.8.8",
+      "core": "0.9.7"
+    },
+    "measuredAt": "2026-10-23T06:33:11.344Z"
   },
-  "generatedAt": "2026-09-22T03:59:14.353Z",
+  "generatedAt": "2026-10-23T06:33:10.760Z",
   "base": "http://127.0.0.1:9800",
   "breakCase": null,
   "cases": 12,

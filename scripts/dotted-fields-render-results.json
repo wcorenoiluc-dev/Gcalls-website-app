@@ -1,0 +1,188 @@
+{
+  "suite": "dotted fields end to end",
+  "provenance": {
+    "base": "http://127.0.0.1:9854",
+    "marker": "gcfx-1792736122-2777-69076",
+    "pid": 69090,
+    "sourceCommit": "34882ac936c6614c6161c1688ca7a736d1d6e6b0",
+    "sourceBranch": "feature/international-industries-resources-content",
+    "sourceDirty": false,
+    "dirtyPaths": [],
+    "fixtureCommit": "34882ac",
+    "matchesSource": true,
+    "versions": {
+      "contentStudio": "0.2.12",
+      "reactShell": "0.3.14",
+      "core": "0.9.7",
+      "theme": "0.8.8",
+      "wordpress": "7.1.1",
+      "php": "8.3.0-dev"
+    },
+    "sourceVersions": {
+      "contentStudio": "0.2.12",
+      "reactShell": "0.3.14",
+      "theme": "0.8.8",
+      "core": "0.9.7"
+    },
+    "measuredAt": "2026-10-23T06:16:16.023Z"
+  },
+  "total": 31,
+  "passed": 31,
+  "checks": [
+    {
+      "name": "[products.hero] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T06:15:46+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersio"
+    },
+    {
+      "name": "[products.hero] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T06:15:47+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T06:15:47+00:00\",\"publishedBy\":\"admin\","
+    },
+    {
+      "name": "[products.hero] stored flat: 'primaryCta.label'",
+      "pass": true,
+      "detail": "\"Đăng ký tư vấn — bản thử ổ\""
+    },
+    {
+      "name": "[products.hero] stored flat: 'secondaryCta.label'",
+      "pass": true,
+      "detail": "\"Xem đối tác Gcalls đ\""
+    },
+    {
+      "name": "[products.hero] stored flat: 'secondaryCta.path'",
+      "pass": true,
+      "detail": "\"/cong-ty/doi-tac/\""
+    },
+    {
+      "name": "[zohoCrm.beforeAfter] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T06:15:48+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersio"
+    },
+    {
+      "name": "[zohoCrm.beforeAfter] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T06:15:49+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T06:15:49+00:00\",\"publishedBy\":\"admin\","
+    },
+    {
+      "name": "[zohoCrm.beforeAfter] stored flat: 'before.steps'",
+      "pass": true,
+      "detail": "[\"Bước một: mở hồ sơ Zoho\",\"Bước hai: gọi trực tiếp\",\"Bước ba: ghi chú tự động\"]"
+    },
+    {
+      "name": "[crmIntegration.boundaries] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T06:15:50+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersio"
+    },
+    {
+      "name": "[crmIntegration.boundaries] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T06:15:51+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T06:15:51+00:00\",\"publishedBy\":\"admin\","
+    },
+    {
+      "name": "[crmIntegration.boundaries] stored flat: 'related.links'",
+      "pass": true,
+      "detail": "[{\"label\":\"Liên kết thử nghiệm Ưu tiên\",\"path\":\"/tong-dai-tich-hop-pos/\"},{\"label\":\"QA QC Center\",\"path\":\"/qc-bot-ai/\"}]"
+    },
+    {
+      "name": "[home.hero] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T06:15:51+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersio"
+    },
+    {
+      "name": "[home.hero] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T06:15:52+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T06:15:52+00:00\",\"publishedBy\":\"admin\","
+    },
+    {
+      "name": "[blog.finalCta] draft saved",
+      "pass": true,
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T06:15:53+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersio"
+    },
+    {
+      "name": "[blog.finalCta] published",
+      "pass": true,
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T06:15:54+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T06:15:54+00:00\",\"publishedBy\":\"admin\","
+    },
+    {
+      "name": "[blog.finalCta] stored flat: 'primaryCta.label'",
+      "pass": true,
+      "detail": "\"Nhận tư vấn từ Blog ợ\""
+    },
+    {
+      "name": "[blog.finalCta] stored flat: 'primaryCta.path'",
+      "pass": true,
+      "detail": "\"/referral/\""
+    },
+    {
+      "name": "[products] HTTP 200 on the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/san-pham/"
+    },
+    {
+      "name": "[products] DOM: CTA label (primaryCta.label)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[products] DOM: CTA path (secondaryCta.path → href)",
+      "pass": true,
+      "detail": "[{\"text\":\"Xem đối tác Gcalls đ\",\"href\":\"/cong-ty/doi-tac/\"}]"
+    },
+    {
+      "name": "[zohoCrm] HTTP 200 on the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/tich-hop/zoho-crm/"
+    },
+    {
+      "name": "[zohoCrm] DOM: before.steps[0]",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[zohoCrm] DOM: before.steps[2]",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[crmIntegration] HTTP 200 on the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/tong-dai-tich-hop-crm/"
+    },
+    {
+      "name": "[crmIntegration] DOM: related.links[0].label (dotted repeater)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[home] HTTP 200 on the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/"
+    },
+    {
+      "name": "[home] DOM: home heading (no dotted key)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[blog] HTTP 200 on the declared route",
+      "pass": true,
+      "detail": "status=200 routePath=/blog/"
+    },
+    {
+      "name": "[blog] DOM: Blog finalCta (primaryCta.label, lead-form href)",
+      "pass": true,
+      "detail": "[{\"text\":\"Nhận tư vấn từ Blog ợ\",\"href\":\"/lien-he/?intent=consultation&source=consultation&solution=T%C6%B0+v%E1%BA%A5n+v%E1%BA%ADn+h%C3%A0nh\"}]"
+    },
+    {
+      "name": "[blog] fixture has WordPress posts to render",
+      "pass": true,
+      "detail": "1 posts"
+    },
+    {
+      "name": "[blog] dynamic WordPress posts still render",
+      "pass": true,
+      "detail": "Hello world!"
+    }
+  ]
+}
