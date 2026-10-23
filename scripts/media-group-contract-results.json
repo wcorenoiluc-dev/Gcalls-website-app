@@ -7,9 +7,35 @@
   "control": null,
   "phpFixture": {
     "port": 9800,
-    "pid": 50458,
-    "marker": "gcfx-1790047603-7775-50443",
-    "commit": "19a660c"
+    "pid": 30843,
+    "marker": "gcfx-1792729418-27122-30826",
+    "commit": "9d9158b"
+  },
+  "provenance": {
+    "base": "http://127.0.0.1:9800",
+    "marker": "gcfx-1792729418-27122-30826",
+    "pid": 30843,
+    "sourceCommit": "9d9158b6884fe4c4e2efb22c3074f1b7d28cd581",
+    "sourceBranch": "feature/international-industries-resources-content",
+    "sourceDirty": false,
+    "dirtyPaths": [],
+    "fixtureCommit": "9d9158b",
+    "matchesSource": true,
+    "versions": {
+      "contentStudio": "0.2.12",
+      "reactShell": "0.3.14",
+      "core": "0.9.7",
+      "theme": "0.8.8",
+      "wordpress": "7.1.3",
+      "php": "8.3.0-dev"
+    },
+    "sourceVersions": {
+      "contentStudio": "0.2.12",
+      "reactShell": "0.3.14",
+      "theme": "0.8.8",
+      "core": "0.9.7"
+    },
+    "measuredAt": "2026-10-23T04:23:51.732Z"
   },
   "checks": [
     {
@@ -175,7 +201,7 @@
     {
       "name": "php: the fixture is THIS working tree",
       "pass": true,
-      "detail": "gcfx-1790047603-7775-50443 vs gcfx-1790047603-7775-50443"
+      "detail": "gcfx-1792729418-27122-30826 vs gcfx-1792729418-27122-30826"
     },
     {
       "name": "php: manifest: the server sees every declared image slot",

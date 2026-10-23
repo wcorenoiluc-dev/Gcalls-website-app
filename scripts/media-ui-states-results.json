@@ -3,13 +3,20 @@
     "base": null,
     "marker": null,
     "pid": null,
-    "sourceCommit": "19a660cb305769a71c4f1988a91efc858e35e8d9",
+    "sourceCommit": "9d9158b6884fe4c4e2efb22c3074f1b7d28cd581",
     "sourceBranch": "feature/international-industries-resources-content",
-    "sourceDirty": true,
+    "sourceDirty": false,
+    "dirtyPaths": [],
     "fixtureCommit": null,
     "matchesSource": null,
     "versions": null,
-    "measuredAt": "2026-09-22T03:26:10.991Z"
+    "sourceVersions": {
+      "contentStudio": "0.2.12",
+      "reactShell": "0.3.14",
+      "theme": "0.8.8",
+      "core": "0.9.7"
+    },
+    "measuredAt": "2026-10-23T04:22:46.485Z"
   },
   "checks": [
     {

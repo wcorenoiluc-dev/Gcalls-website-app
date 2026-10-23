@@ -1,5 +1,24 @@
 {
-  "generatedAt": "2026-09-22T03:26:07.324Z",
+  "provenance": {
+    "base": null,
+    "marker": null,
+    "pid": null,
+    "sourceCommit": "9d9158b6884fe4c4e2efb22c3074f1b7d28cd581",
+    "sourceBranch": "feature/international-industries-resources-content",
+    "sourceDirty": false,
+    "dirtyPaths": [],
+    "fixtureCommit": null,
+    "matchesSource": null,
+    "versions": null,
+    "sourceVersions": {
+      "contentStudio": "0.2.12",
+      "reactShell": "0.3.14",
+      "theme": "0.8.8",
+      "core": "0.9.7"
+    },
+    "measuredAt": "2026-10-23T04:22:41.570Z"
+  },
+  "generatedAt": "2026-10-23T04:22:41.571Z",
   "breakCase": null,
   "editableRoutes": 23,
   "totalRoutes": 38,
