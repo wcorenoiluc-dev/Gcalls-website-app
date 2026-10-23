@@ -2,37 +2,37 @@
   "suite": "fixture ownership controls",
   "provenance": {
     "base": "http://127.0.0.1:9777",
-    "marker": "gcfx-1792738067-13729-80102",
-    "pid": 80115,
-    "sourceCommit": "34882ac936c6614c6161c1688ca7a736d1d6e6b0",
+    "marker": "gcfx-1792777111-3548-75765",
+    "pid": 75779,
+    "sourceCommit": "d72173a41067db7b4856fff8c0fea13720545b7b",
     "sourceBranch": "feature/international-industries-resources-content",
     "sourceDirty": false,
     "dirtyPaths": [],
-    "fixtureCommit": "34882ac",
+    "fixtureCommit": "d72173a",
     "matchesSource": true,
     "versions": {
-      "contentStudio": "0.2.12",
-      "reactShell": "0.3.14",
+      "contentStudio": "0.3.0",
+      "reactShell": "0.4.0",
       "core": "0.9.7",
       "theme": "0.8.8",
       "wordpress": "7.1.1",
       "php": "8.3.0-dev"
     },
     "sourceVersions": {
-      "contentStudio": "0.2.12",
-      "reactShell": "0.3.14",
+      "contentStudio": "0.3.0",
+      "reactShell": "0.4.0",
       "theme": "0.8.8",
       "core": "0.9.7"
     },
-    "measuredAt": "2026-10-23T06:49:45.848Z"
+    "measuredAt": "2026-10-23T17:40:31.167Z"
   },
   "total": 14,
   "passed": 14,
   "inert": 0,
   "demo": {
     "port": 9777,
-    "pid": 80115,
-    "marker": "gcfx-1792738067-13729-80102"
+    "pid": 75779,
+    "marker": "gcfx-1792777111-3548-75765"
   },
   "orphansBefore": [],
   "orphansAfter": [],
@@ -41,7 +41,7 @@
       "name": "boot.sh refuses the busy demo port",
       "precondition": true,
       "pass": true,
-      "detail": "exit 3: refusing :9777 — already in use by pid 80115; not started by this call"
+      "detail": "exit 3: refusing :9777 — already in use by pid 75779; not started by this call"
     },
     {
       "name": "the suite helper refuses the busy demo port",
@@ -53,7 +53,7 @@
       "name": "the demo keeps its PID, pidfile and marker",
       "precondition": true,
       "pass": true,
-      "detail": "pid 80115 marker gcfx-1792738067-13729-80102"
+      "detail": "pid 75779 marker gcfx-1792777111-3548-75765"
     },
     {
       "name": "teardown refuses a PID it does not own",
@@ -65,7 +65,7 @@
       "name": "teardown refuses a pidfile naming a foreign process",
       "precondition": true,
       "pass": true,
-      "detail": "exit 5: refusing: pid 81643 is not the fixture server for :9899 (sleep 600) — killing nothing"
+      "detail": "exit 5: refusing: pid 77310 is not the fixture server for :9899 (sleep 600) — killing nothing"
     },
     {
       "name": "teardown without a port is a usage error, not a 9777 default",
@@ -89,19 +89,19 @@
       "name": "owned fixture torn down on exit",
       "precondition": true,
       "pass": true,
-      "detail": ":9800 pid 81803"
+      "detail": ":9800 pid 77472"
     },
     {
       "name": "owned fixture torn down on throw",
       "precondition": true,
       "pass": true,
-      "detail": ":9800 pid 81990"
+      "detail": ":9800 pid 77703"
     },
     {
       "name": "owned fixture torn down on sigint",
       "precondition": true,
       "pass": true,
-      "detail": ":9800 pid 82208"
+      "detail": ":9800 pid 77916"
     },
     {
       "name": "allocator never picks the demo port or a busy port",
@@ -119,7 +119,7 @@
       "name": "the demo is still the same process, same marker, at the end",
       "precondition": true,
       "pass": true,
-      "detail": "pid 80115"
+      "detail": "pid 75779"
     }
   ]
 }
