@@ -2,6 +2,8 @@ import { useSyncExternalStore } from 'react';
 import { previewStore } from './store';
 import { expandDottedFields } from './dotted';
 import { dottedFieldsFor } from './dottedFields';
+import { dropUnsafeUrls } from './urlSafety';
+import { urlFieldsFor } from './urlFields';
 
 /**
  * Shape-guided merge: copies only the keys `defaults` already declares, and
@@ -98,10 +100,13 @@ export function useGcallsContent<T extends object>(route: string, section: strin
   const bootstrap = shellConfig?.routePath === route ? shellConfig.gcallsContent : undefined;
 
   // Content Studio stores a dotted key (`primaryCta.label`) flat; the
-  // components declare it nested. Expand only what the manifest declares here.
+  // components declare it nested. Expand only what the manifest declares here,
+  // then drop any declared url value that is not a safe href (default applies).
   const dotted = dottedFieldsFor(route, section);
+  const urls = urlFieldsFor(route, section);
+  const normalize = (row: unknown) => dropUnsafeUrls(expandDottedFields(row, dotted), urls);
   const publishedRaw = bootstrap?.publishedContent?.sections?.[section];
-  const publishedContent = mergeKnown(defaults, expandDottedFields(publishedRaw, dotted));
+  const publishedContent = mergeKnown(defaults, normalize(publishedRaw));
 
   const isPreviewTarget = !!bootstrap?.previewMode;
 
@@ -115,5 +120,5 @@ export function useGcallsContent<T extends object>(route: string, section: strin
     return publishedContent;
   }
 
-  return mergeKnown(publishedContent, expandDottedFields(previewOverride, dotted));
+  return mergeKnown(publishedContent, normalize(previewOverride));
 }

@@ -7,7 +7,7 @@ import { FinalCtaBand } from '@/components/common/FinalCtaBand'
 import { PricingCtaBand } from '@/components/common/PricingCtaBand'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
 import { SITE_ORIGIN } from '@/config/seo'
-import { leadCtaHref } from '@/lib/leads/ctaLink'
+import { leadAwareHref } from '@/lib/leads/ctaLink'
 import {
   QQ_CONSULT_LEAD,
   QQ_DEMO_LEAD,
@@ -118,12 +118,13 @@ export function QaQcCenterPage() {
           titleId="cta-qa-qc"
           description={finalCta.description}
           /* Primary = demo request; secondary = plain consultation. Both go to
-             the shared lead form, each carrying its own intent. */
+             the shared lead form, each carrying its own intent, unless the
+             editor points them somewhere else. */
           primary={finalCta.primaryCta}
           lead={QQ_DEMO_LEAD}
           secondary={{
             label: finalCta.secondaryCta.label,
-            path: leadCtaHref(QQ_CONSULT_LEAD),
+            path: leadAwareHref(finalCta.secondaryCta.path, QQ_CONSULT_LEAD),
           }}
           showPhone
         />

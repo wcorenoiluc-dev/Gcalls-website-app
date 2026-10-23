@@ -16,7 +16,7 @@ import {
   TrendingUp,
   UserSearch,
 } from 'lucide-react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { CtaLink, type CtaVariant } from '@/components/common/Button'
 import {
   Card,
@@ -29,6 +29,7 @@ import {
 import { FeatureSplit } from '@/components/common/FeatureSplit'
 import { ProductVisual } from '@/components/common/ProductVisual'
 import { track } from '@/lib/analytics'
+import { isCurrentRow } from '@/lib/currentRow'
 import { leadCtaHref } from '@/lib/leads/ctaLink'
 import {
   CX_BENEFITS,
@@ -578,6 +579,7 @@ export function CxIntegration() {
 
 export function CxBoundaries() {
   const cBoundaries = useGcallsContent(ROUTES.gcallsCx, 'boundaries', CX_BOUNDARIES)
+  const { pathname } = useLocation()
   return (
     <Section ariaLabelledBy="chon-dung-giai-phap">
       <Container>
@@ -601,7 +603,7 @@ export function CxBoundaries() {
               </>
             )
 
-            return 'current' in item && item.current ? (
+            return isCurrentRow(item, pathname) ? (
               <Card as="li" key={item.product} highlighted className="p-5">
                 <div className="flex h-full flex-col">
                   {body}

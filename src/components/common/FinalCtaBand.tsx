@@ -1,7 +1,7 @@
 import { ArrowRight, Phone } from 'lucide-react'
 import { CONTACT } from '@/config/navigation'
 import { track } from '@/lib/analytics'
-import { leadCtaHref, type LeadCtaContext } from '@/lib/leads/ctaLink'
+import { leadAwareHref, type LeadCtaContext } from '@/lib/leads/ctaLink'
 import { Container } from './primitives'
 import { darkSection } from '@/lib/theme/darkSection'
 import { CtaLink } from './Button'
@@ -33,12 +33,13 @@ export function FinalCtaBand({
   anchorId?: string
   showPhone?: boolean
   /**
-   * Conversion context. When provided, the primary CTA routes to the canonical
-   * lead form carrying it, instead of a generic destination.
+   * Conversion context. When provided and the primary CTA points at the
+   * contact route, it routes to the canonical lead form carrying this context.
+   * Any other path is the editor's choice and is linked as given.
    */
   lead?: LeadCtaContext
 }) {
-  const primaryHref = lead ? leadCtaHref(lead) : primary.path
+  const primaryHref = lead ? leadAwareHref(primary.path, lead) : primary.path
   return (
     <Container>
       <div
