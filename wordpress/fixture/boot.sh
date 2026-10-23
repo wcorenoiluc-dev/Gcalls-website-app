@@ -63,7 +63,13 @@ PHP
 # media matrix and composite suites died on their first cases. Production
 # runs 7.1.3 on real PHP + MariaDB; this pin is about the WASM runtime, and
 # it is the version every P3 gate was measured on.
-WP_VERSION="7.1.1"
+# GCALLS_FIXTURE_WP=7.1.3 boots production's version for the suites that run
+# on it (everything but the p2 media harness, which php-wasm cannot hold there).
+WP_VERSION="${GCALLS_FIXTURE_WP:-7.1.1}"
+case "$WP_VERSION" in
+  7.1.1|7.1.3) ;;
+  *) echo "boot.sh: GCALLS_FIXTURE_WP must be 7.1.1 or 7.1.3, got '$WP_VERSION'" >&2; exit 2 ;;
+esac
 LOG="$RUN_DIR/fixture-$PORT.log"
 nohup node "$ROOT/node_modules/@wp-playground/cli/wp-playground.js" server \
   --php 8.3 --wp "$WP_VERSION" --port "$PORT" \
