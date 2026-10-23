@@ -447,12 +447,38 @@ function gcalls_m7_seed_plan(): array {
 	return $plan;
 }
 
+/**
+ * The section's `required` fields at their shipped defaults.
+ *
+ * A seed that sends only the slot's keys is refused at publish for any section
+ * with a required field (home.hero needs `heading`), and the refusal was
+ * discarded — so home was never seeded and every media check on it was run
+ * against the mockup, vacuously. Sending the defaults changes no rendered copy.
+ *
+ * @return array<string, mixed>
+ */
+function gcalls_m7_required_defaults( string $route, string $section ): array {
+	$out = array();
+	foreach ( (array) ( Manifest::page( $route )['sections'] ?? array() ) as $s ) {
+		if ( ( $s['key'] ?? '' ) !== $section ) { continue; }
+		foreach ( (array) ( $s['fields'] ?? array() ) as $key => $field ) {
+			if ( empty( $field['required'] ) ) { continue; }
+			$value = $s['defaults'] ?? array();
+			foreach ( explode( '.', (string) $key ) as $part ) {
+				$value = is_array( $value ) && array_key_exists( $part, $value ) ? $value[ $part ] : null;
+			}
+			if ( null !== $value ) { $out[ $key ] = $value; }
+		}
+	}
+	return $out;
+}
+
 function gcalls_m7_seed_media(): array {
 	$store = new Store();
 	$done  = array();
 	foreach ( gcalls_m7_seed_plan() as list( $route, $section, $slot, $mode, $kind, $alt ) ) {
 		$id = gcalls_m7_attachment( "m7-seed-{$kind}.{$kind}", $kind );
-		list( $clean, $errors ) = Schema::sanitize( $route, $section, array(
+		list( $clean, $errors ) = Schema::sanitize( $route, $section, gcalls_m7_required_defaults( $route, $section ) + array(
 			$slot                  => array( 'id' => $id ),
 			$slot . 'Alt'          => $alt,
 			$slot . 'DisplayMode'  => $mode,

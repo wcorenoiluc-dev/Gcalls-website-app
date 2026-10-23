@@ -32,6 +32,7 @@ import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 import { build } from 'esbuild'
 import { bootOwnedFixture, teardownOwnedFixture } from './lib/owned-fixture.mjs'
+import { auditProvenance } from './lib/audit-provenance.mjs'
 
 /*
  * `--flag=value` is parsed by splitting on '=' — an opt() that only matched a
@@ -362,6 +363,8 @@ await rm(tmpDir, { recursive: true, force: true })
 
 let phpRan = false
 let lastDescriptor = null
+// Taken while the fixture is still up: identity is read from it, not from git.
+let phpProvenance = null
 if (!NO_PHP) {
   if (PORT === '9600') {
     console.error('refusing :9600 — that install belongs to GCALLS-WP-LOCAL')
@@ -380,6 +383,7 @@ if (!NO_PHP) {
       // Identity first: an audit must prove which tree it is measuring.
       const identity = JSON.parse(execFileSync('curl', ['-fsS', `${descriptor.base}/?gcalls_fixture_identity=1`], { encoding: 'utf8' }))
       check('php: the fixture is THIS working tree', identity.marker === descriptor.marker, `${identity.marker} vs ${descriptor.marker}`)
+      phpProvenance = auditProvenance(descriptor.base, { root: ROOT, port: descriptor.port })
 
       const url = `${descriptor.base}/?gcalls_p1=run${BREAK === 'media-only-accepts-text' ? '&gcalls_p1_break=media-only-accepts-text' : ''}`
       const result = JSON.parse(execFileSync('curl', ['-fsS', url], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }))
@@ -412,6 +416,8 @@ const summary = {
   phpLayer: NO_PHP ? 'skipped (--no-php)' : phpRan ? 'ran' : 'did not run',
   control: BREAK,
   phpFixture: descriptorSummary(),
+  // The disk layers measured the working tree; the PHP layer measured the fixture.
+  provenance: phpProvenance ?? auditProvenance(null, { root: ROOT }),
 }
 fs.writeFileSync(path.join(ROOT, 'scripts/media-group-contract-results.json'), JSON.stringify({ ...summary, checks }, null, 2) + '\n')
 console.log(`${summary.passed}/${summary.total} — PHP layer ${summary.phpLayer}${BREAK ? ` — control ${BREAK}` : ''}`)

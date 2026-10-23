@@ -22,6 +22,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { execFileSync, spawn, spawnSync } from 'node:child_process'
 import { portBusy, allocatePort } from './lib/owned-fixture.mjs'
+import { auditProvenance } from './lib/audit-provenance.mjs'
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const RUN = path.join(ROOT, 'wordpress/fixture/.run')
@@ -154,7 +155,13 @@ control('the demo is still the same process, same marker, at the end', demoPid0 
 const inert = controls.filter((c) => !c.precondition)
 const failed = controls.filter((c) => !c.pass)
 for (const c of controls) console.log(`${c.pass && c.precondition ? 'PASS' : c.precondition ? 'FAIL' : 'INERT'}  ${c.name}${c.detail ? ` — ${c.detail}` : ''}`)
-const summary = { suite: 'fixture ownership controls', total: controls.length, passed: controls.length - failed.length, inert: inert.length, demo: { port: DEMO, pid: demoPid0, marker: demoId0?.marker ?? null }, orphansBefore, orphansAfter, controls }
+/*
+ * The fixture these controls protect is the demo; its identity is the one a
+ * reader needs to know was measured. The controls' own fixtures are recorded
+ * per control in `detail`.
+ */
+const provenance = auditProvenance(demoPid0 !== null ? `http://127.0.0.1:${DEMO}` : null, { root: ROOT, port: DEMO })
+const summary = { suite: 'fixture ownership controls', provenance, total: controls.length, passed: controls.length - failed.length, inert: inert.length, demo: { port: DEMO, pid: demoPid0, marker: demoId0?.marker ?? null }, orphansBefore, orphansAfter, controls }
 fs.writeFileSync(path.join(ROOT, 'scripts/fixture-ownership-controls-results.json'), JSON.stringify(summary, null, 2) + '\n')
 console.log(`${summary.passed}/${summary.total} · INERT ${summary.inert} · orphans before [${orphansBefore.join(',') || 'none'}] after [${orphansAfter.join(',') || 'none'}]`)
 process.exit(failed.length === 0 && inert.length === 0 ? 0 : 1)

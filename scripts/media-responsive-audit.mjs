@@ -14,9 +14,11 @@
  * Usage:
  *   node scripts/media-responsive-audit.mjs            # both modes
  *   node scripts/media-responsive-audit.mjs --break=<case>
+ *     inject-overflow | inject-broken-image | wrong-route (crmIntegration on a path no route declares)
  */
 import fs from 'node:fs'
 import { chromium } from 'playwright-core'
+import { auditProvenance } from './lib/audit-provenance.mjs'
 
 const BASE = process.env.GCALLS_FIXTURE ?? 'http://127.0.0.1:9700'
 
@@ -27,15 +29,28 @@ const VIEWPORTS = [
   { w: 768, h: 1024 }, { w: 390, h: 844 },
 ]
 
-/** One route per primitive/fallback family, plus the two Blog states. */
+/*
+ * One route per primitive/fallback family, plus the two Blog states.
+ *
+ * Paths come from the manifest, never typed here: this list used to carry
+ * `/tong-dai-crm/` for crmIntegration, a path no route declares, so that row
+ * measured whatever the server answers for an unknown URI and its eight
+ * viewports passed on a page with no media on it.
+ */
+const MANIFEST = JSON.parse(fs.readFileSync('wordpress/wp-content/plugins/gcalls-react-shell/content-manifest.json', 'utf8'))
+const pathOf = (key) => {
+  const p = MANIFEST.pages.find((x) => x.key === key)?.path
+  if (!p) throw new Error(`media-responsive-audit: no manifest route "${key}"`)
+  return p
+}
 const ROUTES = [
-  { key: 'home', path: '/', family: 'home stage mockups + legacy hero' },
-  { key: 'gcallsPlus', path: '/gcalls-plus-webphone/', family: 'ProductMediaFrame' },
-  { key: 'hubspot', path: '/tich-hop/hubspot/', family: 'ProductVisual + WithSupport' },
-  { key: 'crmIntegration', path: '/tong-dai-crm/', family: 'ProductVisualWithSupport' },
-  { key: 'gcallsCx', path: '/gcalls-cx/', family: 'section visuals' },
-  { key: 'blog', path: '/blog/', family: 'Blog hero + archive' },
-]
+  { key: 'home', family: 'home stage mockups + legacy hero' },
+  { key: 'gcallsPlus', family: 'ProductMediaFrame' },
+  { key: 'hubspot', family: 'ProductVisual + WithSupport' },
+  { key: 'crmIntegration', family: 'ProductVisualWithSupport' },
+  { key: 'gcallsCx', family: 'section visuals' },
+  { key: 'blog', family: 'Blog hero + archive' },
+].map((r) => ({ ...r, path: pathOf(r.key) }))
 
 const args = process.argv.slice(2)
 const BREAK = (args.find((a) => a.startsWith('--break=')) ?? '').split('=')[1] || null
@@ -115,10 +130,13 @@ const perRoute = []
 for (const route of ROUTES) {
   for (const vp of VIEWPORTS) {
     await page.setViewportSize({ width: vp.w, height: vp.h })
-    const url = `${BASE}${route.path}`
+    const url = `${BASE}${BREAK === 'wrong-route' && route.key === 'crmIntegration' ? '/tong-dai-crm/' : route.path}`
     let m
     try {
-      await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 })
+      const res = await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 })
+      // The page measured must be the route named: 200, and the Shell says so.
+      const servedPath = await page.evaluate(() => window.__GCALLS_SHELL_CONFIG__?.routePath ?? null)
+      check(`[${route.key} ${vp.w}x${vp.h}] is the declared route`, res?.status() === 200 && servedPath === route.path, `status=${res?.status()} routePath=${servedPath}`)
       // Give the Blog archive its data fetch.
       if (route.key === 'blog') await new Promise((r) => setTimeout(r, 2500))
       m = await page.evaluate(MEASURE)
@@ -188,7 +206,8 @@ console.log(`  BROKEN_IMAGES        ${brokenTotal}`)
 console.log(`  HORIZONTAL_OVERFLOW  ${overflowTotal}`)
 console.log(`  visuals measured     ${perRoute.reduce((n, r) => n + r.visuals, 0)}`)
 
-fs.writeFileSync('scripts/media-responsive-results.json', JSON.stringify({ checks, perRoute, passed, total: checks.length, brokenTotal, overflowTotal, breakCase: BREAK }, null, 2))
+// A control run is not evidence about the tree; it never replaces the artifact.
+if (!BREAK) fs.writeFileSync('scripts/media-responsive-results.json', JSON.stringify({ provenance: auditProvenance(BASE), checks, perRoute, passed, total: checks.length, brokenTotal, overflowTotal, breakCase: BREAK }, null, 2))
 
 if (failures.length) {
   console.log(`\nFAIL — ${failures.length}:`)
