@@ -76,9 +76,11 @@ export const GCALLS_PLUS_SECTIONS: SectionDef[] = [
         type: 'testimonials',
         label: 'Testimonial',
         help: 'Trích dẫn nguyên văn từ nguồn đã công bố; không thêm số liệu.',
-        item: { id: { label: 'Mã (không đổi)' }, monogram: { label: 'Chữ cái đại diện', maxLen: 2 }, quote: { type: 'textarea', label: 'Trích dẫn' } },
+        item: { monogram: { label: 'Chữ cái đại diện', maxLen: 2 }, quote: { type: 'textarea', label: 'Trích dẫn' } },
       },
     },
+    // `id` reaches only the React key and `data-testimonial`; no visitor sees it.
+    structural: ['items[].id'],
   },
   { key: 'faq', label: 'FAQ', previewSelector: 'section[aria-labelledby="faq-gcalls-plus"]', defaults: { items: GP_FAQ },
     fields: { items: { type: 'repeater', label: 'Câu hỏi thường gặp', item: { q: { label: 'Câu hỏi', maxLen: 240 }, a: { type: 'textarea', label: 'Câu trả lời', maxLen: 1200 } } } } },

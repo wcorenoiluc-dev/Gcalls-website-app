@@ -4989,11 +4989,6 @@
               "label": "Testimonial",
               "maxItems": 8,
               "item": {
-                "id": {
-                  "type": "text",
-                  "label": "Mã (không đổi)",
-                  "maxLen": 240
-                },
                 "company": {
                   "type": "text",
                   "label": "Công ty",
@@ -5026,7 +5021,6 @@
           "defaults": {
             "items": [
               {
-                "id": "ktdc-group",
                 "company": "KTDC Group",
                 "monogram": "K",
                 "representative": "Ms. Thư Nguyễn",
@@ -5034,7 +5028,6 @@
                 "quote": "Gcalls giúp KTDC hạn chế tối đa cuộc gọi nhỡ của khách hàng. Ngay cả khi có gọi nhỡ, KTDC cũng có thông tin để follow up và gọi lại. Với mỗi cuộc gọi đến, bất cứ bạn chăm sóc khách hàng nào cũng có thể tư vấn và chăm sóc một cách hiệu quả nhất vì mọi thông tin đều được lưu lại trên hệ thống Gcalls. Giá trị mà Gcalls mang lại cho KTDC Group không chỉ về mặt chất lượng và hiệu quả công việc, mà còn là sự tận tâm của đội ngũ nhân viên hỗ trợ hết mình."
               },
               {
-                "id": "ofelia",
                 "company": "OFÉLIA",
                 "monogram": "O",
                 "representative": "Ms. Nguyễn Diệp Trân",
@@ -5042,7 +5035,6 @@
                 "quote": "Gcalls giúp OFÉLIA tăng hiệu suất hỗ trợ khách hàng so với công cụ truyền thống. Đồng thời, tính năng lưu lại dữ liệu giúp tôi kiểm soát chất lượng chăm sóc khách hàng để mang lại hiệu quả cao nhất. Khi cần hỗ trợ trong quá trình sử dụng, Gcalls cũng xử lý rất nhanh chóng và nhiệt tình."
               },
               {
-                "id": "zuttoride",
                 "company": "ZuttoRide",
                 "monogram": "Z",
                 "representative": "Ms. Trúc Phương",

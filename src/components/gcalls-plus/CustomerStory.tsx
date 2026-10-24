@@ -30,9 +30,10 @@ export function CustomerStory() {
         />
 
         <ul className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3" data-testimonial-list>
-          {testimonials.items.map((t) => (
-            <Card as="li" key={t.id} className="flex h-full flex-col p-6">
-              <figure className="flex h-full flex-col" data-testimonial={t.id}>
+          {testimonials.items.map((t, i) => (
+            // Keyed by position: `id` is an internal code, not editable content.
+            <Card as="li" key={i} className="flex h-full flex-col p-6">
+              <figure className="flex h-full flex-col" data-testimonial={TESTIMONIALS_CONTENT.items[i]?.id ?? i}>
                 <span
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-light"
                   aria-hidden="true"
