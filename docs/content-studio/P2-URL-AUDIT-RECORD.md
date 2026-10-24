@@ -1,0 +1,154 @@
+# P2 — URL field audit, fix and re-verification
+
+Status: **not deployed**. Production is unchanged (CS 0.2.12, Shell 0.3.14,
+Core 0.10.12, Theme 0.8.8, WP 7.1.3). Release versions stay CS 0.3.0 /
+Shell 0.4.0 — they were bumped in d72173a and never deployed.
+
+The 992bbfd packages (`gcalls-content-studio-0.3.0-992bbfd.zip`,
+`gcalls-react-shell-0.4.0-992bbfd.zip`) are **SUPERSEDED_NOT_DEPLOYED**: their
+Shell carries the 21 url fields below with no effect. They stay in
+`wordpress/dist/` untouched, with their sidecars, as evidence.
+
+## The 21 url fields that had no effect (U1)
+
+Found by the text-orphan audit (`notRenderedInInitialView`, url subset) and
+again, independently, by `scripts/url-field-effect-audit.mjs` against the
+992bbfd Shell: exactly these 21, no others. "Published" is `—` on every row:
+production has nothing published on these sections.
+
+Classes: A LINK_CONSUMER_MISSING 12 · E ROUTE_OR_ANCHOR (self-route row) 9 ·
+B / C / D / F 0.
+
+| # | route | section | field | type | default | published | component | intended consumer | actual consumer (before) | expected | actual (before) | class |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | /san-pham/ | finalCta | primaryCta.path | url | `/lien-he/` | — | ProductsHubPage/SolutionsHubPage → HubLayout → FinalCtaBand | primary CTA `<a href>` | leadCtaHref(lead) — path ignored when lead is set | href = published path (contact route → lead form) | href always the lead form | A |
+| 2 | /gcalls-plus-webphone/ | finalCta | primaryCta.path | url | `/lien-he/` | — | GcallsPlusPage → FinalCtaBand | primary CTA `<a href>` | leadCtaHref(lead) | same | same | A |
+| 3 | /qc-bot-ai/ | finalCta | primaryCta.path | url | `/lien-he/` | — | QaQcCenterPage → FinalCtaBand | primary CTA `<a href>` | leadCtaHref(lead) | same | same | A |
+| 4 | /qc-bot-ai/ | finalCta | secondaryCta.path | url | `/lien-he/` | — | QaQcCenterPage → FinalCtaBand | secondary CTA `<a href>` | leadCtaHref(CONSULT_LEAD) — field not read | same | same | A |
+| 5 | /gcalls-cx/ | finalCta | primaryCta.path | url | `/lien-he/` | — | GcallsCxPage → FinalCtaBand | primary CTA `<a href>` | leadCtaHref(lead) | same | same | A |
+| 6 | /gcalls-cx/ | finalCta | secondaryCta.path | url | `/lien-he/` | — | GcallsCxPage → FinalCtaBand | secondary CTA `<a href>` | leadCtaHref(CONSULT_LEAD) — field not read | same | same | A |
+| 7 | /voicebot-ai/ | finalCta | primaryCta.path | url | `/lien-he/` | — | VoicebotAiPage → FinalCtaBand | primary CTA `<a href>` | leadCtaHref(lead) | same | same | A |
+| 8 | /giai-phap/ | finalCta | primaryCta.path | url | `/lien-he/` | — | SolutionsHubPage → HubLayout → FinalCtaBand | primary CTA `<a href>` | leadCtaHref(lead) | same | same | A |
+| 9 | /tong-dai-tich-hop-crm/ | finalCta | primaryCta.path | url | `/lien-he/` | — | CRMIntegrationPage → FinalCtaBand | primary CTA `<a href>` | leadCtaHref(lead) | same | same | A |
+| 10 | /tong-dai-tich-hop-helpdesk/ | finalCta | primaryCta.path | url | `/lien-he/` | — | HelpdeskIntegrationPage → FinalCtaBand | primary CTA `<a href>` | leadCtaHref(lead) | same | same | A |
+| 11 | /tong-dai-tich-hop-pos/ | finalCta | primaryCta.path | url | `/lien-he/` | — | POSIntegrationPage → FinalCtaBand | primary CTA `<a href>` | leadCtaHref(lead) | same | same | A |
+| 12 | /blog/ | finalCta | primaryCta.path | url | `/lien-he/` | — | BlogPage → resources/sections → FinalCtaBand | primary CTA `<a href>` | leadCtaHref(lead) | same | same | A |
+| 13 | /qc-bot-ai/ | boundaries | items[3].path | url (repeater) | `/qc-bot-ai/` (current row) | — | qa-qc/sections QaQcBoundaries | row `<a href>` unless the row is this page | current by INDEX → no link, path never read | self path → marked current; other path → link | no effect; `current` came from the default row at the same index | E |
+| 14 | /gcalls-cx/ | boundaries | items[1].path | url (repeater) | `/gcalls-cx/` (current row) | — | gcalls-cx/sections CxBoundaries | same | same | same | same | E |
+| 15 | /tong-dai-tich-hop-crm/ | boundaries | items[0].path | url (repeater) | `/tong-dai-tich-hop-crm/` | — | IntegrationBoundaries | same | same | same | same | E |
+| 16 | /tong-dai-tich-hop-helpdesk/ | boundaries | items[0].path | url (repeater) | `/tong-dai-tich-hop-helpdesk/` | — | IntegrationBoundaries | same | same | same | same | E |
+| 17 | /tong-dai-tich-hop-pos/ | boundaries | items[0].path | url (repeater) | `/tong-dai-tich-hop-pos/` | — | IntegrationBoundaries | same | same | same | same | E |
+| 18 | /tich-hop/salesforce/ | relationships | items[2].path | url (repeater) | `/tich-hop/salesforce/` | — | IntegrationBoundaries | same | same | same | same | E |
+| 19 | /tich-hop/zoho-crm/ | boundary | items[2].path | url (repeater) | `/tich-hop/zoho-crm/` | — | IntegrationBoundaries | same | same | same | same | E |
+| 20 | /tich-hop/freshdesk/ | boundary | items[2].path | url (repeater) | `/tich-hop/freshdesk/` | — | IntegrationBoundaries | same | same | same | same | E |
+| 21 | /tich-hop/zendesk/ | boundary | items[2].path | url (repeater) | `/tich-hop/zendesk/` | — | IntegrationBoundaries | same | same | same | same | E |
+
+## Fix (11735c8, Shell only)
+
+- `FinalCtaBand`, QQ/CX secondary CTA: `leadAwareHref(path, lead)` — the lead
+  form only when the published path IS the contact route; any other path is
+  the href as published.
+- Boundary tables: a row is current when its `path` is this page
+  (`src/lib/currentRow.ts`); `current: false` still forces a link. Change the
+  path and it becomes a link to the new path.
+- `src/lib/gcallsContent/urlSafety.ts`: declared url fields only (generated
+  `urlFields.ts`, 104 fields in 82 sections), flat and nested, after
+  `expandDottedFields`, before `mergeKnown`. Kept as stored: `/…`, `#…`,
+  `http(s)://host…`, `mailto:…`, `tel:…`. Refused (key dropped, the
+  component's DECLARED default applies — never a different, invented
+  destination): `javascript:`, `data:`, `vbscript:`, any other scheme, `//…`,
+  backslashes, control characters, edge whitespace, empty string, non-strings.
+  Content Studio already rejects these on save; this covers older stored rows
+  and preview postMessage.
+- No CS storage, sanitizer, migration or stored-value change. No label or
+  sibling field touched. Default render unchanged: a 6724-anchor href snapshot
+  (38 routes × 2 viewports) differs only by the fixture port inside WordPress
+  permalinks on /blog/.
+
+## Tests (6b26502)
+
+- `test:url-fields` — real pages rendered to markup; 152/152, 17/17 groups,
+  9/9 mutants fired (no-url-consumer, wrong-field, precedence-reversed,
+  accepts-javascript, wrong-route, sanitizer-drops-path, href-unchanged,
+  current-by-index, undeclared-accepted), INERT 0.
+- `test:url-effect` — every url instance on 38 routes in a real browser:
+  204/204 with effect; controls rename-field and no-trap fired. Against the
+  992bbfd Shell: exactly the 21 above without effect.
+- `test:url-render` — stored payload → REST draft/publish → normalizer →
+  component → DOM href for all 21: 151/151, 21/21; controls no-publish,
+  wrong-route, lost-path each failed 21/21.
+- `dotted-fields-render` blog case now expects the published `/referral/`.
+
+## Child preservation — a harness race, fixed (b418733)
+
+R1 at 6b26502 had child preservation 148/154 on WP 7.1.1 (6 "whole chosen"
+UI checks, gcallsPlus.hero and hubspot.uiPreview); reruns 151/154, 154/154,
+154/154. An instrumented off-repo copy timed the editor's `media/check`
+round trip at 416–953 ms over 42 picks; the 953 ms pick read the form at the
+harness's fixed 700 ms with the children still present, and the same form
+showed only the whole slot once the response arrived. The editor is correct;
+the harness now waits for that response (≤ 15 s) instead of 700 ms. No
+assertion changed. R1 at b418733: 154/154 on 7.1.1 and on 7.1.3.
+
+## R1 at b418733
+
+All artifacts: sourceCommit b418733, sourceDirty false, fixtureCommit b418733,
+CS 0.3.0, Shell 0.4.0, Theme 0.8.8, fixture Core 0.9.7 (repo Core — never to
+be deployed over production 0.10.12), PHP 8.3 (php-wasm). Off-repo evidence:
+`offrepo-p2-release/r1-b418733`, `r1-b418733-wp713`,
+`composite-rerun-b418733`, `child-rerun-6b26502`.
+
+| gate | WP 7.1.1 | WP 7.1.3 |
+|---|---|---|
+| build / tree clean / typecheck / PHP lint (71 files) | PASS | — (version-independent) |
+| ESLint (src + changed scripts) | PASS 0 errors | — |
+| manifest / media-contract up to date, verify-shell | PASS | — |
+| media gates, schema, manifest, contract, UI | PASS | — |
+| dotted contract | 34/34, registry 193/193, 8/8 controls | — |
+| url contract | 152/152, 9/9 controls, INERT 0 | — |
+| media groups (PHP layer) | 86/86, 8/8 controls | 86/86 |
+| text orphan | orphan 0, url without effect 0, 4/4 controls | orphan 0 |
+| dotted render | 31/31, control fired | 31/31 |
+| url effect | 204/204, 2/2 controls | 204/204 |
+| url render | 151/151 (21/21), 3/3 controls | 151/151 (21/21) |
+| routes | 38/38 | 38/38 |
+| responsive sweep 38×3 (+ control) | PASS | PASS |
+| preview UI | 424/424 | 424/424 |
+| Unicode round-trip | 83/83 | 83/83 |
+| child preservation (+ control) | 154/154 | 154/154 |
+| media responsive | 337/337 | 337/337 |
+| media matrix | 62/62 | INCONCLUSIVE_ON_WP713 |
+| composite UI | 23/23 ×2 (see below) | 23/23 |
+| fixture ownership | 14/14, INERT 0 | 14/14 |
+
+- ESLint repo-wide reports 1 error: a parse error in
+  `scripts/build-product-media-manifest.mjs`, unchanged since 19076d3, not
+  shipped, identical in the d72173a R1.
+- Composite UI on 7.1.1 in the R1 run: the fixture process died before the
+  suite's first request (`aliveAtEnd: false`, connection refused, 24 s); no
+  product assertion ran. Rerun twice on fresh owned fixtures at b418733:
+  23/23, 23/23, fixture logs kept.
+- Media matrix on 7.1.3: php-wasm "memory access out of bounds" in sqlite
+  close on the first seed request (empty reply, 14 s); product code not
+  reached, assertions not run. Fixture and suite logs contain 0 PHP Fatal /
+  Parse / Warning lines. Not a PASS.
+
+## Separate finding — 24 editable text fields with no visible effect
+
+Not url fields, not introduced by P2: all are declared editable in production's
+Shell 0.3.14 manifest, and the set is identical in the d72173a R1. Of the 55
+`notRenderedInInitialView` text entries:
+
+- 30 by design: FAQ answers 2–6, collapsed until opened.
+- 1 conditional: `blog.archive.allFilterLabel`, shown only when topic hubs exist.
+- 24 without effect: `benefits.items[].n` (qcCenter, gcallsCx — 8),
+  `helpdeskIntegration.useCases.items[].n` (4), `platforms.platforms[].id`
+  (crm 4, helpdesk 3) — React keys only; `overview.description` on crm,
+  helpdesk, pos, hubspot — not passed to the component; `blog.faq.h2` — only
+  `faq.items` is read.
+
+Owner decision: hide them from the editor, render them, or accept.
+
+## Production
+
+Read-only GET re-reads only; no write endpoint called.

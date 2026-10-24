@@ -1,13 +1,13 @@
 {
   "provenance": {
     "base": "http://127.0.0.1:9800",
-    "marker": "gcfx-1792789799-28536-52385",
-    "pid": 52399,
-    "sourceCommit": "6b265026febc7ecc8f301158173f64b2e976df0a",
+    "marker": "gcfx-1792797890-26093-8874",
+    "pid": 8887,
+    "sourceCommit": "b4187333728133520408e5e038aab46c1343130a",
     "sourceBranch": "feature/international-industries-resources-content",
     "sourceDirty": false,
     "dirtyPaths": [],
-    "fixtureCommit": "6b26502",
+    "fixtureCommit": "b418733",
     "matchesSource": true,
     "versions": {
       "contentStudio": "0.3.0",
@@ -23,7 +23,7 @@
       "theme": "0.8.8",
       "core": "0.9.7"
     },
-    "measuredAt": "2026-10-23T21:12:05.972Z"
+    "measuredAt": "2026-10-23T23:26:48.540Z"
   },
   "checks": [
     {

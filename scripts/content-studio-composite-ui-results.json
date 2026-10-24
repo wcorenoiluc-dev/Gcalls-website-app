@@ -2,13 +2,13 @@
   "suite": "P2 composite editor UI",
   "provenance": {
     "base": "http://127.0.0.1:9800",
-    "marker": "gcfx-1792789283-17127-48981",
-    "pid": 48993,
-    "sourceCommit": "6b265026febc7ecc8f301158173f64b2e976df0a",
+    "marker": "gcfx-1792800183-22495-29149",
+    "pid": 29162,
+    "sourceCommit": "b4187333728133520408e5e038aab46c1343130a",
     "sourceBranch": "feature/international-industries-resources-content",
     "sourceDirty": false,
     "dirtyPaths": [],
-    "fixtureCommit": "6b26502",
+    "fixtureCommit": "b418733",
     "matchesSource": true,
     "versions": {
       "contentStudio": "0.3.0",
@@ -24,7 +24,7 @@
       "theme": "0.8.8",
       "core": "0.9.7"
     },
-    "measuredAt": "2026-10-23T21:01:38.678Z"
+    "measuredAt": "2026-10-24T00:03:18.881Z"
   },
   "total": 23,
   "passed": 23,
@@ -32,7 +32,7 @@
     {
       "name": "provenance: the editor under test is THIS working tree",
       "pass": true,
-      "detail": "6b26502 vs 6b26502"
+      "detail": "b418733 vs b418733"
     },
     {
       "name": "layered: the composite block renders for the declared group",

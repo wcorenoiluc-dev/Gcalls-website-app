@@ -3,6 +3,11 @@
 Owner approval 2026-10-23: R2–R4, no deploy. Nothing was uploaded, activated or
 rolled back; production was only read.
 
+> **SUPERSEDED_NOT_DEPLOYED (2026-10-24).** The 992bbfd packages below carry a
+> Shell in which 21 editable url fields have no effect. They are kept as
+> evidence and must not be deployed. See `P2-URL-AUDIT-RECORD.md` for the fix,
+> the re-run R1 and the replacement packages.
+
 | | |
 |---|---|
 | Content Studio | 0.2.12 → **0.3.0** (d72173a) |

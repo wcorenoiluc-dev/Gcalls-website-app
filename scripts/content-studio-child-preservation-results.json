@@ -1,13 +1,13 @@
 {
   "provenance": {
     "base": "http://127.0.0.1:9800",
-    "marker": "gcfx-1792789391-30486-49805",
-    "pid": 49817,
-    "sourceCommit": "6b265026febc7ecc8f301158173f64b2e976df0a",
+    "marker": "gcfx-1792797502-9214-6485",
+    "pid": 6497,
+    "sourceCommit": "b4187333728133520408e5e038aab46c1343130a",
     "sourceBranch": "feature/international-industries-resources-content",
     "sourceDirty": false,
     "dirtyPaths": [],
-    "fixtureCommit": "6b26502",
+    "fixtureCommit": "b418733",
     "matchesSource": true,
     "versions": {
       "contentStudio": "0.3.0",
@@ -23,12 +23,12 @@
       "theme": "0.8.8",
       "core": "0.9.7"
     },
-    "measuredAt": "2026-10-23T21:08:50.046Z"
+    "measuredAt": "2026-10-23T23:23:42.180Z"
   },
   "suite": "content-studio child preservation (UI)",
   "total": 154,
-  "passed": 148,
-  "groups": "5/7",
+  "passed": 154,
+  "groups": "7/7",
   "byteIdentical": "21/21",
   "control": null,
   "checks": [
@@ -154,18 +154,18 @@
     },
     {
       "name": "gcallsPlus.hero: whole chosen in UI → only the whole slot in the DOM",
-      "pass": false,
-      "detail": "visual,contactListPanel,callWorkspacePanel,rightRailPanel"
+      "pass": true,
+      "detail": "visual"
     },
     {
       "name": "gcallsPlus.hero: whole chosen → nothing focusable belongs to a child",
-      "pass": false,
-      "detail": "visual,contactListPanel,callWorkspacePanel,rightRailPanel"
+      "pass": true,
+      "detail": "visual"
     },
     {
       "name": "gcallsPlus.hero: whole chosen → the tab order never reaches a child",
-      "pass": false,
-      "detail": "contactListPanel,visual"
+      "pass": true,
+      "detail": "visual"
     },
     {
       "name": "gcallsPlus.hero: whole chosen → the live preview renders the whole",
@@ -594,18 +594,18 @@
     },
     {
       "name": "hubspot.uiPreview: whole chosen in UI → only the whole slot in the DOM",
-      "pass": false,
-      "detail": "stageVisual,visual,timelineVisual"
+      "pass": true,
+      "detail": "stageVisual"
     },
     {
       "name": "hubspot.uiPreview: whole chosen → nothing focusable belongs to a child",
-      "pass": false,
-      "detail": "stageVisual,visual,timelineVisual"
+      "pass": true,
+      "detail": "stageVisual"
     },
     {
       "name": "hubspot.uiPreview: whole chosen → the tab order never reaches a child",
-      "pass": false,
-      "detail": "visual,timelineVisual,stageVisual"
+      "pass": true,
+      "detail": "stageVisual"
     },
     {
       "name": "hubspot.uiPreview: whole chosen → the live preview renders the whole",
