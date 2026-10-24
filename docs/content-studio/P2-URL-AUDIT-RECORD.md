@@ -149,6 +149,43 @@ Shell 0.3.14 manifest, and the set is identical in the d72173a R1. Of the 55
 
 Owner decision: hide them from the editor, render them, or accept.
 
+## Packages — 08af6e9 (PRE_DEPLOY_READY, not deployed)
+
+Built at 08af6e9 (= b418733 + this record and R1 artifacts; nothing under
+`src/` or `wordpress/wp-content/` differs). Build A in this tree, build B in a
+fresh detached worktree with `npm ci --offline`: byte-identical. Copied into
+`wordpress/dist/` under new names; no existing file overwritten.
+
+| file | sha256 |
+|---|---|
+| gcalls-content-studio-0.3.0-08af6e9.zip | `b8bee0749e93156515e0c9a095c90ec24f109ac1ebee812eafcd928e2793f024` |
+| └ .sha256 sidecar | `486e11ef3d74732346e305eca34fcebda10172281d054794f61c32e4fedc8c95` |
+| gcalls-react-shell-0.4.0-08af6e9.zip | `b0a4cae6279d7478afb9c81c3e72e8098481bf05220b43369e426bedba056acb` |
+| └ .sha256 sidecar | `5fbb3c2ca96a355e312f226e13d7867efa0e775bed1b34d4a3206f98e1f9c93a` |
+| rollback gcalls-content-studio-0.2.12-e4794e0.zip | `d9cb2eb48f05e288e94973d25937cfcb114da2a328d69a78fcd2ddec343efcfb` |
+| └ .sha256 sidecar | `02fdaf1d40ce58ccfb02004f9867cff653d1649a5e95965bbc1c2f4f705e79ed` |
+| rollback gcalls-react-shell-0.3.14.zip | `a7468495dc147cfcd98a6df2555af6844a8e2d929307be34c579f60f0028e281` |
+| └ .sha256 sidecar | `788da49d543b9034c1774af0f755c1d262de6c3a809e4fa2acc2a485afa59ec4` |
+
+The CS ZIP is byte-identical to the superseded 992bbfd CS ZIP: Content Studio
+has not changed since d72173a and packaging is deterministic. Only the Shell
+changed.
+
+Checks: single root each, `unzip -t` clean, headers CS 0.3.0 / Shell 0.4.0,
+every non-dist file tracked and identical to HEAD, dist identical to the
+build, Vite-manifest self-check 0 missing, no map/log/env/local path/secret.
+The Shell bundle carries the url-field registry; the 992bbfd one does not.
+
+Smoke from the extracted ZIPs, mounted read-only (tree hashes equal before
+and after), each suite on its own owned fixture, WP 7.1.1, provenance 08af6e9:
+media matrix 62/62 · composite 23/23 · routes 38/38 · dotted render 31/31 ·
+text orphan 0 · preview UI PASS · Unicode PASS · child preservation 154/154 ·
+url effect 0 without effect · url render 151/151 (21/21) · interim CS 0.3.0 +
+Shell 0.3.14 (rollback ZIP) 9/9. Evidence: `offrepo-p2-release/r4-packages-08af6e9`,
+`r4-smoke-08af6e9`.
+
 ## Production
 
-Read-only GET re-reads only; no write endpoint called.
+Re-read 2026-10-24 by GET only (owner's session): CS 0.2.12, Core 0.10.12,
+Shell 0.3.14 active; Theme 0.8.8; home content v24 — identical to R0. No write
+endpoint called; nothing uploaded, activated or rolled back.
