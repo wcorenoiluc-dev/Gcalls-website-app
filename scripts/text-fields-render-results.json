@@ -1,14 +1,14 @@
 {
   "suite": "text fields end to end",
   "provenance": {
-    "base": "http://127.0.0.1:9873",
-    "marker": "gcfx-1792828991-14527-47567",
-    "pid": 47580,
-    "sourceCommit": "14233c24da8966d85c5dd2162d92306c6fbcc6e0",
+    "base": "http://127.0.0.1:9872",
+    "marker": "gcfx-1792843353-5679-41373",
+    "pid": 41395,
+    "sourceCommit": "f71f55bd18eae32569658921faf4b71d51dece78",
     "sourceBranch": "feature/international-industries-resources-content",
     "sourceDirty": false,
     "dirtyPaths": [],
-    "fixtureCommit": "14233c2",
+    "fixtureCommit": "f71f55b",
     "matchesSource": true,
     "versions": {
       "contentStudio": "0.3.0",
@@ -24,10 +24,10 @@
       "theme": "0.8.8",
       "core": "0.9.7"
     },
-    "measuredAt": "2026-10-24T08:06:12.378Z"
+    "measuredAt": "2026-10-24T12:06:16.950Z"
   },
-  "total": 98,
-  "passed": 98,
+  "total": 106,
+  "passed": 106,
   "contentFieldsProven": 5,
   "checks": [
     {
@@ -58,12 +58,12 @@
     {
       "name": "[crmIntegration.overview.description] draft saved",
       "pass": true,
-      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T08:04:04+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T12:03:46+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
     },
     {
       "name": "[crmIntegration.overview.description] published",
       "pass": true,
-      "detail": "200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T08:04:05+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T08:04:05+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":43,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9873\\/tong-dai-tich-ho"
+      "detail": "200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T12:03:47+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T12:03:47+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":43,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9872\\/tong-dai-tich-ho"
     },
     {
       "name": "[crmIntegration.overview.description] stored byte-identical",
@@ -83,7 +83,7 @@
     {
       "name": "[crmIntegration.overview.description] restore-defaults accepted",
       "pass": true,
-      "detail": "200 {\"restored\":true,\"meta\":{\"version\":3,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T08:04:09+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T08:04:09+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":45,\"schemaVersion\":2}}"
+      "detail": "200 {\"restored\":true,\"meta\":{\"version\":3,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T12:03:52+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T12:03:52+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":45,\"schemaVersion\":2}}"
     },
     {
       "name": "[crmIntegration.overview.description] no stored row after restore",
@@ -103,12 +103,12 @@
     {
       "name": "[helpdeskIntegration.overview.description] draft saved",
       "pass": true,
-      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T08:04:14+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T12:03:57+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
     },
     {
       "name": "[helpdeskIntegration.overview.description] published",
       "pass": true,
-      "detail": "200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T08:04:15+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T08:04:15+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":49,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9873\\/tong-dai-tich-ho"
+      "detail": "200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T12:03:58+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T12:03:58+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":49,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9872\\/tong-dai-tich-ho"
     },
     {
       "name": "[helpdeskIntegration.overview.description] stored byte-identical",
@@ -128,7 +128,7 @@
     {
       "name": "[helpdeskIntegration.overview.description] restore-defaults accepted",
       "pass": true,
-      "detail": "200 {\"restored\":true,\"meta\":{\"version\":3,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T08:04:20+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T08:04:20+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":51,\"schemaVersion\":2}}"
+      "detail": "200 {\"restored\":true,\"meta\":{\"version\":3,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T12:04:03+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T12:04:03+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":51,\"schemaVersion\":2}}"
     },
     {
       "name": "[helpdeskIntegration.overview.description] no stored row after restore",
@@ -148,12 +148,12 @@
     {
       "name": "[posIntegration.overview.description] draft saved",
       "pass": true,
-      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T08:04:24+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T12:04:07+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
     },
     {
       "name": "[posIntegration.overview.description] published",
       "pass": true,
-      "detail": "200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T08:04:25+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T08:04:25+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":55,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9873\\/tong-dai-tich-ho"
+      "detail": "200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T12:04:08+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T12:04:08+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":55,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9872\\/tong-dai-tich-ho"
     },
     {
       "name": "[posIntegration.overview.description] stored byte-identical",
@@ -173,7 +173,7 @@
     {
       "name": "[posIntegration.overview.description] restore-defaults accepted",
       "pass": true,
-      "detail": "200 {\"restored\":true,\"meta\":{\"version\":3,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T08:04:29+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T08:04:29+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":57,\"schemaVersion\":2}}"
+      "detail": "200 {\"restored\":true,\"meta\":{\"version\":3,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T12:04:12+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T12:04:12+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":57,\"schemaVersion\":2}}"
     },
     {
       "name": "[posIntegration.overview.description] no stored row after restore",
@@ -193,12 +193,12 @@
     {
       "name": "[hubspot.overview.description] draft saved",
       "pass": true,
-      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T08:04:35+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T12:04:16+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
     },
     {
       "name": "[hubspot.overview.description] published",
       "pass": true,
-      "detail": "200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T08:04:36+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T08:04:36+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":61,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9873\\/tich-hop\\/hubspo"
+      "detail": "200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T12:04:17+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T12:04:17+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":61,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9872\\/tich-hop\\/hubspo"
     },
     {
       "name": "[hubspot.overview.description] stored byte-identical",
@@ -218,7 +218,7 @@
     {
       "name": "[hubspot.overview.description] restore-defaults accepted",
       "pass": true,
-      "detail": "200 {\"restored\":true,\"meta\":{\"version\":3,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T08:04:40+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T08:04:40+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":63,\"schemaVersion\":2}}"
+      "detail": "200 {\"restored\":true,\"meta\":{\"version\":3,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T12:04:21+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T12:04:21+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":63,\"schemaVersion\":2}}"
     },
     {
       "name": "[hubspot.overview.description] no stored row after restore",
@@ -238,12 +238,12 @@
     {
       "name": "[blog.faq.h2] draft saved",
       "pass": true,
-      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T08:04:44+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T12:04:25+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
     },
     {
       "name": "[blog.faq.h2] published",
       "pass": true,
-      "detail": "200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T08:04:44+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T08:04:44+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":67,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9873\\/blog\\/\"}"
+      "detail": "200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T12:04:26+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T12:04:26+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":67,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9872\\/blog\\/\"}"
     },
     {
       "name": "[blog.faq.h2] stored byte-identical",
@@ -263,7 +263,7 @@
     {
       "name": "[blog.faq.h2] restore-defaults accepted",
       "pass": true,
-      "detail": "200 {\"restored\":true,\"meta\":{\"version\":3,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T08:04:52+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T08:04:52+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":69,\"schemaVersion\":2}}"
+      "detail": "200 {\"restored\":true,\"meta\":{\"version\":3,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T12:04:34+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T12:04:34+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":69,\"schemaVersion\":2}}"
     },
     {
       "name": "[blog.faq.h2] no stored row after restore",
@@ -341,9 +341,19 @@
       "detail": ""
     },
     {
+      "name": "[home.testimonials.items[].id] editor shows the list's other controls",
+      "pass": true,
+      "detail": "badge,heading,lead,items,items.0.company,items.0.monogram,items.0.representative,items.0.role"
+    },
+    {
+      "name": "[home.testimonials.items[].id] no editor control",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "[qcCenter.benefits] payload with n accepted or refused cleanly",
       "pass": true,
-      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T08:05:36+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T12:05:30+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
     },
     {
       "name": "[qcCenter.benefits] items[].n never stored",
@@ -373,7 +383,7 @@
     {
       "name": "[gcallsCx.benefits] payload with n accepted or refused cleanly",
       "pass": true,
-      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T08:05:42+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T12:05:36+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
     },
     {
       "name": "[gcallsCx.benefits] items[].n never stored",
@@ -403,7 +413,7 @@
     {
       "name": "[helpdeskIntegration.useCases] payload with n accepted or refused cleanly",
       "pass": true,
-      "detail": "200 {\"saved\":true,\"meta\":{\"version\":4,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T08:05:48+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T08:04:20+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":51,\"schemaVersion\":2}}"
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":4,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T12:05:43+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T12:04:03+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":51,\"schemaVersion\":2}}"
     },
     {
       "name": "[helpdeskIntegration.useCases] items[].n never stored",
@@ -433,7 +443,7 @@
     {
       "name": "[crmIntegration.platforms] payload with id accepted or refused cleanly",
       "pass": true,
-      "detail": "200 {\"saved\":true,\"meta\":{\"version\":4,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T08:05:54+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T08:04:09+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":45,\"schemaVersion\":2}}"
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":4,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T12:05:49+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T12:03:52+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":45,\"schemaVersion\":2}}"
     },
     {
       "name": "[crmIntegration.platforms] platforms[].id never stored",
@@ -463,7 +473,7 @@
     {
       "name": "[helpdeskIntegration.platforms] payload with id accepted or refused cleanly",
       "pass": true,
-      "detail": "200 {\"saved\":true,\"meta\":{\"version\":7,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T08:06:00+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T08:05:53+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":86,\"schemaVersion\":2}}"
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":7,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T12:05:55+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T12:05:48+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":86,\"schemaVersion\":2}}"
     },
     {
       "name": "[helpdeskIntegration.platforms] platforms[].id never stored",
@@ -493,7 +503,7 @@
     {
       "name": "[gcallsPlus.testimonials] payload with id accepted or refused cleanly",
       "pass": true,
-      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T08:06:06+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T12:06:02+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
     },
     {
       "name": "[gcallsPlus.testimonials] items[].id never stored",
@@ -517,6 +527,36 @@
     },
     {
       "name": "[gcallsPlus.testimonials] anchors unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[home.testimonials] payload with id accepted or refused cleanly",
+      "pass": true,
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T12:06:08+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[home.testimonials] items[].id never stored",
+      "pass": true,
+      "detail": "[{\"company\":\"KTDC Group\",\"monogram\":\"K\",\"representative\":\"Ms. Thư Nguyễn\",\"role\":\"Managing Director\",\"quote\":\"Gcalls giúp KTDC hạn chế tối đa cuộc gọi nhỡ của khách hàng. Ngay cả khi có gọi nhỡ, KTDC "
+    },
+    {
+      "name": "[home.testimonials] nothing of it in the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[home.testimonials] nothing of it in any attribute",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[home.testimonials] element ids unchanged",
+      "pass": true,
+      "detail": "69 vs 69"
+    },
+    {
+      "name": "[home.testimonials] anchors unchanged",
       "pass": true,
       "detail": ""
     }

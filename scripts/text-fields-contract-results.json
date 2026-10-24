@@ -4,7 +4,7 @@
     "base": null,
     "marker": null,
     "pid": null,
-    "sourceCommit": "14233c24da8966d85c5dd2162d92306c6fbcc6e0",
+    "sourceCommit": "f71f55bd18eae32569658921faf4b71d51dece78",
     "sourceBranch": "feature/international-industries-resources-content",
     "sourceDirty": false,
     "dirtyPaths": [],
@@ -17,10 +17,10 @@
       "theme": "0.8.8",
       "core": "0.9.7"
     },
-    "measuredAt": "2026-10-24T07:09:55.054Z"
+    "measuredAt": "2026-10-24T11:10:18.515Z"
   },
-  "checks": 53,
-  "passed": 53,
+  "checks": 58,
+  "passed": 58,
   "groups": [
     {
       "name": "overview description renders",
@@ -219,6 +219,16 @@
           "detail": ""
         },
         {
+          "label": "home.testimonials.items[].id has no editor control",
+          "pass": true,
+          "detail": "company,monogram,representative,role,quote"
+        },
+        {
+          "label": "home.testimonials.items[].id has no manifest default",
+          "pass": true,
+          "detail": ""
+        },
+        {
           "label": "a displayed `n` stays editable (crm overview flow)",
           "pass": true,
           "detail": ""
@@ -308,6 +318,21 @@
           "label": "gcallsPlus: markup identical to the default render",
           "pass": true,
           "detail": ""
+        },
+        {
+          "label": "home: no stored technical value in the markup",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "home: element ids unchanged",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "home: markup identical to the default render",
+          "pass": true,
+          "detail": ""
         }
       ]
     }
@@ -358,6 +383,8 @@
         "helpdeskIntegration.platforms.platforms[].id has no manifest default",
         "gcallsPlus.testimonials.items[].id has no editor control",
         "gcallsPlus.testimonials.items[].id has no manifest default",
+        "home.testimonials.items[].id has no editor control",
+        "home.testimonials.items[].id has no manifest default",
         "the committed manifest is the one this source builds"
       ]
     },
