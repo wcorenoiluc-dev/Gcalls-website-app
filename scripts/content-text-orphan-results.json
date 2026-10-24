@@ -1,14 +1,14 @@
 {
   "suite": "content text-field orphans",
   "provenance": {
-    "base": "http://127.0.0.1:9854",
-    "marker": "gcfx-1792814741-94-72965",
-    "pid": 72978,
-    "sourceCommit": "70f50c09f679de000554883ae333fef01f67866c",
+    "base": "http://127.0.0.1:9887",
+    "marker": "gcfx-1792826530-3823-32225",
+    "pid": 32240,
+    "sourceCommit": "14233c24da8966d85c5dd2162d92306c6fbcc6e0",
     "sourceBranch": "feature/international-industries-resources-content",
     "sourceDirty": false,
     "dirtyPaths": [],
-    "fixtureCommit": "70f50c0",
+    "fixtureCommit": "14233c2",
     "matchesSource": true,
     "versions": {
       "contentStudio": "0.3.0",
@@ -24,7 +24,7 @@
       "theme": "0.8.8",
       "core": "0.9.7"
     },
-    "measuredAt": "2026-10-24T04:08:20.010Z"
+    "measuredAt": "2026-10-24T07:24:47.462Z"
   },
   "control": null,
   "controlTarget": null,
@@ -32,8 +32,8 @@
   "status200": 38,
   "routeMismatch": [],
   "sectionsConfigured": 240,
-  "fieldsConfigured": 1950,
-  "textFieldsProbed": 2642,
+  "fieldsConfigured": 1949,
+  "textFieldsProbed": 2639,
   "orphanFields": 0,
   "orphanConsumers": 0,
   "duplicateKeys": 0,
@@ -130,11 +130,11 @@
         "story",
         "testimonials"
       ],
-      "fieldsDeclared": 177,
+      "fieldsDeclared": 176,
       "keysRead": 183,
       "orphanFields": [],
       "orphanConsumers": [],
-      "textFields": 192,
+      "textFields": 189,
       "notRendered": [
         "faq.items[1].a",
         "faq.items[2].a",

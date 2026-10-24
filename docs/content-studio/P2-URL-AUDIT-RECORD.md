@@ -205,8 +205,9 @@ Shell 0.3.14 (rollback ZIP) 9/9. Evidence: `offrepo-p2-release/r4-packages-08af6
 | posIntegration | overview | description | textarea | section lead | none | CONTENT_MUST_RENDER → `IntegrationWorkflow lead` |
 | hubspot | overview | description | textarea | section lead | none | CONTENT_MUST_RENDER → `IntegrationWorkflow lead` |
 | blog | faq | h2 | text | FAQ heading | none (heading built from breadcrumb) | CONTENT_MUST_RENDER → `ResourceFaqSection title` |
+| gcallsPlus | testimonials | items[0–2].id | text | React key + `data-testimonial` | `key=`, `data-testimonial=` | TECHNICAL_NOT_EDITABLE (found later, d7a1092) |
 
-19 technical + 5 content = 24. None of the 19 is a DOM id or anchor: each was
+19 technical + 5 content = the 24 reported; 3 more technical found by the stricter audit (below) = 27. None of the 19 is a DOM id or anchor: each was
 used only as a React `key`. They are declared `structural` on their section
 and stripped from the manifest (schema and defaults), so the editor has no
 control and Content Studio's repeater sanitizer (keeps schema keys only) drops
@@ -270,6 +271,57 @@ All artifacts: sourceCommit 70f50c0, sourceDirty false, fixtureCommit
 | media matrix | 62/62 | 62/62 |
 | composite UI | 23/23 | 23/23 |
 | fixture ownership | 14/14, INERT 0 | 14/14 |
+
+## Three more technical fields (fix d7a1092, tests 14233c2)
+
+`test:text-effect` at 70f50c0 counted a sentinel in ANY attribute as an
+effect, so `gcallsPlus.testimonials.items[].id` — read only by the React key
+and `data-testimonial` — passed. The audit now accepts only rendered text, the
+title and user-facing attributes (alt, title, aria-label, placeholder, meta
+content); `id`, `data-*` and `class` do not count. Run against 7515bef it
+reported exactly those 3 instances and nothing else. Fix: `structural:
+['items[].id']`, list keyed by index, `data-testimonial` read from the source
+constant (a stored value cannot reach it). New control `attr-only` (one
+field's text moved into a data- attribute → reported). Contract and REST suites
+cover the field: mutant `testimonial-attr-from-row`; REST check that no stored
+technical value reaches any attribute.
+
+The 7515bef packages (scratchpad only, never copied to `wordpress/dist/`) are
+superseded by this change.
+
+The other `n` sub-fields left in the manifest (56 lists: problems, steps,
+capabilities, flow…) are the visible numbered badges ("01"…): each component
+prints `{item.n}`; proven by the visible-only audit.
+
+## R1 at 14233c2
+
+All artifacts: sourceCommit 14233c2, sourceDirty false, fixtureCommit
+14233c2, every fixture alive at end. Off-repo: `r1-14233c2`,
+`r1-14233c2-wp713`, `r1-14233c2-wp713-retry`.
+
+| gate | WP 7.1.1 | WP 7.1.3 |
+|---|---|---|
+| build / tree clean / typecheck / PHP lint | PASS (clean) | — |
+| ESLint repo-wide | known parse error in `scripts/build-product-media-manifest.mjs` only | — |
+| manifest / media contract 78, 7 groups / verify-shell / media + schema gates | PASS | — |
+| dotted / url / text contracts | 34/34 · 152/152 · 53/53 (6/6 controls), INERT 0 | — |
+| media groups (PHP) | 86/86, 8/8 controls | 86/86 |
+| text orphan | orphan 0, 4/4 controls | orphan 0 |
+| dotted render | 31/31 | 31/31 |
+| url effect / render | 204/204 · 151/151 (21/21) | same |
+| text effect (visible only) | 2511/2511, 5/5 controls | 2511/2511 |
+| text render | 98/98 (5/5), 3/3 controls | 98/98 |
+| routes / responsive / preview UI / Unicode | 38/38 · PASS · 424/424 · 83/83 | same |
+| child preservation / media responsive | 154/154 · 337/337 | same |
+| media matrix | 62/62 | INCONCLUSIVE_ON_WP713 |
+| composite UI | 23/23 | INCONCLUSIVE_ON_WP713 |
+| fixture ownership | 14/14, INERT 0 | 14/14 |
+
+7.1.3 media matrix and composite UI: php-wasm "memory access out of bounds"
+(sqlite / zend allocator) before the first assertion, in the R1 run and in one
+retry each; 0 PHP Fatal/Parse/Warning lines; fixture logs kept. Not a PASS.
+Both passed on 7.1.3 at 70f50c0 (62/62, 23/23), and nothing they exercise
+changed since.
 
 ## Production
 

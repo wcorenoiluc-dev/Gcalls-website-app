@@ -2,13 +2,13 @@
   "suite": "fixture ownership controls",
   "provenance": {
     "base": "http://127.0.0.1:9777",
-    "marker": "gcfx-1792818891-23024-98005",
-    "pid": 98018,
-    "sourceCommit": "70f50c09f679de000554883ae333fef01f67866c",
+    "marker": "gcfx-1792830884-20723-59465",
+    "pid": 59478,
+    "sourceCommit": "14233c24da8966d85c5dd2162d92306c6fbcc6e0",
     "sourceBranch": "feature/international-industries-resources-content",
     "sourceDirty": false,
     "dirtyPaths": [],
-    "fixtureCommit": "70f50c0",
+    "fixtureCommit": "14233c2",
     "matchesSource": true,
     "versions": {
       "contentStudio": "0.3.0",
@@ -24,15 +24,15 @@
       "theme": "0.8.8",
       "core": "0.9.7"
     },
-    "measuredAt": "2026-10-24T05:16:34.348Z"
+    "measuredAt": "2026-10-24T08:36:26.685Z"
   },
   "total": 14,
   "passed": 14,
   "inert": 0,
   "demo": {
     "port": 9777,
-    "pid": 98018,
-    "marker": "gcfx-1792818891-23024-98005"
+    "pid": 59478,
+    "marker": "gcfx-1792830884-20723-59465"
   },
   "orphansBefore": [],
   "orphansAfter": [],
@@ -41,7 +41,7 @@
       "name": "boot.sh refuses the busy demo port",
       "precondition": true,
       "pass": true,
-      "detail": "exit 3: refusing :9777 — already in use by pid 98018; not started by this call"
+      "detail": "exit 3: refusing :9777 — already in use by pid 59478; not started by this call"
     },
     {
       "name": "the suite helper refuses the busy demo port",
@@ -53,7 +53,7 @@
       "name": "the demo keeps its PID, pidfile and marker",
       "precondition": true,
       "pass": true,
-      "detail": "pid 98018 marker gcfx-1792818891-23024-98005"
+      "detail": "pid 59478 marker gcfx-1792830884-20723-59465"
     },
     {
       "name": "teardown refuses a PID it does not own",
@@ -65,7 +65,7 @@
       "name": "teardown refuses a pidfile naming a foreign process",
       "precondition": true,
       "pass": true,
-      "detail": "exit 5: refusing: pid 99552 is not the fixture server for :9899 (sleep 600) — killing nothing"
+      "detail": "exit 5: refusing: pid 61019 is not the fixture server for :9899 (sleep 600) — killing nothing"
     },
     {
       "name": "teardown without a port is a usage error, not a 9777 default",
@@ -89,19 +89,19 @@
       "name": "owned fixture torn down on exit",
       "precondition": true,
       "pass": true,
-      "detail": ":9800 pid 99717"
+      "detail": ":9800 pid 61184"
     },
     {
       "name": "owned fixture torn down on throw",
       "precondition": true,
       "pass": true,
-      "detail": ":9800 pid 99909"
+      "detail": ":9800 pid 61380"
     },
     {
       "name": "owned fixture torn down on sigint",
       "precondition": true,
       "pass": true,
-      "detail": ":9800 pid 489"
+      "detail": ":9800 pid 61592"
     },
     {
       "name": "allocator never picks the demo port or a busy port",
@@ -119,7 +119,7 @@
       "name": "the demo is still the same process, same marker, at the end",
       "precondition": true,
       "pass": true,
-      "detail": "pid 98018"
+      "detail": "pid 59478"
     }
   ]
 }

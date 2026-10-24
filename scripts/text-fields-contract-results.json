@@ -4,7 +4,7 @@
     "base": null,
     "marker": null,
     "pid": null,
-    "sourceCommit": "70f50c09f679de000554883ae333fef01f67866c",
+    "sourceCommit": "14233c24da8966d85c5dd2162d92306c6fbcc6e0",
     "sourceBranch": "feature/international-industries-resources-content",
     "sourceDirty": false,
     "dirtyPaths": [],
@@ -17,10 +17,10 @@
       "theme": "0.8.8",
       "core": "0.9.7"
     },
-    "measuredAt": "2026-10-24T03:54:05.049Z"
+    "measuredAt": "2026-10-24T07:09:55.054Z"
   },
-  "checks": 48,
-  "passed": 48,
+  "checks": 53,
+  "passed": 53,
   "groups": [
     {
       "name": "overview description renders",
@@ -209,6 +209,16 @@
           "detail": ""
         },
         {
+          "label": "gcallsPlus.testimonials.items[].id has no editor control",
+          "pass": true,
+          "detail": "company,monogram,representative,role,quote"
+        },
+        {
+          "label": "gcallsPlus.testimonials.items[].id has no manifest default",
+          "pass": true,
+          "detail": ""
+        },
+        {
           "label": "a displayed `n` stays editable (crm overview flow)",
           "pass": true,
           "detail": ""
@@ -283,6 +293,21 @@
           "label": "crmIntegration: markup identical to the default render",
           "pass": true,
           "detail": ""
+        },
+        {
+          "label": "gcallsPlus: no stored technical value in the markup",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "gcallsPlus: element ids unchanged",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "gcallsPlus: markup identical to the default render",
+          "pass": true,
+          "detail": ""
         }
       ]
     }
@@ -331,6 +356,8 @@
         "crmIntegration.platforms.platforms[].id has no manifest default",
         "helpdeskIntegration.platforms.platforms[].id has no editor control",
         "helpdeskIntegration.platforms.platforms[].id has no manifest default",
+        "gcallsPlus.testimonials.items[].id has no editor control",
+        "gcallsPlus.testimonials.items[].id has no manifest default",
         "the committed manifest is the one this source builds"
       ]
     },
@@ -344,8 +371,17 @@
         "crmIntegration: no stored technical value in the markup",
         "crmIntegration: markup identical to the default render"
       ]
+    },
+    {
+      "control": "testimonial-attr-from-row",
+      "target": "stored technical values change nothing",
+      "fired": true,
+      "failing": [
+        "gcallsPlus: no stored technical value in the markup",
+        "gcallsPlus: markup identical to the default render"
+      ]
     }
   ],
-  "controlsFired": 5,
+  "controlsFired": 6,
   "inert": []
 }

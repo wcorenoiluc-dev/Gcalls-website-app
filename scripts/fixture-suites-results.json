@@ -4,35 +4,35 @@
       "name": "responsive sweep (38 × 3)",
       "fixture": {
         "port": 9800,
-        "pid": 88395,
-        "marker": "gcfx-1792817208-12557-88377",
-        "commit": "70f50c0",
+        "pid": 48505,
+        "marker": "gcfx-1792829173-26378-48493",
+        "commit": "14233c2",
         "aliveAtEnd": true
       },
       "exit": 0,
-      "seconds": 386,
+      "seconds": 395,
       "tail": "  status200            114\n  reactRoot            114\n  brokenImages         0\n  horizontalOverflow   0\n  consoleErrors        0\n  failedRequests       0"
     },
     {
       "name": "responsive sweep control",
       "fixture": {
         "port": 9800,
-        "pid": 90758,
-        "marker": "gcfx-1792817606-23984-90745",
-        "commit": "70f50c0",
+        "pid": 50836,
+        "marker": "gcfx-1792829580-25085-50824",
+        "commit": "14233c2",
         "aliveAtEnd": true
       },
       "exit": 0,
-      "seconds": 388,
+      "seconds": 399,
       "tail": "  ✗ desktop /tong-dai-tich-hop-crm/ status=200 root=true overflow=2560 broken= console= failed=\n  ✗ desktop /tong-dai-tich-hop-helpdesk/ status=200 root=true overflow=2560 broken= console= failed=\n  ✗ desktop /tong-dai-tich-hop-pos/ status=200 root=true overflow=2560 broken= console= failed=\n  ✗ desktop /tong-dai-quoc-te/ status=200 root=true overflow=2560 broken= console= failed=\n  ✗ desktop /tich-hop/ status=200 root=true overflow=2560 broken= console= failed=\ncontrol \"overflow\" fired"
     },
     {
       "name": "fixture routes",
       "fixture": {
         "port": 9800,
-        "pid": 92852,
-        "marker": "gcfx-1792818006-26983-92840",
-        "commit": "70f50c0",
+        "pid": 53269,
+        "marker": "gcfx-1792829994-24159-53257",
+        "commit": "14233c2",
         "aliveAtEnd": true
       },
       "exit": 0,
@@ -43,91 +43,91 @@
       "name": "preview UI",
       "fixture": {
         "port": 9800,
-        "pid": 93067,
-        "marker": "gcfx-1792818039-24508-93054",
-        "commit": "70f50c0",
+        "pid": 53518,
+        "marker": "gcfx-1792830025-3454-53506",
+        "commit": "14233c2",
         "aliveAtEnd": true
       },
       "exit": 0,
       "seconds": 91,
-      "tail": "  commit 70f50c0 (feature/international-industries-resources-content)  marker gcfx-1792818039-24508-93054\n  content-studio 0.3.0  react-shell 0.4.0  theme 0.8.8  core 0.9.7\n  wordpress 7.1.1  php 8.3.0-dev\ncontent-studio-preview-ui-audit: 38 route(s) from the manifest, base http://127.0.0.1:9800\ncontent-studio-preview-ui-audit: 424/424 checks across 38 route(s)\nPASS — every route renders a real page in the editor preview, at a device-sized viewport."
+      "tail": "  commit 14233c2 (feature/international-industries-resources-content)  marker gcfx-1792830025-3454-53506\n  content-studio 0.3.0  react-shell 0.4.0  theme 0.8.8  core 0.9.7\n  wordpress 7.1.1  php 8.3.0-dev\ncontent-studio-preview-ui-audit: 38 route(s) from the manifest, base http://127.0.0.1:9800\ncontent-studio-preview-ui-audit: 424/424 checks across 38 route(s)\nPASS — every route renders a real page in the editor preview, at a device-sized viewport."
     },
     {
       "name": "unicode round-trip",
       "fixture": {
         "port": 9800,
-        "pid": 93636,
-        "marker": "gcfx-1792818142-16235-93618",
-        "commit": "70f50c0",
+        "pid": 54239,
+        "marker": "gcfx-1792830128-1425-54227",
+        "commit": "14233c2",
         "aliveAtEnd": true
       },
       "exit": 0,
       "seconds": 49,
-      "tail": "fixture: http://127.0.0.1:9800\n  commit 70f50c0 (feature/international-industries-resources-content)  marker gcfx-1792818142-16235-93618\n  content-studio 0.3.0  react-shell 0.4.0  theme 0.8.8  core 0.9.7\n  wordpress 7.1.1  php 8.3.0-dev\ncs-unicode-roundtrip: 83/83 checks across 12 cases\nPASS — every field is byte-identical from the form to the public page."
+      "tail": "fixture: http://127.0.0.1:9800\n  commit 14233c2 (feature/international-industries-resources-content)  marker gcfx-1792830128-1425-54227\n  content-studio 0.3.0  react-shell 0.4.0  theme 0.8.8  core 0.9.7\n  wordpress 7.1.1  php 8.3.0-dev\ncs-unicode-roundtrip: 83/83 checks across 12 cases\nPASS — every field is byte-identical from the form to the public page."
     },
     {
       "name": "media matrix",
       "fixture": {
         "port": 9800,
-        "pid": 94022,
-        "marker": "gcfx-1792818203-9044-94010",
-        "commit": "70f50c0",
+        "pid": 54719,
+        "marker": "gcfx-1792830189-17375-54706",
+        "commit": "14233c2",
         "aliveAtEnd": true
       },
       "exit": 0,
-      "seconds": 60,
-      "tail": "62/62 — fixture gcfx-1792818203-9044-94010 @ 70f50c0"
+      "seconds": 59,
+      "tail": "62/62 — fixture gcfx-1792830189-17375-54706 @ 14233c2"
     },
     {
       "name": "composite UI",
       "fixture": {
         "port": 9800,
-        "pid": 94623,
-        "marker": "gcfx-1792818275-3496-94611",
-        "commit": "70f50c0",
+        "pid": 55436,
+        "marker": "gcfx-1792830263-29941-55417",
+        "commit": "14233c2",
         "aliveAtEnd": true
       },
       "exit": 0,
-      "seconds": 92,
-      "tail": "23/23 — fixture gcfx-1792818275-3496-94611 @ 70f50c0"
+      "seconds": 93,
+      "tail": "23/23 — fixture gcfx-1792830263-29941-55417 @ 14233c2"
     },
     {
       "name": "child preservation (7 groups, UI)",
       "fixture": {
         "port": 9800,
-        "pid": 95275,
-        "marker": "gcfx-1792818380-1524-95259",
-        "commit": "70f50c0",
+        "pid": 56251,
+        "marker": "gcfx-1792830369-23736-56235",
+        "commit": "14233c2",
         "aliveAtEnd": true
       },
       "exit": 0,
-      "seconds": 312,
+      "seconds": 314,
       "tail": "154/154 checks · groups 7/7 · byte-identical 21/21"
     },
     {
       "name": "child preservation control",
       "fixture": {
         "port": 9800,
-        "pid": 96779,
-        "marker": "gcfx-1792818707-15522-96767",
-        "commit": "70f50c0",
+        "pid": 58206,
+        "marker": "gcfx-1792830695-29634-58194",
+        "commit": "14233c2",
         "aliveAtEnd": true
       },
       "exit": 0,
-      "seconds": 54,
+      "seconds": 55,
       "tail": "FAIL  home.hero: whole active → every child row byte-identical — heroImage: {\"heroImage\":{\"id\":41},\"heroImageAlt\":\"Ảnh home.hero heroImage #0\",\"heroImageDecorative\":false} ≠ {\"heroImage\":{\"id\":41},\"heroImageAlt\":\"Ảnh home.hero heroImage #0\"} ; kpiCard: {\"kpiCard\":{\"id\":43},\"kpiCardAlt\":\"Ảnh home.hero kpiCard #2\",\"kpiCardDecorative\":false,\"kpiCardDisplayMode\":\"natural\",\"kpiCardFocalX\":50,\"kpiCardFocalY\":50,\"kpiCardVisualMode\":\"media\"} ≠ {\"kpiCard\":{\"id\":43},\"kpiCardAlt\":\"Ảnh home.hero kpiCard #2\",\"kpiCardDecorative\":false,\"kpiCardDisplayMode\":\"natural\",\"kpiCardVisualMode\":\"media\"}\nFAIL  home.hero: after the cycle → every child row byte-identical, presence included — heroImage: {\"heroImage\":{\"id\":41},\"heroImageAlt\":\"Ảnh home.hero heroImage #0\",\"heroImageDecorative\":false} ≠ {\"heroImage\":{\"id\":41},\"heroImageAlt\":\"Ảnh home.hero heroImage #0\"} ; kpiCard: {\"kpiCard\":{\"id\":43},\"kpiCardAlt\":\"Ảnh home.hero kpiCard #2\",\"kpiCardDecorative\":false,\"kpiCardDisplayMode\":\"natural\",\"kpiCardFocalX\":50,\"kpiCardFocalY\":50,\"kpiCardVisualMode\":\"media\"} ≠ {\"kpiCard\":{\"id\":43},\"kpiCardAlt\":\"Ảnh home.hero kpiCard #2\",\"kpiCardDecorative\":false,\"kpiCardDisplayMode\":\"natural\",\"kpiCardVisualMode\":\"media\"}\nFAIL  home.hero: one child picked → every other child byte-identical — heroImage,kpiCard\n19/22 checks · groups 0/1 · byte-identical 0/3 · control materialize-defaults\ncontrol rewrote 3 draft request(s)\ncontrol \"materialize-defaults\" fired: 3 failure(s)"
     },
     {
       "name": "media responsive (8 viewports)",
       "fixture": {
         "port": 9800,
-        "pid": 97255,
-        "marker": "gcfx-1792818773-16451-97243",
-        "commit": "70f50c0",
+        "pid": 58691,
+        "marker": "gcfx-1792830763-2338-58679",
+        "commit": "14233c2",
         "aliveAtEnd": true
       },
       "exit": 0,
-      "seconds": 102,
+      "seconds": 105,
       "tail": "media-responsive-audit: 337/337 checks across 6 route(s) x 8 viewport(s)\n  BROKEN_IMAGES        0\n  HORIZONTAL_OVERFLOW  0\n  visuals measured     48\n\nPASS — no overflow, no broken images, contain never crops, cover keeps its focal point."
     }
   ]
