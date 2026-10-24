@@ -42,9 +42,11 @@ import { HomeCluster } from '@/components/home/HomeCluster'
  * integration section closes the Webphone group.
  *
  * Removed as duplicates (REMOVE_DUPLICATE): the integration-ecosystem grid
- * under the call widget (same platforms as the integration section) and the
- * four stat pills under the Cloud checklist (same four cards float around the
- * Cloud mockup). `TeamSection` still does not render here (see git history).
+ * under the call widget (same platforms as the integration section), the stat
+ * pills under callTimeline / CRM / analytics / cloud (same arrays as the
+ * floating stat cards, which render in the flow below lg) and analytics'
+ * illustrative metric grid (third showing of the same counts). `TeamSection`
+ * still does not render here (see git history).
  *
  * Header and footer come from SiteLayout, not from here.
  */
