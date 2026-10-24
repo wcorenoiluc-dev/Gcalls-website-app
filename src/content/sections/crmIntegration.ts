@@ -68,7 +68,7 @@ export const CRM_SECTIONS: SectionDef[] = [
   { key: 'beforeAfter', label: 'Trước & sau tích hợp', previewSelector: 'section[aria-labelledby="truoc-sau-tich-hop"]', defaults: CRM_BEFORE_AFTER,
     fields: { 'before.steps': { label: 'Trước · Các bước' }, 'after.steps': { label: 'Sau · Các bước' } } },
   { key: 'platforms', label: 'CRM ecosystem', previewSelector: 'section[aria-labelledby="he-sinh-thai-crm"]', defaults: CRM_PLATFORMS_CONTENT,
-    fields: { note: { type: 'textarea', label: 'Ghi chú phạm vi' }, platforms: { type: 'cards', label: 'Nền tảng', item: { id: { label: 'Mã (giữ nguyên)' }, name: { label: 'Tên nền tảng' }, path: { help: ROUTE_HELP } } } } },
+    fields: { note: { type: 'textarea', label: 'Ghi chú phạm vi' }, platforms: { type: 'cards', label: 'Nền tảng', item: { name: { label: 'Tên nền tảng' }, path: { help: ROUTE_HELP } } } }, structural: ['platforms[].id'] },
   { key: 'context', label: 'Customer context', previewSelector: 'section[aria-labelledby="customer-context"]', defaults: CRM_CONTEXT },
   { key: 'dataSync', label: 'Dữ liệu tương tác', previewSelector: 'section[aria-labelledby="dong-bo-du-lieu"]', defaults: CRM_DATA_SYNC },
   { key: 'salesUseCase', label: 'Use case · Sales', previewSelector: 'section[aria-labelledby="use-case-sales"]', defaults: CRM_SALES_USE_CASE },

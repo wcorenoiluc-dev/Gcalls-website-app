@@ -483,7 +483,7 @@ export function ResourceFaqSection({
         <SectionHeader
           eyebrow="Câu hỏi thường gặp"
           eyebrowIcon={<ListChecks size={14} aria-hidden="true" />}
-          title={`Câu hỏi thường gặp — ${content.breadcrumbLabel}`}
+          title={content.faqTitle ?? `Câu hỏi thường gặp — ${content.breadcrumbLabel}`}
           titleId={`${content.id}-faq`}
         />
         <div className="mt-10">

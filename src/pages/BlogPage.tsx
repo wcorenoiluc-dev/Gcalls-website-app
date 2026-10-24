@@ -53,8 +53,8 @@ export function BlogPage() {
   const finalCta = useGcallsContent(BLOG_ROUTE, 'finalCta', BLOG.finalCta)
 
   const content = useMemo(
-    () => ({ ...BLOG, faq: faq.items, finalCta }),
-    [faq.items, finalCta],
+    () => ({ ...BLOG, faq: faq.items, faqTitle: faq.h2, finalCta }),
+    [faq.items, faq.h2, finalCta],
   )
   const jsonLd = useMemo(() => buildResourceJsonLd(content, SITE_ORIGIN), [content])
 

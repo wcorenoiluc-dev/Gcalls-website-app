@@ -111,6 +111,14 @@ export interface SectionDef<T extends object = object> {
    * names ever appears, instead of that rule living only in a comment.
    */
   dynamic?: readonly string[]
+  /**
+   * Repeater sub-fields that are codes, not copy (`items[].n`, `platforms[].id`):
+   * React keys or identifiers no visitor ever sees. They are stripped from the
+   * manifest, so the editor has no control for them and Content Studio's
+   * repeater sanitizer drops them from any payload. The page keeps rendering
+   * from the source constant. See STRUCTURAL_KEYS in manifest.ts.
+   */
+  structural?: readonly string[]
 }
 
 export interface ManifestSection {

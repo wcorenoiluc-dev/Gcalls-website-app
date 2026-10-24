@@ -44,8 +44,9 @@ export function IntegrationPlatforms({
 
         {/* One per row at 390px, two from sm — never a cramped 4-up on mobile. */}
         <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {platforms.map((platform) => (
-            <Card as="li" key={platform.id} className="flex h-full flex-col p-6">
+          {platforms.map((platform, i) => (
+            // Keyed by position: `id` is an internal code, not editable content.
+            <Card as="li" key={i} className="flex h-full flex-col p-6">
               <h3 className="text-lg font-extrabold tracking-tight text-foreground">
                 {platform.name}
               </h3>

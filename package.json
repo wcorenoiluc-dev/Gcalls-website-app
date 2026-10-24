@@ -81,7 +81,10 @@
     "content:url-fields": "node scripts/generate-url-fields.mjs",
     "test:url-fields": "node scripts/generate-url-fields.mjs --check && node scripts/url-fields-contract.mjs",
     "test:url-effect": "node scripts/url-field-effect-audit.mjs",
-    "test:url-render": "node scripts/url-fields-render.mjs"
+    "test:url-render": "node scripts/url-fields-render.mjs",
+    "test:text-fields": "node scripts/text-fields-contract.mjs",
+    "test:text-effect": "node scripts/text-field-effect-audit.mjs",
+    "test:text-render": "node scripts/text-fields-render.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "1.2.3",

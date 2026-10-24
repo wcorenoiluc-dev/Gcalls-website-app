@@ -70,7 +70,8 @@ export const BLOG_ARCHIVE_DEFAULTS = {
  * cannot drift apart. That is what makes it safe to expose.
  */
 export const BLOG_FAQ_DEFAULTS = {
-  h2: 'Câu hỏi thường gặp',
+  // The heading the page has always shown, so the default render is unchanged.
+  h2: `Câu hỏi thường gặp — ${BLOG.breadcrumbLabel}`,
   items: BLOG.faq,
 }
 

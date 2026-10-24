@@ -91,10 +91,35 @@ function plain<T>(value: T): T {
  */
 const STRUCTURAL_KEYS = new Set(['anchorId'])
 
-function withoutStructuralKeys<T extends object>(defaults: T): T {
+/**
+ * A section's own `structural` paths (`items[].n`) go the same way: a code
+ * inside a repeater item that no visitor sees. Offered as a text field it is
+ * an edit with no effect on the page — or, as a React key, one that can only
+ * break it.
+ */
+function withoutStructuralKeys<T extends object>(defaults: T, structural: readonly string[] = []): T {
+  const items = new Map<string, Set<string>>()
+  for (const p of structural) {
+    const m = /^([A-Za-z0-9_]+)\[\]\.([A-Za-z0-9_]+)$/.exec(p)
+    if (!m) throw new Error(`content manifest: structural path "${p}" must look like "list[].key"`)
+    if (!items.has(m[1])) items.set(m[1], new Set())
+    items.get(m[1])!.add(m[2])
+  }
   const out: Record<string, unknown> = {}
   for (const [k, v] of Object.entries(defaults as Record<string, unknown>)) {
-    if (!STRUCTURAL_KEYS.has(k)) out[k] = v
+    if (STRUCTURAL_KEYS.has(k)) continue
+    const drop = items.get(k)
+    if (drop) {
+      if (!Array.isArray(v) || !v.every((it) => it && typeof it === 'object' && [...drop].every((d) => d in it))) {
+        throw new Error(`content manifest: structural path "${k}[].${[...drop].join(',')}" does not match the defaults`)
+      }
+      out[k] = v.map((it) => Object.fromEntries(Object.entries(it as Record<string, unknown>).filter(([sub]) => !drop.has(sub))))
+      continue
+    }
+    out[k] = v
+  }
+  for (const k of items.keys()) {
+    if (!(k in (defaults as Record<string, unknown>))) throw new Error(`content manifest: structural path "${k}[]…" names no default`)
   }
   return out as T
 }
@@ -129,7 +154,7 @@ function withMediaMeta(route: string, section: string, fields: ReturnType<typeof
 }
 
 function buildSection(def: SectionDef, order: number, where: string, route: string): ManifestSection {
-  const editableDefaults = withoutStructuralKeys(def.defaults)
+  const editableDefaults = withoutStructuralKeys(def.defaults, def.structural)
   const fields = withMediaMeta(route, def.key, inferFields(editableDefaults, def.fields))
   const problems = validateDefaults(fields, editableDefaults)
   if (problems.length) {

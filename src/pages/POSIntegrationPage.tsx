@@ -155,6 +155,7 @@ export function POSIntegrationPage() {
         eyebrow={overview.eyebrow}
         title={overview.h2}
         titleId="tong-quan-pos"
+        lead={overview.description}
         steps={overview.flow}
       />
 

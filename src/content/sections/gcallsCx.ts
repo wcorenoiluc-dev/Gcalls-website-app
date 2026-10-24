@@ -51,7 +51,7 @@ export const GCALLS_CX_SECTIONS: SectionDef[] = [
   { key: 'howItWorks', label: 'Cách hoạt động', previewSelector: 'section[aria-labelledby="cach-hoat-dong-heading"]', defaults: CX_HOW_IT_WORKS, fields: { steps: { type: 'cards' } } },
   { key: 'reporting', label: 'Báo cáo vận hành', previewSelector: 'section[aria-labelledby="bao-cao-van-hanh"]', defaults: GCALLSCX_REPORTING_CONTENT,
     fields: mediaFieldsFor(GCALLSCX_REPORTING_SLOTS) },
-  { key: 'benefits', label: 'Giá trị vận hành', previewSelector: 'section[aria-labelledby="gia-tri-van-hanh"]', defaults: CX_BENEFITS, fields: { items: { type: 'cards' } } },
+  { key: 'benefits', label: 'Giá trị vận hành', previewSelector: 'section[aria-labelledby="gia-tri-van-hanh"]', defaults: CX_BENEFITS, fields: { items: { type: 'cards' } }, structural: ['items[].n'] },
   { key: 'useCases', label: 'Tình huống sử dụng', previewSelector: 'section[aria-labelledby="tinh-huong-su-dung"]', defaults: CX_USE_CASES, fields: { items: { type: 'cards' } } },
   { key: 'integration', label: 'Kết nối hệ thống', previewSelector: 'section[aria-labelledby="ket-noi-he-thong"]', defaults: CX_INTEGRATION },
   { key: 'boundaries', label: 'Chọn đúng giải pháp', previewSelector: 'section[aria-labelledby="chon-dung-giai-phap"]', defaults: CX_BOUNDARIES, fields: { items: { type: 'cards' } } },

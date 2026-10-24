@@ -6195,11 +6195,6 @@
               "label": "Danh sách",
               "maxItems": 8,
               "item": {
-                "n": {
-                  "type": "text",
-                  "label": "N",
-                  "maxLen": 240
-                },
                 "title": {
                   "type": "text",
                   "label": "Tiêu đề",
@@ -6218,22 +6213,18 @@
             "h2": "Giúp đội QA tập trung thời gian vào việc cần con người xử lý",
             "items": [
               {
-                "n": "01",
                 "title": "Giảm thời gian tìm cuộc gọi cần kiểm tra",
                 "detail": "Sử dụng dữ liệu và tín hiệu để ưu tiên review thay vì phải tìm thủ công trong danh sách lớn."
               },
               {
-                "n": "02",
                 "title": "Chuẩn hóa khung đánh giá",
                 "detail": "Tiêu chí và trọng số được cấu hình giúp đội QA làm việc trên cùng một framework."
               },
               {
-                "n": "03",
                 "title": "Dễ phát hiện xu hướng",
                 "detail": "Dashboard và dữ liệu có cấu trúc giúp người quản lý theo dõi các mẫu vấn đề lặp lại theo thời gian."
               },
               {
-                "n": "04",
                 "title": "Hỗ trợ coaching có context",
                 "detail": "Transcript và kết quả review tạo thêm dữ liệu để trao đổi với nhân viên về những tình huống cụ thể."
               }
@@ -7716,11 +7707,6 @@
               "label": "Danh sách",
               "maxItems": 8,
               "item": {
-                "n": {
-                  "type": "text",
-                  "label": "N",
-                  "maxLen": 240
-                },
                 "title": {
                   "type": "text",
                   "label": "Tiêu đề",
@@ -7739,22 +7725,18 @@
             "h2": "Giúp đội CSKH làm việc với ít điểm đứt gãy hơn",
             "items": [
               {
-                "n": "01",
                 "title": "Giảm phân mảnh công cụ",
                 "detail": "Đưa nhiều điểm chạm vào cùng một luồng làm việc giúp nhân viên hạn chế việc chuyển đổi giữa các hệ thống rời rạc."
               },
               {
-                "n": "02",
                 "title": "Giảm nguy cơ bỏ sót tương tác",
                 "detail": "Trạng thái xử lý tập trung giúp đội ngũ dễ nhận biết những hội thoại cần tiếp tục."
               },
               {
-                "n": "03",
                 "title": "Giữ customer context xuyên kênh",
                 "detail": "Lịch sử liên quan giúp nhân viên hiểu những tương tác đã diễn ra trước đó."
               },
               {
-                "n": "04",
                 "title": "Có thêm dữ liệu cho quản lý",
                 "detail": "Reporting giúp người quản lý quan sát hoạt động đa kênh thay vì chỉ theo dõi từng công cụ riêng biệt."
               }
@@ -10832,11 +10814,6 @@
               "label": "Nền tảng",
               "maxItems": 8,
               "item": {
-                "id": {
-                  "type": "text",
-                  "label": "Mã (giữ nguyên)",
-                  "maxLen": 240
-                },
                 "name": {
                   "type": "text",
                   "label": "Tên nền tảng",
@@ -10862,25 +10839,21 @@
             "note": "Khả năng kết nối và phạm vi dữ liệu có thể khác nhau giữa các nền tảng, và được Gcalls xác nhận theo hệ thống thực tế của doanh nghiệp.",
             "platforms": [
               {
-                "id": "hubspot",
                 "name": "HubSpot",
                 "detail": "Kết nối hoạt động nghe gọi với dữ liệu khách hàng trên HubSpot theo phạm vi tích hợp được xác nhận.",
                 "path": "/tich-hop/hubspot/"
               },
               {
-                "id": "salesforce",
                 "name": "Salesforce",
                 "detail": "Kết nối hoạt động nghe gọi với dữ liệu khách hàng trên Salesforce theo phạm vi tích hợp được xác nhận.",
                 "path": "/tich-hop/salesforce/"
               },
               {
-                "id": "zoho",
                 "name": "Zoho CRM",
                 "detail": "Kết nối hoạt động nghe gọi với dữ liệu khách hàng trên Zoho CRM theo phạm vi tích hợp được xác nhận.",
                 "path": "/tich-hop/zoho-crm/"
               },
               {
-                "id": "other",
                 "name": "Khác",
                 "detail": "Với hệ thống CRM khác, Gcalls sẽ khảo sát khả năng kết nối trước khi đề xuất phương án tích hợp.",
                 "path": "/tich-hop/"
@@ -12177,11 +12150,6 @@
               "label": "Nền tảng",
               "maxItems": 8,
               "item": {
-                "id": {
-                  "type": "text",
-                  "label": "Mã (giữ nguyên)",
-                  "maxLen": 240
-                },
                 "name": {
                   "type": "text",
                   "label": "Tên nền tảng",
@@ -12207,19 +12175,16 @@
             "note": "Khả năng kết nối, dữ liệu khả dụng và luồng xử lý có thể khác nhau giữa từng nền tảng Helpdesk, và được Gcalls xác nhận theo hệ thống thực tế của doanh nghiệp.",
             "platforms": [
               {
-                "id": "freshdesk",
                 "name": "Freshdesk",
                 "detail": "Kết nối hoạt động nghe gọi với quy trình hỗ trợ trên Freshdesk theo phạm vi tích hợp được xác nhận.",
                 "path": "/tich-hop/freshdesk/"
               },
               {
-                "id": "zendesk",
                 "name": "Zendesk",
                 "detail": "Kết nối hoạt động nghe gọi với quy trình hỗ trợ trên Zendesk theo phạm vi tích hợp được xác nhận.",
                 "path": "/tich-hop/zendesk/"
               },
               {
-                "id": "other",
                 "name": "Khác",
                 "detail": "Với Helpdesk khác, Gcalls sẽ khảo sát API và khả năng kết nối trước khi đề xuất phương án tích hợp.",
                 "path": "/tich-hop/"
@@ -12248,11 +12213,6 @@
               "label": "Tình huống",
               "maxItems": 8,
               "item": {
-                "n": {
-                  "type": "text",
-                  "label": "Số thứ tự",
-                  "maxLen": 240
-                },
                 "title": {
                   "type": "text",
                   "label": "Tiêu đề",
@@ -12272,12 +12232,10 @@
             "h2": "Phù hợp với những đội hỗ trợ cần theo dõi cuộc gọi và ticket trong cùng hành trình",
             "items": [
               {
-                "n": "01",
                 "title": "SaaS Customer Support",
                 "detail": "Hỗ trợ agent theo dõi cuộc gọi cùng ticket và lịch sử xử lý khi khách hàng cần hỗ trợ sản phẩm hoặc dịch vụ."
               },
               {
-                "n": "02",
                 "title": "E-commerce Customer Service",
                 "detail": "Giúp đội CSKH kết nối cuộc gọi với yêu cầu hỗ trợ để tiếp tục quá trình xử lý khách hàng có context hơn.",
                 "link": {
@@ -12286,12 +12244,10 @@
                 }
               },
               {
-                "n": "03",
                 "title": "Service Operations",
                 "detail": "Phù hợp với doanh nghiệp dịch vụ có nhiều yêu cầu cần follow-up sau khi khách hàng gọi đến."
               },
               {
-                "n": "04",
                 "title": "BPO / Support Center",
                 "detail": "Hỗ trợ đội vận hành xử lý lượng lớn cuộc gọi và ticket theo workflow có cấu trúc hơn.",
                 "link": {
@@ -21508,7 +21464,7 @@
             }
           },
           "defaults": {
-            "h2": "Câu hỏi thường gặp",
+            "h2": "Câu hỏi thường gặp — Blog",
             "items": [
               {
                 "q": "Bài viết trên trang này lấy từ đâu?",

@@ -192,6 +192,8 @@ export interface ResourcePageBase {
    * match the FAQPage JSON-LD depends on.
    */
   faq?: readonly FaqItem[]
+  /** FAQ heading; absent → "Câu hỏi thường gặp — {breadcrumbLabel}". */
+  faqTitle?: string
   finalCta: ResourceFinalCta
 }
 

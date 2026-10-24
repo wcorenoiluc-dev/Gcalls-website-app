@@ -477,8 +477,9 @@ export function CxBenefits() {
         />
 
         <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {cBenefits.items.map((item) => (
-            <Card as="li" key={item.n} className="flex h-full flex-col p-6">
+          {cBenefits.items.map((item, i) => (
+            // Keyed by position: `n` is not part of this card's schema.
+            <Card as="li" key={i} className="flex h-full flex-col p-6">
               <h3 className="text-base font-bold leading-snug text-foreground">
                 {item.title}
               </h3>

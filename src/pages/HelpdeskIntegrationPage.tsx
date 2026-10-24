@@ -159,6 +159,7 @@ export function HelpdeskIntegrationPage() {
         eyebrow={overview.eyebrow}
         title={overview.h2}
         titleId="tong-quan-helpdesk"
+        lead={overview.description}
         steps={overview.flow}
       />
 
@@ -272,8 +273,9 @@ export function HelpdeskIntegrationPage() {
           />
 
           <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {useCases.items.map((item) => (
-              <Card as="li" key={item.n} className="flex h-full flex-col p-6">
+            {useCases.items.map((item, i) => (
+              // Keyed by position: `n` is not part of this card's schema.
+              <Card as="li" key={i} className="flex h-full flex-col p-6">
                 <h3 className="text-lg font-extrabold tracking-tight text-foreground">
                   {item.title}
                 </h3>

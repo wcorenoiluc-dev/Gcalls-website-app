@@ -164,6 +164,7 @@ export function HubspotIntegrationPage() {
         eyebrow={overview.eyebrow}
         title={overview.h2}
         titleId="tong-quan-hubspot"
+        lead={overview.description}
         steps={overview.flow}
       />
 

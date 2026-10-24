@@ -48,7 +48,7 @@ export const QC_BOT_AI_SECTIONS: SectionDef[] = [
   { key: 'humanLoop', label: 'AI + con người', previewSelector: 'section[aria-labelledby="ai-human-qa"]', defaults: QQ_HUMAN_LOOP, fields: { roles: { type: 'cards' } } },
   { key: 'dashboard', label: 'Quality dashboard', previewSelector: 'section[aria-labelledby="quality-dashboard"]', defaults: QCCENTER_DASHBOARD_CONTENT,
     fields: mediaFieldsFor(QCCENTER_DASHBOARD_SLOTS) },
-  { key: 'benefits', label: 'Giá trị vận hành', previewSelector: 'section[aria-labelledby="gia-tri-van-hanh"]', defaults: QQ_BENEFITS, fields: { items: { type: 'cards' } } },
+  { key: 'benefits', label: 'Giá trị vận hành', previewSelector: 'section[aria-labelledby="gia-tri-van-hanh"]', defaults: QQ_BENEFITS, fields: { items: { type: 'cards' } }, structural: ['items[].n'] },
   { key: 'useCases', label: 'Tình huống sử dụng', previewSelector: 'section[aria-labelledby="tinh-huong-su-dung"]', defaults: QQ_USE_CASES, fields: { items: { type: 'cards' } } },
   { key: 'integration', label: 'Kết nối dữ liệu', previewSelector: 'section[aria-labelledby="ket-noi-du-lieu"]', defaults: QQ_INTEGRATION },
   { key: 'boundaries', label: 'Chọn sản phẩm', previewSelector: 'section[aria-labelledby="chon-san-pham"]', defaults: QQ_BOUNDARIES, fields: { items: { type: 'cards' } } },
