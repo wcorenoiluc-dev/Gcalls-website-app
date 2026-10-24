@@ -9,7 +9,8 @@
  * text again and no stored row.
  *
  * Technical (benefits.items[].n on qcCenter / gcallsCx, helpdesk
- * useCases.items[].n, platforms[].id on crm / helpdesk):
+ * useCases.items[].n, platforms[].id on crm / helpdesk, testimonials
+ * items[].id on gcallsPlus):
  *   - the editor renders no control for them;
  *   - a payload that sends them anyway is stored without them;
  *   - the public page keeps every element id and anchor it had before.
@@ -60,6 +61,7 @@ const TECH = [
   { route: 'helpdeskIntegration', section: 'useCases', list: 'items', sub: 'n' },
   { route: 'crmIntegration', section: 'platforms', list: 'platforms', sub: 'id' },
   { route: 'helpdeskIntegration', section: 'platforms', list: 'platforms', sub: 'id' },
+  { route: 'gcallsPlus', section: 'testimonials', list: 'items', sub: 'id' },
 ]
 
 const checks = []
@@ -110,6 +112,7 @@ async function render(route, where) {
     ids: [...document.querySelectorAll('#root [id]')].map((e) => e.id).filter((id) => !/^radix-|^:r/.test(id)),
     hrefs: [...document.querySelectorAll('#root a[href]')].map((a) => a.getAttribute('href')),
     text: document.querySelector('#root')?.innerText ?? '',
+    techInMarkup: (document.querySelector('#root')?.outerHTML ?? '').includes('ZTECH'),
     routePath: window.__GCALLS_SHELL_CONFIG__?.routePath ?? null,
   }), where)
   await p.close()
@@ -177,6 +180,7 @@ if (!BREAK) {
     check(`[${t.route}.${t.section}] ${t.list}[].${t.sub} never stored`, !JSON.stringify(r.published ?? {}).includes('ZTECH') && !JSON.stringify(r.draft ?? {}).includes('ZTECH'), JSON.stringify(stored)?.slice(0, 200))
     const dom = await render(t.route, null)
     check(`[${t.route}.${t.section}] nothing of it in the page`, !dom.text.includes('ZTECH'))
+    check(`[${t.route}.${t.section}] nothing of it in any attribute`, !dom.techInMarkup)
     check(`[${t.route}.${t.section}] element ids unchanged`, JSON.stringify(dom.ids) === JSON.stringify(before[t.route].ids), `${dom.ids.length} vs ${before[t.route].ids.length}`)
     check(`[${t.route}.${t.section}] anchors unchanged`, JSON.stringify(dom.hrefs) === JSON.stringify(before[t.route].hrefs))
     await rest(t.route, t.section, 'restore-defaults')

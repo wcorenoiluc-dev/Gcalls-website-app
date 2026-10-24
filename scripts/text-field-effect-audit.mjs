@@ -15,8 +15,11 @@
  * repeater sub-field) set to its own sentinel — flat dotted keys, repeater items
  * carrying only their schema sub-fields. The page is then walked, every
  * collapsed control in the content is opened, and the blog's hub list is
- * answered with one hub. A field has effect when its sentinel is in the DOM
- * (text or attribute), at desktop or phone width.
+ * answered with one hub. A field has effect when its sentinel is in what a
+ * visitor gets: rendered text (not script, style or template), the document
+ * title, or a user-facing attribute (alt, title, aria-label, placeholder,
+ * meta content) — at desktop or phone width. A value that reaches only `id`,
+ * `data-*`, `class` or a React key is a code, not copy, and counts as no effect.
  *
  * Nothing is written to WordPress; the override lives in page memory only.
  *
@@ -27,6 +30,7 @@
  *     no-trap       no override → every text field reported without effect
  *     no-expand     collapsed content left closed → the FAQ answers reported
  *     no-hubs       hub list left empty → the blog filter label reported
+ *     attr-only     one field's text moved into a data- attribute → reported without effect
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -37,7 +41,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const arg = (n) => { const h = process.argv.slice(2).find((a) => a.startsWith(`--${n}=`)); return h ? h.slice(n.length + 3) : null }
 const BASE = arg('base')?.replace(/\/$/, '')
 const BREAK = arg('break')
-const CONTROLS = ['rename-field', 'no-trap', 'no-expand', 'no-hubs']
+const CONTROLS = ['rename-field', 'no-trap', 'no-expand', 'no-hubs', 'attr-only']
 if (!BASE) { console.error('INCONCLUSIVE — no --base given'); process.exit(2) }
 if (/:9600(\/|$)/.test(BASE)) { console.error('refusing :9600'); process.exit(2) }
 if (BREAK && !CONTROLS.includes(BREAK)) { console.error(`unknown control "${BREAK}" — one of ${CONTROLS.join(', ')}`); process.exit(2) }
@@ -94,6 +98,7 @@ const plan = manifest.pages.filter((p) => p.capability === 'content').map((page)
   }
   return { page, sections, fields }
 })
+if (BREAK === 'attr-only') controlTarget = 'crmIntegration.overview.description'
 if (BREAK === 'rename-field') {
   const p = plan.find((x) => x.page.key === 'crmIntegration')
   p.sections.overview.descriptionZz = p.sections.overview.description
@@ -119,11 +124,39 @@ function initScript({ sections, trap }) {
   })
 }
 
+/**
+ * What a visitor gets, lower-cased: rendered text, the title and user-facing
+ * attributes. Runs in the page. `moveToAttr` (the attr-only control) takes one
+ * sentinel out of the text and puts it in a data- attribute first.
+ */
+function visible(moveToAttr) {
+  if (moveToAttr) {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (n.nodeValue.includes(moveToAttr)) {
+        n.parentElement.setAttribute('data-moved', moveToAttr)
+        n.nodeValue = n.nodeValue.split(moveToAttr).join('')
+      }
+    }
+  }
+  const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE'])
+  const ATTRS = ['alt', 'title', 'aria-label', 'placeholder']
+  const parts = [document.title]
+  const w = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT)
+  for (let n = w.nextNode(); n; n = w.nextNode()) if (!SKIP.has(n.parentElement?.tagName)) parts.push(n.nodeValue)
+  for (const el of document.querySelectorAll('*')) {
+    for (const a of ATTRS) { const v = el.getAttribute(a); if (v) parts.push(v) }
+    if (el.tagName === 'META' && el.getAttribute('content')) parts.push(el.getAttribute('content'))
+  }
+  return parts.join('\n').toLowerCase()
+}
+
 const HUB = [{ id: 901, name: 'Chủ đề kiểm thử', slug: 'chu-de-kiem-thu', count: 1 }]
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 const rows = []
 for (const { page, sections, fields } of plan) {
   if (!fields.length) continue
+  const moved = BREAK === 'attr-only' ? fields.find((f) => f.id === controlTarget)?.sentinel ?? null : null
   let html = ''
   let status = 0
   let routePath = null
@@ -143,21 +176,22 @@ for (const { page, sections, fields } of plan) {
       // Open every collapsed control in the page content, one at a time, and
       // read the DOM after each: an accordion that keeps one panel open
       // unmounts the previous answer when the next one opens.
-      const r = await tab.evaluate(async () => {
+      const r = await tab.evaluate(async ([visibleSrc, moved]) => {
+        const visible = new Function(`return (${visibleSrc})`)()
         const closed = [...document.querySelectorAll('main [aria-expanded="false"], #root section [aria-expanded="false"]')]
-        let html = document.documentElement.outerHTML.toLowerCase() // before any click: what opens on load
+        let html = visible(moved) // before any click: what opens on load
         for (const b of closed) {
           b.click()
           await new Promise((res) => setTimeout(res, 60))
-          html += document.documentElement.outerHTML.toLowerCase()
+          html += visible(moved)
         }
         return { n: closed.length, html }
-      })
+      }, [visible.toString(), moved])
       opened += r.n
       expandedHtml = r.html
     }
     await tab.waitForTimeout(500)
-    const got = await tab.evaluate(() => ({ route: window.__textAuditRoute, html: document.documentElement.outerHTML.toLowerCase() }))
+    const got = await tab.evaluate(([visibleSrc, m]) => ({ route: window.__textAuditRoute, html: new Function(`return (${visibleSrc})`)()(m) }), [visible.toString(), moved])
     got.html += expandedHtml
     routePath = got.route
     html += got.html
@@ -191,7 +225,8 @@ if (BREAK) {
     BREAK === 'no-trap' ? without.length === total && total > 0
       : BREAK === 'rename-field' ? without.length === 1 && without[0] === controlTarget
         : BREAK === 'no-expand' ? faq.length > 0 && faq.length === without.length
-          : without.length === 1 && without[0] === 'blog.archive.allFilterLabel'
+          : BREAK === 'attr-only' ? without.length === 1 && without[0] === controlTarget
+            : without.length === 1 && without[0] === 'blog.archive.allFilterLabel'
   console.log(fired ? `control "${BREAK}" fired (${BREAK === 'no-expand' ? `${faq.length} FAQ answers` : controlTarget ?? without.slice(0, 1).join() ?? 'all fields'})` : `CONTROL DID NOT FIRE — ${BREAK}`)
   process.exit(fired ? 0 : 1)
 }

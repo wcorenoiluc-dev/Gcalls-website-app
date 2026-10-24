@@ -7,7 +7,8 @@
  *              section it belongs to, and the default must render without one.
  *   technical  `benefits.items[].n` (qcCenter, gcallsCx),
  *              `helpdeskIntegration.useCases.items[].n`, `platforms[].id`
- *              (crm, helpdesk) — React keys and codes. They must not be in the
+ *              (crm, helpdesk), `gcallsPlus.testimonials.items[].id` — React
+ *              keys and codes. They must not be in the
  *              manifest (so the editor has no control and Content Studio's
  *              repeater sanitizer drops them), and a stored value must change
  *              nothing in the markup, element ids included.
@@ -61,6 +62,10 @@ const MUTANTS = {
     target: 'stored technical values change nothing',
     edits: [[SRC('components/integration/IntegrationPlatforms.tsx'), '                {platform.name}\n', '                {platform.name}{platform.id}\n']],
   },
+  'testimonial-attr-from-row': {
+    target: 'stored technical values change nothing',
+    edits: [[SRC('components/gcalls-plus/CustomerStory.tsx'), 'data-testimonial={TESTIMONIALS_CONTENT.items[i]?.id ?? i}', 'data-testimonial={t.id}']],
+  },
 }
 if (BREAK && !MUTANTS[BREAK]) { console.error(`unknown control "${BREAK}" — one of ${Object.keys(MUTANTS).join(', ')}`); process.exit(2) }
 
@@ -72,6 +77,7 @@ const PAGES = {
   blog: ['BlogPage', '/blog/', null],
   qcCenter: ['QaQcCenterPage', '/qc-bot-ai/', null],
   gcallsCx: ['GcallsCxPage', '/gcalls-cx/', null],
+  gcallsPlus: ['GcallsPlusPage', '/gcalls-plus-webphone/', null],
 }
 
 async function bundle(edits = []) {
@@ -173,7 +179,7 @@ function runGroups(m, manifest) {
 
   group('technical fields are not in the manifest', (check) => {
     const tech = [['qcCenter', 'benefits', 'items', 'n'], ['gcallsCx', 'benefits', 'items', 'n'], ['helpdeskIntegration', 'useCases', 'items', 'n'],
-      ['crmIntegration', 'platforms', 'platforms', 'id'], ['helpdeskIntegration', 'platforms', 'platforms', 'id']]
+      ['crmIntegration', 'platforms', 'platforms', 'id'], ['helpdeskIntegration', 'platforms', 'platforms', 'id'], ['gcallsPlus', 'testimonials', 'items', 'id']]
     for (const [route, sec, list, sub] of tech) {
       const s = section(route, sec)
       check(`${route}.${sec}.${list}[].${sub} has no editor control`, s.fields[list]?.item && !(sub in s.fields[list].item), Object.keys(s.fields[list]?.item ?? {}).join(','))
@@ -190,6 +196,7 @@ function runGroups(m, manifest) {
       ['gcallsCx', { benefits: { items: [0, 1, 2, 3].map((i) => ({ n: `ZTECHN${i}` })) } }],
       ['helpdeskIntegration', { useCases: { items: [0, 1, 2, 3].map((i) => ({ n: `ZTECHN${i}` })) }, platforms: { platforms: [0, 1, 2].map((i) => ({ id: `ZTECHID${i}` })) } }],
       ['crmIntegration', { platforms: { platforms: [0, 1, 2, 3].map((i) => ({ id: `ZTECHID${i}` })) } }],
+      ['gcallsPlus', { testimonials: { items: [0, 1, 2].map((i) => ({ id: `ZTECHID${i}` })) } }],
     ]
     for (const [route, sections] of cases) {
       const base = render(route, {})
