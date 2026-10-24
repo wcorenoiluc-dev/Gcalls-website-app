@@ -1,3 +1,4 @@
+import '@/styles/home-clusters.css'
 import { Hero } from '@/components/home/HeroSection'
 import { PainPointsSection } from '@/components/home/PainPointsSection'
 import { SolutionBridgeSection } from '@/components/home/SolutionBridgeSection'
@@ -11,47 +12,39 @@ import { CallWidgetSection } from '@/components/home/CallWidgetSection'
 import { IntegrationCtaSection } from '@/components/home/IntegrationsSection'
 import { WorkFromAnywhereSection } from '@/components/home/WorkFromAnywhereSection'
 import { UseCasesFinalCtaSection } from '@/components/home/UseCasesFinalCtaSection'
+import { HomeIndustriesSection } from '@/components/home/HomeIndustriesSection'
+import { HomePartnersSection, HomeTestimonialsSection } from '@/components/home/HomeVoicesSection'
+import { HomeBlogSection } from '@/components/home/HomeBlogSection'
+import { HomeCluster } from '@/components/home/HomeCluster'
 
 /**
- * Home page — thirteen sections, in the approved order.
+ * Home page — eight top-level groups covering the owner's eleven content
+ * groups (homepage consolidation; record:
+ * docs/content-studio/HOMEPAGE-CONSOLIDATION.md).
  *
- * ---------------------------------------------------------------------------
- * THE ORDER IS THE CONTENT DECISION. DO NOT REARRANGE IT CASUALLY.
- * ---------------------------------------------------------------------------
- * The page argues in one direction: what it is (1) → what hurts and roughly
- * what that costs you (2) → the shape of the answer (3) → what Gcalls actually
- * sells (4) → the capabilities, in the order an operations lead evaluates them
- * (5–8) → the two moments a visitor can picture (9–10) → how it plugs into what
- * they already run (11) → where their team can be while using it (12) → who it
- * is for, and the ask (13). Moving a section breaks that argument, not just the
- * layout.
+ *   1  Hero                                   HeroSection
+ *   2  Bộ giải pháp Gcalls                    SolutionBridgeSection + EcosystemSection
+ *        (the ecosystem's solution cards carry Tổng đài quốc tế)
+ *   3  Gcalls Plus Webphone                   CallTimeline, CRM, CustomerPopup,
+ *        lợi ích giải pháp + phần mềm          Analytics, Cloud, CallWidget,
+ *        tổng đài tích hợp                     WorkFromAnywhere, IntegrationCta
+ *   4  Tại sao chọn Gcalls                    PainPointsSection (+ loss estimator)
+ *   5  Lĩnh vực                               HomeIndustriesSection
+ *   6  Khách hàng nói gì + Đối tác            HomeTestimonialsSection + HomePartnersSection
+ *   7  Blog                                   HomeBlogSection (WordPress posts)
+ *   8  Liên hệ / CTA cuối                     UseCasesFinalCtaSection
  *
- *   1  Hero                                    HeroSection
- *   2  Pain points + loss estimator            PainPointsSection
- *   3  Solution bridge                         SolutionBridgeSection
- *   4  Product & solution ecosystem            EcosystemSection
- *   5  Realtime call activity                  CallTimelineSection
- *   6  Built-in mini CRM                       CRMSection
- *   7  Analytics & KPI dashboard               AnalyticsSection
- *   8  Cloud call center                       CloudSection
- *   9  Customer popup                          CustomerPopupSection
- *  10  Call button widget & ecosystem          CallWidgetSection
- *  11  Integration CTA                         IntegrationCtaSection
- *  12  Work from anywhere                      WorkFromAnywhereSection
- *  13  Use cases & final CTA                   UseCasesFinalCtaSection
+ * Every section keeps its own `<section aria-labelledby>`, its Content Studio
+ * key and its media slot ids; a group is only a wrapper (HomeCluster) that
+ * tightens the spacing between sections of the same subject. Customer popup
+ * and the call widget — the two short "moment" sections — sit side by side
+ * at desktop width right after the mini CRM (stacked below lg), and the
+ * integration section closes the Webphone group.
  *
- * ---------------------------------------------------------------------------
- * WHAT WAS REMOVED FROM THIS PAGE, AND WHERE IT STILL LIVES
- * ---------------------------------------------------------------------------
- * `TeamSection` (role-based permissions) no longer renders here. It duplicated
- * §7's "watch your team's performance" argument at page scale and is not in the
- * approved thirteen. The component is intact and still exported — nothing was
- * deleted, and no route changed, because it never had a route of its own. The
- * same applies to the material split out of the two former monoliths: the old
- * `IntegrationsSection` and `WorkFromAnywhereSection` bodies became §§9–11 and
- * §§12–13 respectively, and their mockups are still re-exported through
- * `@/components/product-ui` for the product and integration pages.
- * ---------------------------------------------------------------------------
+ * Removed as duplicates (REMOVE_DUPLICATE): the integration-ecosystem grid
+ * under the call widget (same platforms as the integration section) and the
+ * four stat pills under the Cloud checklist (same four cards float around the
+ * Cloud mockup). `TeamSection` still does not render here (see git history).
  *
  * Header and footer come from SiteLayout, not from here.
  */
@@ -59,18 +52,38 @@ export function HomePage() {
   return (
     <>
       <Hero />
-      <PainPointsSection />
-      <SolutionBridgeSection />
-      <EcosystemSection />
-      <CallTimelineSection />
-      <CRMSection />
-      <AnalyticsSection />
-      <CloudSection />
-      <CustomerPopupSection />
-      <CallWidgetSection />
-      <IntegrationCtaSection />
-      <WorkFromAnywhereSection />
-      <UseCasesFinalCtaSection />
+      <HomeCluster id="bo-giai-phap">
+        <SolutionBridgeSection />
+        <EcosystemSection />
+      </HomeCluster>
+      <HomeCluster id="gcalls-plus-webphone">
+        <CallTimelineSection />
+        <CRMSection />
+        <div data-home-pair>
+          <CustomerPopupSection />
+          <CallWidgetSection />
+        </div>
+        <AnalyticsSection />
+        <CloudSection />
+        <WorkFromAnywhereSection />
+        <IntegrationCtaSection />
+      </HomeCluster>
+      <HomeCluster id="tai-sao-chon-gcalls">
+        <PainPointsSection />
+      </HomeCluster>
+      <HomeCluster id="linh-vuc">
+        <HomeIndustriesSection />
+      </HomeCluster>
+      <HomeCluster id="khach-hang-doi-tac">
+        <HomeTestimonialsSection />
+        <HomePartnersSection />
+      </HomeCluster>
+      <HomeCluster id="blog-gcalls">
+        <HomeBlogSection />
+      </HomeCluster>
+      <HomeCluster id="lien-he">
+        <UseCasesFinalCtaSection />
+      </HomeCluster>
     </>
   )
 }

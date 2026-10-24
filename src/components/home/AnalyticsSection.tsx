@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ROUTES } from '@/config/navigation';
 import { Link } from "react-router";
 import { ctaAttrs } from "@/components/common/Button";
-import { Activity, ArrowRight, ArrowUpRight, BarChart2, Check, ChevronRight, Clock, HeadphonesIcon, PhoneCall, PhoneIncoming, PhoneMissed, PhoneOutgoing, Settings, Star, TrendingUp } from "lucide-react";
+import { Activity, ArrowRight, BarChart2, Check, ChevronRight, Clock, HeadphonesIcon, PhoneCall, PhoneMissed, Settings, TrendingUp } from "lucide-react";
 import { stageClass, stageMainClass, stageFloatClass } from "@/components/common/ResponsiveProductVisual";
 import { useGcallsContent } from "@/lib/gcallsContent/useGcallsContent";
 import { EditableVisual } from "@/components/common/EditableVisual";
@@ -37,15 +37,6 @@ const agentRows = [
   { name: "Nhân viên A",   avatar: "TT", color: "#0891b2", out: 31, in: 22, missed: 4, rate: "92%",  dur: "4:10" },
   { name: "Lê P. Linh",     avatar: "LL", color: "#16a34a", out: 44, in: 35, missed: 1, rate: "98%",  dur: "3:18" },
   { name: "Phạm Đ. Dương",  avatar: "PD", color: "#d97706", out: 19, in: 14, missed: 6, rate: "86%",  dur: "5:04" },
-];
-
-const metricCards = [
-  { label: "Cuộc gọi đến",       value: "284",   unit: "cuộc",  icon: PhoneIncoming, color: "#16a34a", bg: "#f0fdf4",  change: "+12%",  up: true },
-  { label: "Cuộc gọi đi",        value: "391",   unit: "cuộc",  icon: PhoneOutgoing, color: "#673ab7", bg: "#f5f0fd",  change: "+8%",   up: true },
-  { label: "Cuộc gọi nhỡ",       value: "23",    unit: "cuộc",  icon: PhoneMissed,   color: "#ef4444", bg: "#fff1f2",  change: "-5%",   up: false },
-  { label: "Thời lượng TB",       value: "3:25",  unit: "phút",  icon: Clock,         color: "#0891b2", bg: "#f0f9ff",  change: "-0:12", up: false },
-  { label: "Tỷ lệ bắt máy",      value: "—",     unit: "",      icon: TrendingUp,    color: "#d97706", bg: "#fffbeb",  change: "Minh họa", up: true },
-  { label: "Hiệu suất nhân viên", value: "4.7",   unit: "/ 5",  icon: Star,          color: "#7c3aed", bg: "#f5f0ff",  change: "+0.3",  up: true },
 ];
 
 /** Use-case icon/colours by index; role + desc live in homeContent.ts. */
@@ -234,7 +225,7 @@ export function AnalyticsSection() {
   const analyticsFeatures = content.features;
   const analyticUseCases = content.useCases.map((uc, i) => ({ ...analyticUseCaseStyles[i % analyticUseCaseStyles.length], ...uc }));
   return (
-    <section className="py-28 overflow-hidden" style={{ background: "#fff", fontFamily: "'Open Sans', sans-serif" }}>
+    <section data-home-section="analytics" className="py-28 overflow-hidden" style={{ background: "#fff", fontFamily: "'Open Sans', sans-serif" }}>
       <div className="max-w-7xl mx-auto px-5 lg:px-8">
 
         {/* ── 2-col hero ── */}
@@ -276,30 +267,11 @@ export function AnalyticsSection() {
               ))}
             </div>
 
-            {/* KPI stat pills */}
-            <div className="grid grid-cols-2 gap-3 pt-2" style={{ borderTop: "1px solid rgba(103,58,183,0.10)" }}>
-              {kpiCards.map((k) => {
-                const Icon = k.icon;
-                return (
-                  <div
-                    key={k.label}
-                    className="flex items-center gap-3 px-4 py-3 rounded-2xl"
-                    style={{ background: k.color + "0c", border: `1px solid ${k.color}20` }}
-                  >
-                    <div className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: k.color + "18" }}>
-                      <Icon size={14} color={k.color} strokeWidth={2} />
-                    </div>
-                    <div>
-                      <div className="text-base font-extrabold leading-none mb-0.5" style={{ color: "#1e2026", fontFamily: "'DM Mono', monospace" }}>{k.value}</div>
-                      <div className="text-[11px]" style={{ color: "#5b5f6b" }}>{k.label}</div>
-                    </div>
-                    <div className="ml-auto flex-shrink-0">
-                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full" style={{ background: k.color + "15", color: k.color }}>{k.trend}</span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            {/*
+              * The KPI pills that sat here repeated, word for word, the floating
+              * cards around the mockup (the same array; below lg those cards already
+              * sit in the flow). Homepage consolidation, REMOVE_DUPLICATE.
+              */}
           </div>
 
           {/* Right mockup */}
@@ -382,61 +354,14 @@ export function AnalyticsSection() {
           </Link>
         </div>
 
-        {/* ── Block 2: 6 metric cards ── */}
-        <div className="mb-16">
-          {/*
-            ILLUSTRATIVE FIGURES — labelled in Checkpoint WEB-SITE-QA-001.
-
-            Unlike the numbers inside `AnalyticsMockup`, this grid renders at
-            PAGE level under its own heading, with trend arrows and no
-            surrounding device frame. Read in place it looked like Gcalls
-            publishing its own aggregate results: 284 calls, 391 calls, a 4.7/5
-            performance score. None of it is evidenced.
-
-            The numbers stay, because the block's purpose is to show WHICH
-            metrics the dashboard reports — but the caption below now says so, in
-            the same register as the "(minh họa)" labels already used elsewhere
-            on this page. If a real figure ever replaces one of these, it needs a
-            source, and the caption has to change with it.
+        {/*
+          * Block 2, six illustrative metric cards under "Các chỉ số quan trọng
+          * trong một màn hình", left the homepage: it was the third showing of
+          * the same metric family (dashboard mockup, its floating cards, then
+          * this grid) and the only one printed at page level with trend arrows
+          * and invented figures such as a 4.7 score. Homepage consolidation,
+          * REMOVE_DUPLICATE — its three text fields left the schema with it.
           */}
-          <div className="text-center mb-8">
-            <h3 className="font-extrabold" style={{ fontSize: "clamp(18px, 2.2vw, 28px)", color: "#1e2026" }}>
-              {content.metricsHeading}{" "}
-              <span style={{ color: "#673ab7" }}>{content.metricsHighlight}</span>
-            </h3>
-            <p className="mt-2 text-sm" style={{ color: "#5b5f6b" }}>
-              {content.metricsNote}
-            </p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {metricCards.map((m) => {
-              const Icon = m.icon;
-              return (
-                <div
-                  key={m.label}
-                  className="rounded-2xl p-5 flex flex-col gap-3 transition-all duration-200 cursor-default"
-                  style={{ background: m.bg, border: `1px solid ${m.color}18` }}
-                  onMouseEnter={e => (e.currentTarget.style.boxShadow = `0 12px 32px ${m.color}20`)}
-                  onMouseLeave={e => (e.currentTarget.style.boxShadow = "none")}
-                >
-                  <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: m.color + "18" }}>
-                    <Icon size={16} color={m.color} strokeWidth={2} />
-                  </div>
-                  <div>
-                    <div className="text-xl font-extrabold tabular-nums leading-none mb-1" style={{ color: "#1e2026", fontFamily: "'DM Mono', monospace" }}>
-                      {m.value}<span className="text-xs font-normal ml-0.5" style={{ color: "#9ca3af" }}>{m.unit}</span>
-                    </div>
-                    <div className="text-[11px] font-medium leading-tight mb-1.5" style={{ color: "#5b5f6b" }}>{m.label}</div>
-                    <div className="flex items-center gap-1">
-                      <ArrowUpRight size={10} color={m.up ? "#16a34a" : "#ef4444"} style={{ transform: m.up ? "none" : "rotate(90deg)" }} />
-                      <span className="text-[10px] font-bold" style={{ color: m.up ? "#16a34a" : "#ef4444" }}>{m.change}</span>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
 
         {/* ── Block 3: use case grid ── */}
         <div>

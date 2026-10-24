@@ -314,6 +314,7 @@ export function CRMSection() {
   const useCases = content.useCases.map((uc, i) => ({ ...useCaseStyles[i % useCaseStyles.length], ...uc }));
   return (
     <section
+      data-home-section="crm"
       className="py-28 overflow-hidden"
       style={{ background: "#ffffff", fontFamily: "'Open Sans', sans-serif" }}
     >
@@ -420,27 +421,11 @@ export function CRMSection() {
               ))}
             </div>
 
-            {/* Stat pills */}
-            <div className="flex flex-wrap gap-3 pt-2" style={{ borderTop: "1px solid rgba(103,58,183,0.10)" }}>
-              {crmStats.map((s) => {
-                const Icon = s.icon;
-                return (
-                  <div
-                    key={s.label}
-                    className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl"
-                    style={{ background: s.color + "0d", border: `1px solid ${s.color}22` }}
-                  >
-                    <div className="w-7 h-7 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: s.color + "18" }}>
-                      <Icon size={13} color={s.color} strokeWidth={2} />
-                    </div>
-                    <div>
-                      <div className="text-sm font-extrabold leading-none mb-0.5" style={{ color: "#1e2026" }}>{s.value}</div>
-                      <div className="text-[11px]" style={{ color: "#5b5f6b" }}>{s.label}</div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            {/*
+              * The stat pills that sat here repeated, word for word, the floating
+              * cards around the mockup (the same array; below lg those cards already
+              * sit in the flow). Homepage consolidation, REMOVE_DUPLICATE.
+              */}
           </div>
         </div>
 

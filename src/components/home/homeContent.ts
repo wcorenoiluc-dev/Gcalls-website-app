@@ -20,6 +20,14 @@
  * A plain `.ts` module (not `.tsx`) so React Fast Refresh keeps working for
  * the component files.
  */
+import { INDUSTRIES_HUB } from '@/data/hubs'
+import { TESTIMONIALS_CONTENT, TESTIMONIALS } from '@/data/testimonials'
+import { GP_STORY } from '@/data/gcallsPlus'
+import { PARTNERS } from '@/data/company/partners'
+import { BLOG } from '@/data/resources/blog'
+
+/** The gcalls.co section the testimonials were copied from, as recorded on each one. */
+const TESTIMONIALS_SOURCE_SECTION = TESTIMONIALS[0].source.section
 
 export const HOME_PAIN_POINTS = {
   badge: 'NỖI ĐAU DOANH NGHIỆP',
@@ -187,11 +195,6 @@ export const HOME_ANALYTICS = {
   highlightDescription:
     'Không cần tổng hợp báo cáo thủ công từ nhiều nguồn. Mọi chỉ số quan trọng đều được hiển thị trực quan giúp quản lý nhanh chóng nắm bắt tình hình vận hành.',
   ctaLabel: 'Khám phá Analytics',
-  metricsHeading: 'Các chỉ số quan trọng trong',
-  metricsHighlight: 'một màn hình',
-  /** ILLUSTRATIVE FIGURES caption — must stay with the metric grid. */
-  metricsNote:
-    'Các chỉ số Gcalls Analytics theo dõi. Số liệu bên dưới là dữ liệu minh họa, không phải kết quả đo được của một doanh nghiệp cụ thể.',
   useCasesHeading: 'Dành cho',
   useCasesHighlight: 'quản lý, trưởng nhóm và chủ doanh nghiệp',
   useCases: [
@@ -274,9 +277,6 @@ export const HOME_CALL_WIDGET = {
     'Theo dõi nguồn cuộc gọi từ từng trang web',
   ],
   callbackChip: 'Gọi lại theo cấu hình',
-  ecosystemHeading: 'Hệ sinh thái',
-  ecosystemHighlight: 'tích hợp của Gcalls',
-  ecosystemNote: 'Các nền tảng Gcalls có thể kết nối, theo phạm vi tích hợp được xác nhận',
 }
 
 export const HOME_INTEGRATION_CTA = {
@@ -359,4 +359,59 @@ export const HOME_USE_CASES_FINAL_CTA = {
   ctaPrimaryLabel: 'Đăng ký demo',
   ctaSecondaryLabel: 'Nhận tư vấn giải pháp',
   ctaNote: 'Đội ngũ Gcalls hỗ trợ cấu hình và triển khai theo nhu cầu thực tế',
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+ * Homepage consolidation — the four content groups the homepage did not carry.
+ *
+ * The owner's homepage brief names eleven content groups; industries, customer
+ * voices, partners and the blog had no homepage section. Each block below is a
+ * PROJECTION of copy already approved for its own page — referenced, never
+ * retyped — so a correction there reaches the homepage too. The only words
+ * written for the homepage are noted where they appear.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+/** `/nganh/` hub copy: eyebrow, heading, intro and the six industry cards. */
+export const HOME_INDUSTRIES = {
+  badge: INDUSTRIES_HUB.hero.eyebrow,
+  heading: INDUSTRIES_HUB.hero.h1,
+  description: INDUSTRIES_HUB.hero.description,
+  // Words only; each card's destination stays with the hub data, by index.
+  items: INDUSTRIES_HUB.cards.items.map(({ title, detail, cta }) => ({ title, detail, cta })),
+  /** The header menu's own label for the same destination. */
+  ctaLabel: 'Xem tất cả ngành',
+}
+
+/**
+ * Customer voices: the gcalls.co section title as the eyebrow (the quotes'
+ * recorded source heading), the /gcalls-plus-webphone/ story heading and lead,
+ * and the three verbatim testimonials.
+ */
+export const HOME_TESTIMONIALS = {
+  badge: TESTIMONIALS_SOURCE_SECTION,
+  heading: GP_STORY.h2,
+  lead: GP_STORY.lead,
+  items: TESTIMONIALS_CONTENT.items,
+}
+
+/**
+ * Partners: the /cong-ty/doi-tac/ framing only. Gcalls publishes no partner
+ * list and no third-party mark (see the note at the top of partners.ts), so the
+ * homepage names none either — it carries the page's heading, its disclosure
+ * line and its own link to the partnership categories.
+ */
+export const HOME_PARTNERS = {
+  badge: PARTNERS.hero.eyebrow,
+  heading: PARTNERS.hero.h1,
+  note: PARTNERS.hero.microcopy,
+  ctaLabel: PARTNERS.hero.secondaryCta.label,
+}
+
+/** Blog: the /blog/ hero copy. The posts themselves are WordPress data. */
+export const HOME_BLOG = {
+  badge: BLOG.hero.eyebrow,
+  heading: BLOG.hero.h1,
+  description: BLOG.hero.description,
+  /** Written for the homepage: the blog has no "see all" link of its own. */
+  ctaLabel: 'Xem tất cả bài viết',
 }

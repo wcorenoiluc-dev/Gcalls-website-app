@@ -5,6 +5,10 @@ import {
   HOME_PAIN_POINTS,
   HOME_SOLUTION_BRIDGE,
   HOME_USE_CASES_FINAL_CTA,
+  HOME_INDUSTRIES,
+  HOME_TESTIMONIALS,
+  HOME_PARTNERS,
+  HOME_BLOG,
 } from '@/components/home/homeContent'
 import type { SectionDef } from '../types'
 import { mediaFieldsFor } from '../mediaFields'
@@ -29,8 +33,9 @@ import {
 } from '../mediaSlots'
 
 /**
- * `/` — the thirteen homepage sections, in the approved order (see the
- * order note in src/pages/HomePage.tsx). Defaults REFERENCE the copy in
+ * `/` — the homepage sections in page order, grouped into the eight top-level
+ * groups of the homepage consolidation (see src/pages/HomePage.tsx). Labels
+ * carry the group name so Content Studio reads in the same structure. Defaults REFERENCE the copy in
  * src/components/home/homeContent.ts and the hero's DEFAULT_HERO_CONTENT.
  * Mockup demo data (call logs, KPI tiles, agent rows) is deliberately not
  * editable — it is illustrative UI, not marketing copy.
@@ -68,28 +73,39 @@ export const HOME_SECTIONS: SectionDef[] = [
       disclaimerText: { label: 'Dòng lưu ý', maxLen: 220 },
     },
   },
-  { key: 'painPoints', label: 'Nỗi đau doanh nghiệp', previewSelector: 'section[aria-labelledby="home-pain-points-heading"]', defaults: HOME_PAIN_POINTS,
-    fields: { items: { type: 'cards', label: 'Sáu nỗi đau', maxItems: 6, help: 'Nội dung đã duyệt — không thêm số liệu.' } } },
-  { key: 'solutionBridge', label: 'Giải pháp tổng đài Gcalls', previewSelector: 'section[aria-labelledby="home-solution-bridge-heading"]', defaults: HOME_SOLUTION_BRIDGE,
+  { key: 'solutionBridge', label: 'Bộ giải pháp · Giải pháp tổng đài Gcalls', previewSelector: 'section[aria-labelledby="home-solution-bridge-heading"]', defaults: HOME_SOLUTION_BRIDGE,
     fields: { chips: { label: 'Chip năng lực', maxItems: 4 } } },
-  { key: 'ecosystem', label: 'Hệ sinh thái Gcalls', previewSelector: 'section[aria-labelledby="home-ecosystem-heading"]', defaults: HOME_ECOSYSTEM,
+  { key: 'ecosystem', label: 'Bộ giải pháp · Hệ sinh thái Gcalls', previewSelector: 'section[aria-labelledby="home-ecosystem-heading"]', defaults: HOME_ECOSYSTEM,
     fields: { products: { type: 'cards', label: 'Sản phẩm', maxItems: 3, help: 'Liên kết và biểu tượng cố định theo thứ tự thẻ.' }, solutions: { type: 'cards', label: 'Giải pháp', maxItems: 7 } } },
-  { key: 'callTimeline', label: 'Hoạt động cuộc gọi realtime', previewSelector: 'main > section:nth-of-type(5)', defaults: HOME_CALL_TIMELINE_CONTENT,
+  { key: 'callTimeline', label: 'Webphone · Hoạt động cuộc gọi realtime', previewSelector: 'section[data-home-section="callTimeline"]', defaults: HOME_CALL_TIMELINE_CONTENT,
     fields: mediaFieldsFor(HOME_CALL_TIMELINE_SLOTS) },
-  { key: 'crm', label: 'CRM mini tích hợp', previewSelector: 'main > section:nth-of-type(6)', defaults: HOME_CRM_CONTENT,
+  { key: 'crm', label: 'Webphone · CRM mini tích hợp', previewSelector: 'section[data-home-section="crm"]', defaults: HOME_CRM_CONTENT,
     fields: { ...mediaFieldsFor(HOME_CRM_SLOTS), useCases: { type: 'cards', label: 'Use case', maxItems: 3 } } },
-  { key: 'analytics', label: 'Analytics & KPI dashboard', previewSelector: 'main > section:nth-of-type(7)', defaults: HOME_ANALYTICS_CONTENT,
-    fields: { ...mediaFieldsFor(HOME_ANALYTICS_SLOTS), useCases: { type: 'cards', label: 'Dành cho', maxItems: 4 } } },
-  { key: 'cloud', label: 'Cloud Call Center', previewSelector: 'main > section:nth-of-type(8)', defaults: HOME_CLOUD_CONTENT,
-    fields: { ...mediaFieldsFor(HOME_CLOUD_SLOTS), gridItems: { type: 'cards', label: 'Tính năng Cloud PBX', maxItems: 8 }, flowSteps: { type: 'cards', label: 'Hành trình cuộc gọi', maxItems: 7 } } },
-  { key: 'customerPopup', label: 'Customer popup', previewSelector: 'section[aria-labelledby="home-customer-popup-heading"]', defaults: HOME_CUSTOMERPOPUP_CONTENT,
+  { key: 'customerPopup', label: 'Webphone · Customer popup', previewSelector: 'section[aria-labelledby="home-customer-popup-heading"]', defaults: HOME_CUSTOMERPOPUP_CONTENT,
     fields: mediaFieldsFor(HOME_CUSTOMERPOPUP_SLOTS) },
-  { key: 'callWidget', label: 'Call button widget & hệ sinh thái', previewSelector: 'section[aria-labelledby="home-call-widget-heading"]', defaults: HOME_CALLWIDGET_CONTENT,
+  { key: 'analytics', label: 'Webphone · Analytics & KPI dashboard', previewSelector: 'section[data-home-section="analytics"]', defaults: HOME_ANALYTICS_CONTENT,
+    fields: { ...mediaFieldsFor(HOME_ANALYTICS_SLOTS), useCases: { type: 'cards', label: 'Dành cho', maxItems: 4 } } },
+  { key: 'cloud', label: 'Webphone · Cloud Call Center', previewSelector: 'section[data-home-section="cloud"]', defaults: HOME_CLOUD_CONTENT,
+    fields: { ...mediaFieldsFor(HOME_CLOUD_SLOTS), gridItems: { type: 'cards', label: 'Tính năng Cloud PBX', maxItems: 8 }, flowSteps: { type: 'cards', label: 'Hành trình cuộc gọi', maxItems: 7 } } },
+  { key: 'callWidget', label: 'Webphone · Call button widget', previewSelector: 'section[aria-labelledby="home-call-widget-heading"]', defaults: HOME_CALLWIDGET_CONTENT,
     fields: mediaFieldsFor(HOME_CALLWIDGET_SLOTS) },
-  { key: 'integrationCta', label: 'Integration CTA', previewSelector: 'section[aria-labelledby="home-integration-cta-heading"]', defaults: HOME_INTEGRATIONCTA_CONTENT,
-    fields: { ...mediaFieldsFor(HOME_INTEGRATIONCTA_SLOTS), features: { type: 'cards', label: 'Năng lực tích hợp', maxItems: 6 } } },
-  { key: 'workFromAnywhere', label: 'Work from anywhere', previewSelector: 'section[aria-labelledby="home-wfa-heading"]', defaults: HOME_WORKFROMANYWHERE_CONTENT,
+  { key: 'workFromAnywhere', label: 'Webphone · Work from anywhere', previewSelector: 'section[aria-labelledby="home-wfa-heading"]', defaults: HOME_WORKFROMANYWHERE_CONTENT,
     fields: { ...mediaFieldsFor(HOME_WORKFROMANYWHERE_SLOTS), features: { type: 'cards', maxItems: 4 }, statusBenefits: { type: 'cards', maxItems: 4 }, quickBenefits: { maxItems: 4 } } },
-  { key: 'useCasesFinalCta', label: 'Use cases & CTA cuối trang', previewSelector: 'section[aria-labelledby="home-final-cta-heading"]', defaults: HOME_USE_CASES_FINAL_CTA,
+  { key: 'integrationCta', label: 'Webphone · Phần mềm tổng đài tích hợp', previewSelector: 'section[aria-labelledby="home-integration-cta-heading"]', defaults: HOME_INTEGRATIONCTA_CONTENT,
+    fields: { ...mediaFieldsFor(HOME_INTEGRATIONCTA_SLOTS), features: { type: 'cards', label: 'Năng lực tích hợp', maxItems: 6 } } },
+  { key: 'painPoints', label: 'Tại sao chọn Gcalls · Nỗi đau doanh nghiệp', previewSelector: 'section[aria-labelledby="home-pain-points-heading"]', defaults: HOME_PAIN_POINTS,
+    fields: { items: { type: 'cards', label: 'Sáu nỗi đau', maxItems: 6, help: 'Nội dung đã duyệt — không thêm số liệu.' } } },
+  { key: 'industries', label: 'Lĩnh vực', previewSelector: 'section[aria-labelledby="home-industries-heading"]', defaults: HOME_INDUSTRIES,
+    fields: { items: { type: 'cards', label: 'Sáu bối cảnh ngành', maxItems: 6, help: 'Liên kết của mỗi thẻ cố định theo thứ tự thẻ (trang ngành tương ứng).' } } },
+  { key: 'testimonials', label: 'Khách hàng nói gì', previewSelector: 'section[aria-labelledby="home-testimonials-heading"]', defaults: HOME_TESTIMONIALS,
+    fields: { items: { type: 'testimonials', label: 'Testimonial', help: 'Trích dẫn nguyên văn từ nguồn đã công bố; không thêm số liệu.', item: { monogram: { label: 'Chữ cái đại diện', maxLen: 2 }, quote: { type: 'textarea', label: 'Trích dẫn' } } } },
+    // `id` reaches only the React key and `data-testimonial`; no visitor sees it.
+    structural: ['items[].id'] },
+  { key: 'partners', label: 'Đối tác', previewSelector: 'section[aria-labelledby="home-partners-heading"]', defaults: HOME_PARTNERS,
+    fields: { note: { type: 'textarea', label: 'Dòng công bố', help: 'Gcalls chưa công bố danh sách đối tác — không thêm tên hoặc logo tổ chức.' } } },
+  { key: 'blog', label: 'Blog', previewSelector: 'section[aria-labelledby="home-blog-heading"]', defaults: HOME_BLOG,
+    // The three newest posts are WordPress data, read on every visit.
+    dynamic: ['posts'] },
+  { key: 'useCasesFinalCta', label: 'Liên hệ · Use cases & CTA cuối trang', previewSelector: 'section[aria-labelledby="home-final-cta-heading"]', defaults: HOME_USE_CASES_FINAL_CTA,
     fields: { useCases: { type: 'cards', label: 'Use case', maxItems: 4 } } },
 ]

@@ -10,7 +10,7 @@
  *
  * Technical (benefits.items[].n on qcCenter / gcallsCx, helpdesk
  * useCases.items[].n, platforms[].id on crm / helpdesk, testimonials
- * items[].id on gcallsPlus):
+ * items[].id on gcallsPlus and home):
  *   - the editor renders no control for them;
  *   - a payload that sends them anyway is stored without them;
  *   - the public page keeps every element id and anchor it had before.
@@ -62,6 +62,7 @@ const TECH = [
   { route: 'crmIntegration', section: 'platforms', list: 'platforms', sub: 'id' },
   { route: 'helpdeskIntegration', section: 'platforms', list: 'platforms', sub: 'id' },
   { route: 'gcallsPlus', section: 'testimonials', list: 'items', sub: 'id' },
+  { route: 'home', section: 'testimonials', list: 'items', sub: 'id' },
 ]
 
 const checks = []

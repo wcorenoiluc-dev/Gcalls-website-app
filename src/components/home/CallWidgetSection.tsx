@@ -1,12 +1,11 @@
 import { Check, Code2, MousePointerClick, Zap } from "lucide-react";
 import { WidgetMockup } from "./IntegrationsSection";
-import { ecosystemGroups } from "./sectionData";
 import { useGcallsContent } from "@/lib/gcallsContent/useGcallsContent";
 import { EditableVisual } from '@/components/common/EditableVisual'
 import { readMediaSlot } from '@/lib/gcallsContent/media'
 import { HOME_CALLWIDGET_CONTENT } from '@/content/mediaSlots'
 
-// ─── Section 10: Call Button Widget & Integration Ecosystem ──────────────────
+// ─── Call Button Widget ───────────────────────────────────────────────────────
 
 /**
  * Promoted out of the old integrations monolith, where these were "Block 4"
@@ -37,7 +36,7 @@ export function CallWidgetSection() {
       <div className="max-w-7xl mx-auto px-5 lg:px-8">
 
         {/* ── Widget ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 items-center mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 items-center">
           {/* Left: widget mockup */}
           <div className="flex items-center justify-center min-w-0 order-2 lg:order-1">
             <EditableVisual media={readMediaSlot(content, 'visual')}>
@@ -105,69 +104,14 @@ export function CallWidgetSection() {
           </div>
         </div>
 
-        {/* ── Integration ecosystem ── */}
-        <div
-          className="rounded-3xl p-6 sm:p-8"
-          style={{ background: "#f6f3fc", border: "1px solid rgba(103,58,183,0.09)" }}
-        >
-          <div className="text-center mb-8">
-            <h3 className="font-extrabold mb-2" style={{ fontSize: "clamp(18px, 2.2vw, 26px)", color: "#1e2026" }}>
-              {content.ecosystemHeading}{" "}<span style={{ color: "#673ab7" }}>{content.ecosystemHighlight}</span>
-            </h3>
-            {/* "phổ biến nhất" is an unsupported superlative — dropped. */}
-            <p className="text-sm" style={{ color: "#5b5f6b" }}>
-              {content.ecosystemNote}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {ecosystemGroups.map((group) => {
-              const GroupIcon = group.icon;
-              return (
-                <div
-                  key={group.category}
-                  className="rounded-2xl p-5"
-                  style={{ background: "#fff", border: `1px solid ${group.color}18`, boxShadow: "0 2px 10px rgba(103,58,183,0.05)" }}
-                >
-                  <div className="flex items-center gap-2 mb-4">
-                    <div
-                      className="w-7 h-7 rounded-xl flex items-center justify-center"
-                      style={{ background: group.color + "15" }}
-                      aria-hidden="true"
-                    >
-                      <GroupIcon size={14} color={group.color} strokeWidth={2} />
-                    </div>
-                    <span className="text-xs font-bold" style={{ color: "#1e2026" }}>{group.category}</span>
-                  </div>
-                  <ul className="flex flex-col gap-2">
-                    {group.tools.map((t) => (
-                      <li
-                        key={t.name}
-                        className="flex items-center gap-2.5 px-2.5 py-2 rounded-xl"
-                        style={{ background: "#f9f7fe" }}
-                      >
-                        <span
-                          className="w-6 h-6 rounded-lg flex items-center justify-center text-[9px] font-bold flex-shrink-0"
-                          style={{ background: t.color + "18", color: t.color }}
-                          aria-hidden="true"
-                        >
-                          {t.abbr}
-                        </span>
-                        <span className="text-xs font-medium" style={{ color: "#5b5f6b" }}>{t.name}</span>
-                        <span
-                          className="w-1.5 h-1.5 rounded-full ml-auto flex-shrink-0"
-                          style={{ background: "#22c55e" }}
-                          aria-hidden="true"
-                        />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
+        {/*
+          * The integration-ecosystem grid that used to follow here is gone from
+          * the homepage: it listed the same platforms as the integration
+          * section's logo grid and feature cards (HubSpot, Salesforce, Zoho CRM,
+          * Freshdesk, Zendesk, Facebook, Zalo OA, Email, Open API, Webhook,
+          * Custom) a few hundred pixels further down. Homepage consolidation,
+          * REMOVE_DUPLICATE — its three text fields left the schema with it.
+          */}
       </div>
     </section>
   );

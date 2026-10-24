@@ -537,87 +537,9 @@
           }
         },
         {
-          "key": "painPoints",
-          "label": "Nỗi đau doanh nghiệp",
-          "order": 1,
-          "previewSelector": "section[aria-labelledby=\"home-pain-points-heading\"]",
-          "fields": {
-            "badge": {
-              "type": "text",
-              "label": "Nhãn (badge)",
-              "maxLen": 240
-            },
-            "heading": {
-              "type": "text",
-              "label": "Tiêu đề",
-              "maxLen": 240
-            },
-            "headingHighlight": {
-              "type": "text",
-              "label": "Phần nhấn mạnh của tiêu đề",
-              "maxLen": 240
-            },
-            "description": {
-              "type": "textarea",
-              "label": "Mô tả",
-              "maxLen": 1200
-            },
-            "items": {
-              "type": "cards",
-              "label": "Sáu nỗi đau",
-              "maxItems": 6,
-              "item": {
-                "title": {
-                  "type": "text",
-                  "label": "Tiêu đề",
-                  "maxLen": 240
-                },
-                "desc": {
-                  "type": "textarea",
-                  "label": "Mô tả",
-                  "maxLen": 1200
-                }
-              },
-              "help": "Nội dung đã duyệt — không thêm số liệu."
-            }
-          },
-          "defaults": {
-            "badge": "NỖI ĐAU DOANH NGHIỆP",
-            "heading": "“Khoảng Trống” Vận Hành Khiến Doanh Nghiệp",
-            "headingHighlight": "Rò Rỉ Khách Hàng Và Thất Thoát Doanh Thu",
-            "description": "Đội Sales và CSKH có thể mất nhiều thời gian và dữ liệu khi hệ thống nghe gọi, quản lý khách hàng và báo cáo vận hành hoạt động rời rạc.",
-            "items": [
-              {
-                "title": "Gián đoạn hoạt động telesales khi số gọi ra bị khóa hoặc bị người nhận báo cáo spam",
-                "desc": "Chiến dịch gọi ra đang chạy có thể dừng giữa chừng, đội ngũ phải chờ xử lý đầu số trước khi tiếp tục liên hệ khách hàng."
-              },
-              {
-                "title": "Khách hàng e ngại và từ chối cuộc gọi đến từ số lạ",
-                "desc": "Khi cuộc gọi không mang dấu hiệu nhận diện, người nhận khó biết ai đang gọi và thường bỏ qua trước khi nghe nội dung tư vấn."
-              },
-              {
-                "title": "Quản lý khó kiểm soát chất lượng tư vấn thực tế",
-                "desc": "Nếu không có ghi âm, ghi chú và tiêu chí đánh giá tập trung, quản lý chỉ nắm được một phần nội dung trao đổi giữa nhân viên và khách hàng."
-              },
-              {
-                "title": "Thiếu dữ liệu thời gian thực để đánh giá hiệu suất đội ngũ",
-                "desc": "Báo cáo tổng hợp thủ công thường đến sau khi vấn đề đã xảy ra, khiến quản lý khó điều phối nguồn lực trong ngày."
-              },
-              {
-                "title": "Chi phí cao và tỷ lệ bắt máy thấp khi liên hệ thị trường quốc tế",
-                "desc": "Gọi ra thị trường nước ngoài bằng đầu số không phù hợp làm tăng chi phí liên lạc và giảm khả năng khách hàng nhận máy."
-              },
-              {
-                "title": "Nhân viên mất thời gian nhập liệu và đối chiếu thông tin thủ công",
-                "desc": "Mỗi cuộc gọi kéo theo thao tác sao chép, nhập lại và kiểm tra chéo giữa các hệ thống, làm chậm quy trình và dễ phát sinh sai sót."
-              }
-            ]
-          }
-        },
-        {
           "key": "solutionBridge",
-          "label": "Giải pháp tổng đài Gcalls",
-          "order": 2,
+          "label": "Bộ giải pháp · Giải pháp tổng đài Gcalls",
+          "order": 1,
           "previewSelector": "section[aria-labelledby=\"home-solution-bridge-heading\"]",
           "fields": {
             "badge": {
@@ -668,8 +590,8 @@
         },
         {
           "key": "ecosystem",
-          "label": "Hệ sinh thái Gcalls",
-          "order": 3,
+          "label": "Bộ giải pháp · Hệ sinh thái Gcalls",
+          "order": 2,
           "previewSelector": "section[aria-labelledby=\"home-ecosystem-heading\"]",
           "fields": {
             "badge": {
@@ -837,9 +759,9 @@
         },
         {
           "key": "callTimeline",
-          "label": "Hoạt động cuộc gọi realtime",
-          "order": 4,
-          "previewSelector": "main > section:nth-of-type(5)",
+          "label": "Webphone · Hoạt động cuộc gọi realtime",
+          "order": 3,
+          "previewSelector": "section[data-home-section=\"callTimeline\"]",
           "fields": {
             "badge": {
               "type": "text",
@@ -991,9 +913,9 @@
         },
         {
           "key": "crm",
-          "label": "CRM mini tích hợp",
-          "order": 5,
-          "previewSelector": "main > section:nth-of-type(6)",
+          "label": "Webphone · CRM mini tích hợp",
+          "order": 4,
+          "previewSelector": "section[data-home-section=\"crm\"]",
           "fields": {
             "badge": {
               "type": "text",
@@ -1182,10 +1104,144 @@
           }
         },
         {
+          "key": "customerPopup",
+          "label": "Webphone · Customer popup",
+          "order": 5,
+          "previewSelector": "section[aria-labelledby=\"home-customer-popup-heading\"]",
+          "fields": {
+            "badge": {
+              "type": "text",
+              "label": "Nhãn (badge)",
+              "maxLen": 240
+            },
+            "heading": {
+              "type": "text",
+              "label": "Tiêu đề",
+              "maxLen": 240
+            },
+            "headingHighlight": {
+              "type": "text",
+              "label": "Phần nhấn mạnh của tiêu đề",
+              "maxLen": 240
+            },
+            "description": {
+              "type": "textarea",
+              "label": "Mô tả",
+              "maxLen": 1200
+            },
+            "benefits": {
+              "type": "checklist",
+              "label": "Benefits",
+              "maxItems": 8,
+              "maxLen": 200
+            },
+            "note": {
+              "type": "text",
+              "label": "Ghi chú",
+              "maxLen": 240
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "home.customerPopup.visual",
+                "visualRole": "customer-popup-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "CustomerPopupMockup",
+                "routeCapability": "content"
+              }
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            }
+          },
+          "defaults": {
+            "badge": "Customer Popup",
+            "heading": "Nhận diện khách hàng",
+            "headingHighlight": "ngay khi cuộc gọi đến",
+            "description": "Khi có cuộc gọi đến, nhân viên xem được thông tin khách hàng lấy từ hệ thống đã kết nối — trong phạm vi tích hợp được cấu hình cho doanh nghiệp.",
+            "benefits": [
+              "Biết khách hàng là ai trước khi bắt máy",
+              "Xem lịch sử chăm sóc và ghi chú đã lưu",
+              "Không cần hỏi lại thông tin đã có",
+              "Giữ ngữ cảnh trao đổi giữa các lần liên hệ"
+            ],
+            "note": "Thông tin hiển thị theo dữ liệu có trong hệ thống đã kết nối",
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
+          }
+        },
+        {
           "key": "analytics",
-          "label": "Analytics & KPI dashboard",
+          "label": "Webphone · Analytics & KPI dashboard",
           "order": 6,
-          "previewSelector": "main > section:nth-of-type(7)",
+          "previewSelector": "section[data-home-section=\"analytics\"]",
           "fields": {
             "badge": {
               "type": "text",
@@ -1232,21 +1288,6 @@
               "type": "ctaLabel",
               "label": "Cta label",
               "maxLen": 80
-            },
-            "metricsHeading": {
-              "type": "text",
-              "label": "Metrics heading",
-              "maxLen": 240
-            },
-            "metricsHighlight": {
-              "type": "text",
-              "label": "Metrics highlight",
-              "maxLen": 240
-            },
-            "metricsNote": {
-              "type": "textarea",
-              "label": "Metrics note",
-              "maxLen": 1200
             },
             "useCasesHeading": {
               "type": "text",
@@ -1368,9 +1409,6 @@
             "highlightHighlight": "dữ liệu trực quan",
             "highlightDescription": "Không cần tổng hợp báo cáo thủ công từ nhiều nguồn. Mọi chỉ số quan trọng đều được hiển thị trực quan giúp quản lý nhanh chóng nắm bắt tình hình vận hành.",
             "ctaLabel": "Khám phá Analytics",
-            "metricsHeading": "Các chỉ số quan trọng trong",
-            "metricsHighlight": "một màn hình",
-            "metricsNote": "Các chỉ số Gcalls Analytics theo dõi. Số liệu bên dưới là dữ liệu minh họa, không phải kết quả đo được của một doanh nghiệp cụ thể.",
             "useCasesHeading": "Dành cho",
             "useCasesHighlight": "quản lý, trưởng nhóm và chủ doanh nghiệp",
             "useCases": [
@@ -1402,9 +1440,9 @@
         },
         {
           "key": "cloud",
-          "label": "Cloud Call Center",
+          "label": "Webphone · Cloud Call Center",
           "order": 7,
-          "previewSelector": "main > section:nth-of-type(8)",
+          "previewSelector": "section[data-home-section=\"cloud\"]",
           "fields": {
             "badge": {
               "type": "text",
@@ -1683,143 +1721,9 @@
           }
         },
         {
-          "key": "customerPopup",
-          "label": "Customer popup",
-          "order": 8,
-          "previewSelector": "section[aria-labelledby=\"home-customer-popup-heading\"]",
-          "fields": {
-            "badge": {
-              "type": "text",
-              "label": "Nhãn (badge)",
-              "maxLen": 240
-            },
-            "heading": {
-              "type": "text",
-              "label": "Tiêu đề",
-              "maxLen": 240
-            },
-            "headingHighlight": {
-              "type": "text",
-              "label": "Phần nhấn mạnh của tiêu đề",
-              "maxLen": 240
-            },
-            "description": {
-              "type": "textarea",
-              "label": "Mô tả",
-              "maxLen": 1200
-            },
-            "benefits": {
-              "type": "checklist",
-              "label": "Benefits",
-              "maxItems": 8,
-              "maxLen": 200
-            },
-            "note": {
-              "type": "text",
-              "label": "Ghi chú",
-              "maxLen": 240
-            },
-            "visual": {
-              "type": "image",
-              "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
-              "media": {
-                "mediaSlotId": "home.customerPopup.visual",
-                "visualRole": "customer-popup-mockup",
-                "groupId": null,
-                "slotKind": "single",
-                "defaultDisplayMode": "contain",
-                "fallbackOwner": "CustomerPopupMockup",
-                "routeCapability": "content"
-              }
-            },
-            "visualAlt": {
-              "type": "imageAlt",
-              "label": "Ảnh thay giao diện chính · Alt",
-              "maxLen": 160
-            },
-            "visualDecorative": {
-              "type": "decorative",
-              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
-            },
-            "visualDisplayMode": {
-              "type": "select",
-              "label": "Ảnh thay giao diện chính · Cách lấp khung",
-              "maxLen": 240,
-              "default": "contain",
-              "options": [
-                {
-                  "value": "cover",
-                  "label": "Cover — lấp đầy khung, có thể cắt"
-                },
-                {
-                  "value": "contain",
-                  "label": "Contain — hiện trọn ảnh, không cắt"
-                },
-                {
-                  "value": "natural",
-                  "label": "Natural — theo tỉ lệ gốc"
-                }
-              ]
-            },
-            "visualFocalX": {
-              "type": "number",
-              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
-              "min": 0,
-              "max": 100,
-              "default": 50,
-              "help": "Chỉ áp dụng khi chọn Cover."
-            },
-            "visualFocalY": {
-              "type": "number",
-              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
-              "min": 0,
-              "max": 100,
-              "default": 50,
-              "help": "Chỉ áp dụng khi chọn Cover."
-            },
-            "visualVisualMode": {
-              "type": "select",
-              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
-              "maxLen": 240,
-              "default": "default",
-              "options": [
-                {
-                  "value": "default",
-                  "label": "Giao diện mô phỏng dựng sẵn"
-                },
-                {
-                  "value": "media",
-                  "label": "Dùng ảnh đã chọn"
-                }
-              ]
-            }
-          },
-          "defaults": {
-            "badge": "Customer Popup",
-            "heading": "Nhận diện khách hàng",
-            "headingHighlight": "ngay khi cuộc gọi đến",
-            "description": "Khi có cuộc gọi đến, nhân viên xem được thông tin khách hàng lấy từ hệ thống đã kết nối — trong phạm vi tích hợp được cấu hình cho doanh nghiệp.",
-            "benefits": [
-              "Biết khách hàng là ai trước khi bắt máy",
-              "Xem lịch sử chăm sóc và ghi chú đã lưu",
-              "Không cần hỏi lại thông tin đã có",
-              "Giữ ngữ cảnh trao đổi giữa các lần liên hệ"
-            ],
-            "note": "Thông tin hiển thị theo dữ liệu có trong hệ thống đã kết nối",
-            "visual": null,
-            "visualAlt": "",
-            "visualDecorative": false,
-            "visualDisplayMode": "contain",
-            "visualFocalX": 50,
-            "visualFocalY": 50,
-            "visualVisualMode": "default"
-          }
-        },
-        {
           "key": "callWidget",
-          "label": "Call button widget & hệ sinh thái",
-          "order": 9,
+          "label": "Webphone · Call button widget",
+          "order": 8,
           "previewSelector": "section[aria-labelledby=\"home-call-widget-heading\"]",
           "fields": {
             "badge": {
@@ -1851,21 +1755,6 @@
             "callbackChip": {
               "type": "text",
               "label": "Callback chip",
-              "maxLen": 240
-            },
-            "ecosystemHeading": {
-              "type": "text",
-              "label": "Ecosystem heading",
-              "maxLen": 240
-            },
-            "ecosystemHighlight": {
-              "type": "text",
-              "label": "Ecosystem highlight",
-              "maxLen": 240
-            },
-            "ecosystemNote": {
-              "type": "text",
-              "label": "Ecosystem note",
               "maxLen": 240
             },
             "visual": {
@@ -1955,210 +1844,6 @@
               "Theo dõi nguồn cuộc gọi từ từng trang web"
             ],
             "callbackChip": "Gọi lại theo cấu hình",
-            "ecosystemHeading": "Hệ sinh thái",
-            "ecosystemHighlight": "tích hợp của Gcalls",
-            "ecosystemNote": "Các nền tảng Gcalls có thể kết nối, theo phạm vi tích hợp được xác nhận",
-            "visual": null,
-            "visualAlt": "",
-            "visualDecorative": false,
-            "visualDisplayMode": "contain",
-            "visualFocalX": 50,
-            "visualFocalY": 50,
-            "visualVisualMode": "default"
-          }
-        },
-        {
-          "key": "integrationCta",
-          "label": "Integration CTA",
-          "order": 10,
-          "previewSelector": "section[aria-labelledby=\"home-integration-cta-heading\"]",
-          "fields": {
-            "badge": {
-              "type": "text",
-              "label": "Nhãn (badge)",
-              "maxLen": 240
-            },
-            "heading": {
-              "type": "text",
-              "label": "Tiêu đề",
-              "maxLen": 240
-            },
-            "headingHighlight": {
-              "type": "text",
-              "label": "Phần nhấn mạnh của tiêu đề",
-              "maxLen": 240
-            },
-            "headingTail": {
-              "type": "text",
-              "label": "Phần cuối tiêu đề",
-              "maxLen": 240
-            },
-            "description": {
-              "type": "textarea",
-              "label": "Mô tả",
-              "maxLen": 1200
-            },
-            "features": {
-              "type": "cards",
-              "label": "Năng lực tích hợp",
-              "maxItems": 6,
-              "item": {
-                "label": {
-                  "type": "ctaLabel",
-                  "label": "Nhãn nút",
-                  "maxLen": 80
-                },
-                "desc": {
-                  "type": "text",
-                  "label": "Mô tả",
-                  "maxLen": 240
-                }
-              }
-            },
-            "ctaBadge": {
-              "type": "text",
-              "label": "Cta badge",
-              "maxLen": 240
-            },
-            "ctaHeading": {
-              "type": "text",
-              "label": "Cta heading",
-              "maxLen": 240
-            },
-            "ctaDescription": {
-              "type": "textarea",
-              "label": "Cta description",
-              "maxLen": 1200
-            },
-            "ctaPrimaryLabel": {
-              "type": "ctaLabel",
-              "label": "Cta primary label",
-              "maxLen": 80
-            },
-            "ctaSecondaryLabel": {
-              "type": "ctaLabel",
-              "label": "Cta secondary label",
-              "maxLen": 80
-            },
-            "ctaNote": {
-              "type": "text",
-              "label": "Cta note",
-              "maxLen": 240
-            },
-            "visual": {
-              "type": "image",
-              "label": "Ảnh thay giao diện chính",
-              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
-              "media": {
-                "mediaSlotId": "home.integrationCta.visual",
-                "visualRole": "apimanager-mockup",
-                "groupId": null,
-                "slotKind": "single",
-                "defaultDisplayMode": "contain",
-                "fallbackOwner": "APIManagerMockup",
-                "routeCapability": "content"
-              }
-            },
-            "visualAlt": {
-              "type": "imageAlt",
-              "label": "Ảnh thay giao diện chính · Alt",
-              "maxLen": 160
-            },
-            "visualDecorative": {
-              "type": "decorative",
-              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
-            },
-            "visualDisplayMode": {
-              "type": "select",
-              "label": "Ảnh thay giao diện chính · Cách lấp khung",
-              "maxLen": 240,
-              "default": "contain",
-              "options": [
-                {
-                  "value": "cover",
-                  "label": "Cover — lấp đầy khung, có thể cắt"
-                },
-                {
-                  "value": "contain",
-                  "label": "Contain — hiện trọn ảnh, không cắt"
-                },
-                {
-                  "value": "natural",
-                  "label": "Natural — theo tỉ lệ gốc"
-                }
-              ]
-            },
-            "visualFocalX": {
-              "type": "number",
-              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
-              "min": 0,
-              "max": 100,
-              "default": 50,
-              "help": "Chỉ áp dụng khi chọn Cover."
-            },
-            "visualFocalY": {
-              "type": "number",
-              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
-              "min": 0,
-              "max": 100,
-              "default": 50,
-              "help": "Chỉ áp dụng khi chọn Cover."
-            },
-            "visualVisualMode": {
-              "type": "select",
-              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
-              "maxLen": 240,
-              "default": "default",
-              "options": [
-                {
-                  "value": "default",
-                  "label": "Giao diện mô phỏng dựng sẵn"
-                },
-                {
-                  "value": "media",
-                  "label": "Dùng ảnh đã chọn"
-                }
-              ]
-            }
-          },
-          "defaults": {
-            "badge": "Integration CTA",
-            "heading": "Kết nối Gcalls với",
-            "headingHighlight": "hệ thống CRM",
-            "headingTail": "của doanh nghiệp bạn",
-            "description": "Gcalls giúp doanh nghiệp đồng bộ dữ liệu khách hàng, cuộc gọi và hoạt động chăm sóc khách hàng với CRM, Helpdesk và các hệ thống nội bộ thông qua API mở và Webhook.",
-            "features": [
-              {
-                "label": "Open API",
-                "desc": "API để kết nối Gcalls với hệ thống nội bộ. Phạm vi được xác nhận theo yêu cầu triển khai."
-              },
-              {
-                "label": "Webhook",
-                "desc": "Nhận sự kiện cuộc gọi để hệ thống của doanh nghiệp xử lý tiếp, theo cấu hình."
-              },
-              {
-                "label": "Customer Context",
-                "desc": "Hiển thị thông tin khách hàng lấy từ hệ thống đã kết nối, theo phạm vi cấu hình."
-              },
-              {
-                "label": "Click To Call",
-                "desc": "Gọi từ hệ thống đang dùng, ở những nền tảng có hỗ trợ trong phạm vi tích hợp."
-              },
-              {
-                "label": "CRM Integration",
-                "desc": "Kết nối cuộc gọi với HubSpot, Salesforce và Zoho CRM. Mỗi nền tảng có trang riêng."
-              },
-              {
-                "label": "Data Sync",
-                "desc": "Đồng bộ liên hệ và lịch sử tương tác theo cấu hình, thay cho nhập liệu thủ công."
-              }
-            ],
-            "ctaBadge": "Tích hợp theo phạm vi được xác nhận",
-            "ctaHeading": "Trao đổi phạm vi tích hợp cùng đội ngũ Gcalls",
-            "ctaDescription": "Từ CRM, Helpdesk đến các hệ thống nội bộ — Gcalls kết nối qua API mở. Phạm vi và công việc cần thiết được đánh giá trong quá trình khảo sát kỹ thuật.",
-            "ctaPrimaryLabel": "Đăng ký demo",
-            "ctaSecondaryLabel": "Tư vấn tích hợp",
-            "ctaNote": "Đăng ký để nhận tư vấn cấu hình phù hợp với nhu cầu",
             "visual": null,
             "visualAlt": "",
             "visualDecorative": false,
@@ -2170,8 +1855,8 @@
         },
         {
           "key": "workFromAnywhere",
-          "label": "Work from anywhere",
-          "order": 11,
+          "label": "Webphone · Work from anywhere",
+          "order": 9,
           "previewSelector": "section[aria-labelledby=\"home-wfa-heading\"]",
           "fields": {
             "badge": {
@@ -2643,9 +2328,533 @@
           }
         },
         {
-          "key": "useCasesFinalCta",
-          "label": "Use cases & CTA cuối trang",
+          "key": "integrationCta",
+          "label": "Webphone · Phần mềm tổng đài tích hợp",
+          "order": 10,
+          "previewSelector": "section[aria-labelledby=\"home-integration-cta-heading\"]",
+          "fields": {
+            "badge": {
+              "type": "text",
+              "label": "Nhãn (badge)",
+              "maxLen": 240
+            },
+            "heading": {
+              "type": "text",
+              "label": "Tiêu đề",
+              "maxLen": 240
+            },
+            "headingHighlight": {
+              "type": "text",
+              "label": "Phần nhấn mạnh của tiêu đề",
+              "maxLen": 240
+            },
+            "headingTail": {
+              "type": "text",
+              "label": "Phần cuối tiêu đề",
+              "maxLen": 240
+            },
+            "description": {
+              "type": "textarea",
+              "label": "Mô tả",
+              "maxLen": 1200
+            },
+            "features": {
+              "type": "cards",
+              "label": "Năng lực tích hợp",
+              "maxItems": 6,
+              "item": {
+                "label": {
+                  "type": "ctaLabel",
+                  "label": "Nhãn nút",
+                  "maxLen": 80
+                },
+                "desc": {
+                  "type": "text",
+                  "label": "Mô tả",
+                  "maxLen": 240
+                }
+              }
+            },
+            "ctaBadge": {
+              "type": "text",
+              "label": "Cta badge",
+              "maxLen": 240
+            },
+            "ctaHeading": {
+              "type": "text",
+              "label": "Cta heading",
+              "maxLen": 240
+            },
+            "ctaDescription": {
+              "type": "textarea",
+              "label": "Cta description",
+              "maxLen": 1200
+            },
+            "ctaPrimaryLabel": {
+              "type": "ctaLabel",
+              "label": "Cta primary label",
+              "maxLen": 80
+            },
+            "ctaSecondaryLabel": {
+              "type": "ctaLabel",
+              "label": "Cta secondary label",
+              "maxLen": 80
+            },
+            "ctaNote": {
+              "type": "text",
+              "label": "Cta note",
+              "maxLen": 240
+            },
+            "visual": {
+              "type": "image",
+              "label": "Ảnh thay giao diện chính",
+              "help": "Để trống để dùng giao diện mô phỏng dựng sẵn. Ảnh chọn ở đây chỉ hiển thị khi đặt chế độ \"Dùng ảnh\".",
+              "media": {
+                "mediaSlotId": "home.integrationCta.visual",
+                "visualRole": "apimanager-mockup",
+                "groupId": null,
+                "slotKind": "single",
+                "defaultDisplayMode": "contain",
+                "fallbackOwner": "APIManagerMockup",
+                "routeCapability": "content"
+              }
+            },
+            "visualAlt": {
+              "type": "imageAlt",
+              "label": "Ảnh thay giao diện chính · Alt",
+              "maxLen": 160
+            },
+            "visualDecorative": {
+              "type": "decorative",
+              "label": "Ảnh thay giao diện chính · Chỉ trang trí"
+            },
+            "visualDisplayMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Cách lấp khung",
+              "maxLen": 240,
+              "default": "contain",
+              "options": [
+                {
+                  "value": "cover",
+                  "label": "Cover — lấp đầy khung, có thể cắt"
+                },
+                {
+                  "value": "contain",
+                  "label": "Contain — hiện trọn ảnh, không cắt"
+                },
+                {
+                  "value": "natural",
+                  "label": "Natural — theo tỉ lệ gốc"
+                }
+              ]
+            },
+            "visualFocalX": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh ngang (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualFocalY": {
+              "type": "number",
+              "label": "Ảnh thay giao diện chính · Tâm ảnh dọc (%)",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "help": "Chỉ áp dụng khi chọn Cover."
+            },
+            "visualVisualMode": {
+              "type": "select",
+              "label": "Ảnh thay giao diện chính · Nguồn hiển thị",
+              "maxLen": 240,
+              "default": "default",
+              "options": [
+                {
+                  "value": "default",
+                  "label": "Giao diện mô phỏng dựng sẵn"
+                },
+                {
+                  "value": "media",
+                  "label": "Dùng ảnh đã chọn"
+                }
+              ]
+            }
+          },
+          "defaults": {
+            "badge": "Integration CTA",
+            "heading": "Kết nối Gcalls với",
+            "headingHighlight": "hệ thống CRM",
+            "headingTail": "của doanh nghiệp bạn",
+            "description": "Gcalls giúp doanh nghiệp đồng bộ dữ liệu khách hàng, cuộc gọi và hoạt động chăm sóc khách hàng với CRM, Helpdesk và các hệ thống nội bộ thông qua API mở và Webhook.",
+            "features": [
+              {
+                "label": "Open API",
+                "desc": "API để kết nối Gcalls với hệ thống nội bộ. Phạm vi được xác nhận theo yêu cầu triển khai."
+              },
+              {
+                "label": "Webhook",
+                "desc": "Nhận sự kiện cuộc gọi để hệ thống của doanh nghiệp xử lý tiếp, theo cấu hình."
+              },
+              {
+                "label": "Customer Context",
+                "desc": "Hiển thị thông tin khách hàng lấy từ hệ thống đã kết nối, theo phạm vi cấu hình."
+              },
+              {
+                "label": "Click To Call",
+                "desc": "Gọi từ hệ thống đang dùng, ở những nền tảng có hỗ trợ trong phạm vi tích hợp."
+              },
+              {
+                "label": "CRM Integration",
+                "desc": "Kết nối cuộc gọi với HubSpot, Salesforce và Zoho CRM. Mỗi nền tảng có trang riêng."
+              },
+              {
+                "label": "Data Sync",
+                "desc": "Đồng bộ liên hệ và lịch sử tương tác theo cấu hình, thay cho nhập liệu thủ công."
+              }
+            ],
+            "ctaBadge": "Tích hợp theo phạm vi được xác nhận",
+            "ctaHeading": "Trao đổi phạm vi tích hợp cùng đội ngũ Gcalls",
+            "ctaDescription": "Từ CRM, Helpdesk đến các hệ thống nội bộ — Gcalls kết nối qua API mở. Phạm vi và công việc cần thiết được đánh giá trong quá trình khảo sát kỹ thuật.",
+            "ctaPrimaryLabel": "Đăng ký demo",
+            "ctaSecondaryLabel": "Tư vấn tích hợp",
+            "ctaNote": "Đăng ký để nhận tư vấn cấu hình phù hợp với nhu cầu",
+            "visual": null,
+            "visualAlt": "",
+            "visualDecorative": false,
+            "visualDisplayMode": "contain",
+            "visualFocalX": 50,
+            "visualFocalY": 50,
+            "visualVisualMode": "default"
+          }
+        },
+        {
+          "key": "painPoints",
+          "label": "Tại sao chọn Gcalls · Nỗi đau doanh nghiệp",
+          "order": 11,
+          "previewSelector": "section[aria-labelledby=\"home-pain-points-heading\"]",
+          "fields": {
+            "badge": {
+              "type": "text",
+              "label": "Nhãn (badge)",
+              "maxLen": 240
+            },
+            "heading": {
+              "type": "text",
+              "label": "Tiêu đề",
+              "maxLen": 240
+            },
+            "headingHighlight": {
+              "type": "text",
+              "label": "Phần nhấn mạnh của tiêu đề",
+              "maxLen": 240
+            },
+            "description": {
+              "type": "textarea",
+              "label": "Mô tả",
+              "maxLen": 1200
+            },
+            "items": {
+              "type": "cards",
+              "label": "Sáu nỗi đau",
+              "maxItems": 6,
+              "item": {
+                "title": {
+                  "type": "text",
+                  "label": "Tiêu đề",
+                  "maxLen": 240
+                },
+                "desc": {
+                  "type": "textarea",
+                  "label": "Mô tả",
+                  "maxLen": 1200
+                }
+              },
+              "help": "Nội dung đã duyệt — không thêm số liệu."
+            }
+          },
+          "defaults": {
+            "badge": "NỖI ĐAU DOANH NGHIỆP",
+            "heading": "“Khoảng Trống” Vận Hành Khiến Doanh Nghiệp",
+            "headingHighlight": "Rò Rỉ Khách Hàng Và Thất Thoát Doanh Thu",
+            "description": "Đội Sales và CSKH có thể mất nhiều thời gian và dữ liệu khi hệ thống nghe gọi, quản lý khách hàng và báo cáo vận hành hoạt động rời rạc.",
+            "items": [
+              {
+                "title": "Gián đoạn hoạt động telesales khi số gọi ra bị khóa hoặc bị người nhận báo cáo spam",
+                "desc": "Chiến dịch gọi ra đang chạy có thể dừng giữa chừng, đội ngũ phải chờ xử lý đầu số trước khi tiếp tục liên hệ khách hàng."
+              },
+              {
+                "title": "Khách hàng e ngại và từ chối cuộc gọi đến từ số lạ",
+                "desc": "Khi cuộc gọi không mang dấu hiệu nhận diện, người nhận khó biết ai đang gọi và thường bỏ qua trước khi nghe nội dung tư vấn."
+              },
+              {
+                "title": "Quản lý khó kiểm soát chất lượng tư vấn thực tế",
+                "desc": "Nếu không có ghi âm, ghi chú và tiêu chí đánh giá tập trung, quản lý chỉ nắm được một phần nội dung trao đổi giữa nhân viên và khách hàng."
+              },
+              {
+                "title": "Thiếu dữ liệu thời gian thực để đánh giá hiệu suất đội ngũ",
+                "desc": "Báo cáo tổng hợp thủ công thường đến sau khi vấn đề đã xảy ra, khiến quản lý khó điều phối nguồn lực trong ngày."
+              },
+              {
+                "title": "Chi phí cao và tỷ lệ bắt máy thấp khi liên hệ thị trường quốc tế",
+                "desc": "Gọi ra thị trường nước ngoài bằng đầu số không phù hợp làm tăng chi phí liên lạc và giảm khả năng khách hàng nhận máy."
+              },
+              {
+                "title": "Nhân viên mất thời gian nhập liệu và đối chiếu thông tin thủ công",
+                "desc": "Mỗi cuộc gọi kéo theo thao tác sao chép, nhập lại và kiểm tra chéo giữa các hệ thống, làm chậm quy trình và dễ phát sinh sai sót."
+              }
+            ]
+          }
+        },
+        {
+          "key": "industries",
+          "label": "Lĩnh vực",
           "order": 12,
+          "previewSelector": "section[aria-labelledby=\"home-industries-heading\"]",
+          "fields": {
+            "badge": {
+              "type": "text",
+              "label": "Nhãn (badge)",
+              "maxLen": 240
+            },
+            "heading": {
+              "type": "text",
+              "label": "Tiêu đề",
+              "maxLen": 240
+            },
+            "description": {
+              "type": "textarea",
+              "label": "Mô tả",
+              "maxLen": 1200
+            },
+            "items": {
+              "type": "cards",
+              "label": "Sáu bối cảnh ngành",
+              "maxItems": 6,
+              "item": {
+                "title": {
+                  "type": "text",
+                  "label": "Tiêu đề",
+                  "maxLen": 240
+                },
+                "detail": {
+                  "type": "text",
+                  "label": "Chi tiết",
+                  "maxLen": 240
+                },
+                "cta": {
+                  "type": "text",
+                  "label": "Nút kêu gọi hành động",
+                  "maxLen": 240
+                }
+              },
+              "help": "Liên kết của mỗi thẻ cố định theo thứ tự thẻ (trang ngành tương ứng)."
+            },
+            "ctaLabel": {
+              "type": "ctaLabel",
+              "label": "Cta label",
+              "maxLen": 80
+            }
+          },
+          "defaults": {
+            "badge": "THEO NGÀNH",
+            "heading": "Giải pháp giao tiếp theo bối cảnh vận hành của từng ngành",
+            "description": "Mỗi ngành có cách làm việc với khách hàng khác nhau: số lần liên hệ, thông tin cần sẵn có và yêu cầu kiểm soát chất lượng đều không giống nhau. Các trang dưới đây mô tả cách Gcalls được áp dụng theo từng bối cảnh.",
+            "items": [
+              {
+                "title": "Giáo dục",
+                "detail": "Tư vấn tuyển sinh cần theo dõi nhiều lần trao đổi với người quan tâm và giữ lại thông tin để follow-up.",
+                "cta": "Xem giải pháp cho giáo dục"
+              },
+              {
+                "title": "Tài chính",
+                "detail": "Hoạt động liên hệ khách hàng cần quy trình rõ ràng và lịch sử tương tác đầy đủ cho mục đích quản lý nội bộ.",
+                "cta": "Xem giải pháp cho tài chính"
+              },
+              {
+                "title": "Bảo hiểm",
+                "detail": "Vòng đời hợp đồng gắn với nhiều lần trao đổi, đòi hỏi ngữ cảnh khách hàng luôn sẵn có khi liên hệ.",
+                "cta": "Xem giải pháp cho bảo hiểm"
+              },
+              {
+                "title": "Bất động sản",
+                "detail": "Đội ngũ làm việc với lượng lead lớn và cần theo dõi trạng thái liên hệ của từng khách hàng.",
+                "cta": "Xem giải pháp cho bất động sản"
+              },
+              {
+                "title": "Thương mại điện tử",
+                "detail": "Phát sinh nhiều cuộc gọi liên quan tới đơn hàng, đổi trả và hỗ trợ sau bán.",
+                "cta": "Xem giải pháp cho thương mại điện tử"
+              },
+              {
+                "title": "BPO",
+                "detail": "Vận hành nhiều nhóm agent theo từng dự án, cần theo dõi hoạt động và chất lượng cuộc gọi tập trung.",
+                "cta": "Xem giải pháp cho BPO"
+              }
+            ],
+            "ctaLabel": "Xem tất cả ngành"
+          }
+        },
+        {
+          "key": "testimonials",
+          "label": "Khách hàng nói gì",
+          "order": 13,
+          "previewSelector": "section[aria-labelledby=\"home-testimonials-heading\"]",
+          "fields": {
+            "badge": {
+              "type": "text",
+              "label": "Nhãn (badge)",
+              "maxLen": 240
+            },
+            "heading": {
+              "type": "text",
+              "label": "Tiêu đề",
+              "maxLen": 240
+            },
+            "lead": {
+              "type": "text",
+              "label": "Đoạn dẫn",
+              "maxLen": 240
+            },
+            "items": {
+              "type": "testimonials",
+              "label": "Testimonial",
+              "maxItems": 8,
+              "item": {
+                "company": {
+                  "type": "text",
+                  "label": "Công ty",
+                  "maxLen": 240
+                },
+                "monogram": {
+                  "type": "text",
+                  "label": "Chữ cái đại diện",
+                  "maxLen": 2
+                },
+                "representative": {
+                  "type": "text",
+                  "label": "Người đại diện",
+                  "maxLen": 240
+                },
+                "role": {
+                  "type": "text",
+                  "label": "Vai trò",
+                  "maxLen": 240
+                },
+                "quote": {
+                  "type": "textarea",
+                  "label": "Trích dẫn",
+                  "maxLen": 1200
+                }
+              },
+              "help": "Trích dẫn nguyên văn từ nguồn đã công bố; không thêm số liệu."
+            }
+          },
+          "defaults": {
+            "badge": "KHÁCH HÀNG NÓI GÌ VỀ GCALLS",
+            "heading": "Đồng hành cùng nhiều mô hình doanh nghiệp khác nhau",
+            "lead": "Lắng nghe khách hàng nói về trải nghiệm của họ khi đồng hành cùng Gcalls.",
+            "items": [
+              {
+                "company": "KTDC Group",
+                "monogram": "K",
+                "representative": "Ms. Thư Nguyễn",
+                "role": "Managing Director",
+                "quote": "Gcalls giúp KTDC hạn chế tối đa cuộc gọi nhỡ của khách hàng. Ngay cả khi có gọi nhỡ, KTDC cũng có thông tin để follow up và gọi lại. Với mỗi cuộc gọi đến, bất cứ bạn chăm sóc khách hàng nào cũng có thể tư vấn và chăm sóc một cách hiệu quả nhất vì mọi thông tin đều được lưu lại trên hệ thống Gcalls. Giá trị mà Gcalls mang lại cho KTDC Group không chỉ về mặt chất lượng và hiệu quả công việc, mà còn là sự tận tâm của đội ngũ nhân viên hỗ trợ hết mình."
+              },
+              {
+                "company": "OFÉLIA",
+                "monogram": "O",
+                "representative": "Ms. Nguyễn Diệp Trân",
+                "role": "Trưởng bộ phận CSKH",
+                "quote": "Gcalls giúp OFÉLIA tăng hiệu suất hỗ trợ khách hàng so với công cụ truyền thống. Đồng thời, tính năng lưu lại dữ liệu giúp tôi kiểm soát chất lượng chăm sóc khách hàng để mang lại hiệu quả cao nhất. Khi cần hỗ trợ trong quá trình sử dụng, Gcalls cũng xử lý rất nhanh chóng và nhiệt tình."
+              },
+              {
+                "company": "ZuttoRide",
+                "monogram": "Z",
+                "representative": "Ms. Trúc Phương",
+                "role": "Customer Service Manager",
+                "quote": "Trong quá trình 2 năm qua, rất nhiều công ty khác đã giới thiệu dịch vụ tổng đài nhưng chị vẫn chọn Gcalls. Vì Gcalls đáp ứng đầy đủ nhu cầu đối với một tổng đài 24/7. Và chị đánh giá rất cao về khả năng hỗ trợ khách hàng của Gcalls. Gần như 24/24, lúc nào team ZuttoRide cần là Gcalls sẽ có mặt."
+              }
+            ]
+          }
+        },
+        {
+          "key": "partners",
+          "label": "Đối tác",
+          "order": 14,
+          "previewSelector": "section[aria-labelledby=\"home-partners-heading\"]",
+          "fields": {
+            "badge": {
+              "type": "text",
+              "label": "Nhãn (badge)",
+              "maxLen": 240
+            },
+            "heading": {
+              "type": "text",
+              "label": "Tiêu đề",
+              "maxLen": 240
+            },
+            "note": {
+              "type": "textarea",
+              "label": "Dòng công bố",
+              "maxLen": 1200,
+              "help": "Gcalls chưa công bố danh sách đối tác — không thêm tên hoặc logo tổ chức."
+            },
+            "ctaLabel": {
+              "type": "ctaLabel",
+              "label": "Cta label",
+              "maxLen": 80
+            }
+          },
+          "defaults": {
+            "badge": "HỢP TÁC VỚI GCALLS",
+            "heading": "Khung hợp tác giữa Gcalls và các đơn vị cùng phục vụ một khách hàng",
+            "note": "Gcalls chưa công bố danh sách đối tác. Tên và logo của một tổ chức chỉ xuất hiện tại đây khi có thỏa thuận và quyền sử dụng thương hiệu được xác nhận bằng văn bản.",
+            "ctaLabel": "Xem các nhóm hợp tác"
+          }
+        },
+        {
+          "key": "blog",
+          "label": "Blog",
+          "order": 15,
+          "previewSelector": "section[aria-labelledby=\"home-blog-heading\"]",
+          "fields": {
+            "badge": {
+              "type": "text",
+              "label": "Nhãn (badge)",
+              "maxLen": 240
+            },
+            "heading": {
+              "type": "text",
+              "label": "Tiêu đề",
+              "maxLen": 240
+            },
+            "description": {
+              "type": "text",
+              "label": "Mô tả",
+              "maxLen": 240
+            },
+            "ctaLabel": {
+              "type": "ctaLabel",
+              "label": "Cta label",
+              "maxLen": 80
+            }
+          },
+          "defaults": {
+            "badge": "BLOG GCALLS",
+            "heading": "Góc nhìn giúp doanh nghiệp nâng tầm trải nghiệm khách hàng",
+            "description": "Cập nhật xu hướng, kinh nghiệm và hướng dẫn thực tiễn về tổng đài, chăm sóc khách hàng, CRM, AI và tự động hóa.",
+            "ctaLabel": "Xem tất cả bài viết"
+          },
+          "dynamic": [
+            "posts"
+          ]
+        },
+        {
+          "key": "useCasesFinalCta",
+          "label": "Liên hệ · Use cases & CTA cuối trang",
+          "order": 16,
           "previewSelector": "section[aria-labelledby=\"home-final-cta-heading\"]",
           "fields": {
             "badge": {
@@ -2815,15 +3024,15 @@
         "home.hero.dialPad",
         "home.callTimeline.visual",
         "home.crm.visual",
+        "home.customerPopup.visual",
         "home.analytics.visual",
         "home.cloud.visual",
-        "home.customerPopup.visual",
         "home.callWidget.visual",
-        "home.integrationCta.visual",
         "home.workFromAnywhere.stageVisual",
         "home.workFromAnywhere.visual",
         "home.workFromAnywhere.supportVisual",
-        "home.workFromAnywhere.statusVisual"
+        "home.workFromAnywhere.statusVisual",
+        "home.integrationCta.visual"
       ]
     },
     {

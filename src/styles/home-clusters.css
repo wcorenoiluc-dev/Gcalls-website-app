@@ -1,0 +1,93 @@
+/* -----------------------------------------------------------------------
+ * Homepage consolidation — vertical rhythm inside a homepage group.
+ *
+ * Each homepage section was built to stand alone, with 96–112px of padding
+ * above and below at every width (py-24 / py-28, several set inline on the
+ * component rather than through the shared Section primitive). Stacked inside
+ * one group that doubles into 190–220px of empty band between two halves of
+ * the same subject. Inside a `[data-home-cluster]` wrapper the band is the
+ * shared Section primitive's own small-screen value scaled up gently instead.
+ *
+ * Unlayered on purpose: Tailwind v4 compiles utilities into
+ * `@layer utilities`, and an unlayered rule wins over any layered one
+ * regardless of specificity (see src/styles/buttons.css). Scoped to the
+ * homepage wrapper, so no other route can be touched by it.
+ * --------------------------------------------------------------------- */
+[data-home-cluster] > section {
+  padding-top: 2.25rem;
+  padding-bottom: 2.25rem;
+}
+
+@media (min-width: 640px) {
+  [data-home-cluster] > section {
+    padding-top: 2.75rem;
+    padding-bottom: 2.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  [data-home-cluster] > section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}
+
+/* Partners shares the testimonials' tinted band: one band, not two. */
+[data-home-cluster] > section[aria-labelledby='home-testimonials-heading'] {
+  padding-bottom: 1rem;
+}
+[data-home-cluster] > section[aria-labelledby='home-partners-heading'] {
+  padding-top: 1rem;
+}
+
+/*
+ * The same doubling happens INSIDE the long sections: blocks of one section
+ * are separated by 56–96px (mb-14 … mt-24) because each was sized for a page
+ * of its own. Inside a homepage group they step down to the rhythm above.
+ * Only these bare utilities are touched — responsive variants and every other
+ * spacing class keep their values.
+ */
+[data-home-cluster] section .mb-20 { margin-bottom: 3rem; }
+[data-home-cluster] section .mt-20 { margin-top: 3rem; }
+[data-home-cluster] section .mt-24 { margin-top: 3rem; }
+[data-home-cluster] section .mb-16,
+[data-home-cluster] section .mb-14 { margin-bottom: 2.5rem; }
+[data-home-cluster] section .mt-14 { margin-top: 2.5rem; }
+
+/*
+ * Customer popup + call widget: the two short "moment" sections, one copy
+ * column and one mockup each, side by side at desktop width — each keeps its
+ * own section, heading and media slot; only the two-column grid inside each
+ * becomes one column. Below lg nothing changes.
+ */
+[data-home-pair] > section {
+  padding-top: 2.25rem;
+  padding-bottom: 2.25rem;
+}
+@media (min-width: 640px) {
+  [data-home-pair] > section { padding-top: 2.75rem; padding-bottom: 2.75rem; }
+}
+@media (min-width: 1024px) {
+  [data-home-pair] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 2rem;
+    align-items: stretch;
+  }
+  [data-home-pair] > section { padding-top: 3rem; padding-bottom: 3rem; }
+  [data-home-pair] > section > div { max-width: none; padding-inline: 0; height: 100%; }
+  [data-home-pair] .lg\:grid-cols-2 { grid-template-columns: minmax(0, 1fr); height: 100%; align-content: start; }
+  [data-home-pair] .lg\:order-1 { order: 2; }
+  [data-home-pair] .lg\:order-2 { order: 1; }
+  /* The popup already sits in a tinted panel; the widget takes the same one
+     (the popup's own colour, border and radius), so the pair reads as a pair. */
+  [data-home-pair] > section[aria-labelledby='home-call-widget-heading'] > div > div {
+    background: #f6f3fc;
+    border: 1px solid rgba(103, 58, 183, 0.08);
+    border-radius: 1.5rem;
+    padding: 3.5rem 2rem;
+  }
+}

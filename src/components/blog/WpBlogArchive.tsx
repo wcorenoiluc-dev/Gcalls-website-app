@@ -46,7 +46,7 @@ function formatDate(iso: string): string {
   return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })
 }
 
-function PostCard({ post }: { post: WpPost }) {
+export function PostCard({ post }: { post: WpPost }) {
   const hub = post.hubs[0]
   return (
     <li className="flex h-full flex-col overflow-hidden rounded-[16px] border border-brand-border bg-white transition-shadow hover:shadow-[0_14px_40px_rgba(103,58,183,0.11)]">

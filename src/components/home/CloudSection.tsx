@@ -297,7 +297,7 @@ export function CloudSection() {
   const featureGrid = content.gridItems.map((f, i) => ({ ...featureGridStyles[i % featureGridStyles.length], ...f }));
   const flowSteps = content.flowSteps.map((step, i) => ({ ...flowStepStyles[i % flowStepStyles.length], ...step }));
   return (
-    <section className="py-28 overflow-hidden" style={{ background: "#fff", fontFamily: "'Open Sans', sans-serif" }}>
+    <section data-home-section="cloud" className="py-28 overflow-hidden" style={{ background: "#fff", fontFamily: "'Open Sans', sans-serif" }}>
       <div className="max-w-7xl mx-auto px-5 lg:px-8">
 
         {/* ── 2-col hero ── */}
@@ -339,23 +339,12 @@ export function CloudSection() {
               ))}
             </div>
 
-            {/* Float stat pills */}
-            <div className="grid grid-cols-2 gap-3 pt-2" style={{ borderTop: "1px solid rgba(103,58,183,0.10)" }}>
-              {cloudFloats.map((f) => {
-                const Icon = f.icon;
-                return (
-                  <div key={f.label} className="flex items-center gap-3 px-4 py-3 rounded-2xl" style={{ background: f.color + "0c", border: `1px solid ${f.color}20` }}>
-                    <div className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: f.color + "18" }}>
-                      <Icon size={14} color={f.color} strokeWidth={2} />
-                    </div>
-                    <div>
-                      <div className="text-sm font-extrabold leading-none mb-0.5" style={{ color: "#1e2026", fontFamily: "'DM Mono',monospace" }}>{f.value}</div>
-                      <div className="text-[11px]" style={{ color: "#5b5f6b" }}>{f.label}</div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            {/*
+              * The four stat pills that sat here repeated the four floating
+              * cards around the mockup, word for word (Cloud, SIP, IVR, Multi —
+              * and below lg those cards already sit in the flow). Homepage
+              * consolidation, REMOVE_DUPLICATE; the floating cards stay.
+              */}
           </div>
 
           {/* Right mockup */}
