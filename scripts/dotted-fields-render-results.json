@@ -1,14 +1,14 @@
 {
   "suite": "dotted fields end to end",
   "provenance": {
-    "base": "http://127.0.0.1:9883",
-    "marker": "gcfx-1792795326-6164-92754",
-    "pid": 92768,
-    "sourceCommit": "b4187333728133520408e5e038aab46c1343130a",
+    "base": "http://127.0.0.1:9859",
+    "marker": "gcfx-1792814955-22249-74062",
+    "pid": 74080,
+    "sourceCommit": "70f50c09f679de000554883ae333fef01f67866c",
     "sourceBranch": "feature/international-industries-resources-content",
     "sourceDirty": false,
     "dirtyPaths": [],
-    "fixtureCommit": "b418733",
+    "fixtureCommit": "70f50c0",
     "matchesSource": true,
     "versions": {
       "contentStudio": "0.3.0",
@@ -24,7 +24,7 @@
       "theme": "0.8.8",
       "core": "0.9.7"
     },
-    "measuredAt": "2026-10-23T22:43:04.429Z"
+    "measuredAt": "2026-10-24T04:10:12.240Z"
   },
   "total": 31,
   "passed": 31,
@@ -32,12 +32,12 @@
     {
       "name": "[products.hero] draft saved",
       "pass": true,
-      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T22:42:33+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersio"
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T04:09:42+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersio"
     },
     {
       "name": "[products.hero] published",
       "pass": true,
-      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T22:42:34+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T22:42:34+00:00\",\"publishedBy\":\"admin\","
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T04:09:43+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T04:09:43+00:00\",\"publishedBy\":\"admin\","
     },
     {
       "name": "[products.hero] stored flat: 'primaryCta.label'",
@@ -57,12 +57,12 @@
     {
       "name": "[zohoCrm.beforeAfter] draft saved",
       "pass": true,
-      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T22:42:35+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersio"
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T04:09:43+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersio"
     },
     {
       "name": "[zohoCrm.beforeAfter] published",
       "pass": true,
-      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T22:42:35+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T22:42:35+00:00\",\"publishedBy\":\"admin\","
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T04:09:44+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T04:09:44+00:00\",\"publishedBy\":\"admin\","
     },
     {
       "name": "[zohoCrm.beforeAfter] stored flat: 'before.steps'",
@@ -72,12 +72,12 @@
     {
       "name": "[crmIntegration.boundaries] draft saved",
       "pass": true,
-      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T22:42:36+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersio"
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T04:09:45+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersio"
     },
     {
       "name": "[crmIntegration.boundaries] published",
       "pass": true,
-      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T22:42:37+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T22:42:37+00:00\",\"publishedBy\":\"admin\","
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T04:09:46+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T04:09:46+00:00\",\"publishedBy\":\"admin\","
     },
     {
       "name": "[crmIntegration.boundaries] stored flat: 'related.links'",
@@ -87,22 +87,22 @@
     {
       "name": "[home.hero] draft saved",
       "pass": true,
-      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T22:42:38+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersio"
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T04:09:47+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersio"
     },
     {
       "name": "[home.hero] published",
       "pass": true,
-      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T22:42:39+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T22:42:39+00:00\",\"publishedBy\":\"admin\","
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T04:09:48+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T04:09:48+00:00\",\"publishedBy\":\"admin\","
     },
     {
       "name": "[blog.finalCta] draft saved",
       "pass": true,
-      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-23T22:42:40+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersio"
+      "detail": "HTTP 200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T04:09:49+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersio"
     },
     {
       "name": "[blog.finalCta] published",
       "pass": true,
-      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-23T22:42:41+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-23T22:42:41+00:00\",\"publishedBy\":\"admin\","
+      "detail": "HTTP 200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T04:09:50+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T04:09:50+00:00\",\"publishedBy\":\"admin\","
     },
     {
       "name": "[blog.finalCta] stored flat: 'primaryCta.label'",

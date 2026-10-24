@@ -4,9 +4,9 @@
       "name": "responsive sweep (38 × 3)",
       "fixture": {
         "port": 9800,
-        "pid": 98765,
-        "marker": "gcfx-1792796403-22776-98746",
-        "commit": "b418733",
+        "pid": 88395,
+        "marker": "gcfx-1792817208-12557-88377",
+        "commit": "70f50c0",
         "aliveAtEnd": true
       },
       "exit": 0,
@@ -17,22 +17,22 @@
       "name": "responsive sweep control",
       "fixture": {
         "port": 9800,
-        "pid": 1605,
-        "marker": "gcfx-1792796802-7799-1591",
-        "commit": "b418733",
+        "pid": 90758,
+        "marker": "gcfx-1792817606-23984-90745",
+        "commit": "70f50c0",
         "aliveAtEnd": true
       },
       "exit": 0,
-      "seconds": 385,
+      "seconds": 388,
       "tail": "  ✗ desktop /tong-dai-tich-hop-crm/ status=200 root=true overflow=2560 broken= console= failed=\n  ✗ desktop /tong-dai-tich-hop-helpdesk/ status=200 root=true overflow=2560 broken= console= failed=\n  ✗ desktop /tong-dai-tich-hop-pos/ status=200 root=true overflow=2560 broken= console= failed=\n  ✗ desktop /tong-dai-quoc-te/ status=200 root=true overflow=2560 broken= console= failed=\n  ✗ desktop /tich-hop/ status=200 root=true overflow=2560 broken= console= failed=\ncontrol \"overflow\" fired"
     },
     {
       "name": "fixture routes",
       "fixture": {
         "port": 9800,
-        "pid": 3997,
-        "marker": "gcfx-1792797200-13291-3982",
-        "commit": "b418733",
+        "pid": 92852,
+        "marker": "gcfx-1792818006-26983-92840",
+        "commit": "70f50c0",
         "aliveAtEnd": true
       },
       "exit": 0,
@@ -43,74 +43,74 @@
       "name": "preview UI",
       "fixture": {
         "port": 9800,
-        "pid": 4247,
-        "marker": "gcfx-1792797230-27172-4235",
-        "commit": "b418733",
+        "pid": 93067,
+        "marker": "gcfx-1792818039-24508-93054",
+        "commit": "70f50c0",
         "aliveAtEnd": true
       },
       "exit": 0,
-      "seconds": 92,
-      "tail": "  commit b418733 (feature/international-industries-resources-content)  marker gcfx-1792797230-27172-4235\n  content-studio 0.3.0  react-shell 0.4.0  theme 0.8.8  core 0.9.7\n  wordpress 7.1.1  php 8.3.0-dev\ncontent-studio-preview-ui-audit: 38 route(s) from the manifest, base http://127.0.0.1:9800\ncontent-studio-preview-ui-audit: 424/424 checks across 38 route(s)\nPASS — every route renders a real page in the editor preview, at a device-sized viewport."
+      "seconds": 91,
+      "tail": "  commit 70f50c0 (feature/international-industries-resources-content)  marker gcfx-1792818039-24508-93054\n  content-studio 0.3.0  react-shell 0.4.0  theme 0.8.8  core 0.9.7\n  wordpress 7.1.1  php 8.3.0-dev\ncontent-studio-preview-ui-audit: 38 route(s) from the manifest, base http://127.0.0.1:9800\ncontent-studio-preview-ui-audit: 424/424 checks across 38 route(s)\nPASS — every route renders a real page in the editor preview, at a device-sized viewport."
     },
     {
       "name": "unicode round-trip",
       "fixture": {
         "port": 9800,
-        "pid": 4953,
-        "marker": "gcfx-1792797334-16965-4938",
-        "commit": "b418733",
+        "pid": 93636,
+        "marker": "gcfx-1792818142-16235-93618",
+        "commit": "70f50c0",
         "aliveAtEnd": true
       },
       "exit": 0,
       "seconds": 49,
-      "tail": "fixture: http://127.0.0.1:9800\n  commit b418733 (feature/international-industries-resources-content)  marker gcfx-1792797334-16965-4938\n  content-studio 0.3.0  react-shell 0.4.0  theme 0.8.8  core 0.9.7\n  wordpress 7.1.1  php 8.3.0-dev\ncs-unicode-roundtrip: 83/83 checks across 12 cases\nPASS — every field is byte-identical from the form to the public page."
+      "tail": "fixture: http://127.0.0.1:9800\n  commit 70f50c0 (feature/international-industries-resources-content)  marker gcfx-1792818142-16235-93618\n  content-studio 0.3.0  react-shell 0.4.0  theme 0.8.8  core 0.9.7\n  wordpress 7.1.1  php 8.3.0-dev\ncs-unicode-roundtrip: 83/83 checks across 12 cases\nPASS — every field is byte-identical from the form to the public page."
     },
     {
       "name": "media matrix",
       "fixture": {
         "port": 9800,
-        "pid": 5429,
-        "marker": "gcfx-1792797395-16076-5416",
-        "commit": "b418733",
+        "pid": 94022,
+        "marker": "gcfx-1792818203-9044-94010",
+        "commit": "70f50c0",
         "aliveAtEnd": true
       },
       "exit": 0,
-      "seconds": 58,
-      "tail": "62/62 — fixture gcfx-1792797395-16076-5416 @ b418733"
+      "seconds": 60,
+      "tail": "62/62 — fixture gcfx-1792818203-9044-94010 @ 70f50c0"
     },
     {
       "name": "composite UI",
       "fixture": {
         "port": 9800,
-        "pid": 6132,
-        "marker": "gcfx-1792797466-7261-6120",
-        "commit": "b418733",
-        "aliveAtEnd": false
+        "pid": 94623,
+        "marker": "gcfx-1792818275-3496-94611",
+        "commit": "70f50c0",
+        "aliveAtEnd": true
       },
-      "exit": 1,
-      "seconds": 24,
-      "tail": "  pid: 6419,\n  stdout: '',\n  stderr: \"curl: (7) Failed to connect to 127.0.0.1 port 9800 after 0 ms: Couldn't connect to server\\n\"\n}\n\nNode.js v24.14.0"
+      "exit": 0,
+      "seconds": 92,
+      "tail": "23/23 — fixture gcfx-1792818275-3496-94611 @ 70f50c0"
     },
     {
       "name": "child preservation (7 groups, UI)",
       "fixture": {
         "port": 9800,
-        "pid": 6497,
-        "marker": "gcfx-1792797502-9214-6485",
-        "commit": "b418733",
+        "pid": 95275,
+        "marker": "gcfx-1792818380-1524-95259",
+        "commit": "70f50c0",
         "aliveAtEnd": true
       },
       "exit": 0,
-      "seconds": 309,
+      "seconds": 312,
       "tail": "154/154 checks · groups 7/7 · byte-identical 21/21"
     },
     {
       "name": "child preservation control",
       "fixture": {
         "port": 9800,
-        "pid": 8407,
-        "marker": "gcfx-1792797823-23348-8394",
-        "commit": "b418733",
+        "pid": 96779,
+        "marker": "gcfx-1792818707-15522-96767",
+        "commit": "70f50c0",
         "aliveAtEnd": true
       },
       "exit": 0,
@@ -121,13 +121,13 @@
       "name": "media responsive (8 viewports)",
       "fixture": {
         "port": 9800,
-        "pid": 8887,
-        "marker": "gcfx-1792797890-26093-8874",
-        "commit": "b418733",
+        "pid": 97255,
+        "marker": "gcfx-1792818773-16451-97243",
+        "commit": "70f50c0",
         "aliveAtEnd": true
       },
       "exit": 0,
-      "seconds": 103,
+      "seconds": 102,
       "tail": "media-responsive-audit: 337/337 checks across 6 route(s) x 8 viewport(s)\n  BROKEN_IMAGES        0\n  HORIZONTAL_OVERFLOW  0\n  visuals measured     48\n\nPASS — no overflow, no broken images, contain never crops, cover keeps its focal point."
     }
   ]

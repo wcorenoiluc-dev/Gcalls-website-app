@@ -147,7 +147,7 @@ Shell 0.3.14 manifest, and the set is identical in the d72173a R1. Of the 55
   helpdesk, pos, hubspot — not passed to the component; `blog.faq.h2` — only
   `faq.items` is read.
 
-Owner decision: hide them from the editor, render them, or accept.
+Closed in 9a94448 / 70f50c0 — see "Text fields — closed" below.
 
 ## Packages — 08af6e9 (PRE_DEPLOY_READY, not deployed)
 
@@ -159,13 +159,20 @@ fresh detached worktree with `npm ci --offline`: byte-identical. Copied into
 | file | sha256 |
 |---|---|
 | gcalls-content-studio-0.3.0-08af6e9.zip | `b8bee0749e93156515e0c9a095c90ec24f109ac1ebee812eafcd928e2793f024` |
-| └ .sha256 sidecar | `486e11ef3d74732346e305eca34fcebda10172281d054794f61c32e4fedc8c95` |
+| └ .sha256 sidecar content | equals the ZIP sha256 above (MATCH) |
 | gcalls-react-shell-0.4.0-08af6e9.zip | `b0a4cae6279d7478afb9c81c3e72e8098481bf05220b43369e426bedba056acb` |
-| └ .sha256 sidecar | `5fbb3c2ca96a355e312f226e13d7867efa0e775bed1b34d4a3206f98e1f9c93a` |
+| └ .sha256 sidecar content | equals the ZIP sha256 above (MATCH) |
 | rollback gcalls-content-studio-0.2.12-e4794e0.zip | `d9cb2eb48f05e288e94973d25937cfcb114da2a328d69a78fcd2ddec343efcfb` |
-| └ .sha256 sidecar | `02fdaf1d40ce58ccfb02004f9867cff653d1649a5e95965bbc1c2f4f705e79ed` |
+| └ .sha256 sidecar content | equals the ZIP sha256 above (MATCH) |
 | rollback gcalls-react-shell-0.3.14.zip | `a7468495dc147cfcd98a6df2555af6844a8e2d929307be34c579f60f0028e281` |
-| └ .sha256 sidecar | `788da49d543b9034c1774af0f755c1d262de6c3a809e4fa2acc2a485afa59ec4` |
+| └ .sha256 sidecar content | equals the ZIP sha256 above (MATCH) |
+
+Correction (ece554f listed, on the sidecar rows, the hash OF the sidecar file —
+not a ZIP hash): each `.sha256` file contains `<zip sha256>  <filename>`, and
+that sha256 equals the ZIP's own, verified with `shasum -a 256` + `cat`.
+
+**SUPERSEDED_NOT_DEPLOYED** — the Shell source changed after 08af6e9 (text
+fields, below); neither 08af6e9 ZIP is to be deployed.
 
 The CS ZIP is byte-identical to the superseded 992bbfd CS ZIP: Content Studio
 has not changed since d72173a and packaging is deterministic. Only the Shell
@@ -183,6 +190,86 @@ text orphan 0 · preview UI PASS · Unicode PASS · child preservation 154/154 �
 url effect 0 without effect · url render 151/151 (21/21) · interim CS 0.3.0 +
 Shell 0.3.14 (rollback ZIP) 9/9. Evidence: `offrepo-p2-release/r4-packages-08af6e9`,
 `r4-smoke-08af6e9`.
+
+## Text fields — closed (fix 9a94448, tests 70f50c0, Shell only)
+
+| route | section | field key | type | purpose | consumer before | decision |
+|---|---|---|---|---|---|---|
+| qcCenter | benefits | items[0–3].n | text | React key "01"…"04" | `key=` only | TECHNICAL_NOT_EDITABLE |
+| gcallsCx | benefits | items[0–3].n | text | React key | `key=` only | TECHNICAL_NOT_EDITABLE |
+| helpdeskIntegration | useCases | items[0–3].n | text | React key | `key=` only | TECHNICAL_NOT_EDITABLE |
+| crmIntegration | platforms | platforms[0–3].id | text | React key | `key=` only | TECHNICAL_NOT_EDITABLE |
+| helpdeskIntegration | platforms | platforms[0–2].id | text | React key | `key=` only | TECHNICAL_NOT_EDITABLE |
+| crmIntegration | overview | description | textarea | section lead | none | CONTENT_MUST_RENDER → `IntegrationWorkflow lead` |
+| helpdeskIntegration | overview | description | textarea | section lead | none | CONTENT_MUST_RENDER → `IntegrationWorkflow lead` |
+| posIntegration | overview | description | textarea | section lead | none | CONTENT_MUST_RENDER → `IntegrationWorkflow lead` |
+| hubspot | overview | description | textarea | section lead | none | CONTENT_MUST_RENDER → `IntegrationWorkflow lead` |
+| blog | faq | h2 | text | FAQ heading | none (heading built from breadcrumb) | CONTENT_MUST_RENDER → `ResourceFaqSection title` |
+
+19 technical + 5 content = 24. None of the 19 is a DOM id or anchor: each was
+used only as a React `key`. They are declared `structural` on their section
+and stripped from the manifest (schema and defaults), so the editor has no
+control and Content Studio's repeater sanitizer (keeps schema keys only) drops
+them from any payload — no CSS hiding, no CS change. The lists are now keyed
+by index; the n/id values stay in the source constants, nothing renders them.
+`blog.faq.h2` defaults to the heading already shown ("Câu hỏi thường gặp —
+Blog"), so the default blog page is unchanged. The four integration pages gain
+the description paragraph that was declared but never shown — the only change
+to default public DOM; ids and hrefs on all 38 routes are identical before and
+after (DOM snapshot at 1440, ece554f vs 70f50c0: idsChanged 0, hrefsChanged 0).
+Production stores no row for any of these sections.
+
+Tests:
+- `test:text-fields` (SSR + manifest): 48/48, 5/5 mutants fired (lead
+  unwired, lead reads default, FAQ title unwired, structural ignored,
+  technical renders).
+- `test:text-effect` (real browser, in-memory override, every text instance
+  its own sentinel, collapsed content opened, hubs answered): 2514/2514 with
+  effect, 0 without; 4/4 controls fired (rename-field, no-trap, no-expand,
+  no-hubs).
+- `test:text-render` (REST on owned fixture): 5 content fields publish →
+  stored byte-identical → visible in DOM → ids unchanged → restore-defaults →
+  default DOM; editor shows 0 n/id controls; a payload carrying n/id is never
+  stored (draft or published) and never rendered, ids/anchors unchanged:
+  85/85; 3/3 controls fired (no-publish, wrong-route, lost-key).
+
+TEXT_FIELDS_NON_RENDERING 0 · ORPHAN_TEXT_FIELDS 0 · TECHNICAL_FIELDS_EXPOSED 0.
+The 31 `notRenderedInInitialView` text entries left are 30 FAQ answers
+(visible once opened) and `blog.archive.allFilterLabel` (visible once a hub
+exists) — both proven by `test:text-effect`.
+
+## R1 at 70f50c0
+
+All artifacts: sourceCommit 70f50c0, sourceDirty false, fixtureCommit
+70f50c0, every fixture alive at end. Off-repo: `offrepo-p2-release/r1-70f50c0`,
+`r1-70f50c0-wp713`.
+
+| gate | WP 7.1.1 | WP 7.1.3 |
+|---|---|---|
+| build / typecheck / PHP lint (71 files) | PASS | — |
+| tree clean after build | only the then-uncommitted `text-fields-render-results.json` (a result file, committed here) | — |
+| ESLint repo-wide | 1 error = the known parse error in `scripts/build-product-media-manifest.mjs` (not shipped); src 0 errors | — |
+| manifest (38 pages, 240 sections, 1588 fields) / media contract 78/78, 7 groups / verify-shell | PASS | — |
+| media gates, schema, manifest, contract, UI | PASS | — |
+| dotted contract | 34/34, 8/8 controls | — |
+| url contract | 152/152, 9/9 controls, INERT 0 | — |
+| text contract | 48/48, 5/5 controls, INERT 0 | — |
+| media groups (PHP) | 86/86, 8/8 controls | 86/86 |
+| text orphan | orphan 0, consumers 0, 4/4 controls | orphan 0 |
+| dotted render | 31/31, control fired | 31/31 |
+| url effect | 204/204, 2/2 controls | 204/204 |
+| url render | 151/151 (21/21), 3/3 controls | 151/151 (21/21) |
+| text effect | 2514/2514, 4/4 controls | 2514/2514 |
+| text render | 85/85 (5/5), 3/3 controls | 85/85 (5/5) |
+| routes | 38/38 | 38/38 |
+| responsive sweep 38×3 (+ control) | PASS | PASS |
+| preview UI | 424/424 | 424/424 |
+| Unicode round-trip | 83/83 | 83/83 |
+| child preservation (+ control) | 154/154 | 154/154 |
+| media responsive | 337/337 | 337/337 |
+| media matrix | 62/62 | 62/62 |
+| composite UI | 23/23 | 23/23 |
+| fixture ownership | 14/14, INERT 0 | 14/14 |
 
 ## Production
 

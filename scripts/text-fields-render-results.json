@@ -1,0 +1,459 @@
+{
+  "suite": "text fields end to end",
+  "provenance": {
+    "base": "http://127.0.0.1:9886",
+    "marker": "gcfx-1792817033-18626-87231",
+    "pid": 87248,
+    "sourceCommit": "70f50c09f679de000554883ae333fef01f67866c",
+    "sourceBranch": "feature/international-industries-resources-content",
+    "sourceDirty": false,
+    "dirtyPaths": [],
+    "fixtureCommit": "70f50c0",
+    "matchesSource": true,
+    "versions": {
+      "contentStudio": "0.3.0",
+      "reactShell": "0.4.0",
+      "core": "0.9.7",
+      "theme": "0.8.8",
+      "wordpress": "7.1.1",
+      "php": "8.3.0-dev"
+    },
+    "sourceVersions": {
+      "contentStudio": "0.3.0",
+      "reactShell": "0.4.0",
+      "theme": "0.8.8",
+      "core": "0.9.7"
+    },
+    "measuredAt": "2026-10-24T04:46:47.054Z"
+  },
+  "total": 85,
+  "passed": 85,
+  "contentFieldsProven": 5,
+  "checks": [
+    {
+      "name": "[crmIntegration.overview.description] default renders in its place",
+      "pass": true,
+      "detail": "CRM + CALLING Đưa hoạt động cuộc gọi vào nơi đội Sales và CSKH đang làm việc Thay vì bắt nhân viên chuyển qua lại giữa CRM và hệ thống nghe gọi, Gcalls tập trung vào việc kết nối hai luồng để cuộc gọi trở thành một phần của quy trình quản lý khách hàng. 01 CRM record Dữ liệu khách hàng nằm trong CRM"
+    },
+    {
+      "name": "[helpdeskIntegration.overview.description] default renders in its place",
+      "pass": true,
+      "detail": "HELPDESK + CALLING Đưa cuộc gọi vào quy trình xử lý yêu cầu hỗ trợ Gcalls kết nối lớp giao tiếp thoại với Helpdesk để đội CSKH có thể xử lý cuộc gọi trong bối cảnh ticket, lịch sử hỗ trợ và customer context đang có. 01 Customer Khách hàng cần được hỗ trợ. 02 Call Cuộc gọi diễn ra qua hệ thống Gcalls"
+    },
+    {
+      "name": "[posIntegration.overview.description] default renders in its place",
+      "pass": true,
+      "detail": "POS + CALLING Đưa dữ liệu bán hàng vào đúng thời điểm khách hàng đang tương tác Gcalls tập trung vào việc kết nối lớp nghe gọi với dữ liệu bán hàng phù hợp để đội ngũ có thêm context khi tư vấn, hỗ trợ đơn hàng hoặc chăm sóc khách hàng sau giao dịch. 01 Customer Khách hàng cần tư vấn hoặc hỗ trợ. 02"
+    },
+    {
+      "name": "[hubspot.overview.description] default renders in its place",
+      "pass": true,
+      "detail": "GCALLS FOR HUBSPOT Đưa lớp giao tiếp thoại vào nơi đội ngũ đang quản lý khách hàng Gcalls không thay thế HubSpot. Giải pháp bổ sung lớp giao tiếp thoại để cuộc gọi trở thành một phần gần hơn với customer record và workflow Sales/Customer Service hiện tại. 01 HubSpot Contact Nhân viên làm việc trên d"
+    },
+    {
+      "name": "[blog.faq.h2] default renders in its place",
+      "pass": true,
+      "detail": "Câu hỏi thường gặp — Blog"
+    },
+    {
+      "name": "[crmIntegration.overview.description] draft saved",
+      "pass": true,
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T04:44:45+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[crmIntegration.overview.description] published",
+      "pass": true,
+      "detail": "200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T04:44:46+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T04:44:46+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":43,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9886\\/tong-dai-tich-ho"
+    },
+    {
+      "name": "[crmIntegration.overview.description] stored byte-identical",
+      "pass": true,
+      "detail": "\"Mô tả CRM đã xuất bản — kiểm thử ổ ữ 1\""
+    },
+    {
+      "name": "[crmIntegration.overview.description] published value renders in its place",
+      "pass": true,
+      "detail": "CRM + CALLING Đưa hoạt động cuộc gọi vào nơi đội Sales và CSKH đang làm việc Mô tả CRM đã xuất bản — kiểm thử ổ ữ 1 01 CRM record Dữ liệu khách hàng nằm trong CRM. 02 Click-to-Call Bắt đầu cuộc gọi từ quy trình đang làm việc. 03 Call Cuộc gọi được thực hiện qua hệ thống Gcalls. 04 Customer context T"
+    },
+    {
+      "name": "[crmIntegration.overview.description] ids unchanged after publish",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[crmIntegration.overview.description] restore-defaults accepted",
+      "pass": true,
+      "detail": "200 {\"restored\":true,\"meta\":{\"version\":3,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T04:44:51+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T04:44:51+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":45,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[crmIntegration.overview.description] no stored row after restore",
+      "pass": true,
+      "detail": "null"
+    },
+    {
+      "name": "[crmIntegration.overview.description] default renders again after restore",
+      "pass": true,
+      "detail": "CRM + CALLING Đưa hoạt động cuộc gọi vào nơi đội Sales và CSKH đang làm việc Thay vì bắt nhân viên chuyển qua lại giữa CRM và hệ thống nghe gọi, Gcalls tập trung vào việc kết nối hai luồng để cuộc gọi trở thành một phần của quy trình quản lý khách hàng. 01 CRM record Dữ liệu khách hàng nằm trong CRM"
+    },
+    {
+      "name": "[crmIntegration.overview.description] page identical to before after restore",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[helpdeskIntegration.overview.description] draft saved",
+      "pass": true,
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T04:44:55+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[helpdeskIntegration.overview.description] published",
+      "pass": true,
+      "detail": "200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T04:44:56+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T04:44:56+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":49,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9886\\/tong-dai-tich-ho"
+    },
+    {
+      "name": "[helpdeskIntegration.overview.description] stored byte-identical",
+      "pass": true,
+      "detail": "\"Mô tả Helpdesk đã xuất bản — kiểm thử ổ ữ 2\""
+    },
+    {
+      "name": "[helpdeskIntegration.overview.description] published value renders in its place",
+      "pass": true,
+      "detail": "HELPDESK + CALLING Đưa cuộc gọi vào quy trình xử lý yêu cầu hỗ trợ Mô tả Helpdesk đã xuất bản — kiểm thử ổ ữ 2 01 Customer Khách hàng cần được hỗ trợ. 02 Call Cuộc gọi diễn ra qua hệ thống Gcalls. 03 Identification / Context Thông tin liên quan giúp agent xác định bối cảnh. 04 Support record / ticke"
+    },
+    {
+      "name": "[helpdeskIntegration.overview.description] ids unchanged after publish",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[helpdeskIntegration.overview.description] restore-defaults accepted",
+      "pass": true,
+      "detail": "200 {\"restored\":true,\"meta\":{\"version\":3,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T04:45:00+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T04:45:00+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":51,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[helpdeskIntegration.overview.description] no stored row after restore",
+      "pass": true,
+      "detail": "null"
+    },
+    {
+      "name": "[helpdeskIntegration.overview.description] default renders again after restore",
+      "pass": true,
+      "detail": "HELPDESK + CALLING Đưa cuộc gọi vào quy trình xử lý yêu cầu hỗ trợ Gcalls kết nối lớp giao tiếp thoại với Helpdesk để đội CSKH có thể xử lý cuộc gọi trong bối cảnh ticket, lịch sử hỗ trợ và customer context đang có. 01 Customer Khách hàng cần được hỗ trợ. 02 Call Cuộc gọi diễn ra qua hệ thống Gcalls"
+    },
+    {
+      "name": "[helpdeskIntegration.overview.description] page identical to before after restore",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[posIntegration.overview.description] draft saved",
+      "pass": true,
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T04:45:04+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[posIntegration.overview.description] published",
+      "pass": true,
+      "detail": "200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T04:45:05+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T04:45:05+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":55,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9886\\/tong-dai-tich-ho"
+    },
+    {
+      "name": "[posIntegration.overview.description] stored byte-identical",
+      "pass": true,
+      "detail": "\"Mô tả POS đã xuất bản — kiểm thử ổ ữ 3\""
+    },
+    {
+      "name": "[posIntegration.overview.description] published value renders in its place",
+      "pass": true,
+      "detail": "POS + CALLING Đưa dữ liệu bán hàng vào đúng thời điểm khách hàng đang tương tác Mô tả POS đã xuất bản — kiểm thử ổ ữ 3 01 Customer Khách hàng cần tư vấn hoặc hỗ trợ. 02 Call Cuộc gọi diễn ra qua hệ thống Gcalls. 03 Identification Hồ sơ liên quan được xác định khi cấu hình cho phép. 04 Sales / Order "
+    },
+    {
+      "name": "[posIntegration.overview.description] ids unchanged after publish",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[posIntegration.overview.description] restore-defaults accepted",
+      "pass": true,
+      "detail": "200 {\"restored\":true,\"meta\":{\"version\":3,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T04:45:09+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T04:45:09+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":57,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[posIntegration.overview.description] no stored row after restore",
+      "pass": true,
+      "detail": "null"
+    },
+    {
+      "name": "[posIntegration.overview.description] default renders again after restore",
+      "pass": true,
+      "detail": "POS + CALLING Đưa dữ liệu bán hàng vào đúng thời điểm khách hàng đang tương tác Gcalls tập trung vào việc kết nối lớp nghe gọi với dữ liệu bán hàng phù hợp để đội ngũ có thêm context khi tư vấn, hỗ trợ đơn hàng hoặc chăm sóc khách hàng sau giao dịch. 01 Customer Khách hàng cần tư vấn hoặc hỗ trợ. 02"
+    },
+    {
+      "name": "[posIntegration.overview.description] page identical to before after restore",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[hubspot.overview.description] draft saved",
+      "pass": true,
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T04:45:14+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[hubspot.overview.description] published",
+      "pass": true,
+      "detail": "200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T04:45:15+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T04:45:15+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":61,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9886\\/tich-hop\\/hubspo"
+    },
+    {
+      "name": "[hubspot.overview.description] stored byte-identical",
+      "pass": true,
+      "detail": "\"Mô tả HubSpot đã xuất bản — kiểm thử ổ ữ 4\""
+    },
+    {
+      "name": "[hubspot.overview.description] published value renders in its place",
+      "pass": true,
+      "detail": "GCALLS FOR HUBSPOT Đưa lớp giao tiếp thoại vào nơi đội ngũ đang quản lý khách hàng Mô tả HubSpot đã xuất bản — kiểm thử ổ ữ 4 01 HubSpot Contact Nhân viên làm việc trên dữ liệu khách hàng đang quản lý. 02 Click-to-Call Cuộc gọi bắt đầu từ hồ sơ khi tích hợp được cấu hình. 03 Gcalls conversation Gcal"
+    },
+    {
+      "name": "[hubspot.overview.description] ids unchanged after publish",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[hubspot.overview.description] restore-defaults accepted",
+      "pass": true,
+      "detail": "200 {\"restored\":true,\"meta\":{\"version\":3,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T04:45:20+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T04:45:20+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":63,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[hubspot.overview.description] no stored row after restore",
+      "pass": true,
+      "detail": "null"
+    },
+    {
+      "name": "[hubspot.overview.description] default renders again after restore",
+      "pass": true,
+      "detail": "GCALLS FOR HUBSPOT Đưa lớp giao tiếp thoại vào nơi đội ngũ đang quản lý khách hàng Gcalls không thay thế HubSpot. Giải pháp bổ sung lớp giao tiếp thoại để cuộc gọi trở thành một phần gần hơn với customer record và workflow Sales/Customer Service hiện tại. 01 HubSpot Contact Nhân viên làm việc trên d"
+    },
+    {
+      "name": "[hubspot.overview.description] page identical to before after restore",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[blog.faq.h2] draft saved",
+      "pass": true,
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T04:45:25+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[blog.faq.h2] published",
+      "pass": true,
+      "detail": "200 {\"published\":true,\"meta\":{\"version\":2,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T04:45:26+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T04:45:26+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":67,\"schemaVersion\":2},\"publicUrl\":\"http:\\/\\/127.0.0.1:9886\\/blog\\/\"}"
+    },
+    {
+      "name": "[blog.faq.h2] stored byte-identical",
+      "pass": true,
+      "detail": "\"Hỏi đáp blog đã xuất bản — kiểm thử ổ ữ 5\""
+    },
+    {
+      "name": "[blog.faq.h2] published value renders in its place",
+      "pass": true,
+      "detail": "Hỏi đáp blog đã xuất bản — kiểm thử ổ ữ 5"
+    },
+    {
+      "name": "[blog.faq.h2] ids unchanged after publish",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[blog.faq.h2] restore-defaults accepted",
+      "pass": true,
+      "detail": "200 {\"restored\":true,\"meta\":{\"version\":3,\"status\":\"published\",\"hasDraft\":false,\"updatedAt\":\"2026-10-24T04:45:34+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T04:45:34+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":69,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[blog.faq.h2] no stored row after restore",
+      "pass": true,
+      "detail": "null"
+    },
+    {
+      "name": "[blog.faq.h2] default renders again after restore",
+      "pass": true,
+      "detail": "Câu hỏi thường gặp — Blog"
+    },
+    {
+      "name": "[blog.faq.h2] page identical to before after restore",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[qcCenter.benefits.items[].n] editor shows the list's other controls",
+      "pass": true,
+      "detail": "eyebrow,h2,items,items.0.title,items.0.detail,items.1.title,items.1.detail,items.2.title"
+    },
+    {
+      "name": "[qcCenter.benefits.items[].n] no editor control",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsCx.benefits.items[].n] editor shows the list's other controls",
+      "pass": true,
+      "detail": "eyebrow,h2,items,items.0.title,items.0.detail,items.1.title,items.1.detail,items.2.title"
+    },
+    {
+      "name": "[gcallsCx.benefits.items[].n] no editor control",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[helpdeskIntegration.useCases.items[].n] editor shows the list's other controls",
+      "pass": true,
+      "detail": "eyebrow,h2,items,items.0.title,items.0.detail,items.1.title,items.1.detail,items.2.title"
+    },
+    {
+      "name": "[helpdeskIntegration.useCases.items[].n] no editor control",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[crmIntegration.platforms.platforms[].id] editor shows the list's other controls",
+      "pass": true,
+      "detail": "eyebrow,h2,note,platforms,platforms.0.name,platforms.0.detail,platforms.0.path,platforms.1.name"
+    },
+    {
+      "name": "[crmIntegration.platforms.platforms[].id] no editor control",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[helpdeskIntegration.platforms.platforms[].id] editor shows the list's other controls",
+      "pass": true,
+      "detail": "eyebrow,h2,note,platforms,platforms.0.name,platforms.0.detail,platforms.0.path,platforms.1.name"
+    },
+    {
+      "name": "[helpdeskIntegration.platforms.platforms[].id] no editor control",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[qcCenter.benefits] payload with n accepted or refused cleanly",
+      "pass": true,
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T04:46:15+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[qcCenter.benefits] items[].n never stored",
+      "pass": true,
+      "detail": "[{\"title\":\"Giảm thời gian tìm cuộc gọi cần kiểm tra\",\"detail\":\"Sử dụng dữ liệu và tín hiệu để ưu tiên review thay vì phải tìm thủ công trong danh sách lớn.\"},{\"title\":\"Chuẩn hóa khung đánh giá\",\"detai"
+    },
+    {
+      "name": "[qcCenter.benefits] nothing of it in the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[qcCenter.benefits] element ids unchanged",
+      "pass": true,
+      "detail": "48 vs 48"
+    },
+    {
+      "name": "[qcCenter.benefits] anchors unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsCx.benefits] payload with n accepted or refused cleanly",
+      "pass": true,
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":1,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T04:46:21+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":null,\"publishedBy\":null,\"publishedRevision\":0,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[gcallsCx.benefits] items[].n never stored",
+      "pass": true,
+      "detail": "[{\"title\":\"Giảm phân mảnh công cụ\",\"detail\":\"Đưa nhiều điểm chạm vào cùng một luồng làm việc giúp nhân viên hạn chế việc chuyển đổi giữa các hệ thống rời rạc.\"},{\"title\":\"Giảm nguy cơ bỏ sót tương tác"
+    },
+    {
+      "name": "[gcallsCx.benefits] nothing of it in the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[gcallsCx.benefits] element ids unchanged",
+      "pass": true,
+      "detail": "49 vs 49"
+    },
+    {
+      "name": "[gcallsCx.benefits] anchors unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[helpdeskIntegration.useCases] payload with n accepted or refused cleanly",
+      "pass": true,
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":4,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T04:46:27+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T04:45:00+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":51,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[helpdeskIntegration.useCases] items[].n never stored",
+      "pass": true,
+      "detail": "[{\"title\":\"SaaS Customer Support\",\"detail\":\"Hỗ trợ agent theo dõi cuộc gọi cùng ticket và lịch sử xử lý khi khách hàng cần hỗ trợ sản phẩm hoặc dịch vụ.\"},{\"title\":\"E-commerce Customer Service\",\"detai"
+    },
+    {
+      "name": "[helpdeskIntegration.useCases] nothing of it in the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[helpdeskIntegration.useCases] element ids unchanged",
+      "pass": true,
+      "detail": "48 vs 48"
+    },
+    {
+      "name": "[helpdeskIntegration.useCases] anchors unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[crmIntegration.platforms] payload with id accepted or refused cleanly",
+      "pass": true,
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":4,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T04:46:34+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T04:44:51+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":45,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[crmIntegration.platforms] platforms[].id never stored",
+      "pass": true,
+      "detail": "[{\"name\":\"HubSpot\",\"detail\":\"Kết nối hoạt động nghe gọi với dữ liệu khách hàng trên HubSpot theo phạm vi tích hợp được xác nhận.\",\"path\":\"/tich-hop/hubspot/\"},{\"name\":\"Salesforce\",\"detail\":\"Kết nối ho"
+    },
+    {
+      "name": "[crmIntegration.platforms] nothing of it in the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[crmIntegration.platforms] element ids unchanged",
+      "pass": true,
+      "detail": "51 vs 51"
+    },
+    {
+      "name": "[crmIntegration.platforms] anchors unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[helpdeskIntegration.platforms] payload with id accepted or refused cleanly",
+      "pass": true,
+      "detail": "200 {\"saved\":true,\"meta\":{\"version\":7,\"status\":\"draft\",\"hasDraft\":true,\"updatedAt\":\"2026-10-24T04:46:40+00:00\",\"updatedBy\":\"admin\",\"publishedAt\":\"2026-10-24T04:46:33+00:00\",\"publishedBy\":\"admin\",\"publishedRevision\":86,\"schemaVersion\":2}}"
+    },
+    {
+      "name": "[helpdeskIntegration.platforms] platforms[].id never stored",
+      "pass": true,
+      "detail": "[{\"name\":\"Freshdesk\",\"detail\":\"Kết nối hoạt động nghe gọi với quy trình hỗ trợ trên Freshdesk theo phạm vi tích hợp được xác nhận.\",\"path\":\"/tich-hop/freshdesk/\"},{\"name\":\"Zendesk\",\"detail\":\"Kết nối h"
+    },
+    {
+      "name": "[helpdeskIntegration.platforms] nothing of it in the page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "[helpdeskIntegration.platforms] element ids unchanged",
+      "pass": true,
+      "detail": "48 vs 48"
+    },
+    {
+      "name": "[helpdeskIntegration.platforms] anchors unchanged",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

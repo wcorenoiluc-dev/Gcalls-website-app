@@ -1,14 +1,14 @@
 {
   "suite": "content text-field orphans",
   "provenance": {
-    "base": "http://127.0.0.1:9858",
-    "marker": "gcfx-1792795107-24219-91462",
-    "pid": 91475,
-    "sourceCommit": "b4187333728133520408e5e038aab46c1343130a",
+    "base": "http://127.0.0.1:9854",
+    "marker": "gcfx-1792814741-94-72965",
+    "pid": 72978,
+    "sourceCommit": "70f50c09f679de000554883ae333fef01f67866c",
     "sourceBranch": "feature/international-industries-resources-content",
     "sourceDirty": false,
     "dirtyPaths": [],
-    "fixtureCommit": "b418733",
+    "fixtureCommit": "70f50c0",
     "matchesSource": true,
     "versions": {
       "contentStudio": "0.3.0",
@@ -24,7 +24,7 @@
       "theme": "0.8.8",
       "core": "0.9.7"
     },
-    "measuredAt": "2026-10-23T22:41:07.521Z"
+    "measuredAt": "2026-10-24T04:08:20.010Z"
   },
   "control": null,
   "controlTarget": null,
@@ -32,8 +32,8 @@
   "status200": 38,
   "routeMismatch": [],
   "sectionsConfigured": 240,
-  "fieldsConfigured": 1955,
-  "textFieldsProbed": 2661,
+  "fieldsConfigured": 1950,
+  "textFieldsProbed": 2642,
   "orphanFields": 0,
   "orphanConsumers": 0,
   "duplicateKeys": 0,
@@ -43,7 +43,7 @@
     "routePaths": [],
     "sectionKeys": []
   },
-  "notRenderedInInitialView": 55,
+  "notRenderedInInitialView": 31,
   "inconclusive": [],
   "rows": [
     {
@@ -172,16 +172,12 @@
         "boundaries",
         "story"
       ],
-      "fieldsDeclared": 135,
+      "fieldsDeclared": 134,
       "keysRead": 140,
       "orphanFields": [],
       "orphanConsumers": [],
-      "textFields": 188,
+      "textFields": 184,
       "notRendered": [
-        "benefits.items[0].n",
-        "benefits.items[1].n",
-        "benefits.items[2].n",
-        "benefits.items[3].n",
         "faq.items[1].a",
         "faq.items[2].a",
         "faq.items[3].a",
@@ -219,16 +215,12 @@
         "deployment",
         "trust"
       ],
-      "fieldsDeclared": 148,
+      "fieldsDeclared": 147,
       "keysRead": 156,
       "orphanFields": [],
       "orphanConsumers": [],
-      "textFields": 204,
+      "textFields": 200,
       "notRendered": [
-        "benefits.items[0].n",
-        "benefits.items[1].n",
-        "benefits.items[2].n",
-        "benefits.items[3].n",
         "faq.items[1].a",
         "faq.items[2].a",
         "faq.items[3].a",
@@ -325,17 +317,12 @@
         "faq",
         "finalCta"
       ],
-      "fieldsDeclared": 156,
+      "fieldsDeclared": 155,
       "keysRead": 159,
       "orphanFields": [],
       "orphanConsumers": [],
-      "textFields": 198,
+      "textFields": 194,
       "notRendered": [
-        "overview.description",
-        "platforms.platforms[0].id",
-        "platforms.platforms[1].id",
-        "platforms.platforms[2].id",
-        "platforms.platforms[3].id",
         "faq.items[1].a",
         "faq.items[2].a",
         "faq.items[3].a",
@@ -370,20 +357,12 @@
         "faq",
         "finalCta"
       ],
-      "fieldsDeclared": 115,
+      "fieldsDeclared": 113,
       "keysRead": 121,
       "orphanFields": [],
       "orphanConsumers": [],
-      "textFields": 191,
+      "textFields": 184,
       "notRendered": [
-        "overview.description",
-        "platforms.platforms[0].id",
-        "platforms.platforms[1].id",
-        "platforms.platforms[2].id",
-        "useCases.items[0].n",
-        "useCases.items[1].n",
-        "useCases.items[2].n",
-        "useCases.items[3].n",
         "faq.items[1].a",
         "faq.items[2].a",
         "faq.items[3].a",
@@ -423,9 +402,7 @@
       "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 174,
-      "notRendered": [
-        "overview.description"
-      ]
+      "notRendered": []
     },
     {
       "route": "internationalCalling",
@@ -496,9 +473,7 @@
       "orphanFields": [],
       "orphanConsumers": [],
       "textFields": 172,
-      "notRendered": [
-        "overview.description"
-      ]
+      "notRendered": []
     },
     {
       "route": "salesforce",
@@ -845,8 +820,7 @@
       "orphanConsumers": [],
       "textFields": 21,
       "notRendered": [
-        "archive.allFilterLabel",
-        "faq.h2"
+        "archive.allFilterLabel"
       ]
     },
     {

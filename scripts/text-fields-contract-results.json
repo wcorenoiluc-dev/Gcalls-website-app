@@ -1,0 +1,351 @@
+{
+  "suite": "text fields contract",
+  "provenance": {
+    "base": null,
+    "marker": null,
+    "pid": null,
+    "sourceCommit": "70f50c09f679de000554883ae333fef01f67866c",
+    "sourceBranch": "feature/international-industries-resources-content",
+    "sourceDirty": false,
+    "dirtyPaths": [],
+    "fixtureCommit": null,
+    "matchesSource": null,
+    "versions": null,
+    "sourceVersions": {
+      "contentStudio": "0.3.0",
+      "reactShell": "0.4.0",
+      "theme": "0.8.8",
+      "core": "0.9.7"
+    },
+    "measuredAt": "2026-10-24T03:54:05.049Z"
+  },
+  "checks": 48,
+  "passed": 48,
+  "groups": [
+    {
+      "name": "overview description renders",
+      "pass": true,
+      "checks": [
+        {
+          "label": "crmIntegration: description is a declared textarea",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "crmIntegration: default description renders in its section",
+          "pass": true,
+          "detail": "Thay vì bắt nhân viên chuyển qua lại giữ"
+        },
+        {
+          "label": "crmIntegration: published description renders in its section",
+          "pass": true,
+          "detail": "CRM + CALLING Đưa hoạt động cuộc gọi vào nơi đội Sales và CSKH đang làm việc Mô tả tổng quan crmIntegration — đã xuất bả"
+        },
+        {
+          "label": "crmIntegration: published description replaces the default",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "crmIntegration: row without the key → default again",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "helpdeskIntegration: description is a declared textarea",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "helpdeskIntegration: default description renders in its section",
+          "pass": true,
+          "detail": "Gcalls kết nối lớp giao tiếp thoại với H"
+        },
+        {
+          "label": "helpdeskIntegration: published description renders in its section",
+          "pass": true,
+          "detail": "HELPDESK + CALLING Đưa cuộc gọi vào quy trình xử lý yêu cầu hỗ trợ Mô tả tổng quan helpdeskIntegration — đã xuất bản ✓ 0"
+        },
+        {
+          "label": "helpdeskIntegration: published description replaces the default",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "helpdeskIntegration: row without the key → default again",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "posIntegration: description is a declared textarea",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "posIntegration: default description renders in its section",
+          "pass": true,
+          "detail": "Gcalls tập trung vào việc kết nối lớp ng"
+        },
+        {
+          "label": "posIntegration: published description renders in its section",
+          "pass": true,
+          "detail": "POS + CALLING Đưa dữ liệu bán hàng vào đúng thời điểm khách hàng đang tương tác Mô tả tổng quan posIntegration — đã xuất"
+        },
+        {
+          "label": "posIntegration: published description replaces the default",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "posIntegration: row without the key → default again",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "hubspot: description is a declared textarea",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "hubspot: default description renders in its section",
+          "pass": true,
+          "detail": "Gcalls không thay thế HubSpot. Giải pháp"
+        },
+        {
+          "label": "hubspot: published description renders in its section",
+          "pass": true,
+          "detail": "GCALLS FOR HUBSPOT Đưa lớp giao tiếp thoại vào nơi đội ngũ đang quản lý khách hàng Mô tả tổng quan hubspot — đã xuất bản"
+        },
+        {
+          "label": "hubspot: published description replaces the default",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "hubspot: row without the key → default again",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "blog FAQ heading renders",
+      "pass": true,
+      "checks": [
+        {
+          "label": "default heading is the one the page has always shown",
+          "pass": true,
+          "detail": "Câu hỏi thường gặp — Blog"
+        },
+        {
+          "label": "default heading renders",
+          "pass": true,
+          "detail": "Câu hỏi thường gặp — Blog"
+        },
+        {
+          "label": "published heading renders as the FAQ <h2>",
+          "pass": true,
+          "detail": "Hỏi đáp về blog Gcalls"
+        },
+        {
+          "label": "row without the key → default again",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "technical fields are not in the manifest",
+      "pass": true,
+      "checks": [
+        {
+          "label": "qcCenter.benefits.items[].n has no editor control",
+          "pass": true,
+          "detail": "title,detail"
+        },
+        {
+          "label": "qcCenter.benefits.items[].n has no manifest default",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "gcallsCx.benefits.items[].n has no editor control",
+          "pass": true,
+          "detail": "title,detail"
+        },
+        {
+          "label": "gcallsCx.benefits.items[].n has no manifest default",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "helpdeskIntegration.useCases.items[].n has no editor control",
+          "pass": true,
+          "detail": "title,detail"
+        },
+        {
+          "label": "helpdeskIntegration.useCases.items[].n has no manifest default",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "crmIntegration.platforms.platforms[].id has no editor control",
+          "pass": true,
+          "detail": "name,detail,path"
+        },
+        {
+          "label": "crmIntegration.platforms.platforms[].id has no manifest default",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "helpdeskIntegration.platforms.platforms[].id has no editor control",
+          "pass": true,
+          "detail": "name,detail,path"
+        },
+        {
+          "label": "helpdeskIntegration.platforms.platforms[].id has no manifest default",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "a displayed `n` stays editable (crm overview flow)",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "the committed manifest is the one this source builds",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "stored technical values change nothing",
+      "pass": true,
+      "checks": [
+        {
+          "label": "qcCenter: no stored technical value in the markup",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "qcCenter: element ids unchanged",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "qcCenter: markup identical to the default render",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "gcallsCx: no stored technical value in the markup",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "gcallsCx: element ids unchanged",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "gcallsCx: markup identical to the default render",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "helpdeskIntegration: no stored technical value in the markup",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "helpdeskIntegration: element ids unchanged",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "helpdeskIntegration: markup identical to the default render",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "crmIntegration: no stored technical value in the markup",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "crmIntegration: element ids unchanged",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "label": "crmIntegration: markup identical to the default render",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "groupsPassed": 4,
+  "controls": [
+    {
+      "control": "lead-unwired",
+      "target": "overview description renders",
+      "fired": true,
+      "failing": [
+        "crmIntegration: default description renders in its section",
+        "crmIntegration: published description renders in its section",
+        "crmIntegration: row without the key → default again"
+      ]
+    },
+    {
+      "control": "lead-reads-default",
+      "target": "overview description renders",
+      "fired": true,
+      "failing": [
+        "hubspot: published description renders in its section",
+        "hubspot: published description replaces the default"
+      ]
+    },
+    {
+      "control": "faq-title-unwired",
+      "target": "blog FAQ heading renders",
+      "fired": true,
+      "failing": [
+        "published heading renders as the FAQ <h2>"
+      ]
+    },
+    {
+      "control": "structural-ignored",
+      "target": "technical fields are not in the manifest",
+      "fired": true,
+      "failing": [
+        "qcCenter.benefits.items[].n has no editor control",
+        "qcCenter.benefits.items[].n has no manifest default",
+        "gcallsCx.benefits.items[].n has no editor control",
+        "gcallsCx.benefits.items[].n has no manifest default",
+        "helpdeskIntegration.useCases.items[].n has no editor control",
+        "helpdeskIntegration.useCases.items[].n has no manifest default",
+        "crmIntegration.platforms.platforms[].id has no editor control",
+        "crmIntegration.platforms.platforms[].id has no manifest default",
+        "helpdeskIntegration.platforms.platforms[].id has no editor control",
+        "helpdeskIntegration.platforms.platforms[].id has no manifest default",
+        "the committed manifest is the one this source builds"
+      ]
+    },
+    {
+      "control": "technical-renders",
+      "target": "stored technical values change nothing",
+      "fired": true,
+      "failing": [
+        "helpdeskIntegration: no stored technical value in the markup",
+        "helpdeskIntegration: markup identical to the default render",
+        "crmIntegration: no stored technical value in the markup",
+        "crmIntegration: markup identical to the default render"
+      ]
+    }
+  ],
+  "controlsFired": 5,
+  "inert": []
+}
