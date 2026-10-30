@@ -1,0 +1,283 @@
+[
+ {
+  "width": 1440,
+  "top": [
+   "SECTION",
+   "bo-giai-phap",
+   "gcalls-plus-webphone",
+   "tai-sao-chon-gcalls",
+   "linh-vuc",
+   "khach-hang-doi-tac",
+   "blog-gcalls",
+   "lien-he"
+  ],
+  "topCount": 8,
+  "secs": [
+   "callTimeline",
+   "crm",
+   "analytics",
+   "cloud"
+  ],
+  "anchors": [
+   [
+    "bo-giai-phap",
+    true
+   ],
+   [
+    "home-ecosystem",
+    true
+   ],
+   [
+    "gcalls-plus-webphone",
+    true
+   ],
+   [
+    "tai-sao-chon-gcalls",
+    true
+   ],
+   [
+    "linh-vuc",
+    true
+   ],
+   [
+    "khach-hang-doi-tac",
+    true
+   ],
+   [
+    "blog-gcalls",
+    true
+   ],
+   [
+    "lien-he",
+    true
+   ]
+  ],
+  "imgCount": 5,
+  "broken": [],
+  "overflow": 0,
+  "visibleLinks": 35,
+  "hrefCount": 51,
+  "hashLinks": [
+   [
+    "#main-content",
+    true
+   ],
+   [
+    "#home-ecosystem",
+    true
+   ]
+  ],
+  "headings": [
+   "Tổng Đài Ảo Tích Hợp CRM - Bứt Phá Doanh Số Cho Đội Sales & CSKH",
+   "Tổng Đài Thông Minh Gcalls: Bứt Phá Doanh Số Đội Ngũ & Nâng Cao Trải N",
+   "Hệ sinh thái sản phẩm & giải pháp",
+   "Theo dõi toàn bộ hoạt động cuộc gọi theo thời gian thực",
+   "Quản lý khách hàng tập trung ngay trên Gcalls",
+   "Nhận diện khách hàng ngay khi cuộc gọi đến",
+   "Biến khách truy cập website thành cuộc gọi",
+   "Theo dõi hiệu suất đội ngũ theo thời gian thực",
+   "Xây dựng hệ thống tổng đài doanh nghiệp trên nền tảng Cloud",
+   "Mang tổng đài doanh nghiệp theo bạn đến bất kỳ đâu",
+   "Kết nối Gcalls với hệ thống CRM của doanh nghiệp bạn",
+   "“Khoảng Trống” Vận Hành Khiến Doanh Nghiệp Rò Rỉ Khách Hàng Và Thất Th",
+   "Giải pháp giao tiếp theo bối cảnh vận hành của từng ngành",
+   "Đồng hành cùng nhiều mô hình doanh nghiệp khác nhau",
+   "Khung hợp tác giữa Gcalls và các đơn vị cùng phục vụ một khách hàng",
+   "Góc nhìn giúp doanh nghiệp nâng tầm trải nghiệm khách hàng",
+   "Tổng đài doanh nghiệp luôn đồng hành cùng đội ngũ của bạn"
+  ],
+  "blogPosts": 3,
+  "blank": 0,
+  "height": 18306,
+  "errs": [
+   "Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "bad": []
+ },
+ {
+  "width": 768,
+  "top": [
+   "SECTION",
+   "bo-giai-phap",
+   "gcalls-plus-webphone",
+   "tai-sao-chon-gcalls",
+   "linh-vuc",
+   "khach-hang-doi-tac",
+   "blog-gcalls",
+   "lien-he"
+  ],
+  "topCount": 8,
+  "secs": [
+   "callTimeline",
+   "crm",
+   "analytics",
+   "cloud"
+  ],
+  "anchors": [
+   [
+    "bo-giai-phap",
+    true
+   ],
+   [
+    "home-ecosystem",
+    true
+   ],
+   [
+    "gcalls-plus-webphone",
+    true
+   ],
+   [
+    "tai-sao-chon-gcalls",
+    true
+   ],
+   [
+    "linh-vuc",
+    true
+   ],
+   [
+    "khach-hang-doi-tac",
+    true
+   ],
+   [
+    "blog-gcalls",
+    true
+   ],
+   [
+    "lien-he",
+    true
+   ]
+  ],
+  "imgCount": 5,
+  "broken": [],
+  "overflow": 0,
+  "visibleLinks": 35,
+  "hrefCount": 51,
+  "hashLinks": [
+   [
+    "#main-content",
+    true
+   ],
+   [
+    "#home-ecosystem",
+    true
+   ]
+  ],
+  "headings": [
+   "Tổng Đài Ảo Tích Hợp CRM - Bứt Phá Doanh Số Cho Đội Sales & CSKH",
+   "Tổng Đài Thông Minh Gcalls: Bứt Phá Doanh Số Đội Ngũ & Nâng Cao Trải N",
+   "Hệ sinh thái sản phẩm & giải pháp",
+   "Theo dõi toàn bộ hoạt động cuộc gọi theo thời gian thực",
+   "Quản lý khách hàng tập trung ngay trên Gcalls",
+   "Nhận diện khách hàng ngay khi cuộc gọi đến",
+   "Biến khách truy cập website thành cuộc gọi",
+   "Theo dõi hiệu suất đội ngũ theo thời gian thực",
+   "Xây dựng hệ thống tổng đài doanh nghiệp trên nền tảng Cloud",
+   "Mang tổng đài doanh nghiệp theo bạn đến bất kỳ đâu",
+   "Kết nối Gcalls với hệ thống CRM của doanh nghiệp bạn",
+   "“Khoảng Trống” Vận Hành Khiến Doanh Nghiệp Rò Rỉ Khách Hàng Và Thất Th",
+   "Giải pháp giao tiếp theo bối cảnh vận hành của từng ngành",
+   "Đồng hành cùng nhiều mô hình doanh nghiệp khác nhau",
+   "Khung hợp tác giữa Gcalls và các đơn vị cùng phục vụ một khách hàng",
+   "Góc nhìn giúp doanh nghiệp nâng tầm trải nghiệm khách hàng",
+   "Tổng đài doanh nghiệp luôn đồng hành cùng đội ngũ của bạn"
+  ],
+  "blogPosts": 3,
+  "blank": 0,
+  "height": 27351,
+  "errs": [],
+  "bad": []
+ },
+ {
+  "width": 390,
+  "top": [
+   "SECTION",
+   "bo-giai-phap",
+   "gcalls-plus-webphone",
+   "tai-sao-chon-gcalls",
+   "linh-vuc",
+   "khach-hang-doi-tac",
+   "blog-gcalls",
+   "lien-he"
+  ],
+  "topCount": 8,
+  "secs": [
+   "callTimeline",
+   "crm",
+   "analytics",
+   "cloud"
+  ],
+  "anchors": [
+   [
+    "bo-giai-phap",
+    true
+   ],
+   [
+    "home-ecosystem",
+    true
+   ],
+   [
+    "gcalls-plus-webphone",
+    true
+   ],
+   [
+    "tai-sao-chon-gcalls",
+    true
+   ],
+   [
+    "linh-vuc",
+    true
+   ],
+   [
+    "khach-hang-doi-tac",
+    true
+   ],
+   [
+    "blog-gcalls",
+    true
+   ],
+   [
+    "lien-he",
+    true
+   ]
+  ],
+  "imgCount": 5,
+  "broken": [],
+  "overflow": 0,
+  "visibleLinks": 35,
+  "hrefCount": 51,
+  "hashLinks": [
+   [
+    "#main-content",
+    true
+   ],
+   [
+    "#home-ecosystem",
+    true
+   ]
+  ],
+  "headings": [
+   "Tổng Đài Ảo Tích Hợp CRM - Bứt Phá Doanh Số Cho Đội Sales & CSKH",
+   "Tổng Đài Thông Minh Gcalls: Bứt Phá Doanh Số Đội Ngũ & Nâng Cao Trải N",
+   "Hệ sinh thái sản phẩm & giải pháp",
+   "Theo dõi toàn bộ hoạt động cuộc gọi theo thời gian thực",
+   "Quản lý khách hàng tập trung ngay trên Gcalls",
+   "Nhận diện khách hàng ngay khi cuộc gọi đến",
+   "Biến khách truy cập website thành cuộc gọi",
+   "Theo dõi hiệu suất đội ngũ theo thời gian thực",
+   "Xây dựng hệ thống tổng đài doanh nghiệp trên nền tảng Cloud",
+   "Mang tổng đài doanh nghiệp theo bạn đến bất kỳ đâu",
+   "Kết nối Gcalls với hệ thống CRM của doanh nghiệp bạn",
+   "“Khoảng Trống” Vận Hành Khiến Doanh Nghiệp Rò Rỉ Khách Hàng Và Thất Th",
+   "Giải pháp giao tiếp theo bối cảnh vận hành của từng ngành",
+   "Đồng hành cùng nhiều mô hình doanh nghiệp khác nhau",
+   "Khung hợp tác giữa Gcalls và các đơn vị cùng phục vụ một khách hàng",
+   "Góc nhìn giúp doanh nghiệp nâng tầm trải nghiệm khách hàng",
+   "Tổng đài doanh nghiệp luôn đồng hành cùng đội ngũ của bạn"
+  ],
+  "blogPosts": 3,
+  "blank": 0,
+  "height": 38088,
+  "errs": [],
+  "bad": []
+ }
+]
