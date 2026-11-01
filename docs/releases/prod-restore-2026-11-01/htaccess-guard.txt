@@ -1,0 +1,13 @@
+# BEGIN gcalls rehearsal guard (production restore test) - never deploy
+<IfModule mod_headers.c>
+Header always set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet, noimageindex"
+</IfModule>
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(wp-cron\.php|xmlrpc\.php|wordfence-waf\.php|\.user\.ini|\.htaccess\.bk|wp-config\.php|wp-config-sample\.php)$ - [F,L]
+RewriteRule (^|/)\.git(/|$) - [F,L]
+RewriteRule (^|/)(error_log|debug\.log)$ - [F,L]
+RewriteRule ^wp-content/(ai1wm-backups|backuply|wflogs|maintenance|upgrade)(/|$) - [F,L]
+</IfModule>
+# END gcalls rehearsal guard
+
