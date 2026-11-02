@@ -1,0 +1,2506 @@
+{
+ "base": "https://gcalls.co",
+ "at": "2026-11-02T07:07:25.756Z",
+ "sitemaps": {
+  "/sitemap_index.xml": [
+   "/post-sitemap.xml",
+   "/page-sitemap.xml",
+   "/category-sitemap.xml"
+  ],
+  "/post-sitemap.xml": [
+   "/blog/",
+   "/xay-dung-chien-luoc-email-follow-up-giup-ban-hang-hieu-qua-phan-1/",
+   "/tuong-lai-cua-tong-dai-doanh-nghiep-10-xu-huong-noi-bat-nhat/",
+   "/xay-dung-chien-luoc-email-follow-up-phan-cuoi/",
+   "/lam-the-nao-de-mo-rong-mot-nhom-ban-hang-toan-cau/",
+   "/goals-muc-dich-vs-objectives-muc-tieu-phan-biet-don-gian/",
+   "/tai-sao-khong-tuy-y-dua-y-kien-trong-content-marketing/",
+   "/5-loi-ich-cua-viec-su-dung-bao-cao-tong-dai-call-center-phan-1/",
+   "/5-loi-ich-cua-viec-su-dung-bao-cao-tong-dai-call-center-phan-cuoi/",
+   "/telesales-va-telemarketing/",
+   "/10-meo-hay-nhat-de-telesales-thanh-cong/",
+   "/8-loi-khuyen-danh-cho-nha-quan-ly-call-center/",
+   "/10-thong-ke-ve-he-thong-voip-chung-minh-tam-quan-trong-cua-cong-nghe/",
+   "/gcalls-va-ban-doi-tac-gioi-thieu-khach-hang/",
+   "/goc-nhin-cua-doanh-nghiep-va-khach-hang-ve-tong-dai-cskh-va-ban-hang/",
+   "/bo-cau-hoi-phong-van-chuyen-vien-telemarketing-va-telesales/",
+   "/nang-tam-gia-tri-thuong-hieu-cua-doanh-nghiep-ban-voi-voice-brandname/",
+   "/quyet-toan-thue-tncn-doanh-nghiep-va-nguoi-lao-dong-can-biet/",
+   "/cach-mang-cong-nghiep-4-0-va-loi-ich-doi-voi-doanh-nghiep/",
+   "/11-chi-so-danh-gia-quan-trong-doi-voi-bo-phan-cham-soc-khach-hang/",
+   "/cong-nghe-dang-thay-doi-cach-moi-nguoi-lam-viec-tu-xa-nhu-the-nao/",
+   "/tiep-thi-qua-dien-thoai-13-meo-chinh-phuc-khach-hang/",
+   "/cach-tao-ho-so-khach-hang-ly-tuong-cho-nhom-khach-hang-tiem-nang-b2b/",
+   "/top-10-phan-mem-theo-doi-ban-hang-hang-dau-danh-cho-doanh-nghiep/",
+   "/5-chi-so-do-luong-hieu-suat-ban-hang-quan-trong-nen-theo-doi/",
+   "/9-meo-cold-calling-danh-cho-nhan-vien-ban-hang-phan-1/",
+   "/9-meo-cold-calling-danh-cho-nhan-vien-ban-hang-phan-cuoi/",
+   "/7-buoc-lap-ke-hoach-telesales-hieu-qua/",
+   "/ban-hang-inbound-hay-ban-hang-outbound-phan-1/",
+   "/ban-hang-inbound-hay-outbound-dau-la-phuong-phap-ban-hang-ma-ban-nen-quan-tam-phan-3/",
+   "/bi-quyet-telesales-nen-hay-khong-nen-su-dung-kich-ban-cuoc-goi-ban-hang/",
+   "/cach-ban-hang-hieu-qua-bang-giong-noi/",
+   "/telesales-cach-tap-trung-khi-goi-dien-ban-hang/",
+   "/telesales-thanh-cong-va-cach-danh-gia-cuoc-goi-ban-hang/",
+   "/5-buoc-de-thiet-ke-mot-kich-ban-ban-hang-thanh-cong/",
+   "/6-cach-nhan-tin-cho-khach-hang-dat-hieu-qua-trong-quy-trinh-ban-hang/",
+   "/6-buoc-xay-dung-kich-ban-ban-hang-dinh-cao/",
+   "/dung-bao-gia-giai-phap-truoc-khi-truyen-tai-duoc-gia-tri-den-khach-hang/",
+   "/cach-goi-dien-thoai-cho-khach-hang-tiem-nang-da-mo-email/",
+   "/cach-giam-ap-luc-khi-lam-telesales/",
+   "/cac-chi-so-danh-gia-pheu-ban-hang-hieu-qua/",
+   "/tiep-thi-qua-dien-thoai-huong-dan-nhanh-cold-calling-chuyen-nghiep/",
+   "/tiep-thi-qua-dien-thoai-ky-nang-xu-ly-tu-choi/",
+   "/mau-bang-danh-gia-nhan-vien-ban-hang/",
+   "/8-buoc-quan-trong-de-thuc-hien-cuoc-hop-danh-gia-ban-hang-hang-nam/",
+   "/cach-viet-ban-tu-danh-gia-cong-viec-cua-nhan-vien/",
+   "/cuoc-goi-tiep-thi-qua-dien-thoai-la-gi/",
+   "/cach-tiep-thi-qua-dien-thoai-hieu-qua-xu-ly-3-loi-tu-choi-cuoc-goi-chao-hang/",
+   "/ban-hang-qua-dien-thoai-3-cau-hoi-ban-nen-tu-hoi-truoc-khi-thuc-hien-cuoc-goi/",
+   "/giong-noi-yeu-to-quyet-dinh-thanh-cong-trong-tiep-thi-qua-dien-thoai/",
+   "/cach-chiem-duoc-long-tin-cua-khach-hang-kin-tieng/",
+   "/loi-ich-ma-giai-phap-tich-hop-dien-thoai-may-tinh-dem-den-cho-call-center/",
+   "/chien-luoc-mo-rong-ra-thi-truong-nuoc-ngoai-va-phuc-vu-khach-hang-quoc-te/",
+   "/ban-hang-qua-dien-thoai-lam-gi-neu-khach-hang-noi-toi-khong-co-thoi-gian/",
+   "/service-level-agreement-la-gi-tu-a-z-thong-tin-ve-sla/",
+   "/tu-ghi-am-cuoc-goi-va-cach-huong-dan-cai/",
+   "/4-website-goi-von-cong-dong-hieu-qua-danh-cho-start-up/",
+   "/huong-dan-khoi-nghiep-hieu-qua/",
+   "/quan-tri-theo-muc-tieu-smart-la-gi/",
+   "/9-viec-nen-va-khong-nen-lam-trong-quy-trinh-danh-gia-nhan-vien/",
+   "/hotline-la-gi-co-nhung-loai-dau-so-hotline-nao-hien-nay/",
+   "/ivr-la-gi-va-nhung-dieu-can-biet-ve/",
+   "/5-dieu-ve-trai-nghiem-khach-hang-moi-nhan-vien-ban-hang-nen-biet/",
+   "/ban-hang-inbound-hay-ban-hang-outbound-phan-2/",
+   "/call-center-diem-khac-biet-giua-on-premises-va-cloud-call-center-phan-cuoi/",
+   "/sms-marketing-la-gi-vi-sao-ban-nen-dung-sms-marketing/",
+   "/dich-vu-tin-nhan-sms-brandname-la-gi/",
+   "/10-cong-nghe-phai-co-de-co-the-xay-dung-team-lam-viec-tu-xa-hieu-qua/",
+   "/hoc-ngay-5-kinh-nghiem-ban-hang-tren-shopee/",
+   "/kinh-nghiem-kinh-doanh-shopee-ban-hang-online/",
+   "/shopee-template-va-cach-thiet-ke-chi-tiet-tren-canva/",
+   "/phan-mem-sms-marketing-va-nhung-dieu-can-biet/",
+   "/on-premise-la-gi-va-day-co-phai-la-giai-phap-tot-nhat/",
+   "/xay-dung-chien-luoc-marketing-hieu-qua-nhu-the-nao/",
+   "/9-y-tuong-khoi-nghiep-tuyet-voi-cho-ban/",
+   "/8-phuong-phap-tiep-can-khach-hang-hieu-qua/",
+   "/xac-dinh-khach-hang-muc-tieu-vai-tro-cach-xac-dinh/",
+   "/muc-tieu-smart-la-gi-vi-du-va-cach-dat-muc-tieu-smart/",
+   "/5-buoc-lap-ke-hoach-marketing-hieu-qua-cho-doanh-nghiep/",
+   "/xac-dinh-ngan-sach-marketing-nhu-the-nao/",
+   "/nha-dau-tu-thien-than-cuu-tinh-cua-start-up/",
+   "/9-buoc-lap-ke-hoach-digital-marketing/",
+   "/thu-thuat-tang-traffic-website-uy-tin-tai-trafficseo/",
+   "/nang-cao-chat-luong-nguon-nhan-luc/",
+   "/dich-vu-tong-dai-dam-may-cho-start-up/",
+   "/8-buoc-ban-hang-co-ban-va-hieu-qua-cho-nhan-vien-sales/",
+   "/cach-goi-sale-hieu-qua-co-the-ban-khong-biet/",
+   "/cach-telesale-cho-nguoi-moi-bat-dau/",
+   "/chuong-trinh-cham-soc-khach-hang-toi-uu-nhat/",
+   "/quan-ly-quan-he-khach-hang/",
+   "/phuong-phap-quan-ly-telesale-hieu-qua/",
+   "/he-thong-cham-soc-khach-hang-loi-ich-va-6-tinh-nang/",
+   "/dang-ky-tong-dai-ao-giai-phap-cham-soc-khach-hang-hieu-qua/",
+   "/cach-goi-telesale-hieu-qua-ma-ban-chua-biet/",
+   "/8-cach-nang-cao-trai-nghiem-dich-vu-khach-hang/",
+   "/giai-phap-tong-dai-ao-cho-doanh-nghiep-vua-va-nho/",
+   "/he-thong-quan-ly-khach-hang-trong-nha-hang-khach-san/",
+   "/mo-hinh-trai-nghiem-khach-hang-la-gi/",
+   "/chu-y-khi-xay-dung-so-do-quy-trinh-cham-soc-khach-hang/",
+   "/luu-tru-thong-tin-khach-hang-voi-top-3-phan-mem-tot-nhat/",
+   "/phan-mem-quan-ly-khach-hang-mien-phi/",
+   "/tong-dai-ip-va-nhung-dieu-can-biet/",
+   "/phuong-phap-cham-soc-khach-hang-hieu-qua/",
+   "/nhan-vien-ho-tro-khach-hang-chia-khoa-thanh-cong-cua-doanh-nghiep/",
+   "/giai-phap-cham-soc-khach-hang-nao-toi-uu-nhat/",
+   "/top-5-loi-ich-cua-phan-mem-auto-answer/",
+   "/chien-luoc-giu-chan-khach-hang-hieu-qua-nhat/",
+   "/tin-nhan-cham-soc-khach-hang-cu-giup-gia-tang-hieu-qua/",
+   "/quan-ly-thong-tin-khach-hang-hieu-qua-qua-he-thong-nao/",
+   "/quan-ly-cuoc-goi-khach-hang/",
+   "/bi-quyet-cham-soc-khach-hang-tuyet-dinh-nhat/",
+   "/dich-vu-voice-brandname-la-gi/",
+   "/tai-sao-dich-vu-tong-dai-ao-danh-cho-startup-bung-no-2023/",
+   "/phan-mem-crm-viet-nam-la-gi/",
+   "/phan-mem-auto-call-va-nhung-loi-ich-cho-doanh-nghiep/",
+   "/cach-xay-dung-quy-trinh-ban-hang-cua-doanh-nghiep-hieu-qua/",
+   "/5-loi-ich-cua-dich-vu-ho-tro-truc-tuyen/",
+   "/vi-sao-chien-luoc-cham-soc-khach-hang-voi-salesforce-can-thiet/",
+   "/he-thong-quan-ly-khach-hang/",
+   "/so-sanh-salesforce-crm-va-cac-phan-mem-khac/",
+   "/salesforce-marketing-cloud-la-gi-tim-hieu-thong-tin-tu-a-z/",
+   "/8-cach-giu-khach-hang-cu-hieu-qua/",
+   "/trai-nghiem-khach-hang-xuat-sac-la-gi-cach-nang-cap/",
+   "/cau-hoi-cham-soc-khach-hang-cu-kich-ban-cskh-hieu-qua/",
+   "/dich-vu-voice-brandname-la-gi-va-nhung-loi-ich/",
+   "/sip-trunk-la-gi-loi-ich-dich-vu-nay-mang-den-nhu-the-nao/",
+   "/customer-success-la-gi-nhung-thong-tin-cu-the-nhat/",
+   "/so-tong-dai-1800-la-gi-huong-dan-dang-ky-dau-so-1800-don-gian/",
+   "/tong-dai-contact-center-la-gi/",
+   "/giai-dap-thong-tin-ve-voip-va-ung-dung-thuc-te/",
+   "/phan-mem-tong-dai-ao-la-gi/",
+   "/mau-loi-chao-tong-dai-dien-thoai-pho-bien-hien-nay/",
+   "/mua-so-tong-dai-1900-co-loi-ich-gi-nen-mua-o-dau-uy-tin/",
+   "/cham-soc-khach-hang-qua-dien-thoai/",
+   "/cach-xu-ly-cac-tinh-huong-cham-soc-khach-hang/",
+   "/salesforce-la-gi-nhung-thong-tin-quan-trong-nhat/",
+   "/tin-nhan-cham-soc-khach-hang-cu-hieu-qua-nhat/",
+   "/he-thong-tong-dai-dien-thoai-chuan-la-nhu-the-nao/",
+   "/dich-vu-cham-soc-khach-hang-la-gi/",
+   "/tong-dai-ip-va-nhung-khac-biet-so-voi-tong-dai-analog/",
+   "/kich-ban-tu-van-khach-hang-spa-la-gi/",
+   "/customer-lifetime-value-la-gi-vai-tro-va-cach-tinh/",
+   "/5-ly-do-nen-chon-dich-vu-cham-soc-khach-hang-viettel/",
+   "/phan-mem-quan-ly-ban-hang-da-kenh-la-gi-co-nen-su-dung/",
+   "/dich-vu-tong-dai-ao-13-tinh-nang-noi-bat/",
+   "/cac-phan-mem-call-center-phu-hop-voi-cac-tong-dai-doanh-nghiep-hien-nay/",
+   "/khoa-hoc-ban-hang-tren-shopee-nao-hieu-qua-nhat/",
+   "/khoa-hoc-kinh-doanh-shopee-hieu-qua-trong-top-3/",
+   "/cach-toi-uu-san-pham-tren-shopee-hieu-qua-nhat/",
+   "/dich-vu-call-center-la-gi-cong-ty-cung-cap-uy-tin-nhat/",
+   "/tong-dai-ao-mien-phi-la-gi-top-5-tong-dai-ao-mien-phi-crm/",
+   "/tong-dai-ao-la-gi-loi-ich-hang-dau-danh-cho-doanh-nghiep/",
+   "/tong-dai-noi-bo-ao-khac-tong-dai-ao-diem-nao/",
+   "/giai-phap-tong-dai-ao-khong-day-co-gi-tot/",
+   "/tong-dai-cong-nghe-la-gi-co-nen-dau-tu-vao-tong-dai-ao/",
+   "/sms-brandname-la-gi-gom-may-loai-va-co-loi-ich-gi-cho-doanh-nghiep/",
+   "/marketing-automation-la-gi-nhung-thong-tin-can-biet/",
+   "/phan-mem-sms-brandname-nao-tot-nhat/",
+   "/ke-hoach-cham-soc-khach-hang-cu-hieu-qua-nhat/",
+   "/sms-marketing-gia-re-bao-gia-nhanh-hieu-qua-hang-dau/",
+   "/sms-brandname-gia-re-uy-tin-tai-gcalls/",
+   "/quy-trinh-cham-soc-khach-hang-sau-ban-hang/",
+   "/call-center-la-mot-trai-nghiem-thuong-hieu-trong-nganh-dich-vu-suc-khoe/",
+   "/acd-la-gi-ung-dung-thuc-te-cua-acd-vao-call-center/",
+   "/xay-dung-bo-tieu-chi-danh-gia-chat-luong-cuoc-goi/",
+   "/cham-diem-cuoc-goi-bang-ai-va-thu-cong/",
+   "/ho-so-yeu-cau-dang-ky-dau-so-quoc-te/",
+   "/dieu-kien-khi-goi-ra-thi-truong-nuoc-ngoai/",
+   "/loai-cuoc-goi-phu-hop-dua-vao-kich-ban-voicebot/",
+   "/tong-dai-tu-dong-ivr-voicebot/",
+   "/khi-nao-doanh-nghiep-can-nen-tang-da-kenh/",
+   "/hop-nhat-hoi-thoai-hotline-zalo-oa-va-facebook/",
+   "/du-lieu-dong-bo-giua-tong-dai-va-helpdesk/",
+   "/checklist-danh-gia-san-sang-tich-hop-tong-dai-voi-crm/",
+   "/tong-dai-tren-trinh-duyet-hoat-dong-the-nao/",
+   "/dong-bo-hoa-du-lieu-la-gi-tai-sao-nen-dong-bo-du-lieu/",
+   "/call-center-diem-khac-biet-giua-on-premises-va-cloud-call-center-phan-1/",
+   "/tong-dai-quoc-te-mo-rong-thi-truong/",
+   "/cai-thien-trai-nghiem-khach-hang-bang-bieu-mau-cham-diem-danh-gia-cuoc-goi/",
+   "/phan-mem-goi-tu-dong-va-loi-ich-doi-voi-chien-luoc-ban-hang/",
+   "/4-ly-do-su-dung-tong-dai-ao-call-center-la-can-thiet-voi-mot-doanh-nghiep/",
+   "/5-linh-vuc-rat-can-dich-vu-call-center-trung-tam-cuoc-goi/"
+  ],
+  "/page-sitemap.xml": [
+   "/",
+   "/nganh/bpo/",
+   "/tai-nguyen/guides/",
+   "/tich-hop/hubspot/",
+   "/tai-nguyen/case-studies/",
+   "/tich-hop/salesforce/",
+   "/tai-nguyen/ebook/",
+   "/tich-hop/zoho-crm/",
+   "/tai-nguyen/glossary/",
+   "/tich-hop/freshdesk/",
+   "/tai-nguyen/faq/",
+   "/tich-hop/zendesk/",
+   "/cong-ty/khach-hang/",
+   "/nganh/giao-duc/",
+   "/cong-ty/doi-tac/",
+   "/nganh/tai-chinh/",
+   "/nganh/bao-hiem/",
+   "/nganh/bat-dong-san/",
+   "/nganh/thuong-mai-dien-tu/",
+   "/referral/",
+   "/lien-he/",
+   "/cong-ty/",
+   "/tai-nguyen/",
+   "/uoc-tinh-chi-phi/",
+   "/bang-gia/",
+   "/nganh/",
+   "/tich-hop/",
+   "/tong-dai-quoc-te/",
+   "/tong-dai-tich-hop-pos/",
+   "/tong-dai-tich-hop-helpdesk/",
+   "/tong-dai-tich-hop-crm/",
+   "/giai-phap/",
+   "/voicebot-ai/",
+   "/gcalls-cx/",
+   "/qc-bot-ai/",
+   "/gcalls-plus-webphone/",
+   "/san-pham/"
+  ],
+  "/category-sitemap.xml": [
+   "/category/uncategorized/"
+  ]
+ },
+ "urls": {
+  "/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/10-cong-nghe-phai-co-de-co-the-xay-dung-team-lam-viec-tu-xa-hieu-qua/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/10-cong-nghe-phai-co-de-co-the-xay-dung-team-lam-viec-tu-xa-hieu-qua/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/10-meo-hay-nhat-de-telesales-thanh-cong/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/10-meo-hay-nhat-de-telesales-thanh-cong/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/11-chi-so-danh-gia-quan-trong-doi-voi-bo-phan-cham-soc-khach-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/11-chi-so-danh-gia-quan-trong-doi-voi-bo-phan-cham-soc-khach-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/10-thong-ke-ve-he-thong-voip-chung-minh-tam-quan-trong-cua-cong-nghe/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/10-thong-ke-ve-he-thong-voip-chung-minh-tam-quan-trong-cua-cong-nghe/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/4-ly-do-su-dung-tong-dai-ao-call-center-la-can-thiet-voi-mot-doanh-nghiep/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/4-ly-do-su-dung-tong-dai-ao-call-center-la-can-thiet-voi-mot-doanh-nghiep/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/4-website-goi-von-cong-dong-hieu-qua-danh-cho-start-up/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/4-website-goi-von-cong-dong-hieu-qua-danh-cho-start-up/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/5-dieu-ve-trai-nghiem-khach-hang-moi-nhan-vien-ban-hang-nen-biet/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/5-dieu-ve-trai-nghiem-khach-hang-moi-nhan-vien-ban-hang-nen-biet/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/5-linh-vuc-rat-can-dich-vu-call-center-trung-tam-cuoc-goi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/5-linh-vuc-rat-can-dich-vu-call-center-trung-tam-cuoc-goi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/5-chi-so-do-luong-hieu-suat-ban-hang-quan-trong-nen-theo-doi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/5-chi-so-do-luong-hieu-suat-ban-hang-quan-trong-nen-theo-doi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/5-buoc-lap-ke-hoach-marketing-hieu-qua-cho-doanh-nghiep/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/5-buoc-lap-ke-hoach-marketing-hieu-qua-cho-doanh-nghiep/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/5-buoc-de-thiet-ke-mot-kich-ban-ban-hang-thanh-cong/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/5-buoc-de-thiet-ke-mot-kich-ban-ban-hang-thanh-cong/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/5-loi-ich-cua-dich-vu-ho-tro-truc-tuyen/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/5-loi-ich-cua-dich-vu-ho-tro-truc-tuyen/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/5-ly-do-nen-chon-dich-vu-cham-soc-khach-hang-viettel/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/5-ly-do-nen-chon-dich-vu-cham-soc-khach-hang-viettel/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/5-loi-ich-cua-viec-su-dung-bao-cao-tong-dai-call-center-phan-1/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/5-loi-ich-cua-viec-su-dung-bao-cao-tong-dai-call-center-phan-1/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/6-buoc-xay-dung-kich-ban-ban-hang-dinh-cao/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/6-buoc-xay-dung-kich-ban-ban-hang-dinh-cao/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/5-loi-ich-cua-viec-su-dung-bao-cao-tong-dai-call-center-phan-cuoi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/5-loi-ich-cua-viec-su-dung-bao-cao-tong-dai-call-center-phan-cuoi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/7-buoc-lap-ke-hoach-telesales-hieu-qua/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/7-buoc-lap-ke-hoach-telesales-hieu-qua/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/6-cach-nhan-tin-cho-khach-hang-dat-hieu-qua-trong-quy-trinh-ban-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/6-cach-nhan-tin-cho-khach-hang-dat-hieu-qua-trong-quy-trinh-ban-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/8-buoc-quan-trong-de-thuc-hien-cuoc-hop-danh-gia-ban-hang-hang-nam/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/8-buoc-quan-trong-de-thuc-hien-cuoc-hop-danh-gia-ban-hang-hang-nam/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/8-buoc-ban-hang-co-ban-va-hieu-qua-cho-nhan-vien-sales/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/8-buoc-ban-hang-co-ban-va-hieu-qua-cho-nhan-vien-sales/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/8-cach-giu-khach-hang-cu-hieu-qua/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/8-cach-giu-khach-hang-cu-hieu-qua/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/8-loi-khuyen-danh-cho-nha-quan-ly-call-center/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/8-loi-khuyen-danh-cho-nha-quan-ly-call-center/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/8-phuong-phap-tiep-can-khach-hang-hieu-qua/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/8-phuong-phap-tiep-can-khach-hang-hieu-qua/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/8-cach-nang-cao-trai-nghiem-dich-vu-khach-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/8-cach-nang-cao-trai-nghiem-dich-vu-khach-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/9-buoc-lap-ke-hoach-digital-marketing/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/9-buoc-lap-ke-hoach-digital-marketing/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/9-meo-cold-calling-danh-cho-nhan-vien-ban-hang-phan-1/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/9-meo-cold-calling-danh-cho-nhan-vien-ban-hang-phan-1/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/9-meo-cold-calling-danh-cho-nhan-vien-ban-hang-phan-cuoi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/9-meo-cold-calling-danh-cho-nhan-vien-ban-hang-phan-cuoi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/9-viec-nen-va-khong-nen-lam-trong-quy-trinh-danh-gia-nhan-vien/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/9-viec-nen-va-khong-nen-lam-trong-quy-trinh-danh-gia-nhan-vien/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/acd-la-gi-ung-dung-thuc-te-cua-acd-vao-call-center/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/acd-la-gi-ung-dung-thuc-te-cua-acd-vao-call-center/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/9-y-tuong-khoi-nghiep-tuyet-voi-cho-ban/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/9-y-tuong-khoi-nghiep-tuyet-voi-cho-ban/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/ban-hang-inbound-hay-ban-hang-outbound-phan-1/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/ban-hang-inbound-hay-ban-hang-outbound-phan-1/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/ban-hang-inbound-hay-ban-hang-outbound-phan-2/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/ban-hang-inbound-hay-ban-hang-outbound-phan-2/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/bang-gia/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/bang-gia/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/ban-hang-inbound-hay-outbound-dau-la-phuong-phap-ban-hang-ma-ban-nen-quan-tam-phan-3/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/ban-hang-inbound-hay-outbound-dau-la-phuong-phap-ban-hang-ma-ban-nen-quan-tam-phan-3/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/ban-hang-qua-dien-thoai-lam-gi-neu-khach-hang-noi-toi-khong-co-thoi-gian/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/ban-hang-qua-dien-thoai-lam-gi-neu-khach-hang-noi-toi-khong-co-thoi-gian/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/ban-hang-qua-dien-thoai-3-cau-hoi-ban-nen-tu-hoi-truoc-khi-thuc-hien-cuoc-goi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/ban-hang-qua-dien-thoai-3-cau-hoi-ban-nen-tu-hoi-truoc-khi-thuc-hien-cuoc-goi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/bi-quyet-cham-soc-khach-hang-tuyet-dinh-nhat/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/bi-quyet-cham-soc-khach-hang-tuyet-dinh-nhat/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/bi-quyet-telesales-nen-hay-khong-nen-su-dung-kich-ban-cuoc-goi-ban-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/bi-quyet-telesales-nen-hay-khong-nen-su-dung-kich-ban-cuoc-goi-ban-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/blog/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/blog/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/bo-cau-hoi-phong-van-chuyen-vien-telemarketing-va-telesales/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/bo-cau-hoi-phong-van-chuyen-vien-telemarketing-va-telesales/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cac-phan-mem-call-center-phu-hop-voi-cac-tong-dai-doanh-nghiep-hien-nay/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cac-phan-mem-call-center-phu-hop-voi-cac-tong-dai-doanh-nghiep-hien-nay/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cach-chiem-duoc-long-tin-cua-khach-hang-kin-tieng/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cach-chiem-duoc-long-tin-cua-khach-hang-kin-tieng/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cach-ban-hang-hieu-qua-bang-giong-noi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cach-ban-hang-hieu-qua-bang-giong-noi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cac-chi-so-danh-gia-pheu-ban-hang-hieu-qua/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cac-chi-so-danh-gia-pheu-ban-hang-hieu-qua/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cach-giam-ap-luc-khi-lam-telesales/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cach-giam-ap-luc-khi-lam-telesales/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cach-goi-dien-thoai-cho-khach-hang-tiem-nang-da-mo-email/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cach-goi-dien-thoai-cho-khach-hang-tiem-nang-da-mo-email/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cach-mang-cong-nghiep-4-0-va-loi-ich-doi-voi-doanh-nghiep/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cach-mang-cong-nghiep-4-0-va-loi-ich-doi-voi-doanh-nghiep/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cach-goi-telesale-hieu-qua-ma-ban-chua-biet/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cach-goi-telesale-hieu-qua-ma-ban-chua-biet/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cach-goi-sale-hieu-qua-co-the-ban-khong-biet/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cach-goi-sale-hieu-qua-co-the-ban-khong-biet/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cach-tao-ho-so-khach-hang-ly-tuong-cho-nhom-khach-hang-tiem-nang-b2b/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cach-tao-ho-so-khach-hang-ly-tuong-cho-nhom-khach-hang-tiem-nang-b2b/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cach-telesale-cho-nguoi-moi-bat-dau/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cach-telesale-cho-nguoi-moi-bat-dau/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cach-tiep-thi-qua-dien-thoai-hieu-qua-xu-ly-3-loi-tu-choi-cuoc-goi-chao-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cach-tiep-thi-qua-dien-thoai-hieu-qua-xu-ly-3-loi-tu-choi-cuoc-goi-chao-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cach-viet-ban-tu-danh-gia-cong-viec-cua-nhan-vien/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cach-viet-ban-tu-danh-gia-cong-viec-cua-nhan-vien/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cach-toi-uu-san-pham-tren-shopee-hieu-qua-nhat/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cach-toi-uu-san-pham-tren-shopee-hieu-qua-nhat/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cach-xay-dung-quy-trinh-ban-hang-cua-doanh-nghiep-hieu-qua/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cach-xay-dung-quy-trinh-ban-hang-cua-doanh-nghiep-hieu-qua/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cai-thien-trai-nghiem-khach-hang-bang-bieu-mau-cham-diem-danh-gia-cuoc-goi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cai-thien-trai-nghiem-khach-hang-bang-bieu-mau-cham-diem-danh-gia-cuoc-goi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/call-center-diem-khac-biet-giua-on-premises-va-cloud-call-center-phan-1/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/call-center-diem-khac-biet-giua-on-premises-va-cloud-call-center-phan-1/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/call-center-diem-khac-biet-giua-on-premises-va-cloud-call-center-phan-cuoi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/call-center-diem-khac-biet-giua-on-premises-va-cloud-call-center-phan-cuoi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cach-xu-ly-cac-tinh-huong-cham-soc-khach-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cach-xu-ly-cac-tinh-huong-cham-soc-khach-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/call-center-la-mot-trai-nghiem-thuong-hieu-trong-nganh-dich-vu-suc-khoe/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/call-center-la-mot-trai-nghiem-thuong-hieu-trong-nganh-dich-vu-suc-khoe/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/category/uncategorized/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/category/uncategorized/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cau-hoi-cham-soc-khach-hang-cu-kich-ban-cskh-hieu-qua/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cau-hoi-cham-soc-khach-hang-cu-kich-ban-cskh-hieu-qua/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cham-soc-khach-hang-qua-dien-thoai/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cham-soc-khach-hang-qua-dien-thoai/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cham-diem-cuoc-goi-bang-ai-va-thu-cong/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cham-diem-cuoc-goi-bang-ai-va-thu-cong/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/checklist-danh-gia-san-sang-tich-hop-tong-dai-voi-crm/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/checklist-danh-gia-san-sang-tich-hop-tong-dai-voi-crm/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/chien-luoc-giu-chan-khach-hang-hieu-qua-nhat/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/chien-luoc-giu-chan-khach-hang-hieu-qua-nhat/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/chuong-trinh-cham-soc-khach-hang-toi-uu-nhat/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/chuong-trinh-cham-soc-khach-hang-toi-uu-nhat/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/chu-y-khi-xay-dung-so-do-quy-trinh-cham-soc-khach-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/chu-y-khi-xay-dung-so-do-quy-trinh-cham-soc-khach-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/chien-luoc-mo-rong-ra-thi-truong-nuoc-ngoai-va-phuc-vu-khach-hang-quoc-te/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/chien-luoc-mo-rong-ra-thi-truong-nuoc-ngoai-va-phuc-vu-khach-hang-quoc-te/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cong-ty/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cong-ty/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cong-ty/doi-tac/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cong-ty/doi-tac/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cong-nghe-dang-thay-doi-cach-moi-nguoi-lam-viec-tu-xa-nhu-the-nao/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cong-nghe-dang-thay-doi-cach-moi-nguoi-lam-viec-tu-xa-nhu-the-nao/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cong-ty/khach-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cong-ty/khach-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/customer-lifetime-value-la-gi-vai-tro-va-cach-tinh/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/customer-lifetime-value-la-gi-vai-tro-va-cach-tinh/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/cuoc-goi-tiep-thi-qua-dien-thoai-la-gi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/cuoc-goi-tiep-thi-qua-dien-thoai-la-gi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/dich-vu-call-center-la-gi-cong-ty-cung-cap-uy-tin-nhat/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/dich-vu-call-center-la-gi-cong-ty-cung-cap-uy-tin-nhat/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/customer-success-la-gi-nhung-thong-tin-cu-the-nhat/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/customer-success-la-gi-nhung-thong-tin-cu-the-nhat/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/dang-ky-tong-dai-ao-giai-phap-cham-soc-khach-hang-hieu-qua/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/dang-ky-tong-dai-ao-giai-phap-cham-soc-khach-hang-hieu-qua/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/dich-vu-tong-dai-ao-13-tinh-nang-noi-bat/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/dich-vu-tong-dai-ao-13-tinh-nang-noi-bat/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/dich-vu-tin-nhan-sms-brandname-la-gi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/dich-vu-tin-nhan-sms-brandname-la-gi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/dich-vu-cham-soc-khach-hang-la-gi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/dich-vu-cham-soc-khach-hang-la-gi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/dich-vu-voice-brandname-la-gi-va-nhung-loi-ich/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/dich-vu-voice-brandname-la-gi-va-nhung-loi-ich/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/dich-vu-voice-brandname-la-gi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/dich-vu-voice-brandname-la-gi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/dieu-kien-khi-goi-ra-thi-truong-nuoc-ngoai/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/dieu-kien-khi-goi-ra-thi-truong-nuoc-ngoai/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/dich-vu-tong-dai-dam-may-cho-start-up/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/dich-vu-tong-dai-dam-may-cho-start-up/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/dong-bo-hoa-du-lieu-la-gi-tai-sao-nen-dong-bo-du-lieu/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/dong-bo-hoa-du-lieu-la-gi-tai-sao-nen-dong-bo-du-lieu/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/du-lieu-dong-bo-giua-tong-dai-va-helpdesk/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/du-lieu-dong-bo-giua-tong-dai-va-helpdesk/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/dung-bao-gia-giai-phap-truoc-khi-truyen-tai-duoc-gia-tri-den-khach-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/dung-bao-gia-giai-phap-truoc-khi-truyen-tai-duoc-gia-tri-den-khach-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/gcalls-cx/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/gcalls-cx/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/gcalls-plus-webphone/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/gcalls-plus-webphone/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/gcalls-va-ban-doi-tac-gioi-thieu-khach-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/gcalls-va-ban-doi-tac-gioi-thieu-khach-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/giai-dap-thong-tin-ve-voip-va-ung-dung-thuc-te/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/giai-dap-thong-tin-ve-voip-va-ung-dung-thuc-te/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/giai-phap-tong-dai-ao-cho-doanh-nghiep-vua-va-nho/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/giai-phap-tong-dai-ao-cho-doanh-nghiep-vua-va-nho/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/giai-phap/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/giai-phap/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/giai-phap-cham-soc-khach-hang-nao-toi-uu-nhat/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/giai-phap-cham-soc-khach-hang-nao-toi-uu-nhat/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/giong-noi-yeu-to-quyet-dinh-thanh-cong-trong-tiep-thi-qua-dien-thoai/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/giong-noi-yeu-to-quyet-dinh-thanh-cong-trong-tiep-thi-qua-dien-thoai/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/giai-phap-tong-dai-ao-khong-day-co-gi-tot/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/giai-phap-tong-dai-ao-khong-day-co-gi-tot/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/goc-nhin-cua-doanh-nghiep-va-khach-hang-ve-tong-dai-cskh-va-ban-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/goc-nhin-cua-doanh-nghiep-va-khach-hang-ve-tong-dai-cskh-va-ban-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/goals-muc-dich-vs-objectives-muc-tieu-phan-biet-don-gian/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/goals-muc-dich-vs-objectives-muc-tieu-phan-biet-don-gian/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/he-thong-quan-ly-khach-hang-trong-nha-hang-khach-san/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/he-thong-quan-ly-khach-hang-trong-nha-hang-khach-san/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/he-thong-cham-soc-khach-hang-loi-ich-va-6-tinh-nang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/he-thong-cham-soc-khach-hang-loi-ich-va-6-tinh-nang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/he-thong-quan-ly-khach-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/he-thong-quan-ly-khach-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/he-thong-tong-dai-dien-thoai-chuan-la-nhu-the-nao/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/he-thong-tong-dai-dien-thoai-chuan-la-nhu-the-nao/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/hop-nhat-hoi-thoai-hotline-zalo-oa-va-facebook/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/hop-nhat-hoi-thoai-hotline-zalo-oa-va-facebook/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/ho-so-yeu-cau-dang-ky-dau-so-quoc-te/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/ho-so-yeu-cau-dang-ky-dau-so-quoc-te/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/hoc-ngay-5-kinh-nghiem-ban-hang-tren-shopee/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/hoc-ngay-5-kinh-nghiem-ban-hang-tren-shopee/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/huong-dan-khoi-nghiep-hieu-qua/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/huong-dan-khoi-nghiep-hieu-qua/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/hotline-la-gi-co-nhung-loai-dau-so-hotline-nao-hien-nay/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/hotline-la-gi-co-nhung-loai-dau-so-hotline-nao-hien-nay/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/ivr-la-gi-va-nhung-dieu-can-biet-ve/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/ivr-la-gi-va-nhung-dieu-can-biet-ve/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/khoa-hoc-kinh-doanh-shopee-hieu-qua-trong-top-3/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/khoa-hoc-kinh-doanh-shopee-hieu-qua-trong-top-3/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/ke-hoach-cham-soc-khach-hang-cu-hieu-qua-nhat/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/ke-hoach-cham-soc-khach-hang-cu-hieu-qua-nhat/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/khoa-hoc-ban-hang-tren-shopee-nao-hieu-qua-nhat/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/khoa-hoc-ban-hang-tren-shopee-nao-hieu-qua-nhat/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/khi-nao-doanh-nghiep-can-nen-tang-da-kenh/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/khi-nao-doanh-nghiep-can-nen-tang-da-kenh/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/kich-ban-tu-van-khach-hang-spa-la-gi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/kich-ban-tu-van-khach-hang-spa-la-gi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/kinh-nghiem-kinh-doanh-shopee-ban-hang-online/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/kinh-nghiem-kinh-doanh-shopee-ban-hang-online/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/lien-he/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/lien-he/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/lam-the-nao-de-mo-rong-mot-nhom-ban-hang-toan-cau/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/lam-the-nao-de-mo-rong-mot-nhom-ban-hang-toan-cau/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/loai-cuoc-goi-phu-hop-dua-vao-kich-ban-voicebot/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/loai-cuoc-goi-phu-hop-dua-vao-kich-ban-voicebot/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/luu-tru-thong-tin-khach-hang-voi-top-3-phan-mem-tot-nhat/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/luu-tru-thong-tin-khach-hang-voi-top-3-phan-mem-tot-nhat/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/loi-ich-ma-giai-phap-tich-hop-dien-thoai-may-tinh-dem-den-cho-call-center/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/loi-ich-ma-giai-phap-tich-hop-dien-thoai-may-tinh-dem-den-cho-call-center/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/marketing-automation-la-gi-nhung-thong-tin-can-biet/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/marketing-automation-la-gi-nhung-thong-tin-can-biet/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/mo-hinh-trai-nghiem-khach-hang-la-gi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/mo-hinh-trai-nghiem-khach-hang-la-gi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/mau-loi-chao-tong-dai-dien-thoai-pho-bien-hien-nay/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/mau-loi-chao-tong-dai-dien-thoai-pho-bien-hien-nay/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/mau-bang-danh-gia-nhan-vien-ban-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/mau-bang-danh-gia-nhan-vien-ban-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/muc-tieu-smart-la-gi-vi-du-va-cach-dat-muc-tieu-smart/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/muc-tieu-smart-la-gi-vi-du-va-cach-dat-muc-tieu-smart/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/mua-so-tong-dai-1900-co-loi-ich-gi-nen-mua-o-dau-uy-tin/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/mua-so-tong-dai-1900-co-loi-ich-gi-nen-mua-o-dau-uy-tin/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/nang-cao-chat-luong-nguon-nhan-luc/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/nang-cao-chat-luong-nguon-nhan-luc/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/nganh/bao-hiem/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/nganh/bao-hiem/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/nganh/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/nganh/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/nang-tam-gia-tri-thuong-hieu-cua-doanh-nghiep-ban-voi-voice-brandname/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/nang-tam-gia-tri-thuong-hieu-cua-doanh-nghiep-ban-voi-voice-brandname/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/nganh/giao-duc/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/nganh/giao-duc/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/nganh/bat-dong-san/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/nganh/bat-dong-san/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/nganh/bpo/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/nganh/bpo/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/nganh/thuong-mai-dien-tu/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/nganh/thuong-mai-dien-tu/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/nganh/tai-chinh/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/nganh/tai-chinh/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/nha-dau-tu-thien-than-cuu-tinh-cua-start-up/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/nha-dau-tu-thien-than-cuu-tinh-cua-start-up/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/nhan-vien-ho-tro-khach-hang-chia-khoa-thanh-cong-cua-doanh-nghiep/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/nhan-vien-ho-tro-khach-hang-chia-khoa-thanh-cong-cua-doanh-nghiep/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/phan-mem-auto-call-va-nhung-loi-ich-cho-doanh-nghiep/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/phan-mem-auto-call-va-nhung-loi-ich-cho-doanh-nghiep/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/on-premise-la-gi-va-day-co-phai-la-giai-phap-tot-nhat/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/on-premise-la-gi-va-day-co-phai-la-giai-phap-tot-nhat/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/phan-mem-crm-viet-nam-la-gi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/phan-mem-crm-viet-nam-la-gi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/phan-mem-goi-tu-dong-va-loi-ich-doi-voi-chien-luoc-ban-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/phan-mem-goi-tu-dong-va-loi-ich-doi-voi-chien-luoc-ban-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/phan-mem-quan-ly-ban-hang-da-kenh-la-gi-co-nen-su-dung/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/phan-mem-quan-ly-ban-hang-da-kenh-la-gi-co-nen-su-dung/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/phan-mem-quan-ly-khach-hang-mien-phi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/phan-mem-quan-ly-khach-hang-mien-phi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/phan-mem-sms-marketing-va-nhung-dieu-can-biet/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/phan-mem-sms-marketing-va-nhung-dieu-can-biet/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/phan-mem-sms-brandname-nao-tot-nhat/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/phan-mem-sms-brandname-nao-tot-nhat/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/phuong-phap-cham-soc-khach-hang-hieu-qua/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/phuong-phap-cham-soc-khach-hang-hieu-qua/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/phan-mem-tong-dai-ao-la-gi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/phan-mem-tong-dai-ao-la-gi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/phuong-phap-quan-ly-telesale-hieu-qua/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/phuong-phap-quan-ly-telesale-hieu-qua/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/qc-bot-ai/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/qc-bot-ai/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/quan-ly-cuoc-goi-khach-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/quan-ly-cuoc-goi-khach-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/quan-tri-theo-muc-tieu-smart-la-gi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/quan-tri-theo-muc-tieu-smart-la-gi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/quy-trinh-cham-soc-khach-hang-sau-ban-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/quy-trinh-cham-soc-khach-hang-sau-ban-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/quan-ly-quan-he-khach-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/quan-ly-quan-he-khach-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/quan-ly-thong-tin-khach-hang-hieu-qua-qua-he-thong-nao/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/quan-ly-thong-tin-khach-hang-hieu-qua-qua-he-thong-nao/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/quyet-toan-thue-tncn-doanh-nghiep-va-nguoi-lao-dong-can-biet/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/quyet-toan-thue-tncn-doanh-nghiep-va-nguoi-lao-dong-can-biet/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/referral/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/referral/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/san-pham/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/san-pham/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/salesforce-marketing-cloud-la-gi-tim-hieu-thong-tin-tu-a-z/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/salesforce-marketing-cloud-la-gi-tim-hieu-thong-tin-tu-a-z/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/salesforce-la-gi-nhung-thong-tin-quan-trong-nhat/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/salesforce-la-gi-nhung-thong-tin-quan-trong-nhat/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/service-level-agreement-la-gi-tu-a-z-thong-tin-ve-sla/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/service-level-agreement-la-gi-tu-a-z-thong-tin-ve-sla/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/shopee-template-va-cach-thiet-ke-chi-tiet-tren-canva/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/shopee-template-va-cach-thiet-ke-chi-tiet-tren-canva/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/sms-brandname-gia-re-uy-tin-tai-gcalls/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/sms-brandname-gia-re-uy-tin-tai-gcalls/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/sip-trunk-la-gi-loi-ich-dich-vu-nay-mang-den-nhu-the-nao/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/sip-trunk-la-gi-loi-ich-dich-vu-nay-mang-den-nhu-the-nao/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/sms-brandname-la-gi-gom-may-loai-va-co-loi-ich-gi-cho-doanh-nghiep/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/sms-brandname-la-gi-gom-may-loai-va-co-loi-ich-gi-cho-doanh-nghiep/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/sms-marketing-la-gi-vi-sao-ban-nen-dung-sms-marketing/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/sms-marketing-la-gi-vi-sao-ban-nen-dung-sms-marketing/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/sms-marketing-gia-re-bao-gia-nhanh-hieu-qua-hang-dau/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/sms-marketing-gia-re-bao-gia-nhanh-hieu-qua-hang-dau/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/so-sanh-salesforce-crm-va-cac-phan-mem-khac/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/so-sanh-salesforce-crm-va-cac-phan-mem-khac/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tai-nguyen/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tai-nguyen/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tai-nguyen/case-studies/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tai-nguyen/case-studies/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tai-nguyen/ebook/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tai-nguyen/ebook/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tai-nguyen/faq/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tai-nguyen/faq/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/so-tong-dai-1800-la-gi-huong-dan-dang-ky-dau-so-1800-don-gian/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/so-tong-dai-1800-la-gi-huong-dan-dang-ky-dau-so-1800-don-gian/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tai-nguyen/glossary/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tai-nguyen/glossary/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tai-nguyen/guides/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tai-nguyen/guides/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tai-sao-khong-tuy-y-dua-y-kien-trong-content-marketing/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tai-sao-khong-tuy-y-dua-y-kien-trong-content-marketing/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/telesales-cach-tap-trung-khi-goi-dien-ban-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/telesales-cach-tap-trung-khi-goi-dien-ban-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/telesales-thanh-cong-va-cach-danh-gia-cuoc-goi-ban-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/telesales-thanh-cong-va-cach-danh-gia-cuoc-goi-ban-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/telesales-va-telemarketing/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/telesales-va-telemarketing/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tai-sao-dich-vu-tong-dai-ao-danh-cho-startup-bung-no-2023/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tai-sao-dich-vu-tong-dai-ao-danh-cho-startup-bung-no-2023/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/thu-thuat-tang-traffic-website-uy-tin-tai-trafficseo/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/thu-thuat-tang-traffic-website-uy-tin-tai-trafficseo/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tich-hop/zendesk/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tich-hop/zendesk/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tich-hop/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tich-hop/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tich-hop/freshdesk/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tich-hop/freshdesk/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tich-hop/hubspot/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tich-hop/hubspot/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tich-hop/salesforce/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tich-hop/salesforce/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tich-hop/zoho-crm/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tich-hop/zoho-crm/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tiep-thi-qua-dien-thoai-huong-dan-nhanh-cold-calling-chuyen-nghiep/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tiep-thi-qua-dien-thoai-huong-dan-nhanh-cold-calling-chuyen-nghiep/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tiep-thi-qua-dien-thoai-ky-nang-xu-ly-tu-choi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tiep-thi-qua-dien-thoai-ky-nang-xu-ly-tu-choi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tiep-thi-qua-dien-thoai-13-meo-chinh-phuc-khach-hang/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tiep-thi-qua-dien-thoai-13-meo-chinh-phuc-khach-hang/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tin-nhan-cham-soc-khach-hang-cu-hieu-qua-nhat/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tin-nhan-cham-soc-khach-hang-cu-hieu-qua-nhat/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tin-nhan-cham-soc-khach-hang-cu-giup-gia-tang-hieu-qua/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tin-nhan-cham-soc-khach-hang-cu-giup-gia-tang-hieu-qua/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tong-dai-ao-la-gi-loi-ich-hang-dau-danh-cho-doanh-nghiep/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tong-dai-ao-la-gi-loi-ich-hang-dau-danh-cho-doanh-nghiep/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tong-dai-contact-center-la-gi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tong-dai-contact-center-la-gi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tong-dai-cong-nghe-la-gi-co-nen-dau-tu-vao-tong-dai-ao/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tong-dai-cong-nghe-la-gi-co-nen-dau-tu-vao-tong-dai-ao/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tong-dai-ao-mien-phi-la-gi-top-5-tong-dai-ao-mien-phi-crm/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tong-dai-ao-mien-phi-la-gi-top-5-tong-dai-ao-mien-phi-crm/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tong-dai-ip-va-nhung-khac-biet-so-voi-tong-dai-analog/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tong-dai-ip-va-nhung-khac-biet-so-voi-tong-dai-analog/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tong-dai-ip-va-nhung-dieu-can-biet/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tong-dai-ip-va-nhung-dieu-can-biet/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tong-dai-noi-bo-ao-khac-tong-dai-ao-diem-nao/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tong-dai-noi-bo-ao-khac-tong-dai-ao-diem-nao/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tong-dai-quoc-te/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tong-dai-quoc-te/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tong-dai-tich-hop-crm/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tong-dai-tich-hop-crm/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tong-dai-quoc-te-mo-rong-thi-truong/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tong-dai-quoc-te-mo-rong-thi-truong/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tong-dai-tich-hop-pos/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tong-dai-tich-hop-pos/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tong-dai-tich-hop-helpdesk/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tong-dai-tich-hop-helpdesk/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tong-dai-tren-trinh-duyet-hoat-dong-the-nao/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tong-dai-tren-trinh-duyet-hoat-dong-the-nao/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/top-5-loi-ich-cua-phan-mem-auto-answer/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/top-5-loi-ich-cua-phan-mem-auto-answer/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/top-10-phan-mem-theo-doi-ban-hang-hang-dau-danh-cho-doanh-nghiep/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/top-10-phan-mem-theo-doi-ban-hang-hang-dau-danh-cho-doanh-nghiep/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tong-dai-tu-dong-ivr-voicebot/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tong-dai-tu-dong-ivr-voicebot/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tu-ghi-am-cuoc-goi-va-cach-huong-dan-cai/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tu-ghi-am-cuoc-goi-va-cach-huong-dan-cai/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/trai-nghiem-khach-hang-xuat-sac-la-gi-cach-nang-cap/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/trai-nghiem-khach-hang-xuat-sac-la-gi-cach-nang-cap/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/tuong-lai-cua-tong-dai-doanh-nghiep-10-xu-huong-noi-bat-nhat/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/tuong-lai-cua-tong-dai-doanh-nghiep-10-xu-huong-noi-bat-nhat/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/voicebot-ai/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/voicebot-ai/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/uoc-tinh-chi-phi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/uoc-tinh-chi-phi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/vi-sao-chien-luoc-cham-soc-khach-hang-voi-salesforce-can-thiet/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/vi-sao-chien-luoc-cham-soc-khach-hang-voi-salesforce-can-thiet/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/xac-dinh-ngan-sach-marketing-nhu-the-nao/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/xac-dinh-ngan-sach-marketing-nhu-the-nao/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/xac-dinh-khach-hang-muc-tieu-vai-tro-cach-xac-dinh/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/xac-dinh-khach-hang-muc-tieu-vai-tro-cach-xac-dinh/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/xay-dung-bo-tieu-chi-danh-gia-chat-luong-cuoc-goi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/xay-dung-bo-tieu-chi-danh-gia-chat-luong-cuoc-goi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/xay-dung-chien-luoc-marketing-hieu-qua-nhu-the-nao/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/xay-dung-chien-luoc-marketing-hieu-qua-nhu-the-nao/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/xay-dung-chien-luoc-email-follow-up-giup-ban-hang-hieu-qua-phan-1/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/xay-dung-chien-luoc-email-follow-up-giup-ban-hang-hieu-qua-phan-1/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  },
+  "/xay-dung-chien-luoc-email-follow-up-phan-cuoi/": {
+   "status": 200,
+   "location": null,
+   "canonical": "/xay-dung-chien-luoc-email-follow-up-phan-cuoi/",
+   "hreflang": [],
+   "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+   "ogLocale": "vi_VN",
+   "htmlLang": "vi"
+  }
+ },
+ "redirects": {
+  "/chuong-trinh-doi-tac/": {
+   "status": 301,
+   "location": "/cong-ty/doi-tac/",
+   "expected": "/cong-ty/doi-tac/"
+  },
+  "/cham-soc-khach-hang/": {
+   "status": 301,
+   "location": "/blog/",
+   "expected": "/blog/"
+  },
+  "/ban-hang/": {
+   "status": 301,
+   "location": "/blog/",
+   "expected": "/blog/"
+  },
+  "/cong-nghe/": {
+   "status": 301,
+   "location": "/blog/",
+   "expected": "/blog/"
+  },
+  "/chuong-trinh/": {
+   "status": 301,
+   "location": "/referral/",
+   "expected": "/referral/"
+  },
+  "/call-center/": {
+   "status": 301,
+   "location": "/blog/",
+   "expected": "/blog/"
+  },
+  "/gcalls-tich-hop-freshsales/": {
+   "status": 301,
+   "location": "/tong-dai-tich-hop-crm/",
+   "expected": "/tong-dai-tich-hop-crm/"
+  },
+  "/gcalls-tich-hop-freshdesk/": {
+   "status": 301,
+   "location": "/tich-hop/freshdesk/",
+   "expected": "/tich-hop/freshdesk/"
+  },
+  "/ebook-gcalls/": {
+   "status": 301,
+   "location": "/tai-nguyen/ebook/",
+   "expected": "/tai-nguyen/ebook/"
+  },
+  "/gcalls-nhung-cau-hoi-thuong-gap/": {
+   "status": 301,
+   "location": "/tai-nguyen/faq/",
+   "expected": "/tai-nguyen/faq/"
+  },
+  "/dau-so-nuoc-ngoai/": {
+   "status": 301,
+   "location": "/tong-dai-quoc-te/",
+   "expected": "/tong-dai-quoc-te/"
+  },
+  "/gcalls-tich-hop-bitrix24/": {
+   "status": 301,
+   "location": "/tong-dai-tich-hop-crm/",
+   "expected": "/tong-dai-tich-hop-crm/"
+  },
+  "/gcalls-tich-hop-getfly/": {
+   "status": 301,
+   "location": "/tong-dai-tich-hop-crm/",
+   "expected": "/tong-dai-tich-hop-crm/"
+  },
+  "/gcalls-tich-hop-kustomer/": {
+   "status": 301,
+   "location": "/tong-dai-tich-hop-helpdesk/",
+   "expected": "/tong-dai-tich-hop-helpdesk/"
+  },
+  "/gcalls-tich-hop-jira/": {
+   "status": 301,
+   "location": "/tong-dai-tich-hop-helpdesk/",
+   "expected": "/tong-dai-tich-hop-helpdesk/"
+  },
+  "/gcalls-tich-hop-hubspot/": {
+   "status": 301,
+   "location": "/tich-hop/hubspot/",
+   "expected": "/tich-hop/hubspot/"
+  },
+  "/gcalls-tich-hop-nhanhvn/": {
+   "status": 301,
+   "location": "/tong-dai-tich-hop-pos/",
+   "expected": "/tong-dai-tich-hop-pos/"
+  },
+  "/gcalls-tich-hop-odoo/": {
+   "status": 301,
+   "location": "/tong-dai-tich-hop-crm/",
+   "expected": "/tong-dai-tich-hop-crm/"
+  },
+  "/gcalls-tich-hop-pipedrive/": {
+   "status": 301,
+   "location": "/tong-dai-tich-hop-crm/",
+   "expected": "/tong-dai-tich-hop-crm/"
+  },
+  "/gcalls-tich-hop-salesforce/": {
+   "status": 301,
+   "location": "/tich-hop/salesforce/",
+   "expected": "/tich-hop/salesforce/"
+  },
+  "/gcalls-tich-hop-pancake-pos/": {
+   "status": 301,
+   "location": "/tong-dai-tich-hop-pos/",
+   "expected": "/tong-dai-tich-hop-pos/"
+  },
+  "/gcalls-tich-hop-sapo-pos/": {
+   "status": 301,
+   "location": "/tong-dai-tich-hop-pos/",
+   "expected": "/tong-dai-tich-hop-pos/"
+  },
+  "/gcalls-tich-hop-tao-quan/": {
+   "status": 301,
+   "location": "/tong-dai-tich-hop-pos/",
+   "expected": "/tong-dai-tich-hop-pos/"
+  },
+  "/gcalls-tich-hop-servicenow/": {
+   "status": 301,
+   "location": "/tong-dai-tich-hop-helpdesk/",
+   "expected": "/tong-dai-tich-hop-helpdesk/"
+  },
+  "/gcalls-tich-hop-zendesk/": {
+   "status": 301,
+   "location": "/tich-hop/zendesk/",
+   "expected": "/tich-hop/zendesk/"
+  },
+  "/gia-giai-phap-phan-mem-tong-dai-gcalls/": {
+   "status": 301,
+   "location": "/bang-gia/",
+   "expected": "/bang-gia/"
+  },
+  "/gcalls-va-cau-chuyen-thanh-cong/": {
+   "status": 301,
+   "location": "/tai-nguyen/case-studies/",
+   "expected": "/tai-nguyen/case-studies/"
+  },
+  "/gcalls-tich-hop-zoho-crm/": {
+   "status": 301,
+   "location": "/tich-hop/zoho-crm/",
+   "expected": "/tich-hop/zoho-crm/"
+  },
+  "/gcalls-tu-van-giai-phap-tong-dai/": {
+   "status": 301,
+   "location": "/lien-he/",
+   "expected": "/lien-he/"
+  },
+  "/giai-phap-auto-call-tong-dai-goi-tu-dong/": {
+   "status": 301,
+   "location": "/voicebot-ai/",
+   "expected": "/voicebot-ai/"
+  },
+  "/giai-phap-tong-dai-tong-dai-telesales-outbound/": {
+   "status": 301,
+   "location": "/gcalls-plus-webphone/",
+   "expected": "/gcalls-plus-webphone/"
+  },
+  "/kien-thuc/": {
+   "status": 301,
+   "location": "/blog/",
+   "expected": "/blog/"
+  },
+  "/giai-phap-tich-hop/": {
+   "status": 301,
+   "location": "/tich-hop/",
+   "expected": "/tich-hop/"
+  },
+  "/ky-thuat/": {
+   "status": 301,
+   "location": "/blog/",
+   "expected": "/blog/"
+  },
+  "/linh-vuc-su-dung-gcalls/": {
+   "status": 301,
+   "location": "/nganh/",
+   "expected": "/nganh/"
+  },
+  "/he-thong-dien-thoai-noi-bo/": {
+   "status": 301,
+   "location": "/gcalls-plus-webphone/",
+   "expected": "/gcalls-plus-webphone/"
+  },
+  "/marketing-branding/": {
+   "status": 301,
+   "location": "/blog/",
+   "expected": "/blog/"
+  },
+  "/telesales/": {
+   "status": 301,
+   "location": "/blog/",
+   "expected": "/blog/"
+  },
+  "/noi-bat/": {
+   "status": 301,
+   "location": "/blog/",
+   "expected": "/blog/"
+  },
+  "/marketing/": {
+   "status": 301,
+   "location": "/blog/",
+   "expected": "/blog/"
+  },
+  "/quan-ly/": {
+   "status": 301,
+   "location": "/blog/",
+   "expected": "/blog/"
+  },
+  "/trang-chu/": {
+   "status": 301,
+   "location": "/",
+   "expected": "/"
+  },
+  "/ve-chung-toi/": {
+   "status": 301,
+   "location": "/cong-ty/",
+   "expected": "/cong-ty/"
+  }
+ },
+ "gone": {
+  "/hr-intern/": 410,
+  "/cach-thiet-ke-gian-hang-tren-lazada/": 410,
+  "/chuyen-vien-tu-van-doanh-nghiep/": 410,
+  "/3-cach-de-doanh-nghiep-ton-tai-va-vuon-len-thoi-covid/": 410,
+  "/customer-success-engineer-fulltime/": 410,
+  "/chay-quang-cao-tren-shopee-tu-a-den-z/": 410,
+  "/tai-nghe-epos-sennheiser-sc-60-usb-ctrl/": 410,
+  "/tai-nghe-epos-sennheiser-30-usb-ctrl/": 410,
+  "/tai-nghe-jabra-biz-1100-usb-duo/": 410,
+  "/hr-parttime/": 410,
+  "/tai-nghe-jabra-biz-1100-usb-mono/": 410,
+  "/tai-nghe-jabra-biz-1100-qd-duo/": 410,
+  "/tai-nghe-logitech-h340/": 410,
+  "/thuc-tap-sinh-tu-van-doanh-nghiep/": 410,
+  "/tuyen-dung-customer-success-engineer-internship/": 410,
+  "/tai-nghe-jabra-biz-1100qd-mono/": 410,
+  "/tuyen-dung-customer-success-engineer-it-full-time/": 410,
+  "/tuyen-dung-customer-success-specialist-fulltime/": 410,
+  "/tuyen-dung-customer-success-specialist-intern/": 410,
+  "/tuyen-dung-product-designer-ui-ux-intern/": 410
+ },
+ "hidden": {
+  "/en/": {
+   "status": 404,
+   "location": null
+  },
+  "/th/": {
+   "status": 404,
+   "location": null
+  },
+  "/ja/": {
+   "status": 404,
+   "location": null
+  },
+  "/ko/": {
+   "status": 404,
+   "location": null
+  },
+  "/zh-hans/": {
+   "status": 404,
+   "location": null
+  },
+  "/vi/": {
+   "status": 404,
+   "location": null
+  },
+  "/en/gcalls-plus-webphone/": {
+   "status": 404,
+   "location": null
+  }
+ },
+ "robotsTxt": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\nSitemap: https://gcalls.co/sitemap_index.xml\n",
+ "summary": {
+  "sitemapUrls": 220,
+  "ok200": 220,
+  "canonicalSelf": 220,
+  "withHreflang": 0,
+  "redirects301ok": "43/43",
+  "gone410": "20/20",
+  "hidden": {
+   "/en/": 404,
+   "/th/": 404,
+   "/ja/": 404,
+   "/ko/": 404,
+   "/zh-hans/": 404,
+   "/vi/": 404,
+   "/en/gcalls-plus-webphone/": 404
+  }
+ }
+}
