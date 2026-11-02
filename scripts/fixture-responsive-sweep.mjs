@@ -21,6 +21,9 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const arg = (n) => { const h = process.argv.slice(2).find((a) => a.startsWith(`--${n}=`)); return h ? h.slice(n.length + 3) : null }
 const BASE = arg('base')?.replace(/\/$/, '')
 const BREAK = arg('break')
+const OUT = arg('out')
+// Maintenance-gated hosts: GCALLS_COOKIE='name=value' is added to every context.
+const COOKIE = process.env.GCALLS_COOKIE || ''
 if (!BASE) { console.error('INCONCLUSIVE — no --base given'); process.exit(2) }
 if (/:9600(\/|$)/.test(BASE)) { console.error('refusing :9600'); process.exit(2) }
 
@@ -33,6 +36,7 @@ const browser = await chromium.launch({ channel: 'chrome', headless: true })
 const rows = []
 for (const vp of VIEWPORTS) {
   const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } })
+  if (COOKIE) { const [n, ...v] = COOKIE.split('='); await context.addCookies([{ name: n, value: v.join('='), url: BASE }]) }
   for (const r of routes) {
     const page = await context.newPage()
     const consoleErrors = []
@@ -40,6 +44,7 @@ for (const vp of VIEWPORTS) {
     page.on('console', (m) => { if (m.type() === 'error' && !THIRD_PARTY.test(m.location()?.url ?? '') && !THIRD_PARTY.test(m.text())) consoleErrors.push(m.text().slice(0, 140)) })
     page.on('pageerror', (e) => consoleErrors.push(`pageerror: ${e.message.slice(0, 140)}`))
     page.on('response', (res) => { const u = res.url(); if (u.startsWith(BASE) && res.status() >= 400) failed.push(`${res.status()} ${u.slice(BASE.length, BASE.length + 90)}`) })
+    page.on('request', (req) => { const u = req.url(); if (u.startsWith('http://')) failed.push(`mixed ${u.slice(0, 90)}`); if (/ashernguyenxuanthuy|onehost-|000nethost/.test(u)) failed.push(`foreign-host ${u.slice(0, 90)}`) })
     page.on('requestfailed', (req) => { const u = req.url(); if (u.startsWith(BASE)) failed.push(`failed ${u.slice(BASE.length, BASE.length + 90)}`) })
     let status = 0
     try {
@@ -78,7 +83,7 @@ const out = {
   control: BREAK,
   failures: fails,
 }
-if (!BREAK) fs.writeFileSync(path.join(ROOT, 'scripts/fixture-responsive-sweep-results.json'), JSON.stringify(out, null, 2) + '\n')
+if (!BREAK) fs.writeFileSync(OUT ? path.resolve(OUT) : path.join(ROOT, 'scripts/fixture-responsive-sweep-results.json'), JSON.stringify(out, null, 2) + '\n')
 console.log(`fixture-responsive-sweep: ${out.pass}/${out.cells} cells (${routes.length} routes × ${VIEWPORTS.length} viewports)`)
 for (const k of ['status200', 'reactRoot', 'brokenImages', 'horizontalOverflow', 'consoleErrors', 'failedRequests']) console.log(`  ${k.padEnd(20)} ${out[k]}`)
 for (const f of fails.slice(0, 12)) console.log(`  ✗ ${f.viewport} ${f.path} status=${f.status} root=${f.root} overflow=${f.overflowPx} broken=${f.broken.join(',')} console=${f.consoleErrors[0] ?? ''} failed=${f.failedRequests[0] ?? ''}`)
