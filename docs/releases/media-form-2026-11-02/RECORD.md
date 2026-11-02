@@ -90,6 +90,6 @@ Chrome is not signed in to Cloudflare (login page) → **CLOUDFLARE_AUTH_REQUIRE
 ## Phase 8 — acceptance
 - 163 old URLs 200; sitemap 220/220 200; 43×301 to the expected destination; 20×410.
 - Robots `index, follow`, `blog_public=1`.
-- 38 routes × 3 viewports: see the sweep line in the final report. A first run flagged one transient 404 console resource on `/` desktop that did not reproduce on 2 reloads; the second run is the recorded result.
+- 38 routes × 3 viewports: 113/114 PASS (overflow 0, broken images 0, failed requests 0). The 1 FAIL is `/` desktop console error = `GET /favicon.ico 404`: the site has **no Site Icon** (`site_icon_url` empty, no `<link rel=icon>`), so Chrome fetches /favicon.ico on the first page of a fresh browser. Pre-existing and not caused by this lane; it reproduced on both sweep runs. Adding a favicon is a brand-asset decision, left to the owner.
 - PHP fatal 0 (error_log 4 pre-existing lines); Content Studio 38 routes / 78 slots / 7 groups; versions Core 0.10.12, Shell 0.4.2, CS 0.3.0.
 - Rollback dir + guard-switches.txt (600) intact; old DB `_74` never written.
