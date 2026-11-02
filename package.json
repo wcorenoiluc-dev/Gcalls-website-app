@@ -84,7 +84,8 @@
     "test:url-render": "node scripts/url-fields-render.mjs",
     "test:text-fields": "node scripts/text-fields-contract.mjs",
     "test:text-effect": "node scripts/text-field-effect-audit.mjs",
-    "test:text-render": "node scripts/text-fields-render.mjs"
+    "test:text-render": "node scripts/text-fields-render.mjs",
+    "test:header-admin-bar": "node scripts/header-admin-bar-audit.mjs --serve"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "1.2.3",

@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router'
 import { ctaAttrs } from '@/components/common/Button'
 import { CONTACT, NAV_GROUPS, PRIMARY_CTA } from '@/config/navigation'
 import { leadCtaHref } from '@/lib/leads/ctaLink'
+import { useAdminBarOffset } from './useAdminBarOffset'
 
 /**
  * Mobile navigation panel.
@@ -35,6 +36,8 @@ interface MobileMenuProps {
 
 export function MobileMenu({ open, onClose, triggerRef }: MobileMenuProps) {
   const panelRef = useRef<HTMLDivElement>(null)
+  // Hooks run before the `!open` early return; keeps the panel below the admin bar.
+  const adminBarOffset = useAdminBarOffset()
   const { pathname } = useLocation()
 
   // Groups are expandable (Checkpoint 3B). The group containing the current
@@ -121,7 +124,7 @@ export function MobileMenu({ open, onClose, triggerRef }: MobileMenuProps) {
     'focus-visible:outline-offset-2 focus-visible:outline-[#673ab7]'
 
   return (
-    <div className="md:hidden fixed inset-0 z-[60]" role="presentation">
+    <div className="md:hidden fixed inset-0 z-[60]" role="presentation" style={{ top: adminBarOffset }}>
       {/* Backdrop — blocks interaction with the page behind. */}
       <button
         type="button"
