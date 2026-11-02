@@ -26,7 +26,17 @@ import { chromium } from 'playwright-core'
 import { spawn } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 
-const arg = (n) => { const h = process.argv.slice(2).find((a) => a.startsWith(`--${n}=`)); return h ? h.slice(n.length + 3) : null }
+// Accept both --name=value and --name value; a value-less --name is an error,
+// never a silent fall-back to the default (that once pointed a "live" run at localhost).
+const arg = (n) => {
+  const a = process.argv.slice(2)
+  const h = a.find((x) => x.startsWith(`--${n}=`))
+  if (h) return h.slice(n.length + 3)
+  const i = a.indexOf(`--${n}`)
+  if (i < 0) return null
+  if (!a[i + 1] || a[i + 1].startsWith('--')) { console.error(`--${n} needs a value`); process.exit(2) }
+  return a[i + 1]
+}
 const SERVE = process.argv.includes('--serve')
 const QUICK = process.argv.includes('--quick')
 const PORT = 4176
@@ -161,6 +171,6 @@ for (const adminBar of [false, true]) {
 }
 await browser.close()
 if (server) server.kill()
-console.log(`contact-widget audit: ${checks} checks, ${failures.length} failures${BREAK ? ` (break=${BREAK})` : ''}`)
+console.log(`contact-widget audit (${BASE}): ${checks} checks, ${failures.length} failures${BREAK ? ` (break=${BREAK})` : ''}`)
 for (const f of failures.slice(0, 25)) console.log('  ✗ ' + f)
 process.exit(failures.length ? 1 : 0)
