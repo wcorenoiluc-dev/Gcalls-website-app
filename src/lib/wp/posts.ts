@@ -30,6 +30,8 @@
  *    install rather than the length of the current page.
  */
 
+import { currentLocale, polylangSlug, type LocaleCode } from '@/i18n/locales'
+
 /** One post, flattened to exactly what the archive renders. */
 export interface WpPost {
   id: number
@@ -188,9 +190,15 @@ export async function fetchPosts(options: {
    * by filtering the rendered page) keeps `total` and `totalPages` honest.
    */
   exclude?: number | null
+  /**
+   * Content language (Polylang). Defaults to the locale of the open page, so a
+   * Vietnamese page only ever lists Vietnamese posts once translations exist.
+   * The site's i18n guard maps `lang` to a language filter server-side.
+   */
+  lang?: LocaleCode
   signal?: AbortSignal
 }): Promise<WpPostsPage> {
-  const { page = 1, perPage = 9, hub = null, search = '', order = 'desc', exclude, signal } = options
+  const { page = 1, perPage = 9, hub = null, search = '', order = 'desc', exclude, lang = currentLocale(), signal } = options
   const params = new URLSearchParams({
     page: String(page),
     per_page: String(perPage),
@@ -201,6 +209,7 @@ export async function fetchPosts(options: {
   if (search.trim()) params.set('search', search.trim())
   if (order === 'asc') params.set('order', 'asc')
   if (exclude) params.set('exclude', String(exclude))
+  params.set('lang', polylangSlug(lang))
 
   let res: Response
   try {
@@ -254,8 +263,8 @@ export async function fetchHubs(signal?: AbortSignal): Promise<readonly WpHub[]>
  * the request fails — the caller renders its own state for that, and must not
  * present a failure as "no articles".
  */
-export async function fetchFeaturedPost(signal?: AbortSignal): Promise<WpPost | null> {
-  const common = '_embed=wp:featuredmedia,wp:term&_fields=id,slug,link,date,title,excerpt,_links,_embedded'
+export async function fetchFeaturedPost(signal?: AbortSignal, lang: LocaleCode = currentLocale()): Promise<WpPost | null> {
+  const common = `lang=${polylangSlug(lang)}&_embed=wp:featuredmedia,wp:term&_fields=id,slug,link,date,title,excerpt,_links,_embedded`
 
   const read = async (query: string): Promise<WpPost | null> => {
     const res = await fetch(`${wpRestBase()}wp/v2/posts?${query}`, {

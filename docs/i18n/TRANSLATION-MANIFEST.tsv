@@ -1,0 +1,27 @@
+key	vi	missing	route	owner	status	note
+contact.call.label	Gọi Gcalls	en,th,ja,ko,zh	all 38 routes (floating contact)	Gcalls (chủ site)	vi-live	hotline number is data, not a translatable string
+contact.call.short	Gọi ngay	en,th,ja,ko,zh	all 38 routes (floating contact)	Gcalls (chủ site)	vi-live	hotline number is data, not a translatable string
+contact.call.aria	Gọi hotline Gcalls 028 7302 5469	en,th,ja,ko,zh	all 38 routes (floating contact)	Gcalls (chủ site)	vi-live	hotline number is data, not a translatable string
+contact.messenger.label	Nhắn Messenger	en,th,ja,ko,zh	all 38 routes (floating contact)	Gcalls (chủ site)	vi-live	hotline number is data, not a translatable string
+contact.messenger.short	Messenger	en,th,ja,ko,zh	all 38 routes (floating contact)	Gcalls (chủ site)	vi-live	hotline number is data, not a translatable string
+contact.messenger.aria	Nhắn tin cho Gcalls qua Messenger (mở tab mới)	en,th,ja,ko,zh	all 38 routes (floating contact)	Gcalls (chủ site)	vi-live	hotline number is data, not a translatable string
+contact.group.aria	Liên hệ nhanh với Gcalls	en,th,ja,ko,zh	all 38 routes (floating contact)	Gcalls (chủ site)	vi-live	hotline number is data, not a translatable string
+contact.collapse	Thu gọn nút liên hệ	en,th,ja,ko,zh	all 38 routes (floating contact)	Gcalls (chủ site)	vi-live	hotline number is data, not a translatable string
+contact.expand	Mở nút liên hệ	en,th,ja,ko,zh	all 38 routes (floating contact)	Gcalls (chủ site)	vi-live	hotline number is data, not a translatable string
+lang.switcher.aria	Chọn ngôn ngữ	en,th,ja,ko,zh	header + mobile menu (switcher)	Gcalls (chủ site)	vi-ready	switcher renders only when ≥2 locales are public
+lang.current	Ngôn ngữ hiện tại	en,th,ja,ko,zh	header + mobile menu (switcher)	Gcalls (chủ site)	vi-ready	switcher renders only when ≥2 locales are public
+a11y.skipToContent	Bỏ qua để tới nội dung chính	en,th,ja,ko,zh	all routes	Gcalls (chủ site)	vi-ready	
+form.name	Họ và tên	en,th,ja,ko,zh	/lien-he/ (lead form, next lane)	Gcalls (chủ site)	vi-proposed	form not deployed; wording awaits owner approval
+form.company	Tên công ty	en,th,ja,ko,zh	/lien-he/ (lead form, next lane)	Gcalls (chủ site)	vi-proposed	form not deployed; wording awaits owner approval
+form.phone	Số điện thoại	en,th,ja,ko,zh	/lien-he/ (lead form, next lane)	Gcalls (chủ site)	vi-proposed	form not deployed; wording awaits owner approval
+form.interest	Sản phẩm quan tâm	en,th,ja,ko,zh	/lien-he/ (lead form, next lane)	Gcalls (chủ site)	vi-proposed	form not deployed; wording awaits owner approval
+form.consent	Tôi đồng ý với Chính sách bảo mật	en,th,ja,ko,zh	/lien-he/ (lead form, next lane)	Gcalls (chủ site) + pháp lý	vi-proposed	LEGAL — never translate without owner/legal approval
+form.privacyLink	Chính sách bảo mật	en,th,ja,ko,zh	/lien-he/ (lead form, next lane)	Gcalls (chủ site) + pháp lý	vi-proposed	LEGAL — privacy page is 404 today
+form.submit	Gửi yêu cầu tư vấn	en,th,ja,ko,zh	/lien-he/ (lead form, next lane)	Gcalls (chủ site)	vi-proposed	form not deployed; wording awaits owner approval
+form.sending	Đang gửi…	en,th,ja,ko,zh	/lien-he/ (lead form, next lane)	Gcalls (chủ site)	vi-proposed	form not deployed; wording awaits owner approval
+form.success	Cảm ơn bạn. Gcalls sẽ liên hệ lại sớm.	en,th,ja,ko,zh	/lien-he/ (lead form, next lane)	Gcalls (chủ site)	vi-proposed	form not deployed; wording awaits owner approval
+form.error.required	Vui lòng điền trường này.	en,th,ja,ko,zh	/lien-he/ (lead form, next lane)	Gcalls (chủ site)	vi-proposed	form not deployed; wording awaits owner approval
+form.error.phone	Số điện thoại chưa đúng định dạng.	en,th,ja,ko,zh	/lien-he/ (lead form, next lane)	Gcalls (chủ site)	vi-proposed	form not deployed; wording awaits owner approval
+form.error.consent	Vui lòng đồng ý với Chính sách bảo mật.	en,th,ja,ko,zh	/lien-he/ (lead form, next lane)	Gcalls (chủ site)	vi-proposed	form not deployed; wording awaits owner approval
+form.error.generic	Chưa gửi được. Vui lòng thử lại hoặc gọi hotline.	en,th,ja,ko,zh	/lien-he/ (lead form, next lane)	Gcalls (chủ site)	vi-proposed	form not deployed; wording awaits owner approval
+form.error.rateLimited	Bạn đã gửi quá nhiều lần. Vui lòng thử lại sau ít phút.	en,th,ja,ko,zh	/lien-he/ (lead form, next lane)	Gcalls (chủ site)	vi-proposed	form not deployed; wording awaits owner approval

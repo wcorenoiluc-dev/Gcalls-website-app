@@ -74,3 +74,14 @@ export function localizePath(basePath: string, code: LocaleCode): string {
 }
 
 export const PUBLIC_LOCALES = (): LocaleDef[] => LOCALES.filter((l) => l.public)
+
+/** Polylang language slug for a locale ('vi', 'en', …, 'zh-hans'). */
+export function polylangSlug(code: LocaleCode): string {
+  const { prefix } = getLocale(code)
+  return prefix ? prefix.slice(1) : code
+}
+
+/** Locale of the page currently open in the browser ('vi' off-browser). */
+export function currentLocale(): LocaleCode {
+  return typeof window === 'undefined' ? DEFAULT_LOCALE : resolveLocale(window.location.pathname)
+}

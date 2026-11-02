@@ -7,6 +7,7 @@ import { leadCtaHref } from '@/lib/leads/ctaLink'
 import { GcallsLogo } from '@/components/brand/GcallsLogo'
 import { DesktopNav } from './DesktopNav'
 import { MobileMenu } from './MobileMenu'
+import { LanguageSwitcher } from './LanguageSwitcher'
 import { useAdminBarOffset } from './useAdminBarOffset'
 
 /**
@@ -53,6 +54,7 @@ export function Header() {
           <DesktopNav />
 
           <div className="flex items-center gap-3">
+            <LanguageSwitcher variant="desktop" />
             <Link
               {...ctaAttrs('primary')}
               /* Carries conversion context so a header lead is attributed to

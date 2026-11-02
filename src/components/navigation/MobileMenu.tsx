@@ -5,6 +5,7 @@ import { ctaAttrs } from '@/components/common/Button'
 import { CONTACT, NAV_GROUPS, PRIMARY_CTA } from '@/config/navigation'
 import { leadCtaHref } from '@/lib/leads/ctaLink'
 import { useAdminBarOffset } from './useAdminBarOffset'
+import { LanguageSwitcher } from './LanguageSwitcher'
 
 /**
  * Mobile navigation panel.
@@ -283,6 +284,8 @@ export function MobileMenu({ open, onClose, triggerRef }: MobileMenuProps) {
               {CONTACT.phone}
             </a>
           </div>
+
+          <LanguageSwitcher variant="mobile" onNavigate={onClose} />
         </div>
       </div>
     </div>
