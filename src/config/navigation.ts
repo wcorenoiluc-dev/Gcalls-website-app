@@ -183,6 +183,13 @@ export const CONTACT = {
    * everywhere, while `phone` below keeps the domestic display format.
    */
   phoneHref: 'tel:+842873025469',
+  /**
+   * Official Fanpage and its Messenger short link (owner-supplied 2026-11-02).
+   * m.me resolves to page id 969393256531582 = facebook.com/gcallsvietnam/.
+   * Plain links only: no Facebook SDK, chat plugin or pixel is loaded.
+   */
+  fanpage: 'https://www.facebook.com/gcallsvietnam/',
+  messengerHref: 'https://m.me/gcallsvietnam',
 } as const
 
 /* ------------------------------------------------------------------ *

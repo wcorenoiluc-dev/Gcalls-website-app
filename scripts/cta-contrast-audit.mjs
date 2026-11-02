@@ -155,8 +155,22 @@ const inspect = () => {
       const tr = range.getBoundingClientRect()
       const cx = tr.left + tr.width / 2, cy = tr.top + tr.height / 2
       if (cx >= 0 && cy >= 0 && cx < window.innerWidth && cy < window.innerHeight) {
-        const hit = document.elementFromPoint(cx, cy)
-        if (hit && hit !== el && !el.contains(hit) && !hit.contains(el)) overlay = hit.tagName + (hit.className ? '.' + String(hit.className).split(' ')[0] : '')
+        const covers = (h) => h && h !== el && !el.contains(h) && !h.contains(el)
+        const label = (h) => h.tagName + (h.className ? '.' + String(h.className).split(' ')[0] : '')
+        let hit = document.elementFromPoint(cx, cy)
+        // Fixed chrome (header, bottom contact bar) covers whatever scrolls under
+        // it at this instant. That is only a defect if the control can never be
+        // scrolled clear of it, so re-probe with the control centred; an overlay
+        // that still covers it there fails (control: --break-fixed-overlay).
+        const fixedAncestor = (h) => { for (let n = h; n && n !== document.body; n = n.parentElement) if (getComputedStyle(n).position === 'fixed') return true; return false }
+        if (covers(hit) && fixedAncestor(hit)) {
+          const y0 = window.scrollY
+          el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' })
+          const r2 = range.getBoundingClientRect()
+          hit = document.elementFromPoint(r2.left + r2.width / 2, r2.top + r2.height / 2)
+          window.scrollTo(0, y0)
+        }
+        if (covers(hit)) overlay = label(hit)
       }
     }
     const svgs = [...el.querySelectorAll('svg')]
@@ -208,6 +222,10 @@ const results = []
 let liveVersion = null
 for (const vp of VIEWPORTS) {
   const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1 })
+  // Negative control for the fixed-chrome re-probe: an inescapable fixed overlay
+  // must still fail every probed control. (Content trapped under the contact bar
+  // at the page end is guarded by contact-widget-audit --break=no-spacer.)
+  if (flag('--break-fixed-overlay')) await ctx.addInitScript(`addEventListener('DOMContentLoaded', () => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;z-index:2147483646;background:transparent'; document.body.appendChild(d) })`)
   const page = await ctx.newPage()
   for (const route of routes) {
     const url = BASE.replace(/\/$/, '') + route

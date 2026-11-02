@@ -3,6 +3,7 @@ import { Outlet } from 'react-router'
 import { Header } from '@/components/navigation/Header'
 import { Footer } from '@/components/layout/Footer'
 import { ScrollManager, Seo } from '@/components/common/Seo'
+import { FloatingContact } from '@/components/contact/FloatingContact'
 
 /**
  * Shared chrome for every route: header, routed page, footer.
@@ -38,6 +39,8 @@ export function SiteLayout({ children }: { children?: ReactNode } = {}) {
       </main>
 
       <Footer />
+
+      <FloatingContact />
     </div>
   )
 }
