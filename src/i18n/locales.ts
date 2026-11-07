@@ -20,7 +20,7 @@ export interface LocaleDef {
   bcp47: string
   /** URL prefix without trailing slash; '' for the default language at root. */
   prefix: string
-  /** Label shown in the language switcher. */
+  /** Short code shown in the language switcher (VI, EN, …). */
   label: string
   /** Full language name in that language (accessible name of the option). */
   name: string
@@ -33,10 +33,10 @@ export const DEFAULT_LOCALE: LocaleCode = 'vi'
 export const LOCALES: readonly LocaleDef[] = [
   { code: 'vi', wpLocale: 'vi', bcp47: 'vi', prefix: '', label: 'VI', name: 'Tiếng Việt', public: true },
   { code: 'en', wpLocale: 'en_US', bcp47: 'en', prefix: '/en', label: 'EN', name: 'English', public: false },
-  { code: 'th', wpLocale: 'th', bcp47: 'th', prefix: '/th', label: 'TH', name: 'ภาษาไทย', public: false },
-  { code: 'ja', wpLocale: 'ja', bcp47: 'ja', prefix: '/ja', label: '日本語', name: '日本語', public: false },
-  { code: 'ko', wpLocale: 'ko_KR', bcp47: 'ko', prefix: '/ko', label: '한국어', name: '한국어', public: false },
-  { code: 'zh', wpLocale: 'zh_CN', bcp47: 'zh-Hans', prefix: '/zh-hans', label: '简体中文', name: '简体中文', public: false },
+  { code: 'th', wpLocale: 'th', bcp47: 'th', prefix: '/th', label: 'TH', name: 'ไทย', public: false },
+  { code: 'ja', wpLocale: 'ja', bcp47: 'ja', prefix: '/ja', label: 'JA', name: '日本語', public: false },
+  { code: 'ko', wpLocale: 'ko_KR', bcp47: 'ko', prefix: '/ko', label: 'KO', name: '한국어', public: false },
+  { code: 'zh', wpLocale: 'zh_CN', bcp47: 'zh-Hans', prefix: '/zh-hans', label: 'ZH', name: '中文', public: false },
 ] as const
 
 export function getLocale(code: LocaleCode): LocaleDef {

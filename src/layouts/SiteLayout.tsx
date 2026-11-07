@@ -3,7 +3,6 @@ import { Outlet } from 'react-router'
 import { Header } from '@/components/navigation/Header'
 import { Footer } from '@/components/layout/Footer'
 import { ScrollManager, Seo } from '@/components/common/Seo'
-import { FloatingContact } from '@/components/contact/FloatingContact'
 
 /**
  * Shared chrome for every route: header, routed page, footer.
@@ -40,7 +39,9 @@ export function SiteLayout({ children }: { children?: ReactNode } = {}) {
 
       <Footer />
 
-      <FloatingContact />
+      {/* Call / Messenger buttons are rendered server-side by the plugin
+          (wp_footer) on every public page since 0.4.7, so they never depend
+          on this app mounting. See includes/class-react-shell-public-ui.php. */}
     </div>
   )
 }

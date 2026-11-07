@@ -66,10 +66,14 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME || '/
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 })
 if (LOGIN) {
   const p = await ctx.newPage()
-  await p.goto(`${BASE}/wp-login.php`)
-  await p.fill('#user_login', process.env.WP_USER || 'admin')
-  await p.fill('#user_pass', process.env.WP_PASS || 'password')
-  await Promise.all([p.waitForNavigation(), p.click('#wp-submit')])
+  await p.goto(`${BASE}/wp-login.php`, { timeout: 90000 })
+  // WordPress Playground auto-logs in on wp-login.php (302 + cookie); only a
+  // real login form needs filling.
+  if (await p.locator('#user_login').count()) {
+    await p.fill('#user_login', process.env.WP_USER || 'admin')
+    await p.fill('#user_pass', process.env.WP_PASS || 'password')
+    await Promise.all([p.waitForNavigation(), p.click('#wp-submit')])
+  }
   if (!(await ctx.cookies()).some((c) => c.name.startsWith('wordpress_logged_in'))) { console.error('login failed'); process.exit(2) }
   await p.close()
 }
@@ -109,7 +113,7 @@ async function inspect(page) {
     const logo = header && [...header.querySelectorAll('a[href]')].find((a) => shown(a) && (a.querySelector('img,svg') || /gcalls/i.test(a.getAttribute('aria-label') || '')))
     const navs = header ? [...header.querySelectorAll('nav')].filter((n) => !n.closest('[data-gcalls-lang]')) : []
     const navShown = navs.some((n) => shown(n) && n.querySelectorAll('a,button').length >= 3 && [...n.querySelectorAll('a,button')].some(shown))
-    const toggles = header ? [...header.querySelectorAll('button[aria-haspopup="dialog"], [data-gcalls-nav-toggle], button[data-gcalls-menu-fallback]')] : []
+    const toggles = header ? [...header.querySelectorAll('button[aria-haspopup="dialog"], [data-gcalls-nav-toggle], [data-gcalls-menu-fallback]')] : []
     const toggleShown = toggles.some(shown)
     const toggleSize = toggles.filter(shown).map(rect)[0] || null
     const lang = document.querySelector('[data-gcalls-lang]')
@@ -131,6 +135,14 @@ async function inspect(page) {
       adminBar: barBottom, headerTop,
       headerClear: !barBottom || headerTop === null || headerTop >= barBottom - 1,
       overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
+      // Header content must fit its own bar (fixed headers do not widen the page).
+      headerOverflow: (() => {
+        const inner = header && (header.querySelector('.gcalls-header__inner, .gcalls-boot__inner') || header.firstElementChild)
+        if (!inner) return false
+        const box = inner.getBoundingClientRect()
+        return inner.scrollWidth > inner.clientWidth + 1 ||
+          [...inner.querySelectorAll('a,button,summary')].filter(shown).some((el) => { const r = el.getBoundingClientRect(); return !el.closest('[data-gcalls-lang-list],.gcalls-nav__panel,[hidden]') && (r.right > box.right + 1 || r.left < box.left - 1) && getComputedStyle(el.closest('.gcalls-nav') || el).position !== 'absolute' })
+      })(),
     }
   }, { TEL, MSG })
 }
@@ -139,7 +151,9 @@ async function switcherBehaviour(page) {
   const trigger = page.locator('[data-gcalls-lang] [data-gcalls-lang-trigger]').first()
   if (!(await trigger.count()) || !(await trigger.isVisible())) return { ok: false, why: 'no visible trigger' }
   // Keyboard reachability: Tab from the top of the document must land on it.
-  await page.evaluate(() => { document.activeElement && document.activeElement.blur(); window.scrollTo(0, 0) })
+  // Start sequential focus at the top of the document (a route may have moved
+  // focus into <main>, which is correct a11y behaviour, not a header defect).
+  await page.evaluate(() => { window.scrollTo(0, 0); const h = document.documentElement; h.setAttribute('tabindex', '-1'); h.focus(); h.removeAttribute('tabindex') })
   await page.keyboard.press('Tab') // skip link
   let reached = false
   for (let i = 0; i < 40 && !reached; i++) {
@@ -227,7 +241,12 @@ async function check(path, kind, width, fault = null) {
   const url = BASE + path + (path.includes('?') ? '&' : '?') + 'gcalls-ui-audit=047'
   // DOMContentLoaded waits for module scripts, so a delayed bundle would also
   // delay a 'domcontentloaded' goto — measure from the first byte instead.
-  await page.goto(url, { waitUntil: earlyAt ? 'commit' : 'load' })
+  try {
+    await page.goto(url, { waitUntil: earlyAt ? 'commit' : 'load', timeout: 90000 })
+  } catch {
+    // One retry for a slow host (the Playground fixture under load); a second failure is a real failure.
+    await page.goto(url, { waitUntil: earlyAt ? 'commit' : 'load', timeout: 90000 })
+  }
   if (earlyAt) await page.waitForSelector('body', { state: 'attached' })
   await page.waitForTimeout(earlyAt || 1200)
   const s = await inspect(page)
@@ -244,6 +263,7 @@ async function check(path, kind, width, fault = null) {
   if (s.contactCount > 1) problems.push(`contact-rendered-${s.contactCount}x`)
   if (!s.headerClear) problems.push(`under-admin-bar(${s.headerTop}<${s.adminBar})`)
   if (s.overflowX) problems.push('overflow-x')
+  if (s.headerOverflow) problems.push('header-overflow')
   let sw = null, esc = null
   if (!fault && (width === 390 || width === 1440)) {
     if (!problems.includes('lang-switcher')) { sw = await switcherBehaviour(page); if (!sw.ok) problems.push('lang-behaviour:' + JSON.stringify(sw)) }

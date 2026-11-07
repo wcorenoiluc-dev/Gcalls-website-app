@@ -26,7 +26,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 <?php wp_head(); ?>
 </head>
 <body class="gcalls-react-shell" data-route="<?php echo esc_attr( $config['routePath'] ); ?>">
-<div id="root"></div>
+<div id="root"><?php
+	/*
+	 * Pre-mount header (0.4.7): logo, menu and language switcher in plain
+	 * HTML, replaced by React's own header the moment the app renders. If
+	 * the bundle is slow, missing or throws first, the visitor still has a
+	 * header — never a blank or logo-only bar.
+	 */
+	echo class_exists( 'Gcalls_React_Shell_Public_UI' ) ? Gcalls_React_Shell_Public_UI::boot_header_markup() : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+?></div>
 <script>
 	window.__GCALLS_SHELL_CONFIG__ = <?php echo wp_json_encode( $config ); ?>;
 </script>

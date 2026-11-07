@@ -21,6 +21,8 @@ export const vi = {
   // Language switcher (Shell i18n foundation)
   'lang.switcher.aria': 'Chọn ngôn ngữ',
   'lang.current': 'Ngôn ngữ hiện tại',
+  'lang.pending': 'Đang cập nhật',
+  'lang.menu.fallback': 'Mở menu',
 
   // Chrome
   'a11y.skipToContent': 'Bỏ qua để tới nội dung chính',

@@ -1,0 +1,320 @@
+/*
+ * Gcalls React Shell 0.4.7 — site-wide public UI (contact widget, theme-page
+ * language switcher, pre-mount header). Loaded on every public page, Shell
+ * and theme alike. Plain CSS with its own class names: it does not depend on
+ * the Tailwind bundle, and it never uses the generic `.hidden` utility name.
+ * Breakpoints: 48rem = the Shell's md; 1024px = the theme header's desktop.
+ */
+
+.gcalls-contact,
+.gcalls-contact *,
+.gcalls-lang,
+.gcalls-lang *,
+.gcalls-boot,
+.gcalls-boot * {
+	box-sizing: border-box;
+}
+
+.gcalls-contact,
+.gcalls-lang,
+.gcalls-boot {
+	font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	line-height: 1.4;
+}
+
+.gcalls-fc__icon { width: 24px; height: 24px; display: block; }
+.gcalls-fc__icon--lg { width: 28px; height: 28px; }
+.gcalls-fc__icon--sm { width: 20px; height: 20px; }
+
+.gcalls-contact a:focus-visible,
+.gcalls-contact button:focus-visible,
+.gcalls-lang a:focus-visible,
+.gcalls-lang button:focus-visible,
+.gcalls-boot a:focus-visible,
+.gcalls-boot summary:focus-visible {
+	outline: 3px solid #1a1033;
+	outline-offset: 2px;
+}
+
+/* ── Contact: desktop cluster (>= 48rem) ─────────────────────────────── */
+.gcalls-floating-contact {
+	position: fixed;
+	right: 20px;
+	bottom: 20px;
+	z-index: 40;
+	display: none;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 12px;
+}
+
+.gcalls-fc__item { position: relative; display: flex; align-items: center; }
+
+.gcalls-contact a.gcalls-fc__btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 9999px;
+	text-decoration: none;
+	transition: transform 150ms ease;
+}
+.gcalls-contact a.gcalls-fc__btn:hover { transform: scale(1.05); }
+
+.gcalls-contact a.gcalls-fc__btn--primary {
+	background: #673ab7;
+	color: #ffffff;
+	box-shadow: 0 8px 24px rgba(76, 29, 149, 0.35);
+}
+.gcalls-contact a.gcalls-fc__btn--light {
+	background: #ffffff;
+	color: #673ab7;
+	box-shadow: 0 0 0 1px rgba(103, 58, 183, 0.25), 0 8px 24px rgba(76, 29, 149, 0.22);
+}
+
+.gcalls-fc__label {
+	position: absolute;
+	right: 100%;
+	top: 50%;
+	transform: translateY(-50%);
+	margin-right: 12px;
+	white-space: nowrap;
+	border-radius: 8px;
+	background: #1a1033;
+	color: #ffffff;
+	padding: 6px 12px;
+	font-size: 14px;
+	font-weight: 600;
+	opacity: 0;
+	pointer-events: none;
+	box-shadow: 0 10px 15px rgba(0, 0, 0, 0.12);
+	transition: opacity 150ms ease;
+}
+.gcalls-fc__btn:hover + .gcalls-fc__label,
+.gcalls-fc__btn:focus-visible + .gcalls-fc__label { opacity: 1; }
+
+.gcalls-contact button.gcalls-fc__toggle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 9999px;
+	background: #ffffff;
+	color: #4c1d95;
+	cursor: pointer;
+	box-shadow: 0 0 0 1px rgba(103, 58, 183, 0.25), 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.gcalls-contact button.gcalls-fc__toggle[hidden] { display: none; }
+.gcalls-fc__when-collapsed { display: none; }
+.gcalls-contact[data-collapsed='true'] .gcalls-fc__when-collapsed { display: block; }
+.gcalls-contact[data-collapsed='true'] .gcalls-fc__when-open { display: none; }
+.gcalls-contact[data-collapsed='true'] [data-fc-link] { display: none; }
+
+/* ── Contact: mobile bar (< 48rem) ───────────────────────────────────── */
+.gcalls-contact-bar {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 40;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+	border-top: 1px solid rgba(103, 58, 183, 0.15);
+	background: rgba(255, 255, 255, 0.95);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+}
+.gcalls-contact a.gcalls-cb__btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 48px;
+	padding: 0 12px;
+	border-radius: 12px;
+	font-size: 15px;
+	font-weight: 700;
+	text-decoration: none;
+}
+.gcalls-contact a.gcalls-cb__btn--primary { background: #673ab7; color: #ffffff; }
+.gcalls-contact a.gcalls-cb__btn--light { background: #ffffff; color: #4c1d95; box-shadow: 0 0 0 1px rgba(103, 58, 183, 0.3); }
+.gcalls-contact[data-typing='true'] .gcalls-contact-bar { display: none; }
+
+.gcalls-contact-spacer { height: calc(72px + env(safe-area-inset-bottom, 0px)); }
+
+@media (min-width: 48rem) {
+	.gcalls-floating-contact { display: flex; }
+	.gcalls-contact-bar,
+	.gcalls-contact-spacer { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.gcalls-contact a.gcalls-fc__btn,
+	.gcalls-fc__label { transition: none; }
+	.gcalls-contact a.gcalls-fc__btn:hover { transform: none; }
+}
+
+@media print {
+	.gcalls-contact { display: none; }
+}
+
+/* ── Language switcher (theme + pre-mount header) ────────────────────── */
+.gcalls-lang { position: relative; flex: none; }
+.gcalls-lang[hidden] { display: none; }
+
+.gcalls-lang button.gcalls-lang__trigger {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	min-width: 44px;
+	height: 44px;
+	margin: 0;
+	padding: 0 8px;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: #4a2391;
+	font: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+}
+.gcalls-lang button.gcalls-lang__trigger:hover { background: #f5f1fc; }
+.gcalls-lang__icon { width: 17px; height: 17px; }
+.gcalls-lang__chevron { width: 14px; height: 14px; transition: transform 150ms ease; }
+.gcalls-lang__trigger[aria-expanded='true'] .gcalls-lang__chevron { transform: rotate(180deg); }
+
+.gcalls-lang ul.gcalls-lang__list {
+	position: absolute;
+	right: 0;
+	top: 100%;
+	z-index: 60;
+	width: 18rem;
+	margin: 8px 0 0;
+	padding: 8px;
+	list-style: none;
+	border-radius: 12px;
+	background: #ffffff;
+	box-shadow: 0 0 0 1px rgba(103, 58, 183, 0.15), 0 12px 32px rgba(30, 32, 38, 0.14);
+}
+.gcalls-lang ul.gcalls-lang__list[hidden] { display: none; }
+.gcalls-lang__list li { margin: 0; padding: 0; }
+
+.gcalls-lang .gcalls-lang__item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 44px;
+	margin: 0;
+	padding: 0 12px;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: #1e2026;
+	font: inherit;
+	font-size: 14px;
+	text-align: left;
+	text-decoration: none;
+}
+.gcalls-lang a.gcalls-lang__item.is-current { background: #f5f1fc; color: #4a2391; }
+/* Pending: no hover/press affordance that suggests it goes somewhere. */
+.gcalls-lang button.gcalls-lang__item.is-pending { color: #64748b; cursor: default; }
+.gcalls-lang__code { width: 2rem; flex: none; font-weight: 700; }
+.gcalls-lang__name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gcalls-lang__status {
+	flex: none;
+	border-radius: 9999px;
+	background: #f1f5f9;
+	color: #475569;
+	padding: 2px 8px;
+	font-size: 12px;
+	font-weight: 600;
+}
+.gcalls-lang__status--current { background: transparent; color: #4a2391; padding: 0; }
+
+@media (max-width: 639.98px) {
+	/* Full-width sheet under the header so it can never run off-screen. Both
+	 * hosts (theme header, pre-mount header) use backdrop-filter, which makes
+	 * the header the containing block of this fixed element. */
+	.gcalls-lang ul.gcalls-lang__list { position: fixed; left: 1rem; right: 1rem; width: auto; }
+}
+
+/* Placement inside the theme header (#gcalls-header, theme 0.8.8). */
+#gcalls-header .gcalls-lang { margin-left: auto; }
+@media (min-width: 1024px) {
+	#gcalls-header .gcalls-lang { order: 3; margin-left: 0; }
+	#gcalls-header .gcalls-nav { margin-left: auto; }
+}
+
+/* ── Pre-mount header (Shell routes, replaced by React on mount) ──────── */
+.gcalls-boot {
+	position: fixed;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	left: 0;
+	right: 0;
+	z-index: 50;
+	height: 65px;
+	background: rgba(255, 255, 255, 0.85);
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
+	border-bottom: 1px solid rgba(103, 58, 183, 0.1);
+}
+.gcalls-boot__inner {
+	max-width: 80rem;
+	height: 100%;
+	margin: 0 auto;
+	padding: 0 20px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.gcalls-boot__logo { display: inline-flex; flex: none; margin-right: auto; }
+.gcalls-boot__logo img { display: block; height: 44px; width: auto; max-width: 143px; }
+.gcalls-boot ul { list-style: none; margin: 0; padding: 0; }
+.gcalls-boot a { color: #1e2026; text-decoration: none; }
+.gcalls-boot__nav { display: none; }
+.gcalls-boot__nav ul { display: flex; align-items: center; gap: 2px; }
+.gcalls-boot__nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 8px; font-size: 14px; font-weight: 500; }
+.gcalls-boot__cta a { background: #673ab7; color: #ffffff; font-weight: 600; padding: 0 16px; border-radius: 12px; }
+.gcalls-boot__menu { position: static; }
+.gcalls-boot__menu[hidden] { display: none; }
+#gcalls-header .gcalls-boot__menu .gcalls-boot__panel { z-index: 60; }
+.gcalls-boot__toggle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 8px;
+	color: #673ab7;
+	cursor: pointer;
+	list-style: none;
+}
+.gcalls-boot__toggle::-webkit-details-marker { display: none; }
+.gcalls-boot__toggle-icon { width: 24px; height: 24px; }
+.gcalls-boot__panel {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 100%;
+	padding: 12px 20px 16px;
+	background: #ffffff;
+	box-shadow: 0 12px 24px rgba(30, 32, 38, 0.12);
+}
+.gcalls-boot__panel a { display: flex; align-items: center; min-height: 48px; font-size: 16px; }
+
+@media (min-width: 48rem) {
+	.gcalls-boot__nav { display: block; }
+	.gcalls-boot .gcalls-boot__menu { display: none; }
+}
+@media (min-width: 64rem) {
+	.gcalls-boot__inner { padding: 0 32px; }
+}

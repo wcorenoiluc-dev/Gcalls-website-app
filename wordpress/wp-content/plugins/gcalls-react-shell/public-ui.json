@@ -1,0 +1,103 @@
+{
+  "note": "Generated file — do not edit. Run: node wordpress/scripts/generate-public-ui.mjs",
+  "contact": {
+    "phone": "028 7302 5469",
+    "phoneHref": "tel:+842873025469",
+    "messengerHref": "https://m.me/gcallsvietnam"
+  },
+  "primaryCta": {
+    "label": "Đăng ký tư vấn",
+    "path": "/lien-he/"
+  },
+  "navGroups": [
+    {
+      "label": "Sản phẩm",
+      "path": "/san-pham/"
+    },
+    {
+      "label": "Giải pháp",
+      "path": "/giai-phap/"
+    },
+    {
+      "label": "Tích hợp",
+      "path": "/tich-hop/"
+    },
+    {
+      "label": "Theo ngành",
+      "path": "/nganh/"
+    },
+    {
+      "label": "Tài nguyên",
+      "path": "/tai-nguyen/"
+    },
+    {
+      "label": "Bảng giá",
+      "path": "/bang-gia/"
+    }
+  ],
+  "locales": [
+    {
+      "code": "vi",
+      "bcp47": "vi",
+      "prefix": "",
+      "label": "VI",
+      "name": "Tiếng Việt",
+      "public": true
+    },
+    {
+      "code": "en",
+      "bcp47": "en",
+      "prefix": "/en",
+      "label": "EN",
+      "name": "English",
+      "public": false
+    },
+    {
+      "code": "th",
+      "bcp47": "th",
+      "prefix": "/th",
+      "label": "TH",
+      "name": "ไทย",
+      "public": false
+    },
+    {
+      "code": "ja",
+      "bcp47": "ja",
+      "prefix": "/ja",
+      "label": "JA",
+      "name": "日本語",
+      "public": false
+    },
+    {
+      "code": "ko",
+      "bcp47": "ko",
+      "prefix": "/ko",
+      "label": "KO",
+      "name": "한국어",
+      "public": false
+    },
+    {
+      "code": "zh",
+      "bcp47": "zh-Hans",
+      "prefix": "/zh-hans",
+      "label": "ZH",
+      "name": "中文",
+      "public": false
+    }
+  ],
+  "strings": {
+    "contact.call.label": "Gọi Gcalls",
+    "contact.call.short": "Gọi ngay",
+    "contact.call.aria": "Gọi hotline Gcalls 028 7302 5469",
+    "contact.messenger.label": "Nhắn Messenger",
+    "contact.messenger.short": "Messenger",
+    "contact.messenger.aria": "Nhắn tin cho Gcalls qua Messenger (mở tab mới)",
+    "contact.group.aria": "Liên hệ nhanh với Gcalls",
+    "contact.collapse": "Thu gọn nút liên hệ",
+    "contact.expand": "Mở nút liên hệ",
+    "lang.switcher.aria": "Chọn ngôn ngữ",
+    "lang.current": "Ngôn ngữ hiện tại",
+    "lang.pending": "Đang cập nhật",
+    "lang.menu.fallback": "Mở menu"
+  }
+}

@@ -5,9 +5,10 @@
  *
  *   node scripts/i18n-contract.mjs
  *
- * The switcher (src/components/navigation/LanguageSwitcher.tsx) renders only
- * when alternatesFor(path).length >= 2, so asserting alternatesFor here is
- * asserting what the header and mobile menu show.
+ * Since 0.4.7 the switcher always renders (VI + the pending languages); what
+ * it LINKS is switcherEntries() — asserted here — and alternatesFor() still
+ * decides hreflang. Also checks that the plugin's PHP fallback constants and
+ * generated public-ui.json agree with the TS sources.
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -30,6 +31,7 @@ function load(rel) {
 
 const L = load('src/i18n/locales.ts')
 const R = load('src/i18n/routes.ts')
+const S = load('src/i18n/switcher.ts')
 let pass = 0
 const fails = []
 const eq = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); ok ? pass++ : fails.push(`${name}: got ${JSON.stringify(got)} want ${JSON.stringify(want)}`) }
@@ -48,12 +50,32 @@ eq('localize / ja', L.localizePath('/', 'ja'), '/ja/')
 eq('localize vi', L.localizePath('/blog/', 'vi'), '/blog/')
 eq('polylang slugs', ['vi', 'en', 'th', 'ja', 'ko', 'zh'].map(L.polylangSlug), ['vi', 'en', 'th', 'ja', 'ko', 'zh-hans'])
 eq('wp locales', L.LOCALES.map((l) => l.wpLocale), ['vi', 'en_US', 'th', 'ja', 'ko_KR', 'zh_CN'])
-eq('switcher labels', L.LOCALES.map((l) => l.label), ['VI', 'EN', 'TH', '日本語', '한국어', '简体中文'])
+eq('switcher labels', L.LOCALES.map((l) => l.label), ['VI', 'EN', 'TH', 'JA', 'KO', 'ZH'])
 
 // Production state: only Vietnamese public, no approved translation.
 eq('public locales', L.PUBLIC_LOCALES().map((l) => l.code), ['vi'])
 eq('registry empty', Object.keys(R.TRANSLATED_ROUTES).length, 0)
-for (const p of ['/', '/blog/', '/gcalls-plus-webphone/', '/lien-he/']) eq(`switcher hidden on ${p}`, R.alternatesFor(p).length < 2, true)
+for (const p of ['/', '/blog/', '/gcalls-plus-webphone/', '/lien-he/']) eq(`no hreflang alternates on ${p}`, R.alternatesFor(p).length < 2, true)
+// Switcher entries today: VI current (links to the page itself), 5 pending, no other link.
+for (const p of ['/', '/blog/', '/lien-he/']) {
+  const e = S.switcherEntries(p, 'vi')
+  eq(`switcher kinds ${p}`, e.map((x) => [x.locale.code, x.kind]), [['vi', 'current'], ['en', 'pending'], ['th', 'pending'], ['ja', 'pending'], ['ko', 'pending'], ['zh', 'pending']])
+  eq(`switcher vi href ${p}`, e[0].href, p)
+  eq(`switcher pending have no href ${p}`, e.filter((x) => x.kind === 'pending').some((x) => 'href' in x), false)
+}
+// On a hidden-locale URL (should never be linked, but can be typed) VI is still current.
+eq('hidden locale url keeps VI current', S.switcherEntries('/a/', 'en').find((x) => x.kind === 'current').locale.code, 'vi')
+eq('switcher names', L.LOCALES.map((l) => l.name), ['Tiếng Việt', 'English', 'ไทย', '日本語', '한국어', '中文'])
+
+// Plugin data: generated public-ui.json == TS sources; PHP fallback constants == generated data.
+const UI = JSON.parse(fs.readFileSync(path.join(ROOT, 'wordpress/wp-content/plugins/gcalls-react-shell/public-ui.json'), 'utf8'))
+eq('public-ui locales', UI.locales.map((l) => [l.code, l.label, l.name, l.public]), L.LOCALES.map((l) => [l.code, l.label, l.name, l.public]))
+eq('public-ui contact', [UI.contact.phoneHref, UI.contact.messengerHref], ['tel:+842873025469', 'https://m.me/gcallsvietnam'])
+const php = fs.readFileSync(path.join(ROOT, 'wordpress/wp-content/plugins/gcalls-react-shell/includes/class-react-shell-public-ui.php'), 'utf8')
+const phpConst = (n) => (php.match(new RegExp(`const ${n}\\s*=\\s*'([^']+)'`)) || [])[1]
+eq('php fallback phoneHref', phpConst('FALLBACK_PHONE_HREF'), UI.contact.phoneHref)
+eq('php fallback messenger', phpConst('FALLBACK_MESSENGER_HREF'), UI.contact.messengerHref)
+eq('php fallback phone', phpConst('FALLBACK_PHONE'), UI.contact.phone)
 eq('no fake translated path', R.translatedPath('/gcalls-plus-webphone/', 'en'), null)
 
 // Simulated future state: EN public + one approved translation, TH hidden with one.

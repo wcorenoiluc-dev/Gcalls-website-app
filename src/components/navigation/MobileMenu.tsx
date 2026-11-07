@@ -5,7 +5,6 @@ import { ctaAttrs } from '@/components/common/Button'
 import { CONTACT, NAV_GROUPS, PRIMARY_CTA } from '@/config/navigation'
 import { leadCtaHref } from '@/lib/leads/ctaLink'
 import { useAdminBarOffset } from './useAdminBarOffset'
-import { LanguageSwitcher } from './LanguageSwitcher'
 
 /**
  * Mobile navigation panel.
@@ -33,9 +32,11 @@ interface MobileMenuProps {
   onClose: () => void
   /** Toggle button, so focus can be restored to it on close. */
   triggerRef: React.RefObject<HTMLButtonElement | null>
+  /** True when the desktop nav is unusable: the panel then works at any width (header fail-safe). */
+  anyWidth?: boolean
 }
 
-export function MobileMenu({ open, onClose, triggerRef }: MobileMenuProps) {
+export function MobileMenu({ open, onClose, triggerRef, anyWidth = false }: MobileMenuProps) {
   const panelRef = useRef<HTMLDivElement>(null)
   // Hooks run before the `!open` early return; keeps the panel below the admin bar.
   const adminBarOffset = useAdminBarOffset()
@@ -125,7 +126,7 @@ export function MobileMenu({ open, onClose, triggerRef }: MobileMenuProps) {
     'focus-visible:outline-offset-2 focus-visible:outline-[#673ab7]'
 
   return (
-    <div className="md:hidden fixed inset-0 z-[60]" role="presentation" style={{ top: adminBarOffset }}>
+    <div className={`${anyWidth ? '' : 'md:hidden '}fixed inset-0 z-[60]`} data-gcalls-mobile-menu role="presentation" style={{ top: adminBarOffset }}>
       {/* Backdrop — blocks interaction with the page behind. */}
       <button
         type="button"
@@ -285,7 +286,6 @@ export function MobileMenu({ open, onClose, triggerRef }: MobileMenuProps) {
             </a>
           </div>
 
-          <LanguageSwitcher variant="mobile" onNavigate={onClose} />
         </div>
       </div>
     </div>

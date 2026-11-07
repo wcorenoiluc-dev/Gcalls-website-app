@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { MoreHorizontal, X } from 'lucide-react'
 import { Link } from 'react-router'
 import { ctaAttrs } from '@/components/common/Button'
@@ -7,7 +7,8 @@ import { leadCtaHref } from '@/lib/leads/ctaLink'
 import { GcallsLogo } from '@/components/brand/GcallsLogo'
 import { DesktopNav } from './DesktopNav'
 import { MobileMenu } from './MobileMenu'
-import { LanguageSwitcher } from './LanguageSwitcher'
+import { LanguageSwitcher, LanguageSwitcherFallback } from './LanguageSwitcher'
+import { SafeBoundary } from '@/components/common/SafeBoundary'
 import { useAdminBarOffset } from './useAdminBarOffset'
 
 /**
@@ -20,13 +21,63 @@ import { useAdminBarOffset } from './useAdminBarOffset'
  *  - dead `href="#"` links replaced with real routes (see config/navigation)
  *  - the mobile toggle now opens an actual panel
  *  - toggle grown to a 44x44 tap target (was ~38px)
+ *
+ * Fail-safe (0.4.7): the menu button is shown whenever the desktop nav is NOT
+ * actually usable — not rendered, threw, or has no box (hidden by a
+ * breakpoint, or by any third-party stylesheet that beats Tailwind's layered
+ * utilities). So "logo only" — no nav and no button — cannot happen, and in
+ * the normal state exactly one of the two shows. Measured on layout and then
+ * by a ResizeObserver on the nav (event-driven; no polling watchdog).
  */
+const MD = '(min-width: 48rem)'
+
+function navHasBox(el: Element | null): boolean {
+  if (!el) return false
+  const r = el.getBoundingClientRect()
+  if (r.width < 1 || r.height < 1) return false
+  const c = window.getComputedStyle(el)
+  return c.visibility !== 'hidden' && Number(c.opacity) > 0 && el.querySelectorAll('a,button').length >= 3
+}
+
+function useDesktopNavUsable(headerRef: React.RefObject<HTMLElement | null>) {
+  const [usable, setUsable] = useState(() => typeof window !== 'undefined' && !!window.matchMedia?.(MD).matches)
+  const [failed, setFailed] = useState(false)
+  const measure = useCallback(() => {
+    const nav = headerRef.current?.querySelector('[data-gcalls-desktop-nav]') ?? null
+    setUsable(!failed && navHasBox(nav))
+  }, [failed, headerRef])
+
+  useLayoutEffect(() => {
+    measure()
+    const nav = headerRef.current?.querySelector('[data-gcalls-desktop-nav]')
+    const ro = typeof ResizeObserver !== 'undefined' && nav ? new ResizeObserver(measure) : null
+    if (nav) ro?.observe(nav)
+    const mql = window.matchMedia?.(MD)
+    mql?.addEventListener?.('change', measure)
+    window.addEventListener('resize', measure)
+    return () => {
+      ro?.disconnect()
+      mql?.removeEventListener?.('change', measure)
+      window.removeEventListener('resize', measure)
+    }
+  }, [measure, headerRef])
+
+  return { usable: usable && !failed, onNavError: () => setFailed(true) }
+}
+
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
+  const { usable: navUsable, onNavError } = useDesktopNavUsable(headerRef)
   // Logged-in editors: sit below the WordPress admin bar instead of under it.
   const adminBarOffset = useAdminBarOffset()
+
+  // The desktop nav came back (e.g. resized to desktop): the panel is redundant.
+  useEffect(() => {
+    if (navUsable) setMobileOpen(false)
+  }, [navUsable])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -37,6 +88,8 @@ export function Header() {
   return (
     <>
       <header
+        ref={headerRef}
+        data-gcalls-menu-mode={navUsable ? 'desktop' : 'button'}
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-200"
         data-admin-bar-offset={adminBarOffset || undefined}
         style={{
@@ -51,10 +104,14 @@ export function Header() {
         <div className="max-w-7xl mx-auto px-5 lg:px-8 h-16 flex items-center justify-between gap-3">
           <GcallsLogo variant="header" />
 
-          <DesktopNav />
+          <SafeBoundary onError={onNavError}>
+            <DesktopNav />
+          </SafeBoundary>
 
-          <div className="flex items-center gap-3">
-            <LanguageSwitcher variant="desktop" />
+          <div className="flex items-center gap-2 lg:gap-3">
+            <SafeBoundary fallback={<LanguageSwitcherFallback />}>
+              <LanguageSwitcher />
+            </SafeBoundary>
             <Link
               {...ctaAttrs('primary')}
               /* Carries conversion context so a header lead is attributed to
@@ -74,9 +131,12 @@ export function Header() {
             <button
               ref={toggleRef}
               type="button"
-              className="md:hidden w-11 h-11 -mr-2 flex items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#673ab7]"
+              data-gcalls-menu-fallback={navUsable ? undefined : ''}
+              className="w-11 h-11 -mr-2 flex items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#673ab7]"
               onClick={() => setMobileOpen((value) => !value)}
-              style={{ color: '#673ab7' }}
+              // Inline display: derived from the nav's real box, and not
+              // overridable by a stray stylesheet (no !important needed).
+              style={{ color: '#673ab7', display: navUsable ? 'none' : 'flex' }}
               aria-expanded={mobileOpen}
               aria-haspopup="dialog"
               aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}
@@ -91,6 +151,7 @@ export function Header() {
         open={mobileOpen}
         onClose={() => setMobileOpen(false)}
         triggerRef={toggleRef}
+        anyWidth={!navUsable}
       />
     </>
   )

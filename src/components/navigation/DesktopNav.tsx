@@ -1,3 +1,4 @@
+import { maybeFault } from '@/lib/faults'
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { ArrowRight, ChevronDown } from 'lucide-react'
 import { Link, useLocation } from 'react-router'
@@ -257,6 +258,7 @@ function NavDropdown({
 }
 
 export function DesktopNav() {
+  maybeFault('desktop-nav')
   const { pathname } = useLocation()
   const navRef = useRef<HTMLElement>(null)
   const buttonRefs = useRef<Record<string, HTMLButtonElement | null>>({})

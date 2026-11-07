@@ -49,6 +49,11 @@ class Gcalls_React_Shell {
 	 * the competing rule from pages that do not need it. Both are applied:
 	 * this dequeues the handle, buttons.css is the defence in depth.
 	 */
+	/** True while this request is being answered with the Shell document (used by the public UI). */
+	public static function is_serving_shell() {
+		return self::$serving_shell;
+	}
+
 	public static function dequeue_theme_styles() {
 		if ( ! self::$serving_shell ) {
 			return;
