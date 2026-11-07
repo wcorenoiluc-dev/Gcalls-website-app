@@ -72,7 +72,10 @@ if (LOGIN) {
   if (await p.locator('#user_login').count()) {
     await p.fill('#user_login', process.env.WP_USER || 'admin')
     await p.fill('#user_pass', process.env.WP_PASS || 'password')
-    await Promise.all([p.waitForNavigation(), p.click('#wp-submit')])
+    await p.click('#wp-submit')
+    // Wait for the auth cookie itself, not a navigation event (a slow or very
+    // fast redirect makes waitForNavigation flaky).
+    for (let i = 0; i < 90 && !(await ctx.cookies()).some((c) => c.name.startsWith('wordpress_logged_in')); i++) await p.waitForTimeout(1000)
   }
   if (!(await ctx.cookies()).some((c) => c.name.startsWith('wordpress_logged_in'))) { console.error('login failed'); process.exit(2) }
   await p.close()
@@ -247,8 +250,16 @@ async function check(path, kind, width, fault = null) {
     // One retry for a slow host (the Playground fixture under load); a second failure is a real failure.
     await page.goto(url, { waitUntil: earlyAt ? 'commit' : 'load', timeout: 90000 })
   }
-  if (earlyAt) await page.waitForSelector('body', { state: 'attached' })
-  await page.waitForTimeout(earlyAt || 1200)
+  if (earlyAt) {
+    // HTML fully parsed (readyState 'interactive' precedes module-script
+    // execution), i.e. what a visitor has while the bundle is still missing.
+    await page.waitForFunction(() => document.readyState !== 'loading', null, { timeout: 90000 })
+    await page.waitForTimeout(300)
+    const mounted = await page.evaluate(() => !document.querySelector('[data-gcalls-boot-header]') && !!document.querySelector('#root header'))
+    if (mounted && fault === 'slow-hydration') console.log(`note: React already mounted during slow-hydration check on ${path}@${width}`)
+  } else {
+    await page.waitForTimeout(1200)
+  }
   const s = await inspect(page)
   const faultState = !!fault
   const problems = []
