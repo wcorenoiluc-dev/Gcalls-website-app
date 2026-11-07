@@ -90,7 +90,7 @@ export function Header() {
       <header
         ref={headerRef}
         data-gcalls-menu-mode={navUsable ? 'desktop' : 'button'}
-        className="fixed top-0 left-0 right-0 z-50 transition-all duration-200"
+        className="fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow] duration-200"
         data-admin-bar-offset={adminBarOffset || undefined}
         style={{
           top: adminBarOffset,
