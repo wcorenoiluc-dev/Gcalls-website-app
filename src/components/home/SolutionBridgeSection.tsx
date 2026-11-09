@@ -150,6 +150,7 @@ export function SolutionBridgeSection() {
               </a>
 
               <Link
+                data-cta-id="home_solution_consultation"
                 to={leadCtaHref({ intent: "consultation", source: "consultation" })}
                 className="text-xs font-semibold underline underline-offset-4 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 style={{ color: "rgba(255,255,255,0.72)" }}

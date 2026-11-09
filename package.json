@@ -59,6 +59,7 @@
     "test:blog-loading": "node scripts/blog-loading-ui-audit.mjs",
     "test:media-contract": "node scripts/media-contract-audit.mjs",
     "test:visual-sites": "node scripts/visual-render-site-inventory.mjs",
+    "test:measurement": "node scripts/measurement-datalayer-audit.mjs",
     "test:media-manifest": "node scripts/media-manifest-guard.mjs",
     "test:media-controls": "node scripts/media-negative-controls.mjs",
     "test:blog-pagination": "node scripts/blog-pagination-contract.mjs",

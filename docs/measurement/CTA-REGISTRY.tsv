@@ -1,0 +1,22 @@
+# Gcalls CTA registry — the identifiers GA4 reports on.
+# Generated 2026-11-09. Status vocabulary (deliberately strict):
+#   authored_built  data-cta-id is in src/, present in the built bundle, NOT yet deployed to gcalls.co
+#   derived_tested  no data-cta-id; the plugin derives this id, proven by scripts/measurement-datalayer-audit.mjs
+#   pending         the id below is the agreed TARGET; today the plugin derives a different, longer id
+# "verified_at" means verified by the named guard, NOT verified live. Nothing here is live yet.
+cta_id	page	location	visible_text	destination	event	status	verified_at
+home_hero_demo	/	home_hero	Đăng ký demo (editable in Content Studio)	/lien-he/?intent=demo&source=consultation&product=Gcalls+Plus+Webphone	cta_click	authored_built	2026-11-09
+home_hero_explore_webphone	/	home_hero	Khám phá Webphone (editable in Content Studio)	/gcalls-plus-webphone/	cta_click	authored_built	2026-11-09
+home_solution_consultation	/	home_solution_bridge	Đăng ký tư vấn	/lien-he/?intent=consultation&source=consultation	cta_click	authored_built	2026-11-09
+home_integration_demo	/	home_integrations	Đăng ký demo	/lien-he/?intent=demo&source=consultation	cta_click	authored_built	2026-11-09
+home_integration_consultation	/	home_integrations	Đăng ký tư vấn	/lien-he/?intent=integration&source=consultation	cta_click	authored_built	2026-11-09
+home_final_demo	/	home_final_cta	Đăng ký demo	/lien-he/?intent=demo&source=consultation	cta_click	authored_built	2026-11-09
+home_final_consultation	/	home_final_cta	Đăng ký tư vấn	/lien-he/?intent=consultation&source=consultation	cta_click	authored_built	2026-11-09
+header_consultation	*	header	Đăng ký tư vấn	/lien-he/?intent=consultation&source=header	cta_click	derived_tested	2026-11-09
+floating_phone	*	floating_contact_dock	Gọi ngay	tel:+842873025469	phone_click	derived_tested	2026-11-09
+floating_messenger	*	floating_contact_dock	Messenger	https://m.me/gcallsvietnam	messenger_click	derived_tested	2026-11-09
+contact_phone	/lien-he/	contact_body	(to confirm)	tel:+842873025469	phone_click	pending	
+contact_messenger	/lien-he/	contact_body	(to confirm)	https://m.me/gcallsvietnam	messenger_click	pending	
+product_demo	product pages	product_cta_band	Đăng ký demo	/lien-he/?intent=demo&source=<product>	cta_click	pending	
+product_consultation	product pages	product_cta_band	Đăng ký tư vấn	/lien-he/?intent=consultation&source=<product>	cta_click	pending	
+blog_end_consultation	blog posts	post_end_cta	Đăng ký tư vấn	/lien-he/?intent=consultation&source=blog-<category>	cta_click	pending	

@@ -486,7 +486,7 @@ export function IntegrationCtaSection() {
               {content.ctaDescription}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link {...ctaAttrs('light')} to={leadCtaHref({ intent: 'demo', source: 'consultation' })}
+              <Link {...ctaAttrs('light')} data-cta-id="home_integration_demo" to={leadCtaHref({ intent: 'demo', source: 'consultation' })}
                 className="flex items-center gap-2.5 px-8 py-4 rounded-2xl font-bold text-sm transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 style={{ background: "#fff", color: "#673ab7", boxShadow: "0 4px 24px rgba(0,0,0,0.18)" }}
                 onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)"; (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 32px rgba(0,0,0,0.22)"; }}
@@ -494,7 +494,7 @@ export function IntegrationCtaSection() {
               >
                 <Phone size={15} aria-hidden="true" />{" "}{content.ctaPrimaryLabel}
               </Link>
-              <Link {...ctaAttrs('outline-dark')} to={leadCtaHref({ intent: 'integration', source: 'consultation' })}
+              <Link {...ctaAttrs('outline-dark')} data-cta-id="home_integration_consultation" to={leadCtaHref({ intent: 'integration', source: 'consultation' })}
                 className="flex items-center gap-2.5 px-8 py-4 rounded-2xl font-bold text-sm transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 style={{ background: "rgba(255,255,255,0.15)", color: "#fff", border: "1.5px solid rgba(255,255,255,0.30)" }}
                 onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.22)"}

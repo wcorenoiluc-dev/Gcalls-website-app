@@ -1,0 +1,217 @@
+<?php
+/**
+ * Emits the GTM container and the page-context dataLayer on public pages.
+ *
+ * ONE CONTAINER, ONE LOAD
+ * -----------------------
+ * gcalls.co renders public HTML from two engines — the React Shell for the 37
+ * marketing routes and the theme for the blog and everything else — but both
+ * run through `wp_head`, so loading GTM here loads it exactly once on both and
+ * guarantees they report into the same container. Nothing in the React bundle
+ * loads a tag of its own, by design; see docs/measurement/MEASUREMENT-REGISTER.md.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+class Gcalls_Measurement {
+
+	/** Printed in `wp_head`, so it must be resolved before `wp_body_open` reads it. */
+	private static ?bool $should_emit = null;
+
+	public static function init(): void {
+		add_action( 'wp_head', array( __CLASS__, 'print_head' ), 1 );
+		add_action( 'wp_body_open', array( __CLASS__, 'print_noscript' ), 1 );
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
+	}
+
+	/**
+	 * Whether this request is a public page view worth measuring.
+	 *
+	 * Deliberately conservative: anything that is not unmistakably a human
+	 * loading a public page gets no tag. Note that 404s DO emit — a visitor
+	 * landing on a dead URL from an old Fanpage link is exactly the traffic the
+	 * redirect work needs to be able to see.
+	 */
+	public static function should_emit(): bool {
+		if ( null !== self::$should_emit ) {
+			return self::$should_emit;
+		}
+
+		$emit = true;
+
+		if ( '' === Gcalls_Measurement_Settings::container_id() ) {
+			$emit = false;
+		} elseif ( is_admin() || is_feed() || is_robots() || is_trackback() ) {
+			$emit = false;
+		} elseif ( ( defined( 'DOING_AJAX' ) && DOING_AJAX )
+			|| ( defined( 'DOING_CRON' ) && DOING_CRON )
+			|| ( defined( 'REST_REQUEST' ) && REST_REQUEST )
+			|| ( defined( 'WP_CLI' ) && WP_CLI )
+			|| ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST ) ) {
+			$emit = false;
+		} elseif ( function_exists( 'is_preview' ) && ( is_preview() || is_customize_preview() ) ) {
+			$emit = false;
+		} elseif ( is_user_logged_in() && ! Gcalls_Measurement_Settings::track_logged_in() ) {
+			$emit = false;
+		}
+
+		/**
+		 * Last word on whether this request is measured.
+		 *
+		 * Use to exclude a surface this plugin cannot know about (an uptime
+		 * monitor's path, a partner iframe). Never use it to ADD a surface the
+		 * checks above excluded.
+		 */
+		self::$should_emit = (bool) apply_filters( 'gcalls_measurement_should_emit', $emit );
+
+		return self::$should_emit;
+	}
+
+	/**
+	 * dataLayer initialisation, page context, then the container — in that order.
+	 *
+	 * The order is the whole point. `window.dataLayer` is created and the page
+	 * context pushed BEFORE gtm.js is requested, so the very first tag GTM
+	 * evaluates already sees page_type and language. Pushing them after the
+	 * container would make them non-deterministically available: the GA4
+	 * configuration tag often fires first and would send a page_view with the
+	 * variables missing.
+	 */
+	public static function print_head(): void {
+		if ( ! self::should_emit() ) {
+			return;
+		}
+
+		$container = Gcalls_Measurement_Settings::container_id();
+		$context   = wp_json_encode( self::page_context() );
+
+		echo "\n<!-- Gcalls Measurement " . esc_html( GCALLS_MEASUREMENT_VERSION ) . " -->\n";
+		?>
+<script>
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push(<?php echo $context; // phpcs:ignore WordPress.Security.EscapeOutput -- wp_json_encode output. ?>);
+</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','<?php echo esc_js( $container ); ?>');</script>
+		<?php
+		echo "\n<!-- /Gcalls Measurement -->\n";
+	}
+
+	/**
+	 * The <noscript> iframe, immediately after <body>.
+	 *
+	 * Only useful to the small share of visitors with JavaScript disabled, and
+	 * only when the active theme fires `wp_body_open`. If a template ever stops
+	 * firing it this simply does not render — it must never be "fixed" by
+	 * echoing into the middle of the document.
+	 */
+	public static function print_noscript(): void {
+		if ( ! self::should_emit() ) {
+			return;
+		}
+
+		$container = Gcalls_Measurement_Settings::container_id();
+		$src       = 'https://www.googletagmanager.com/ns.html?id=' . rawurlencode( $container );
+		?>
+<noscript><iframe src="<?php echo esc_url( $src ); ?>" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<?php
+	}
+
+	public static function enqueue(): void {
+		if ( ! self::should_emit() ) {
+			return;
+		}
+
+		wp_enqueue_script(
+			'gcalls-measurement',
+			GCALLS_MEASUREMENT_URL . 'assets/js/gcalls-measurement.js',
+			array(),
+			GCALLS_MEASUREMENT_VERSION,
+			true
+		);
+	}
+
+	/**
+	 * Page-level variables shared by every event on the page.
+	 *
+	 * Everything here is categorical and derived from the route — never from a
+	 * query string, a cookie, a logged-in identity or anything a visitor typed.
+	 * `page_path` is taken from the resolved request path only, with the query
+	 * string dropped, so a crafted `?email=` can never reach the dataLayer.
+	 */
+	public static function page_context(): array {
+		$path = wp_parse_url( home_url( add_query_arg( array() ) ), PHP_URL_PATH );
+
+		return array(
+			'page_type' => self::page_type(),
+			'page_path' => is_string( $path ) && '' !== $path ? $path : '/',
+			'language'  => self::language(),
+		);
+	}
+
+	/**
+	 * A small, stable vocabulary — NOT the WordPress template name.
+	 *
+	 * Reports group on this, so the values must stay comparable over time even
+	 * as templates are renamed or a route moves between the Shell and the theme.
+	 */
+	private static function page_type(): string {
+		if ( is_front_page() ) {
+			return 'home';
+		}
+		if ( is_singular( 'post' ) ) {
+			return 'blog_post';
+		}
+		if ( is_home() || is_category() || is_tag() || is_archive() || is_search() ) {
+			return 'blog';
+		}
+		if ( is_404() ) {
+			return 'not_found';
+		}
+
+		if ( is_page() ) {
+			$path = (string) wp_parse_url( home_url( add_query_arg( array() ) ), PHP_URL_PATH );
+
+			foreach ( array(
+				'/lien-he/'    => 'contact',
+				'/san-pham/'   => 'product_hub',
+				'/giai-phap/'  => 'solution_hub',
+				'/tich-hop/'   => 'integration',
+				'/nganh/'      => 'industry',
+				'/tai-nguyen/' => 'resource',
+				'/bang-gia/'   => 'pricing',
+				'/cong-ty/'    => 'company',
+			) as $prefix => $type ) {
+				if ( str_starts_with( $path, $prefix ) ) {
+					return $type;
+				}
+			}
+
+			return 'page';
+		}
+
+		return 'other';
+	}
+
+	/**
+	 * The Polylang language slug, falling back to the site locale's prefix.
+	 *
+	 * gcalls.co publishes Vietnamese only today; this reads the real value
+	 * rather than hard-coding 'vi' so the switcher work cannot silently make
+	 * every report say Vietnamese.
+	 */
+	private static function language(): string {
+		if ( function_exists( 'pll_current_language' ) ) {
+			$lang = pll_current_language( 'slug' );
+			if ( is_string( $lang ) && '' !== $lang ) {
+				return $lang;
+			}
+		}
+
+		return substr( (string) get_locale(), 0, 2 ) ?: 'vi';
+	}
+}

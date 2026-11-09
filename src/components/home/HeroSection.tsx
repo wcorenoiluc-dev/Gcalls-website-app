@@ -733,6 +733,7 @@ export function Hero() {
             {/* CTAs */}
             <div className="flex flex-wrap gap-3">
               <HeroCtaLink href={primaryHref}
+                data-cta-id="home_hero_demo"
                 {...ctaAttrs('primary')}
                 className="flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold text-[15px] transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#673ab7]"
                 style={{
@@ -755,6 +756,7 @@ export function Hero() {
                 {content.primaryCtaLabel}
               </HeroCtaLink>
               <HeroCtaLink
+                data-cta-id="home_hero_explore_webphone"
                 {...ctaAttrs('outline')}
                 href={secondaryHref}
                 className="flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold text-[15px] transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#673ab7]"
