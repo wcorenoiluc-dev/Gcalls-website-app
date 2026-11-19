@@ -22,12 +22,39 @@
   'use strict';
 
   var dataLayer = (window.dataLayer = window.dataLayer || []);
+  var config = window.gcallsMeasurement || {};
+  var MODE = config.mode === 'ga4' ? 'ga4' : 'gtm';
 
-  function push(payload) {
+  /**
+   * Send one event, by whichever route this site is configured for.
+   *
+   * The dataLayer push happens in BOTH modes: under GTM it is what triggers the
+   * tags, and under gtag.js it costs nothing and keeps the browser console a
+   * truthful record of what was measured. But a dataLayer push alone sends
+   * nothing to GA4 — gtag.js only transmits what is handed to
+   * `gtag('event', ...)` — so direct mode makes that call as well.
+   *
+   * Nothing here ever runs twice for one action: the two branches are the same
+   * event taking one transport each, not two tags.
+   */
+  function send(name, params) {
+    var payload = { event: name };
+    for (var key in params) {
+      if (Object.prototype.hasOwnProperty.call(params, key)) payload[key] = params[key];
+    }
+
     try {
       dataLayer.push(payload);
     } catch (e) {
       /* Measurement must never break the page. */
+    }
+
+    if (MODE === 'ga4' && typeof window.gtag === 'function') {
+      try {
+        window.gtag('event', name, params);
+      } catch (e) {
+        /* same */
+      }
     }
   }
 
@@ -248,8 +275,7 @@
       if (name === 'phone_click') identity.id = identity.id.replace(/_click$/, '_phone');
       if (name === 'messenger_click') identity.id = identity.id.replace(/_click$/, '_messenger');
 
-      push({
-        event: name,
+      send(name, {
         cta_id: identity.id,
         cta_id_source: identity.derived ? 'derived' : 'authored',
         cta_text: (anchor.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
@@ -286,8 +312,28 @@
     navigated = true;
 
     var context = pageContext();
-    push({
-      event: 'gcalls_virtual_page_view',
+
+    /*
+     * Under GTM this is a custom event the container turns into a page_view,
+     * which is why it is NOT called 'page_view': GTM's own History Change
+     * trigger is switched off deliberately (it fires on hash changes too), and
+     * a distinct name makes the container configuration unambiguous.
+     *
+     * Under gtag.js there is no container to translate anything, so GA4 has to
+     * be sent a real 'page_view'. `page_location` is rebuilt from the path so
+     * it stays query-free here exactly as it is on first load.
+     */
+    if (MODE === 'ga4') {
+      send('page_view', {
+        page_path: context.page_path,
+        page_location: (config.origin || window.location.origin).replace(/\/$/, '') + context.page_path,
+        page_type: context.page_type,
+        language: context.language
+      });
+      return;
+    }
+
+    send('gcalls_virtual_page_view', {
       page_type: context.page_type,
       page_path: context.page_path,
       language: context.language

@@ -1,19 +1,38 @@
 # gcalls-measurement
 
-Loads Google Tag Manager on public pages of gcalls.co and emits a PII-free
-dataLayer (CTA, phone, Messenger, SPA page_view).
+Connects gcalls.co to GA4 and emits a PII-free dataLayer (CTA, phone, Messenger,
+SPA page_view).
 
-**Inert until configured.** With no container ID it emits nothing, so it is safe
-to deploy before the Google side exists.
+**Inert until configured.** With no ID it emits nothing, so installing and
+activating it changes nothing on the site.
 
-Configure at **Settings → Gcalls Measurement**, or pin the value with
-`define( 'GCALLS_GTM_ID', 'GTM-XXXXXXX' );` in `wp-config.php`.
+## Connect it
 
-Authoritative documentation — architecture, dataLayer schema, CTA and event
-registries, required GTM configuration, verification steps and rollback:
+Settings → **Gcalls Measurement**, and fill in exactly ONE field:
+
+| Field | When to use it |
+| --- | --- |
+| GA4 Measurement ID (`G-XXXXXXXXXX`) | quickest — data flows immediately, no container to build |
+| GTM container ID (`GTM-XXXXXXX`) | more flexible — build the GA4 tag inside the container |
+
+Filling both is not an error, but Tag Manager wins and the GA4 ID is ignored:
+loading both would send two page views for every page. Clear both fields to
+switch measurement off — that is the whole rollback.
+
+IDs can also be pinned in `wp-config.php`, which makes the field read-only:
+
+```php
+define( 'GCALLS_GA4_ID', 'G-XXXXXXXXXX' );   // or
+define( 'GCALLS_GTM_ID', 'GTM-XXXXXXX' );
+```
+
+## Documentation
+
+Architecture, dataLayer schema, CTA and event registries, the required GA4/GTM
+settings, verification steps and rollback:
 
     docs/measurement/MEASUREMENT-REGISTER.md
 
-Regression guard for the tracking script:
+Regression guard for the tracking script (45 checks, both modes):
 
     npm run test:measurement

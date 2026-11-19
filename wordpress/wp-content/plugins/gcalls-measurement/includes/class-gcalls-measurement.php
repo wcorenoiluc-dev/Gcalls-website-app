@@ -6,9 +6,13 @@
  * -----------------------
  * gcalls.co renders public HTML from two engines — the React Shell for the 37
  * marketing routes and the theme for the blog and everything else — but both
- * run through `wp_head`, so loading GTM here loads it exactly once on both and
- * guarantees they report into the same container. Nothing in the React bundle
+ * run through `wp_head`, so loading the tag here loads it exactly once on both
+ * and guarantees they report into the same place. Nothing in the React bundle
  * loads a tag of its own, by design; see docs/measurement/MEASUREMENT-REGISTER.md.
+ *
+ * Either a GTM container or gtag.js is emitted, never both — the choice comes
+ * from Gcalls_Measurement_Settings::mode(). See that class for why both at once
+ * double-counts every page view.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -41,7 +45,7 @@ class Gcalls_Measurement {
 
 		$emit = true;
 
-		if ( '' === Gcalls_Measurement_Settings::container_id() ) {
+		if ( '' === Gcalls_Measurement_Settings::mode() ) {
 			$emit = false;
 		} elseif ( is_admin() || is_feed() || is_robots() || is_trackback() ) {
 			$emit = false;
@@ -84,20 +88,57 @@ class Gcalls_Measurement {
 			return;
 		}
 
-		$container = Gcalls_Measurement_Settings::container_id();
-		$context   = wp_json_encode( self::page_context() );
+		$mode    = Gcalls_Measurement_Settings::mode();
+		$page    = self::page_context();
+		$context = wp_json_encode( $page );
 
-		echo "\n<!-- Gcalls Measurement " . esc_html( GCALLS_MEASUREMENT_VERSION ) . " -->\n";
+		echo "\n<!-- Gcalls Measurement " . esc_html( GCALLS_MEASUREMENT_VERSION ) . ' (' . esc_html( $mode ) . ") -->\n";
 		?>
 <script>
 window.dataLayer = window.dataLayer || [];
 window.dataLayer.push(<?php echo $context; // phpcs:ignore WordPress.Security.EscapeOutput -- wp_json_encode output. ?>);
 </script>
+		<?php
+		if ( 'gtm' === $mode ) {
+			$container = Gcalls_Measurement_Settings::container_id();
+			?>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
 var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
 j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','<?php echo esc_js( $container ); ?>');</script>
-		<?php
+			<?php
+		} else {
+			/*
+			 * Direct gtag.js.
+			 *
+			 * `page_location` is passed EXPLICITLY, built from the resolved path
+			 * only. Left to itself gtag sends `document.location.href`, which
+			 * carries the query string — so an inbound link with `?email=` in it
+			 * would put that address in GA4. Overriding it here is what keeps the
+			 * PII rule true in this mode as well. `page_path` is sent alongside
+			 * for GA4's own page reports.
+			 *
+			 * page_type and language ride along as event parameters. To report on
+			 * them, register each as a custom dimension in GA4
+			 * (Admin -> Custom definitions); until then they are collected but
+			 * not groupable.
+			 */
+			$ga4      = Gcalls_Measurement_Settings::ga4_id();
+			$location = home_url( $page['page_path'] );
+			?>
+<script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo rawurlencode( $ga4 ); ?>"></script>
+<script>
+window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+gtag('js', new Date());
+gtag('config', <?php echo wp_json_encode( $ga4 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>, {
+  page_path: <?php echo wp_json_encode( $page['page_path'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>,
+  page_location: <?php echo wp_json_encode( $location ); // phpcs:ignore WordPress.Security.EscapeOutput ?>,
+  page_type: <?php echo wp_json_encode( $page['page_type'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>,
+  language: <?php echo wp_json_encode( $page['language'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+});
+</script>
+			<?php
+		}
 		echo "\n<!-- /Gcalls Measurement -->\n";
 	}
 
@@ -110,7 +151,8 @@ j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNo
 	 * echoing into the middle of the document.
 	 */
 	public static function print_noscript(): void {
-		if ( ! self::should_emit() ) {
+		/* gtag.js has no no-JS fallback, so this is a GTM-only concern. */
+		if ( ! self::should_emit() || 'gtm' !== Gcalls_Measurement_Settings::mode() ) {
 			return;
 		}
 
@@ -132,6 +174,22 @@ j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNo
 			array(),
 			GCALLS_MEASUREMENT_VERSION,
 			true
+		);
+
+		/*
+		 * The script needs to know which mode is live, because an event reaches
+		 * GA4 by a different route in each: a dataLayer push is enough for GTM,
+		 * while gtag.js only sends what is handed to `gtag('event', ...)`.
+		 */
+		wp_add_inline_script(
+			'gcalls-measurement',
+			'window.gcallsMeasurement = ' . wp_json_encode(
+				array(
+					'mode'   => Gcalls_Measurement_Settings::mode(),
+					'origin' => home_url( '/' ),
+				)
+			) . ';',
+			'before'
 		);
 	}
 

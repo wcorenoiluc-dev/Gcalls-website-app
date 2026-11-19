@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Gcalls Measurement
- * Description: Loads Google Tag Manager on public pages and emits a PII-free dataLayer (CTA, phone, messenger, SPA page_view). Inert until a GTM container ID is configured.
- * Version:           0.1.0
+ * Description: Connects gcalls.co to GA4 — via Google Tag Manager or straight to GA4 — and emits a PII-free dataLayer (CTA, phone, messenger, SPA page_view). Inert until an ID is configured.
+ * Version:           0.2.0
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * Author: Gcalls
@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GCALLS_MEASUREMENT_VERSION', '0.1.0' );
+define( 'GCALLS_MEASUREMENT_VERSION', '0.2.0' );
 define( 'GCALLS_MEASUREMENT_FILE', __FILE__ );
 define( 'GCALLS_MEASUREMENT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GCALLS_MEASUREMENT_URL', plugin_dir_url( __FILE__ ) );

@@ -4,14 +4,40 @@ The single place that records how gcalls.co is measured. A later session should
 be able to read this file and `CTA-REGISTRY.tsv` and verify the whole system
 without re-deriving anything.
 
-- **Last verified:** 2026-11-09
+- **Last verified:** 2026-11-19
 - **Performed by:** Claude (session `feature/gcalls-measurement-20261109`)
-- **Status:** foundation built and tested locally. **Not deployed. Not live.**
-  Blocked on owner input — see [Owner input required](#owner-input-required).
+- **Status:** built and tested locally in both delivery modes. **Not deployed.
+  Not live.** The only missing input is a Google ID — see
+  [Connect it](#connect-it) and [Owner input required](#owner-input-required).
 
 > **Never record in this file:** passwords, cookies, recovery codes, API tokens,
 > Gmail app passwords, HubSpot tokens, or any lead data. GA4 and GTM IDs are
 > configuration, not secrets, and belong here. Nothing else does.
+
+## Connect it
+
+Three steps, about five minutes, no SSH and no developer needed. The plugin does
+nothing at all until step 3, so steps 1 and 2 are safe on their own.
+
+1. **Install.** wp-admin -> Plugins -> Add New -> Upload Plugin ->
+   `gcalls-measurement-0.2.0.zip` -> Install -> Activate.
+   Nothing changes on the site yet: with no ID the plugin emits zero bytes.
+2. **Get an ID** from whichever route you want:
+   - *Fastest* — GA4 -> Admin -> Data streams -> the gcalls.co web stream ->
+     copy the **Measurement ID** (`G-XXXXXXXXXX`).
+   - *More flexible* — Tag Manager -> copy the **container ID** (`GTM-XXXXXXX`).
+     You then build the GA4 tag inside the container per [section 5](#5-event-registry).
+3. **Paste it** into Settings -> Gcalls Measurement, in **one** field only, and save.
+
+Fill in only one field. If both are filled, Tag Manager wins and the GA4 field is
+ignored — deliberately, because loading both sends two page views for every page.
+The settings screen says so when it happens.
+
+To switch measurement off again, clear the field. That is the whole rollback.
+
+**Verify within a minute:** open gcalls.co in a normal (not logged-in) browser,
+then GA4 -> Reports -> Realtime. The visit should appear with `page_type` set.
+Click the hero CTA and a `cta_click` with `cta_id = home_hero_demo` should follow.
 
 ## 1. Production
 
@@ -32,8 +58,9 @@ shell or database access to confirm the account, docroot, database or prefix.
 
 ## 2. Google accounts and IDs
 
-**None of this is decided yet.** This session had no browser tooling, so it
-could not sign in to Google, audit the existing properties, or create anything.
+**None of this is decided yet.** Neither session had browser tooling, so Google
+could not be signed in to, audited, or changed. The plugin is ready for either
+ID the moment one exists.
 
 | | |
 | --- | --- |
@@ -46,11 +73,17 @@ could not sign in to Google, audit the existing properties, or create anything.
 | GTM container ID | **UNKNOWN** (`GTM-XXXXXXX`) |
 | Published GTM version | none |
 
-Target architecture, agreed in the brief:
+Two supported architectures. The brief prefers the first; the second exists
+because the brief allows "GA4 **or** GTM" and it is the fastest route to live data:
 
 ```
-gcalls.co  ->  GTM (one web container)  ->  GA4 (one property)
+preferred:  gcalls.co  ->  GTM (one web container)  ->  GA4 (one property)
+quickest:   gcalls.co  ->  gtag.js                  ->  GA4 (one property)
 ```
+
+Switching later is one field: paste the container ID, clear the GA4 ID. The
+dataLayer and every `cta_id` are identical in both modes, so no report or
+custom dimension has to be rebuilt.
 
 If a property must be created: name `Gcalls Production`, timezone Vietnam,
 currency VND, web stream `https://gcalls.co` named `Gcalls Website Production`.
@@ -64,7 +97,8 @@ A dedicated plugin, `gcalls-measurement`, and nothing else.
 | | |
 | --- | --- |
 | Path | `wordpress/wp-content/plugins/gcalls-measurement/` |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
+| Installable ZIP | `~/Desktop/Gcalls/measurement-release-20261119/gcalls-measurement-0.2.0.zip` (sha256 in `SHA256SUMS.txt`) |
 | Branch | `feature/gcalls-measurement-20261109` |
 | Deployed | **no** |
 
@@ -72,21 +106,37 @@ Why a separate plugin rather than the theme, `gcalls-core` or the React Shell:
 measurement then has its own lifecycle and a one-click rollback (deactivate)
 that cannot disturb a product release. The WordPress Theme Editor is never used.
 
-### Where the container ID lives
+### Where the IDs live
 
-One source of truth, resolved in this order:
+One source of truth per ID, resolved in this order:
 
-1. `GCALLS_GTM_ID` constant in `wp-config.php` (pins the value; the settings
-   field goes read-only);
-2. the `gcalls_measurement_container_id` filter;
-3. the `gcalls_measurement_container_id` option — what **Settings → Gcalls
-   Measurement** writes. This is the normal case.
+1. a constant in `wp-config.php` — `GCALLS_GTM_ID` or `GCALLS_GA4_ID` (pins the
+   value; the settings field goes read-only);
+2. the `gcalls_measurement_container_id` / `gcalls_measurement_ga4_id` filter;
+3. the option of the same name — what **Settings → Gcalls Measurement** writes.
+   This is the normal case.
 
-A container ID hard-coded anywhere else is a bug: that is how a site ends up
-loading GTM twice.
+An ID hard-coded anywhere else is a bug: that is how a site ends up loading a
+tag twice.
 
-**With no container ID configured the plugin emits nothing at all.** It is safe
-to deploy before the Google side exists; it simply does nothing until configured.
+### One mode, never two
+
+`Gcalls_Measurement_Settings::mode()` is the only thing the rest of the plugin
+asks:
+
+| Configured | Mode | What the page gets |
+| --- | --- | --- |
+| a container ID | `gtm` | the GTM snippet + the `<noscript>` iframe |
+| only a GA4 ID | `ga4` | `gtag.js` + one `gtag('config', …)` |
+| neither | *(inert)* | nothing at all |
+
+GTM wins when both are set, and the GA4 ID is then ignored rather than also
+loaded — verified, not assumed. Loading both is the classic way to double-count
+every page view: gtag.js sends one and the container's GA4 tag another, and the
+resulting session and bounce figures are wrong in a way no report makes obvious.
+
+**With no ID configured the plugin emits nothing at all.** It is safe to deploy
+before the Google side exists; it simply does nothing until configured.
 
 ### What it puts on the page
 
@@ -96,9 +146,16 @@ with the page variables missing:
 
 1. `window.dataLayer = window.dataLayer || []`
 2. one push of `{page_type, page_path, language}`
-3. the GTM container snippet
+3. the GTM container snippet, **or** `gtag.js` plus its `config` call
 
-Then the `<noscript>` iframe on `wp_body_open` (the theme fires it), and
+In `ga4` mode the `config` call passes `page_location` **explicitly**, rebuilt
+from the resolved path. Left to itself gtag sends `document.location.href`,
+which carries the query string — so an inbound link with `?email=` in it would
+put that address into GA4. Overriding it is what keeps the PII rule true in this
+mode too.
+
+Then, in `gtm` mode only, the `<noscript>` iframe on `wp_body_open` (the theme
+fires it — gtag.js has no no-JS fallback, so it is a GTM-only concern), and
 `assets/js/gcalls-measurement.js` in the footer.
 
 ### Where it stays silent
@@ -152,7 +209,8 @@ parameters are not forwarded either. This is asserted by a guard, not by habit.
 | `cta_click` | implemented, tested | only on controls tagged `data-gcalls-button` or carrying a `data-cta-id`; plain wayfinding links are deliberately not events |
 | `phone_click` | implemented, tested | any `tel:` link |
 | `messenger_click` | implemented, tested | `m.me` / `messenger.com` |
-| `gcalls_virtual_page_view` | implemented, tested | SPA route changes only — see below |
+| `gcalls_virtual_page_view` | implemented, tested | `gtm` mode: SPA route changes only — see below |
+| `page_view` (SPA) | implemented, tested | `ga4` mode: sent via `gtag('event','page_view')` on route change |
 | `form_open` / `form_start` / `form_submit` / `form_success` / `form_error` | **schema only, not implemented** | the lead form is a separate, undeployed lane; no fake submissions were created |
 
 Form events use the same page variables plus `form_id` and, on error, a
@@ -171,12 +229,41 @@ would have inflated page_view badly. The script ignores hash-only and query-only
 changes, and does not fire on initial load (the GA4 configuration tag already
 sends that one).
 
-**Required GTM configuration, or page_view will double-count:**
+#### In `ga4` mode there is nothing to configure
+
+`gtag('config', …)` sends the first page_view and the script sends one
+`gtag('event','page_view')` per route change. Verified: 2 route changes → exactly
+2 page_views, with the hash and query-only changes correctly ignored.
+
+One GA4 setting still matters: **Admin → Data streams → Enhanced measurement →
+"Page changes based on browser history events" = OFF.** Leave it on and GA4 adds
+its own page_view per history event, which double-counts and also counts hash
+jumps.
+
+#### In `gtm` mode, configure the container like this — or page_view double-counts
 
 - GA4 configuration tag: *Send a page view event when this configuration loads* = **ON**
 - GA4 event tag `page_view`, trigger = custom event `gcalls_virtual_page_view`,
   with `page_path` / `page_location` from the dataLayer
 - Enhanced Measurement → **"Page changes based on browser history events" = OFF**
+
+#### How an event reaches GA4
+
+A dataLayer push is the event under GTM, but gtag.js transmits only what is
+handed to `gtag('event', …)`. So in `ga4` mode the script does both: it pushes to
+the dataLayer (which keeps the browser console a truthful record) and makes the
+gtag call. That is one event taking one transport each — **not** two sends. The
+guard asserts the count exactly: 6 clicks + 2 page_views = 8 gtag events, and
+zero gtag calls in `gtm` mode.
+
+### Custom dimensions
+
+`page_type`, `language`, `cta_id`, `cta_location` and `cta_id_source` are sent as
+event parameters. GA4 collects them immediately but **cannot group reports on
+them until each is registered** as a custom dimension (Admin → Custom
+definitions → Create custom dimension, scope *Event*, matching the parameter name
+exactly). Until then the events arrive and are counted, but a report cannot break
+them down by CTA. This applies to both modes.
 
 ## 6. CTA registry
 
@@ -253,8 +340,9 @@ published link). Effective 2026-11-09. Existing Fanpage posts are not rewritten.
 ### Guards in this repo
 
 ```bash
-npm run test:measurement     # 21 checks: cta_id derivation, event coverage,
-                             # SPA page_view de-duplication, PII scan
+npm run test:measurement     # 45 checks across BOTH modes: cta_id derivation,
+                             # event coverage, SPA page_view de-duplication,
+                             # GA4 transport counts, PII scan
 ```
 
 It loads the **shipped** plugin JS into a real Chrome against a fixture built
@@ -283,11 +371,12 @@ event. Click a CTA and confirm one `cta_click` with the expected `cta_id`.
 ### Quick manual checks
 
 ```bash
-# GTM present exactly once
-curl -s https://gcalls.co/ | grep -c 'googletagmanager.com/gtm.js'    # expect 1
+# exactly one tag, whichever mode is live
+curl -s https://gcalls.co/ | grep -c 'googletagmanager.com/gtm.js'  # gtm mode: 1, ga4 mode: 0
+curl -s https://gcalls.co/ | grep -c 'gtag/js?id=G-'                # ga4 mode: 1, gtm mode: 0
 
-# no second analytics library
-curl -s https://gcalls.co/ | grep -cE 'gtag/js|analytics\.js|fbq\('   # expect 0
+# never both, and no stray second library
+curl -s https://gcalls.co/ | grep -cE 'analytics\.js|fbq\('        # expect 0
 ```
 
 In the browser console: `dataLayer.filter(d => d.event === 'page_view')` — one
@@ -297,34 +386,52 @@ entry per route, never two.
 
 | Problem | Action |
 | --- | --- |
-| Bad tag / duplicate / wrong data | GTM → Versions → publish the previous version. Takes effect in seconds, no deploy. |
-| Measurement must stop entirely | Clear the container ID in **Settings → Gcalls Measurement**. The plugin goes inert immediately and emits nothing. |
+| Bad tag / duplicate / wrong data (`gtm` mode) | GTM → Versions → publish the previous version. Takes effect in seconds, no deploy. |
+| Measurement must stop entirely | Clear both ID fields in **Settings → Gcalls Measurement**. The plugin goes inert immediately and emits nothing. |
+| Want to move from direct GA4 to GTM (or back) | Paste the container ID and clear the GA4 ID. One field each way; the dataLayer and every `cta_id` are unchanged, so nothing has to be rebuilt. |
 | Plugin-level fault | Deactivate `gcalls-measurement`. It owns no content and no database state beyond its two options. |
-| Full removal | Deactivate, delete the plugin directory, delete options `gcalls_measurement_container_id` and `gcalls_measurement_track_logged_in`. |
+| Full removal | Deactivate, delete the plugin directory, delete options `gcalls_measurement_container_id`, `gcalls_measurement_ga4_id` and `gcalls_measurement_track_logged_in`. |
 
 No rollback step touches the React Shell, the theme, `gcalls-core`, the lead
 form, the lead database, HubSpot or SMTP.
 
-## 11. Verification performed on 2026-11-09
+## 11. Verification performed
+
+### 2026-11-09 — foundation
 
 | Check | Result |
 | --- | --- |
 | Production analytics baseline | **No** GA4, GTM, Site Kit, Facebook Pixel, Clarity or Hotjar on any of 5 sampled routes — a clean slate, so no duplicate-tag risk |
 | Active analytics plugins | none found in page source (only `gcalls-react-shell`, `gcalls-theme`, `polylang`) |
 | Plugin under real PHP 8.3 / WP 7.1 (Playground fixture) | activates clean, **no** PHP notice, warning or fatal |
-| Inert with no container ID | 0 bytes emitted — verified |
-| Malformed container ID (`<script>alert(1)</script>`) | rejected, stored as empty — verified |
-| With a valid ID | exactly **1** `gtm.js` and **1** `ns.html` per page — verified |
-| dataLayer guard | 21/21 PASS |
+| Inert with no container ID | 0 bytes emitted |
+| Malformed container ID (`<script>alert(1)</script>`) | rejected, stored as empty |
+| With a valid ID | exactly **1** `gtm.js` and **1** `ns.html` per page |
 | TypeScript | `tsc --noEmit` clean |
 | Shell build | 7/7 authored `data-cta-id` present in the built bundle |
 | Site crawl | 220 URLs, 272 internal links, 0 × 404 |
 | Fixture hygiene | the shared `site71` fixture was restored to its pre-test state |
 
+### 2026-11-19 — direct GA4 mode (0.2.0)
+
+| Check | Result |
+| --- | --- |
+| Production re-checked | still **zero** analytics of any kind; live bundle unchanged (`main-B-Zk18z7.js`) — nothing was deployed in the intervening 10 days, so no double-count risk |
+| `ga4` mode under real PHP | `gtag/js?id=G-…` loads exactly **1×**; `gtm.js` **0×**; `<noscript>` **0×** |
+| `gtm` mode under real PHP | `gtm.js` **1×**; `gtag/js` **0×**; `<noscript>` **1×** |
+| **Both** IDs set | GTM wins, `gtag/js` **0×** — the double-count path is closed, verified not assumed |
+| Malformed GA4 ID (`<script>alert(1)</script>`) | rejected, mode falls back to inert |
+| Both IDs empty | 0 bytes emitted, no plugin marker in the HTML |
+| Emitted `page_location` | absolute and **query-free** (`http://host/`), not `location.href` |
+| PHP log | no notice, warning or fatal |
+| dataLayer / GA4 guard | **45/45 PASS** across both modes |
+| Installable ZIP | 9 files, 16 KB, sha256 recorded |
+| Fixture hygiene | `site71` restored again (plugin removed, options deleted, `active_plugins` cleaned) |
+
 ### Not verified, and why
 
-- **Everything in GA4 and GTM** — no browser tooling in this session.
-- **Realtime / DebugView** — require a published container.
+- **Everything in GA4 and GTM** — no browser tooling in either session.
+- **Realtime / DebugView** — require a real property and a real ID.
 - **The logged-in exclusion branch** — the Playground fixture would not hold an
   authenticated session for a drop-in request, so this path is reasoned and
   code-reviewed but not executed. Confirm it on staging before trusting it.
@@ -332,24 +439,28 @@ form, the lead database, HubSpot or SMTP.
 
 ## Owner input required
 
-1. **Which Google account owns Gcalls analytics?** Needed before any audit; a
-   property created under a personal account is a long-term liability.
-2. **Does a GA4 property or GTM container already exist?** If so, which one is
+1. **A Google ID — this is the only thing standing between the site and live
+   data.** Either a GA4 Measurement ID (`G-XXXXXXXXXX`) or a GTM container ID
+   (`GTM-XXXXXXX`). See [Connect it](#connect-it).
+2. **Which Google account owns Gcalls analytics?** A property created under a
+   personal account is a long-term liability.
+3. **Does a GA4 property or GTM container already exist?** If so, which one is
    authoritative — creating a duplicate splits history permanently.
-3. **What is the exact "đăng ký dùng thử" URL that returns 404?** It does not
+4. **What is the exact "đăng ký dùng thử" URL that returns 404?** It does not
    exist anywhere in the current site, so it is an external reference (a Fanpage
    post, an ad, or a search result). The URL itself, or a Search Console
    "Crawled — not found" export, is enough. `/gcalls-plus/` is the best guess
    but was deliberately not guessed at.
-4. **Advertising signals / remarketing** — off unless explicitly approved.
+5. **Advertising signals / remarketing** — off unless explicitly approved.
 
 ## Next session
 
-1. Resolve the four questions above.
-2. Audit, then create or confirm the GA4 property and GTM container; record the
-   IDs in §2.
-3. Deploy `gcalls-measurement`, set the container ID, confirm exactly one
-   `gtm.js` on a public page.
-4. Build the GA4 tags in GTM per §5, including the three page_view settings.
-5. Verify in Preview + DebugView, then publish and record the version in §2.
-6. Fix the UTM-dropping redirects (§7) and annotate the 5 pending CTAs (§6).
+1. Get one ID (question 1) and record it in §2.
+2. Install the ZIP, paste the ID, confirm exactly one tag on a public page with
+   the curl checks in §9.
+3. Confirm GA4 Realtime receives `page_view` and one `cta_click` with the right
+   `cta_id`; in `gtm` mode verify in Preview/DebugView before publishing.
+4. Register the custom dimensions in §5, or reports cannot group by `cta_id`.
+5. Fix the UTM-dropping redirects (§7) — it silently destroys campaign
+   attribution and is independent of everything above.
+6. Annotate the 5 pending CTAs (§6), then re-run `npm run test:measurement`.
