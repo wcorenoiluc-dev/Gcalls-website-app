@@ -4,7 +4,7 @@ The single place that records how gcalls.co is measured. A later session should
 be able to read this file and `CTA-REGISTRY.tsv` and verify the whole system
 without re-deriving anything.
 
-- **Last verified:** 2026-11-19
+- **Last verified:** 2026-11-19 (0.3.0)
 - **Performed by:** Claude (session `feature/gcalls-measurement-20261109`)
 - **Status:** built and tested locally in both delivery modes. **Not deployed.
   Not live.** The only missing input is a Google ID — see
@@ -97,8 +97,8 @@ A dedicated plugin, `gcalls-measurement`, and nothing else.
 | | |
 | --- | --- |
 | Path | `wordpress/wp-content/plugins/gcalls-measurement/` |
-| Version | 0.2.0 |
-| Installable ZIP | `~/Desktop/Gcalls/measurement-release-20261119/gcalls-measurement-0.2.0.zip` (sha256 in `SHA256SUMS.txt`) |
+| Version | 0.3.0 |
+| Installable ZIP | built by `scripts/package-measurement.sh` — never hand-zipped (see §12) |
 | Branch | `feature/gcalls-measurement-20261109` |
 | Deployed | **no** |
 
@@ -195,12 +195,55 @@ window.dataLayer.push({
 
 ### The PII rule
 
-Every value is categorical and comes from the route or from a developer-authored
-attribute. The script reads no form field, no input value, no cookie, no logged-in
-identity and no query string. `page_path` is always `location.pathname`, so a
-crafted `?email=` on an inbound link cannot reach GA4. `cta_destination` for an
-external link is reduced to origin + path, so a third party's own tracking
-parameters are not forwarded either. This is asserted by a guard, not by habit.
+Every value is categorical and comes from the route, from a developer-authored
+attribute, or from an allowlisted campaign parameter. The script reads no form
+field, no input value, no cookie and no logged-in identity. `page_path` is always
+the path alone. `cta_destination` for an external link is reduced to origin +
+path, so a third party's own tracking parameters are not forwarded either.
+
+The query string is **not** blanket-stripped — see below. This is asserted by a
+guard that is mutation-tested, not by habit.
+
+### Campaign parameters: an allowlist, not a blanket strip
+
+0.2.0 set `page_location` to a bare path. That looked safe and was in fact a
+worse bug, because **GA4 derives campaign attribution from the `page_location`
+it is given**, not from the browser's URL. Every paid and campaign visit would
+have been filed as direct/organic — silently, because the events still arrived.
+
+0.3.0 keeps the campaign keys and drops everything else:
+
+| Kept (`Gcalls_Measurement::CAMPAIGN_PARAMS`) | Why |
+| --- | --- |
+| `utm_source` `utm_medium` `utm_campaign` `utm_term` `utm_content` `utm_id` `utm_source_platform` `utm_creative_format` `utm_marketing_tactic` | manual tagging — what `UTM-STANDARD.md` produces |
+| `gclid` `gclsrc` `dclid` `gbraid` `wbraid` `gad_source` `srsltid` | Google Ads / Shopping auto-tagging click ids |
+| `_gl` | cross-domain linker; dropping it splits one visitor's session in two |
+
+Everything else never reaches Google. Two independent layers:
+
+1. **the key** must be on the list — so `?email=`, `?phone=`, `?session=` are gone;
+2. **the value** must pass `is_safe_param_value()` — ≤100 chars, no control
+   characters, nothing shaped like an email address or a phone number. So a
+   crafted `?utm_source=someone@example.com` is dropped too, even though the key
+   is legitimate. A failing value is dropped whole rather than cleaned: a
+   half-redacted campaign value is not worth keeping, and silently altering one
+   would corrupt the attribution it exists to carry.
+
+`page_path` stays path-only, so GA4's page reports stay clean while attribution
+works off `page_location`. The list lives in PHP and is handed to the front-end
+script, so a client-side navigation filters on exactly the same keys — the guard
+asserts the two cannot drift.
+
+### page_referrer
+
+For the first page view gtag sends the real `document.referrer`, which is what
+referral attribution needs — untouched on purpose.
+
+For SPA page views the script sets `page_referrer` explicitly to the route just
+left. Without it gtag reuses the ORIGINAL document referrer for every virtual
+page view, so each in-app navigation looks like a fresh arrival from outside and
+the landing page never shows as the entrance. That value goes through the same
+allowlist, so it carries the campaign but cannot leak a query string.
 
 ## 5. Event registry
 
@@ -340,9 +383,9 @@ published link). Effective 2026-11-09. Existing Fanpage posts are not rewritten.
 ### Guards in this repo
 
 ```bash
-npm run test:measurement     # 45 checks across BOTH modes: cta_id derivation,
-                             # event coverage, SPA page_view de-duplication,
-                             # GA4 transport counts, PII scan
+npm run test:measurement     # both modes: cta_id derivation, event coverage,
+                             # SPA page_view de-duplication, GA4 transport
+                             # counts, campaign-parameter allowlist, PII scan
 ```
 
 It loads the **shipped** plugin JS into a real Chrome against a fixture built
@@ -428,10 +471,51 @@ form, the lead database, HubSpot or SMTP.
 | Installable ZIP | 9 files, 16 KB, sha256 recorded |
 | Fixture hygiene | `site71` restored again (plugin removed, options deleted, `active_plugins` cleaned) |
 
+### 2026-11-19 — attribution fix (0.3.0)
+
+Production re-audited from scratch first, not taken from the handover:
+
+| Check | Result |
+| --- | --- |
+| 5 public routes, case-sensitive ID scan | **zero** `G-…` / `GTM-…`, zero Google/Facebook/Clarity/Hotjar hosts, zero `gtag(`/`fbq(`/`dataLayer` |
+| external script hosts on the homepage | **none** — all 3 scripts are self-hosted |
+| all 3 live JS bundles (840 KB `main`, `public-ui`, `navigation`) | no embedded ID, host or analytics function |
+| plugins visible in source | only `gcalls-react-shell`, `polylang` |
+| handed-over ZIP vs committed source | **DRIFT FOUND** — code identical, but `README.md` differed: the 0.2.0 ZIP was zipped before the docs were rewritten, so it claimed a version whose files it did not all contain. Superseded, and `scripts/package-measurement.sh` now refuses hand-built artifacts. |
+| full SHA-256 of the 0.2.0 ZIP | `1ca651d50d096ee9efed84187a63f793f0f709af08fd6e4cb38cacd8238bae61` (prefix-only hashes are not verification) |
+
+The attribution fix, under real PHP 8.3 / WP 7.1 with a genuine campaign landing
+URL carrying crafted PII
+(`?utm_source=facebook&utm_medium=organic_social&utm_campaign=202611_gcalls_content&gclid=…&email=someone%40example.com&phone=0912345678&session=abc&utm_term=bob%40example.com`):
+
+| Check | Result |
+| --- | --- |
+| `utm_source` / `utm_medium` / `utm_campaign` / `gclid` | **kept** — attribution survives |
+| `?email=` / `?phone=` / `?session=` | dropped (key not on the allowlist) |
+| `utm_term=bob@example.com` | dropped (allowlisted key, unsafe value) |
+| `@` or `%40` anywhere in `page_location` | none |
+| `page_path` | still `/` — page reports stay clean |
+| allowlist reaching the browser | all 17 keys present in `window.gcallsMeasurement.campaignParams` |
+| GTM mode with the same URL | `gtm.js` 1×, `gtag/js` 0×, no email in the page — unaffected |
+| PHP log | no notice, warning or fatal |
+| dataLayer / GA4 guard | **ALL PASS**, both modes |
+| **Mutation test of the new gates** | forwarding every parameter → **7** independent checks fail; stripping the query entirely (the 0.2.0 bug) → **3** fail. The gates are armed, not decorative. |
+| Two stale gates removed | "page_location carries no query string" and the blanket "no query string" PII check asserted the OLD, broken contract and passed only because that pass had no landing query. Replaced with allowlist-based checks. |
+| PII scan hardened | now decodes percent-encoding (`someone%40example.com` is still an email) and covers the campaign-landing pass too |
+| Fixture hygiene | `site71` restored; only other lanes' pre-existing helpers remain |
+
 ### Not verified, and why
 
-- **Everything in GA4 and GTM** — no browser tooling in either session.
-- **Realtime / DebugView** — require a real property and a real ID.
+- **Everything in GA4 and GTM** — no browser tooling in any session so far: no
+  wp-admin sign-in, no Google sign-in, no Realtime, no DebugView, no Tag
+  Assistant. Every claim above is from HTTP responses, a real PHP/WP boot, and a
+  real Chrome running the shipped script.
+- **The live install.** The plugin has never run on gcalls.co.
+- **Realtime / DebugView / Tag Assistant** — require a real property and ID.
+- **The real network payload to Google.** What is asserted is the exact
+  `page_location` / `page_referrer` / event parameters handed to gtag, which is
+  what gtag transmits — but no request has been observed leaving a browser for
+  `google-analytics.com`. Confirm on the first live load.
 - **The logged-in exclusion branch** — the Playground fixture would not hold an
   authenticated session for a drop-in request, so this path is reasoned and
   code-reviewed but not executed. Confirm it on staging before trusting it.
@@ -464,3 +548,20 @@ form, the lead database, HubSpot or SMTP.
 5. Fix the UTM-dropping redirects (§7) — it silently destroys campaign
    attribution and is independent of everything above.
 6. Annotate the 5 pending CTAs (§6), then re-run `npm run test:measurement`.
+
+## 12. Packaging
+
+Build the installable ZIP only with:
+
+```bash
+./scripts/package-measurement.sh
+```
+
+It refuses to run if the plugin directory has uncommitted changes, refuses if the
+plugin header and the version constant disagree, names the ZIP after the declared
+version, writes a **full** SHA-256 beside it, and then unzips the result and
+diffs it against the source tree before reporting success.
+
+This exists because 0.2.0 was hand-zipped and shipped a stale README, so the
+artifact did not match the version it claimed. Record the full hash — a prefix
+like `1ca651d5…` identifies nothing.

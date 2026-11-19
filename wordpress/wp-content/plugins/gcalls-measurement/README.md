@@ -36,3 +36,13 @@ settings, verification steps and rollback:
 Regression guard for the tracking script (45 checks, both modes):
 
     npm run test:measurement
+
+## Campaign parameters
+
+`page_location` keeps the campaign keys (`utm_*`, Google click ids, `_gl`) and
+drops everything else — GA4 reads attribution out of that value, so a bare path
+would file every campaign visit as direct/organic. Values that look like an email
+address or a phone number are dropped even under a legitimate key.
+
+The list is `Gcalls_Measurement::CAMPAIGN_PARAMS`, and it is handed to the
+front-end script so client-side navigations filter identically.

@@ -3,13 +3,19 @@
  *
  * THE PII RULE, WHICH IS NOT NEGOTIABLE
  * -------------------------------------
- * Every value pushed below is categorical and comes from the ROUTE or from a
- * developer-authored attribute. Nothing here reads a form field, an input
- * value, a cookie, a logged-in identity, or a query string. `page_path` is
- * always `location.pathname` — never `location.href` and never `location.search`
- * — so a crafted `?email=` on an inbound link cannot be forwarded into GA4.
- * `cta_text` is a link's own authored label, which is site copy, not visitor
- * data, and is length-capped anyway.
+ * Every value pushed below is categorical and comes from the ROUTE, from a
+ * developer-authored attribute, or from an ALLOWLISTED campaign parameter.
+ * Nothing here reads a form field, an input value, a cookie or a logged-in
+ * identity. `page_path` is always `location.pathname`.
+ *
+ * The query string is not blanket-stripped, because GA4 reads campaign
+ * attribution out of `page_location` and a bare path files every campaign visit
+ * as direct/organic. Instead only the keys in `config.campaignParams` survive —
+ * utm_*, Google click ids, the cross-domain linker — and each value is checked
+ * before it is forwarded. A crafted `?email=` is dropped because the key is not
+ * on the list; a crafted `?utm_source=someone@example.com` is dropped because
+ * the value fails the check. `cta_text` is a link's own authored label, which is
+ * site copy, not visitor data, and is length-capped anyway.
  *
  * WHY A DELEGATED LISTENER
  * ------------------------
@@ -24,6 +30,58 @@
   var dataLayer = (window.dataLayer = window.dataLayer || []);
   var config = window.gcallsMeasurement || {};
   var MODE = config.mode === 'ga4' ? 'ga4' : 'gtm';
+  /* Canonical list comes from PHP (Gcalls_Measurement::CAMPAIGN_PARAMS). */
+  var CAMPAIGN_PARAMS = config.campaignParams || [];
+  var MAX_PARAM_LENGTH = 100;
+
+  /**
+   * Whether one allowlisted campaign value is safe to forward.
+   *
+   * Mirrors Gcalls_Measurement::is_safe_param_value(). The keys are campaign
+   * metadata, but anyone can craft a link, so a value shaped like an email
+   * address or a phone number is dropped rather than cleaned — a half-redacted
+   * campaign value is not worth keeping, and quietly altering one would corrupt
+   * the attribution it exists to carry.
+   */
+  function isSafeParamValue(value) {
+    if (!value || value.length > MAX_PARAM_LENGTH) return false;
+    if (/[\x00-\x1f\x7f]/.test(value)) return false;
+    if (/[^\s@]+@[^\s@]+\.[^\s@]+/.test(value)) return false;
+    if (/\d{9,}/.test(value.replace(/[\s.()+-]/g, ''))) return false;
+    return true;
+  }
+
+  /**
+   * An absolute URL for `pathname`, carrying only allowlisted campaign params.
+   *
+   * Built in CAMPAIGN_PARAMS order rather than URL order, so the same visit
+   * always produces a byte-identical page_location — matching what PHP emits on
+   * the first load.
+   */
+  function locationFor(pathname, search) {
+    var origin = (config.origin || window.location.origin).replace(/\/+$/, '');
+    var pairs = [];
+
+    if (search) {
+      var params;
+      try {
+        params = new URLSearchParams(search);
+      } catch (e) {
+        params = null;
+      }
+      if (params) {
+        for (var i = 0; i < CAMPAIGN_PARAMS.length; i++) {
+          var key = CAMPAIGN_PARAMS[i];
+          var value = params.get(key);
+          if (value !== null && isSafeParamValue(value)) {
+            pairs.push(encodeURIComponent(key) + '=' + encodeURIComponent(value));
+          }
+        }
+      }
+    }
+
+    return origin + pathname + (pairs.length ? '?' + pairs.join('&') : '');
+  }
 
   /**
    * Send one event, by whichever route this site is configured for.
@@ -304,11 +362,22 @@
    * change is correctly not a new page.
    */
   var lastPath = window.location.pathname;
+  var lastSearch = window.location.search;
+  var previousPath = window.location.pathname;
+  var previousSearch = window.location.search;
 
   function routeChanged() {
     var pathname = window.location.pathname;
     if (pathname === lastPath) return;
+
+    /* The route we are LEAVING, captured before the trackers move on — this is
+       what page_referrer has to describe. routeChanged runs after pushState, so
+       window.location already holds the new URL and the old one must come from
+       here rather than from the browser. */
+    previousPath = lastPath;
+    previousSearch = lastSearch;
     lastPath = pathname;
+    lastSearch = window.location.search;
     navigated = true;
 
     var context = pageContext();
@@ -324,9 +393,17 @@
      * it stays query-free here exactly as it is on first load.
      */
     if (MODE === 'ga4') {
+      /*
+       * `page_referrer` is set explicitly to the route we just left. Without it
+       * gtag reuses the ORIGINAL document referrer for every virtual page_view,
+       * so each in-app navigation looks like a fresh arrival from outside and
+       * the landing page never shows as the entrance. It goes through the same
+       * allowlist, so it cannot leak a query string either.
+       */
       send('page_view', {
         page_path: context.page_path,
-        page_location: (config.origin || window.location.origin).replace(/\/$/, '') + context.page_path,
+        page_location: locationFor(context.page_path, window.location.search),
+        page_referrer: locationFor(previousPath, previousSearch),
         page_type: context.page_type,
         language: context.language
       });

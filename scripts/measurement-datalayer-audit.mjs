@@ -42,6 +42,16 @@ const js = fs.readFileSync(SCRIPT, 'utf8')
  * assertions see exactly what GA4 would have received. The server-side push and
  * the real contact-dock markup are copied from the plugin and the Shell.
  */
+/**
+ * The allowlist PHP hands to the script. Kept in sync with
+ * Gcalls_Measurement::CAMPAIGN_PARAMS by assertion below, not by hope.
+ */
+const CAMPAIGN_PARAMS = [
+  'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
+  'utm_id', 'utm_source_platform', 'utm_creative_format', 'utm_marketing_tactic',
+  'gclid', 'gclsrc', 'dclid', 'gbraid', 'wbraid', 'gad_source', 'srsltid', '_gl',
+]
+
 const fixture = (mode) => `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>fixture</title>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -50,7 +60,7 @@ window.dataLayer.push({"page_type":"home","page_path":"/","language":"vi"});
 <script>
 window.__gtagCalls = [];
 window.gtag = function(){ window.__gtagCalls.push(Array.prototype.slice.call(arguments)); };
-window.gcallsMeasurement = {"mode":"${mode}","origin":"http://127.0.0.1/"};
+window.gcallsMeasurement = {"mode":"${mode}","origin":"http://127.0.0.1/","campaignParams":${JSON.stringify(CAMPAIGN_PARAMS)}};
 </script>
 </head><body>
 <header class="gcalls-boot" data-gcalls-boot-header>
@@ -78,6 +88,27 @@ window.gcallsMeasurement = {"mode":"${mode}","origin":"http://127.0.0.1/"};
 </div>
 <script src="/gcalls-measurement.js"></script>
 </body></html>`
+
+/* Drift guard: the list above must equal the PHP constant it mirrors. */
+const phpSource = fs.readFileSync(
+  path.join(ROOT, 'wordpress/wp-content/plugins/gcalls-measurement/includes/class-gcalls-measurement.php'),
+  'utf8',
+)
+const phpConst = phpSource.slice(phpSource.indexOf('CAMPAIGN_PARAMS = array('))
+const phpList = [...phpConst.slice(0, phpConst.indexOf(');')).matchAll(/'([a-z_]+)'/g)].map((m) => m[1])
+
+/** Query keys in a URL that are NOT on the campaign allowlist. */
+function keysOutsideAllowlist(url) {
+  const at = String(url).indexOf('?')
+  if (at === -1) return []
+  const out = []
+  for (const pair of String(url).slice(at + 1).split('&')) {
+    if (!pair) continue
+    const key = decodeURIComponent(pair.split('=')[0])
+    if (!CAMPAIGN_PARAMS.includes(key)) out.push(key)
+  }
+  return out
+}
 
 let MODE = 'gtm'
 const server = http.createServer((req, res) => {
@@ -191,8 +222,12 @@ async function run(mode) {
     const locs = gtagEvents
       .filter((c) => c[1] === 'page_view')
       .map((c) => (c[2] || {}).page_location || '')
-    check('page_location carries no query string', !locs.some((l) => l.includes('?')),
-      JSON.stringify(locs))
+    /* NOT "no query string": campaign parameters are supposed to survive here,
+       and asserting their absence is how the attribution bug got shipped. The
+       real contract is that no key OUTSIDE the allowlist ever appears. */
+    check('page_location carries no non-campaign key',
+      locs.every((l) => keysOutsideAllowlist(l).length === 0),
+      JSON.stringify(locs.map(keysOutsideAllowlist).flat()))
     check('page_location is an absolute URL', locs.every((l) => /^https?:\/\//.test(l)),
       JSON.stringify(locs))
   } else {
@@ -200,17 +235,82 @@ async function run(mode) {
       `got ${JSON.stringify(gtagEvents.map((c) => c[1]))}`)
   }
 
+  /* ------------------------------------------- campaign attribution + PII */
+  let landingCalls = []
+  if (mode === 'ga4') {
+    const landing = await browser.newPage()
+    await landing.addInitScript(() => {
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest && e.target.closest('a')
+        if (a) e.preventDefault()
+      })
+    })
+
+    /* A real campaign landing URL, with a crafted PII parameter alongside it,
+       plus PII smuggled inside a legitimate campaign key. */
+    const q =
+      '?utm_source=facebook&utm_medium=organic_social' +
+      '&utm_campaign=202611_gcalls_content&gclid=TESTCLICKID123' +
+      '&email=someone%40example.com&phone=0912345678' +
+      '&utm_term=bob%40example.com&session=abc123'
+    await landing.goto(`${base}/${q}`, { waitUntil: 'load' })
+    await landing.click('[data-cta-id="home_hero_demo"]')
+    await landing.evaluate(() => history.pushState({}, '', '/bang-gia/?utm_source=facebook'))
+    await landing.waitForTimeout(80)
+
+    const calls = await landing.evaluate(() => JSON.parse(JSON.stringify(window.__gtagCalls)))
+    const views = calls.filter((c) => c[0] === 'event' && c[1] === 'page_view')
+    const spaLoc = views.length ? views[views.length - 1][2].page_location : ''
+    const spaRef = views.length ? views[views.length - 1][2].page_referrer : ''
+    landingCalls = calls
+    const everything = JSON.stringify(calls)
+
+    check('SPA page_location KEEPS utm_source', spaLoc.includes('utm_source=facebook'), spaLoc)
+    check('page_referrer describes the route we left',
+      spaRef.includes('/') && !spaRef.includes('/bang-gia/'), spaRef)
+    check('page_referrer keeps the landing campaign', spaRef.includes('utm_source=facebook'), spaRef)
+    check('page_referrer keeps gclid', spaRef.includes('gclid=TESTCLICKID123'), spaRef)
+    check('no ?email= forwarded anywhere', !/email=/.test(everything),
+      (everything.match(/.{0,40}email=.{0,30}/) || [''])[0])
+    check('no ?phone= forwarded anywhere', !/phone=/.test(everything))
+    check('non-allowlisted ?session= dropped', !/session=abc123/.test(everything))
+    check('PII inside a legitimate utm_term is dropped',
+      !/bob/.test(everything) && !/utm_term/.test(everything),
+      (everything.match(/.{0,30}utm_term.{0,30}/) || [''])[0])
+
+    await landing.close()
+  }
+
+  check('JS allowlist matches the PHP constant',
+    JSON.stringify(phpList) === JSON.stringify(CAMPAIGN_PARAMS),
+    `php=${JSON.stringify(phpList)}`)
+
   /* ------------------------------------------------------------ PII scan */
-  const serialised = JSON.stringify({ dl, gtagCalls })
+  /* Decoded as well as raw: `someone%40example.com` is still an email address,
+     and a scan that only sees the raw form reports clean on a real leak. */
+  const raw = JSON.stringify({ dl, gtagCalls, landingCalls })
+  let decoded = raw
+  try {
+    decoded = decodeURIComponent(raw)
+  } catch (e) {
+    /* malformed escapes: keep the raw form */
+  }
+  const serialised = raw + '\n' + decoded
   const PII = [
     [/[\w.+-]+@[\w-]+\.[\w.]+/, 'email address'],
-    [/\?[^"]*=/, 'query string'],
     [/\b(?:0|\+84)\d{8,10}\b/, 'phone number'],
     [/"(name|email|phone|message|user_id|fullname)"\s*:/i, 'PII-named key'],
   ]
   for (const [re, label] of PII) {
     check(`no ${label} measured`, !re.test(serialised), (serialised.match(re) || [''])[0])
   }
+
+  /* Every URL measured, checked against the allowlist rather than against the
+     presence of a '?' — see the page_location note above. */
+  const urls = [...serialised.matchAll(/https?:\/\/[^"\\]+/g)].map((m) => m[0])
+  const strayKeys = urls.map(keysOutsideAllowlist).flat()
+  check('no measured URL carries a non-campaign key', strayKeys.length === 0,
+    JSON.stringify(strayKeys))
 
   await page.close()
 }
