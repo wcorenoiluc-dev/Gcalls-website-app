@@ -98,7 +98,10 @@ A dedicated plugin, `gcalls-measurement`, and nothing else.
 | --- | --- |
 | Path | `wordpress/wp-content/plugins/gcalls-measurement/` |
 | Version | 0.3.0 |
-| Installable ZIP | built by `scripts/package-measurement.sh` — never hand-zipped (see §12) |
+| Installable ZIP | `~/Desktop/Gcalls/measurement-release-20261119/gcalls-measurement-0.3.0.zip` |
+| ZIP SHA-256 | `5897071a1e4685c5f2e7877af563cb46c995f90f2618e97c0a2ee1ee879abc0a` (built at commit `1c0ab5c`) |
+| Built by | `scripts/package-measurement.sh` — never hand-zipped (see §12) |
+| Superseded | 0.2.0 moved to `superseded/` with `WHY-SUPERSEDED.txt`; do not install |
 | Branch | `feature/gcalls-measurement-20261109` |
 | Deployed | **no** |
 
@@ -565,3 +568,9 @@ diffs it against the source tree before reporting success.
 This exists because 0.2.0 was hand-zipped and shipped a stale README, so the
 artifact did not match the version it claimed. Record the full hash — a prefix
 like `1ca651d5…` identifies nothing.
+
+One caveat, measured rather than assumed: repeat runs on the same working tree
+give a byte-identical ZIP, but `zip` stores file mtimes, so a `git checkout` of
+identical content produces a different hash. The hash identifies **one build**,
+not the version — always quote the `SHA256SUMS-<version>.txt` written beside the
+artifact actually being shipped.
