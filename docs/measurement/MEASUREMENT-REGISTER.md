@@ -68,10 +68,48 @@ ID the moment one exists.
 | GA4 property name | **UNKNOWN** |
 | GA4 property ID | **UNKNOWN** |
 | GA4 Measurement ID | **UNKNOWN** (`G-XXXXXXXXXX`) |
-| GTM account | **UNKNOWN** |
+| GTM account | **UNKNOWN** (owner has access; not visible to this session) |
 | GTM container name | **UNKNOWN** |
-| GTM container ID | **UNKNOWN** (`GTM-XXXXXXX`) |
-| Published GTM version | none |
+| GTM container ID | `GTM-MCGXVX7` — supplied by the owner 2026-11-19, format valid |
+| Published GTM version | **3 — published but EMPTY. See the audit below.** |
+
+### Audit of GTM-MCGXVX7 (2026-11-19)
+
+A published container is public, so its contents can be read without signing in:
+
+```bash
+curl -s 'https://www.googletagmanager.com/gtm.js?id=GTM-MCGXVX7'
+```
+
+HTTP 200, 334,746 bytes, container version 3 — so the container is real and has
+a published version. Parsing its `resource` object:
+
+| | |
+| --- | --- |
+| `tags` | **0** |
+| `rules` (trigger wiring) | **0** |
+| `predicates` | **0** |
+| `macros` (variables) | 5 — `__u` ×3, `__f`, `__e`, which are GTM's own built-ins |
+| GA4 Measurement IDs inside | **none** |
+| Google Ads / Floodlight / UA / other destinations | none |
+
+**Verdict: the container is published but completely unconfigured.** Pointing the
+plugin at it would load GTM successfully on every page and send **nothing** to
+GA4 — the site would look connected and collect no data. That is the worst
+failure mode available here, because it is silent.
+
+It is also not currently installed anywhere: production carries no GTM snippet
+(§11), so nothing is measuring gcalls.co today.
+
+**Consequence for the mode decision.** The rule was: use direct GA4 unless GTM is
+already the officially managed measurement path. An empty container with no tags
+and no triggers is not a managed measurement path, so **direct GA4 is the correct
+choice for this connection** — it needs only a Measurement ID and starts
+collecting immediately. `GTM-MCGXVX7` can be configured later and switched to in
+one field, with no report or custom dimension rebuilt (§3).
+
+Either way a GA4 Measurement ID (`G-…`) is still required: a container ID is a
+transport, not a destination.
 
 Two supported architectures. The brief prefers the first; the second exists
 because the brief allows "GA4 **or** GTM" and it is the fastest route to live data:
