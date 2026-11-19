@@ -28,6 +28,18 @@ nothing at all until step 3, so steps 1 and 2 are safe on their own.
    - *More flexible* — Tag Manager -> copy the **container ID** (`GTM-XXXXXXX`).
      You then build the GA4 tag inside the container per [section 5](#5-event-registry).
 3. **Paste it** into Settings -> Gcalls Measurement, in **one** field only, and save.
+   For gcalls.co the decided value is the GA4 field: **`G-65Y73EJ71J`**, with the
+   GTM field left empty. (`GTM-MCGXVX7` exists but its container is empty — §2.)
+
+Then two GA4-side settings that the plugin cannot do for you:
+
+4. **Admin -> Data streams -> gcalls.co -> Enhanced measurement** -> turn **OFF**
+   "Page changes based on browser history events", or SPA navigations are counted
+   twice and in-page anchor clicks are counted as page views.
+5. **Admin -> Data streams -> gcalls.co -> Redact data** -> turn on email
+   redaction and add `email`, `phone`, `tel`, `mail`, `name`, `token` as query
+   parameters to redact. This is the only place PII in a URL can be stopped —
+   see the CORRECTION in §4.
 
 Fill in only one field. If both are filled, Tag Manager wins and the GA4 field is
 ignored — deliberately, because loading both sends two page views for every page.
@@ -67,7 +79,7 @@ ID the moment one exists.
 | GA4 account | **UNKNOWN — owner to confirm** |
 | GA4 property name | **UNKNOWN** |
 | GA4 property ID | **UNKNOWN** |
-| GA4 Measurement ID | **UNKNOWN** (`G-XXXXXXXXXX`) |
+| GA4 Measurement ID | `G-65Y73EJ71J` — supplied by the owner 2026-11-19; format valid; confirmed live (gtag.js initialises it) |
 | GTM account | **UNKNOWN** (owner has access; not visible to this session) |
 | GTM container name | **UNKNOWN** |
 | GTM container ID | `GTM-MCGXVX7` — supplied by the owner 2026-11-19, format valid |
@@ -247,10 +259,10 @@ guard that is mutation-tested, not by habit.
 
 ### Campaign parameters: an allowlist, not a blanket strip
 
-0.2.0 set `page_location` to a bare path. That looked safe and was in fact a
-worse bug, because **GA4 derives campaign attribution from the `page_location`
-it is given**, not from the browser's URL. Every paid and campaign visit would
-have been filed as direct/organic — silently, because the events still arrived.
+0.2.0 set the `page_location` it passes to a bare path. That looked safe and was
+in fact a worse bug, because **GA4 derives campaign attribution from
+`page_location`**: every paid and campaign visit would have been filed as
+direct/organic, silently, because the events still arrived.
 
 0.3.0 keeps the campaign keys and drops everything else:
 
@@ -260,20 +272,59 @@ have been filed as direct/organic — silently, because the events still arrived
 | `gclid` `gclsrc` `dclid` `gbraid` `wbraid` `gad_source` `srsltid` | Google Ads / Shopping auto-tagging click ids |
 | `_gl` | cross-domain linker; dropping it splits one visitor's session in two |
 
-Everything else never reaches Google. Two independent layers:
+Two layers: the **key** must be on the list, and the **value** must pass
+`is_safe_param_value()` (≤100 chars, no control characters, nothing shaped like
+an email address or a phone number). A failing value is dropped whole rather
+than cleaned, because a half-redacted campaign value is not worth keeping and
+silently altering one would corrupt the attribution it exists to carry.
 
-1. **the key** must be on the list — so `?email=`, `?phone=`, `?session=` are gone;
-2. **the value** must pass `is_safe_param_value()` — ≤100 chars, no control
-   characters, nothing shaped like an email address or a phone number. So a
-   crafted `?utm_source=someone@example.com` is dropped too, even though the key
-   is legitimate. A failing value is dropped whole rather than cleaned: a
-   half-redacted campaign value is not worth keeping, and silently altering one
-   would corrupt the attribution it exists to carry.
+`page_path` stays path-only, so GA4's page reports stay clean. The list lives in
+PHP and is handed to the front-end script, so client-side navigation filters on
+the same keys; the guard asserts the two cannot drift.
 
-`page_path` stays path-only, so GA4's page reports stay clean while attribution
-works off `page_location`. The list lives in PHP and is handed to the front-end
-script, so a client-side navigation filters on exactly the same keys — the guard
-asserts the two cannot drift.
+### CORRECTION — what the allowlist does NOT do
+
+Earlier revisions of this file claimed the PII rule meant a crafted `?email=`
+"cannot reach GA4". **That claim was wrong, and it was wrong because it had only
+ever been tested against a stubbed `gtag`.** Measured on 2026-11-19 against
+Google's real gtag.js (§11):
+
+> Every hit carries a `dl` (document location) parameter, and `dl` is the
+> **browser's actual URL including the entire query string**. The
+> `page_location` passed to `gtag('config', …)` is **ignored** for it.
+
+So on a visit to `gcalls.co/?email=someone@example.com`, that address **does**
+reach GA4 in `dl`. This is not a plugin defect and no plugin can fix it:
+
+- `gtag('config', ID, {page_location})` — ignored (verified)
+- `gtag('set', {page_location})` before config — ignored (verified)
+- `page_location` on an explicit `gtag('event', …)` — honoured, but the automatic
+  page_view still fires separately with the raw URL (verified)
+
+The textbook Google snippet behaves identically, so this is gtag.js behaviour,
+not something about how this plugin initialises it.
+
+**What the allowlist is still worth:** it governs the `page_location` *event
+parameter* the plugin sends — which is honoured on the events the plugin raises
+itself — and it is what makes campaign attribution survive instead of being
+stripped. It is an attribution fix with a PII benefit, not a PII guarantee.
+
+### Required GA4-side mitigation (the actual fix)
+
+Because `dl` cannot be controlled from the page, PII in URLs has to be handled
+where the data lands:
+
+1. **Admin → Data streams → gcalls.co → Redact data.** Turn on **email
+   redaction**, and add query parameters to redact: `email`, `phone`, `tel`,
+   `mail`, `name`, `token`. GA4 then strips them from `page_location`,
+   `page_referrer` and `page_path` **before storage**, and it applies to every
+   event including the automatic and Enhanced Measurement ones the plugin does
+   not raise.
+2. **Never put personal data in a gcalls.co URL.** `UTM-STANDARD.md` already
+   forbids it for campaign links; the same rule has to hold for any link the
+   product or a partner generates.
+
+Until step 1 is on, treat "no PII in GA4" as **not satisfied**.
 
 ### page_referrer
 
@@ -284,7 +335,7 @@ For SPA page views the script sets `page_referrer` explicitly to the route just
 left. Without it gtag reuses the ORIGINAL document referrer for every virtual
 page view, so each in-app navigation looks like a fresh arrival from outside and
 the landing page never shows as the entrance. That value goes through the same
-allowlist, so it carries the campaign but cannot leak a query string.
+allowlist.
 
 ## 5. Event registry
 
@@ -545,6 +596,49 @@ URL carrying crafted PII
 | PII scan hardened | now decodes percent-encoding (`someone%40example.com` is still an email) and covers the campaign-landing pass too |
 | Fixture hygiene | `site71` restored; only other lanes' pre-existing helpers remain |
 
+### 2026-11-19 — real-gtag payload probe (G-65Y73EJ71J)
+
+`scripts/measurement-live-payload-probe.mjs`. Google's **real** gtag.js, the real
+Measurement ID, the plugin's real emitted head taken from a configured WordPress,
+and the shipped tracking script — with every non-allowlisted host aborted so the
+payloads could be read without being delivered. Captured payloads (synthetic test
+values redacted): `evidence-local-payloads.json`.
+
+| Observation | Result |
+| --- | --- |
+| gtag.js initialises the ID | yes — `google_tag_manager['G-65Y73EJ71J']` exists, so the stream is live |
+| the id on the wire | `tid=G-65Y73EJ71J` on every hit |
+| only one Google tag script loads | yes — one `gtag/js`, no `gtm.js`, no second id |
+| campaign params reach GA4 | **yes** — `utm_source`, `utm_medium`, `utm_campaign`, `gclid` all present. The 0.3.0 attribution fix works against real gtag. |
+| `dl` contains the raw query string | **yes — including `email=`, `phone=`, `session=`.** The `page_location` override is ignored for `dl`. See the CORRECTION in §4. |
+| two collection endpoints per event | `analytics.google.com/g/collect` **and** `www.google.com/g/collect` — this is GA4's normal redundant transport, one logical event, **not** a double count |
+| Enhanced Measurement is ON | `en=scroll` events observed — so GA4 is adding automatic events whose payloads the plugin does not control |
+| advertising / Google Signals active | `stats.g.doubleclick.net/g/collect` and `www.google.com.vn/ads/ga-audiences` fired. **Needs an owner decision** — the brief says not to enable advertising signals or remarketing without approval, and they appear to be on. |
+
+Three `page_location` mechanisms were tested in isolation to be sure the plugin
+was not at fault; the textbook Google snippet behaves identically. Details in §4.
+
+#### Test hits that did reach the property — disclosure
+
+The first version of this probe used a **denylist** (`--host-resolver-rules` for
+`*google-analytics.com`). GA4 in this configuration posts to
+`analytics.google.com`, which that pattern does not match, so roughly **5–9 test
+hits were delivered to G-65Y73EJ71J** before the probe was rebuilt fail-closed.
+
+- They are recognisable by hostname `127.0.0.1` and `page_title = "payload probe"`.
+- Events: `page_view`, `cta_click`, `scroll`.
+- They contain the **synthetic** values `someone@example.com` / `0912345678` /
+  `bob@example.com` in `dl`. No real personal data.
+- Harmless but visible in Realtime and in reports for that window.
+
+To keep them out of reports: **Admin → Data filters → Internal traffic**, define
+`127.0.0.1` as internal, and leave the Internal Traffic filter **Active**. GA4
+cannot delete already-collected hits selectively.
+
+The probe is now allowlist-based: only the local server and
+`www.googletagmanager.com` are reachable, everything else is aborted, and it
+fails if any non-allowlisted request completes.
+
 ### Not verified, and why
 
 - **Everything in GA4 and GTM** — no browser tooling in any session so far: no
@@ -553,10 +647,10 @@ URL carrying crafted PII
   real Chrome running the shipped script.
 - **The live install.** The plugin has never run on gcalls.co.
 - **Realtime / DebugView / Tag Assistant** — require a real property and ID.
-- **The real network payload to Google.** What is asserted is the exact
-  `page_location` / `page_referrer` / event parameters handed to gtag, which is
-  what gtag transmits — but no request has been observed leaving a browser for
-  `google-analytics.com`. Confirm on the first live load.
+- **Production.** The plugin has never run on gcalls.co; no production request
+  has been observed. The payload probe above ran against a local fixture.
+- **GA4 reports.** No session has had GA4 access, so nothing has been confirmed
+  inside Realtime, DebugView or any report.
 - **The logged-in exclusion branch** — the Playground fixture would not hold an
   authenticated session for a drop-in request, so this path is reasoned and
   code-reviewed but not executed. Confirm it on staging before trusting it.

@@ -1,0 +1,91 @@
+{
+  "measurement_id": "G-65Y73EJ71J",
+  "captured_at": "2026-11-19T12:01:35.966Z",
+  "note": "Payloads real gtag.js assembled, captured and ABORTED locally. Synthetic test values redacted. Nothing here was sent from this capture.",
+  "passes": {
+    "plain": [
+      {
+        "host": "analytics.google.com",
+        "path": "/g/collect",
+        "event": "page_view",
+        "tid": "G-65Y73EJ71J",
+        "dl": "http://127.0.0.1/",
+        "ep": {}
+      },
+      {
+        "host": "stats.g.doubleclick.net",
+        "path": "/g/collect",
+        "event": null,
+        "tid": "G-65Y73EJ71J",
+        "dl": "",
+        "ep": {}
+      },
+      {
+        "host": "www.google.com.vn",
+        "path": "/ads/ga-audiences",
+        "event": null,
+        "tid": "G-65Y73EJ71J",
+        "dl": "",
+        "ep": {}
+      },
+      {
+        "host": "www.google.com",
+        "path": "/g/collect",
+        "event": "page_view",
+        "tid": "G-65Y73EJ71J",
+        "dl": "http://127.0.0.1/",
+        "ep": {}
+      },
+      {
+        "host": "analytics.google.com",
+        "path": "/g/collect",
+        "event": "scroll",
+        "tid": "G-65Y73EJ71J",
+        "dl": "http://127.0.0.1/",
+        "ep": {}
+      },
+      {
+        "host": "www.google.com",
+        "path": "/g/collect",
+        "event": "scroll",
+        "tid": "G-65Y73EJ71J",
+        "dl": "http://127.0.0.1/",
+        "ep": {}
+      }
+    ],
+    "campaign": [
+      {
+        "host": "www.google.com.vn",
+        "path": "/ads/ga-audiences",
+        "event": null,
+        "tid": "G-65Y73EJ71J",
+        "dl": "",
+        "ep": {}
+      },
+      {
+        "host": "analytics.google.com",
+        "path": "/g/collect",
+        "event": "page_view",
+        "tid": "G-65Y73EJ71J",
+        "dl": "http://127.0.0.1/?utm_source=facebook&utm_medium=organic_social&utm_campaign=202611_gcalls_content&gclid=TESTCLICK123&email=<REDACTED-TEST-VALUE>&phone=<REDACTED-TEST-VALUE>&utm_term=<REDACTED-TEST-VALUE>&session=abc123",
+        "ep": {}
+      },
+      {
+        "host": "stats.g.doubleclick.net",
+        "path": "/g/collect",
+        "event": null,
+        "tid": "G-65Y73EJ71J",
+        "dl": "",
+        "ep": {}
+      },
+      {
+        "host": "www.google.com",
+        "path": "/g/collect",
+        "event": "page_view",
+        "tid": "G-65Y73EJ71J",
+        "dl": "http://127.0.0.1/?utm_source=facebook&utm_medium=organic_social&utm_campaign=202611_gcalls_content&gclid=TESTCLICK123&email=<REDACTED-TEST-VALUE>&phone=<REDACTED-TEST-VALUE>&utm_term=<REDACTED-TEST-VALUE>&session=abc123",
+        "ep": {}
+      }
+    ]
+  }
+}
