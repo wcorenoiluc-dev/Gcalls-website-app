@@ -56,6 +56,7 @@ wordpress/wp-content/plugins/*
 !wordpress/wp-content/plugins/gcalls-react-shell/
 !wordpress/wp-content/plugins/gcalls-content-studio/
 !wordpress/wp-content/plugins/gcalls-measurement/
+!wordpress/wp-content/plugins/gcalls-crm/
 # The React build output inside gcalls-react-shell is still caught by the
 # top-level `dist/` rule below — source (PHP, routes.json, README) is
 # tracked, the compiled bundle is a derivable artefact of a commit, same

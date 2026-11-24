@@ -1,0 +1,103 @@
+PASS  public form OFF → 503 form_disabled, nothing stored
+PASS  privacy page 404 → form stays closed
+PASS  validation email="" → 400 required
+PASS  validation phone="" → 400 required
+PASS  validation consent=false → 400 required
+PASS  validation email="a@b\r\nBcc: x@y.z" → 400 invalid
+PASS  validation phone="12345" → 400 invalid
+PASS  validation submission_uuid="nope" → 400 invalid
+PASS  unknown field → 400
+PASS  foreign Origin → 403
+PASS  no Origin/Referer → 403
+PASS  oversized body → 413
+PASS  validation stored nothing
+PASS  submit → 201 + redirect /cam-on-dang-ky/ without PII
+PASS  response carries no PII
+PASS  lead stored in custom table
+PASS  name: no tags/CRLF
+PASS  company: script stripped
+PASS  message: html stripped, newline kept
+PASS  phone normalized E.164 + display
+PASS  PII query params stripped from URLs
+PASS  lead_source = Facebook (UTM first)
+PASS  first-touch kept separately
+PASS  cta_id/cta_location stored
+PASS  no raw IP anywhere
+PASS  email sent to customer
+PASS  email subject fixed, no PII
+PASS  email body has code + product, no phone/message
+PASS  email Reply-To socialgcalls@gmail.com
+PASS  Lark record created with lead fields
+PASS  Lark URL fields use {link,text}
+PASS  HubSpot NOT called automatically
+PASS  same submission_uuid replay → 200 replay, same code
+PASS  8 concurrent same-uuid → exactly 1 lead
+PASS  …and exactly 1 Lark record
+PASS  …and exactly 1 email
+PASS  repeat_count counts earlier registrations
+PASS  3 separate submits same email/phone → 3 leads, 3 codes
+PASS  …3 Lark records
+PASS  …repeat_count 0,1,2; none blocked
+PASS  …repeat is not spam by default
+PASS  …"Khách đã từng đăng ký" noted
+PASS  honeypot → still 201 (stored)
+PASS  filled in <3s → stored
+PASS  invalid pattern → stored
+PASS  7 spammy submits → 7 leads kept
+PASS  honeypot flagged
+PASS  rapid flagged
+PASS  invalid pattern flagged
+PASS  burst from one requester flagged rapid
+PASS  spam visible in Lark as "Nghi ngờ spam"
+PASS  rate table holds only hashes
+PASS  SMTP not configured → lead+Lark+thank-you OK, email failed(smtp_not_configured), no PHP mail()
+PASS  SMTP send fails → 201 still, status failed
+PASS  admin resend email → sent
+PASS  Lark 500 → lead 201, email sent, lark failed + job retry
+PASS  Lark timeout → lead 201, email sent, lark failed + job retry
+PASS  Lark auth → lead 201, email sent, lark failed + job retry
+PASS  Lark retries are bounded (job → failed after 6)
+PASS  Lark lost response → found by Mã lead, still 1 record
+PASS  notification sent without full email/phone
+PASS  notification failure → Lark record still synced
+PASS  PII delete locked before HubSpot
+PASS  HubSpot sync → complete
+PASS  same email → 1 HubSpot contact
+PASS  2 registrations → 2 notes; retry did not duplicate
+PASS  contact+note ids stored
+PASS  Lark mirrored HubSpot status
+PASS  HubSpot 400 → failed, lead+Lark intact, delete locked
+PASS  HubSpot 400 error code holds no PII
+PASS  HubSpot 500 → failed, lead+Lark intact, delete locked
+PASS  HubSpot 500 error code holds no PII
+PASS  HubSpot timeout → failed, lead+Lark intact, delete locked
+PASS  HubSpot timeout error code holds no PII
+PASS  contact OK + note fails → partial, delete locked
+PASS  retry after partial → complete
+PASS  suspected spam → HubSpot needs confirmation
+PASS  …with confirmation → complete
+PASS  trash allowed after full sync
+PASS  purge before 30 days blocked
+PASS  manual purge clears PII columns
+PASS  purge keeps ids + audit hash
+PASS  Lark keeps its data, marked "Đã xóa PII WordPress"
+PASS  HubSpot untouched by purge
+PASS  audit log PII-free
+PASS  events PII-free
+PASS  no public lead listing (GET → 404)
+PASS  health requires auth
+PASS  REST index has only POST /leads publicly
+PASS  administrator has all 6 caps
+PASS  editor/author/subscriber have none
+PASS  secret scan: no secret in DB/log/http capture
+PASS  PHP error log has no PII
+PASS  no unexpected outbound hosts (loopback cron excluded)
+PASS  thank-you 200 + copy
+PASS  thank-you noindex
+PASS  thank-you echoes no query PII
+PASS  thank-you flag OFF → 404
+PASS  thank-you not in sitemap
+PASS  provision renames Text → Mã lead and adds all fields
+PASS  provision is idempotent
+
+101/101 PASS
