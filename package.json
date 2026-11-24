@@ -89,7 +89,8 @@
     "test:header-admin-bar": "node scripts/header-admin-bar-audit.mjs --serve",
     "test:public-ui": "node scripts/public-ui-audit.mjs",
     "test:i18n": "node scripts/i18n-contract.mjs",
-    "test:cta-inventory": "node scripts/measurement-cta-inventory.mjs"
+    "test:cta-inventory": "node scripts/measurement-cta-inventory.mjs --out=docs/measurement/CTA-REGISTRY.tsv",
+    "test:wire": "node scripts/measurement-wire-probe.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "1.2.3",

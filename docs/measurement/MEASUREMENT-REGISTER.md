@@ -499,6 +499,35 @@ purpose — they are one button at two breakpoints.
 **This renames existing ids.** Derived ids carry `cta_id_source: "derived"`, GA4
 had three days of data when it changed, and the old ids were not usable anyway.
 
+### Verifying on production: two traps that both look like "nothing was sent"
+
+**1. GA4 answers 204 to hits it then throws away.** Its bot filter matches on
+the User Agent, cannot be turned off, and headless Chrome announces itself as
+`HeadlessChrome`. A probe left on the default UA gets a perfect 204 for every
+hit and never appears in a single report — four `cta_click` probes returned
+`204, 204, 204` while Realtime showed *No data available*. Overriding the UA to
+a normal desktop Chrome made the same probe show up as `cta_click 6` in
+Realtime within a minute. A response code is not delivery.
+
+**2. A logged-in browser gets no tag at all.** `should_emit()` excludes
+`is_user_logged_in()`, and `wordpress_logged_in` is HttpOnly, so
+`document.cookie` cannot see it. Check for `admin-bar-js` in the page. Verifying
+in the owner's own Chrome always looks like total failure.
+
+The two tools split the job because one cannot do both:
+
+| | `npm run test:cta-inventory` | `npm run test:wire` |
+| --- | --- | --- |
+| What it answers | what every control on the site would send | what one control actually sent |
+| Hits sent | none — every collect request is aborted | one page view plus the clicks up to the target |
+| Reads | the dataLayer | the request URL **and POST body**, plus the response code |
+| Why not merged | aborting the first request destroys gtag's transport, so a blocked run cannot judge the wire | clicking 351 controls unblocked would fabricate 351 events |
+
+`docs/measurement/CTA-REGISTRY.tsv` is **generated** by the inventory, not
+hand-written. The hand-written one was wrong in both directions — it listed ids
+that were never deployed and said nothing about the derived ids carrying the
+other ~330 controls. Regenerate it after any release that touches a CTA.
+
 ### The lead: an attempt and a result are different events
 
 `lead_submit_click` means the visitor pressed the button. It is not a

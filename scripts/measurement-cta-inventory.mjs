@@ -21,22 +21,26 @@
  * does not exist. A run that finds no tag checks for `admin-bar-js` and says so
  * rather than reporting zero.
  *
- * NO POLLUTION BY DEFAULT
- * -----------------------
- * Clicking 340 controls for an inventory would put 340 fabricated events into
- * the production property. So by default every GA4 collect request is aborted
- * at the network layer and the event is read from the dataLayer instead — the
- * same object gtag is handed. `--sample=<cta_id,...>` lifts the block for the
- * named controls only, and then the assertion is made against the REAL request:
- * `tid`, `en` and `ep.cta_id` read off the wire.
+ * NOTHING IS SENT
+ * ---------------
+ * Clicking 351 controls would put 351 fabricated events into the production
+ * property, so every GA4 collect request is aborted at the network layer and
+ * the event is read from the dataLayer instead — the same object gtag is
+ * handed.
+ *
+ * That abort is also why this script cannot judge the WIRE. gtag's first
+ * request is the one that establishes its transport; killing it leaves the
+ * client unable to send afterwards, so a sampling mode bolted on here produced
+ * two requests for forty clicks and none carried the event. Proving a real
+ * request is measurement-wire-probe.mjs, which blocks nothing and costs one
+ * page view.
  *
  * Clicks never navigate: a capture listener registered AFTER the plugin's own
  * calls preventDefault, so the plugin sees the click and the browser does not
  * act on it.
  *
  * Usage:
- *   node scripts/measurement-cta-inventory.mjs                     # inventory, no hits sent
- *   node scripts/measurement-cta-inventory.mjs --sample=bang_gia_plan_business
+ *   node scripts/measurement-cta-inventory.mjs
  *   node scripts/measurement-cta-inventory.mjs --out=docs/measurement/CTA-REGISTRY.tsv
  */
 import { chromium } from 'playwright-core'
@@ -59,10 +63,6 @@ function opt(name, fallback = null) {
   return process.argv.includes(`--${name}`) ? true : fallback
 }
 
-const SAMPLE = String(opt('sample', '') || '')
-  .split(',')
-  .map((s) => s.trim())
-  .filter(Boolean)
 const OUT = opt('out', null)
 
 const ROUTES = [
@@ -83,18 +83,20 @@ const ROUTES = [
 const COLLECT = /(google-analytics\.com|analytics\.google\.com|stats\.g\.doubleclick\.net)\/(g\/)?collect/
 
 const browser = await chromium.launch({ executablePath: CHROME, headless: true })
-const context = await browser.newContext()           // no storage state: anonymous
+const context = await browser.newContext({
+  /* No storage state, so the run is anonymous — the plugin emits no tag at all
+     for a logged-in user and a signed-in run reports a failure that is not
+     real. The UA is overridden because headless Chrome announces itself and
+     GA4 silently drops hits from UAs it reads as bots; this script sends
+     nothing, but the page must behave exactly as it does for a visitor. */
+  userAgent:
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36',
+})
 const page = await context.newPage()
 
-/** Real requests that were allowed through, for the --sample assertions. */
-const wire = []
-await page.route('**/*', (route) => {
-  const url = route.request().url()
-  if (!COLLECT.test(url)) return route.continue()
-  wire.push(url)
-  /* Blocked unless this run was told to send for a named control. */
-  return SAMPLE.length ? route.continue() : route.abort()
-})
+await page.route('**/*', (route) =>
+  COLLECT.test(route.request().url()) ? route.abort() : route.continue(),
+)
 
 const rows = []
 let tagSeen = null
@@ -112,7 +114,7 @@ for (const routePath of ROUTES) {
   }
 
   const found = await page.evaluate(
-    ({ sample }) => {
+    () => {
       /* Registered after the plugin's own capture listener, so the plugin runs
          first and only the browser's default action is cancelled. */
       if (!window.__invArmed) {
@@ -138,6 +140,7 @@ for (const routePath of ROUTES) {
 
         const q = href.indexOf('?')
         out.push({
+          index: out.length,
           text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 48),
           /* Path only. The query carries intent/source, which are categorical,
              but writing a raw href into a committed file is how a crafted
@@ -148,15 +151,14 @@ for (const routePath of ROUTES) {
           cta_id_source: ev ? ev.cta_id_source || '' : '',
           cta_location: ev ? ev.cta_location || '' : '',
           emitted_count: emitted.length,
-          sampled: !!(ev && sample.includes(ev.cta_id)),
         })
       }
       return out
     },
-    { sample: SAMPLE },
   )
 
   for (const f of found) rows.push({ route: routePath, ...f })
+
   process.stderr.write(`${routePath} — ${found.length}\n`)
 }
 
@@ -187,7 +189,7 @@ console.log(`distinct cta_id           ${new Set(measured.map((r) => r.cta_id)).
 console.log(`authored ids              ${measured.filter((r) => r.cta_id_source === 'authored').length}`)
 console.log(`colliding ids             ${collisions.length}`)
 console.log(`controls firing twice     ${doubles.length}`)
-console.log(`real collect requests     ${wire.length}${SAMPLE.length ? '' : '  (blocked — inventory mode)'}`)
+console.log(`collect requests          blocked (nothing was sent)`)
 
 for (const [id, v] of collisions) console.log(`  COLLISION ${id} — ${v.size}: ${[...v].join(' | ')}`)
 for (const d of doubles) console.log(`  DOUBLE ${d.route} ${d.cta_id} fired ${d.emitted_count}x`)
@@ -199,19 +201,6 @@ if (loggedIn) fail('the run was not anonymous (admin bar present)')
 if (doubles.length) fail(`${doubles.length} control(s) emit more than one event per click`)
 if (collisions.length) fail(`${collisions.length} cta_id(s) stand for more than one control`)
 
-/* --sample: judge the WIRE, not the dataLayer. */
-if (SAMPLE.length) {
-  const hits = wire.filter((u) => u.includes('/g/collect') || u.includes('/collect'))
-  const withTid = hits.filter((u) => u.includes(`tid=${EXPECTED_TID}`))
-  console.log(`\nsampled ids               ${SAMPLE.join(', ')}`)
-  console.log(`requests on the wire      ${hits.length} (${withTid.length} with tid=${EXPECTED_TID})`)
-  if (!withTid.length) fail(`no collect request carried tid=${EXPECTED_TID}`)
-  for (const id of SAMPLE) {
-    const seen = withTid.some((u) => u.includes(`ep.cta_id=${encodeURIComponent(id)}`) || u.includes(`ep.cta_id=${id}`))
-    console.log(`  ${seen ? 'SEEN ' : 'MISS '} ep.cta_id=${id}`)
-    if (!seen) fail(`no request carried ep.cta_id=${id}`)
-  }
-}
 
 if (OUT && typeof OUT === 'string') {
   const header = ['route', 'visible_text', 'destination', 'event', 'cta_id', 'cta_id_source', 'cta_location'].join('\t')

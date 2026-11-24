@@ -1,22 +1,352 @@
-# Gcalls CTA registry — the identifiers GA4 reports on.
-# Generated 2026-11-09. Status vocabulary (deliberately strict):
-#   authored_built  data-cta-id is in src/, present in the built bundle, NOT yet deployed to gcalls.co
-#   derived_tested  no data-cta-id; the plugin derives this id, proven by scripts/measurement-datalayer-audit.mjs
-#   pending         the id below is the agreed TARGET; today the plugin derives a different, longer id
-# "verified_at" means verified by the named guard, NOT verified live. Nothing here is live yet.
-cta_id	page	location	visible_text	destination	event	status	verified_at
-home_hero_demo	/	home_hero	Đăng ký demo (editable in Content Studio)	/lien-he/?intent=demo&source=consultation&product=Gcalls+Plus+Webphone	cta_click	authored_built	2026-11-09
-home_hero_explore_webphone	/	home_hero	Khám phá Webphone (editable in Content Studio)	/gcalls-plus-webphone/	cta_click	authored_built	2026-11-09
-home_solution_consultation	/	home_solution_bridge	Đăng ký tư vấn	/lien-he/?intent=consultation&source=consultation	cta_click	authored_built	2026-11-09
-home_integration_demo	/	home_integrations	Đăng ký demo	/lien-he/?intent=demo&source=consultation	cta_click	authored_built	2026-11-09
-home_integration_consultation	/	home_integrations	Đăng ký tư vấn	/lien-he/?intent=integration&source=consultation	cta_click	authored_built	2026-11-09
-home_final_demo	/	home_final_cta	Đăng ký demo	/lien-he/?intent=demo&source=consultation	cta_click	authored_built	2026-11-09
-home_final_consultation	/	home_final_cta	Đăng ký tư vấn	/lien-he/?intent=consultation&source=consultation	cta_click	authored_built	2026-11-09
-header_consultation	*	header	Đăng ký tư vấn	/lien-he/?intent=consultation&source=header	cta_click	derived_tested	2026-11-09
-floating_phone	*	floating_contact_dock	Gọi ngay	tel:+842873025469	phone_click	derived_tested	2026-11-09
-floating_messenger	*	floating_contact_dock	Messenger	https://m.me/gcallsvietnam	messenger_click	derived_tested	2026-11-09
-contact_phone	/lien-he/	contact_body	(to confirm)	tel:+842873025469	phone_click	pending	
-contact_messenger	/lien-he/	contact_body	(to confirm)	https://m.me/gcallsvietnam	messenger_click	pending	
-product_demo	product pages	product_cta_band	Đăng ký demo	/lien-he/?intent=demo&source=<product>	cta_click	pending	
-product_consultation	product pages	product_cta_band	Đăng ký tư vấn	/lien-he/?intent=consultation&source=<product>	cta_click	pending	
-blog_end_consultation	blog posts	post_end_cta	Đăng ký tư vấn	/lien-he/?intent=consultation&source=blog-<category>	cta_click	pending	
+route	visible_text	destination	event	cta_id	cta_id_source	cta_location
+/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/	Đăng ký demo	/lien-he/	cta_click	home_hero_demo	authored	home
+/	Khám phá Gcalls Webphone	/gcalls-plus-webphone/	cta_click	home_hero_explore_webphone	authored	home
+/	Hoặc trao đổi trực tiếp với đội ngũ Gcalls	/lien-he/	cta_click	home_solution_consultation	authored	home
+/	Xem tất cả sản phẩm	/san-pham/	cta_click	home_ecosystem_san_pham	derived	home
+/	Xem tất cả giải pháp	/giai-phap/	cta_click	home_ecosystem_giai_phap	derived	home
+/	Xem tính năng Timeline	/gcalls-plus-webphone/	cta_click	home_timeline_explore_webphone	authored	home
+/	Khám phá Analytics	/gcalls-plus-webphone/	cta_click	home_analytics_explore_webphone	authored	home
+/	Xem Cloud PBX	/gcalls-plus-webphone/	cta_click	home_cloud_pbx_explore_webphone	authored	home
+/	Đăng ký demo	/lien-he/	cta_click	home_integration_demo	authored	home
+/	Tư vấn tích hợp	/lien-he/	cta_click	home_integration_consultation	authored	home
+/	Nhận tư vấn tối ưu vận hành	/lien-he/	cta_click	home_pain_points_heading_consultation	derived	home
+/	Xem tất cả ngành	/nganh/	cta_click	home_industries_heading_nganh	derived	home
+/	Xem các nhóm hợp tác	/cong-ty/doi-tac/#nhom-hop-tac	cta_click	home_partners_heading_cong_ty_doi_tac	derived	home
+/	Xem tất cả bài viết	/blog/	cta_click	home_blog_heading_blog	derived	home
+/	Đăng ký demo	/lien-he/	cta_click	home_final_demo	authored	home
+/	Nhận tư vấn giải pháp	/lien-he/	cta_click	home_final_consultation	authored	home
+/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/san-pham/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/san-pham/	Đăng ký tư vấn sản phẩm	/lien-he/	cta_click	san_pham_products_h1_product_information	derived	product_hub
+/san-pham/	Xem bảng giá	/bang-gia/	cta_click	san_pham_products_h1_bang_gia	derived	product_hub
+/san-pham/	Đăng ký tư vấn	/lien-he/	cta_click	san_pham_final_product_information	derived	product_hub
+/san-pham/	Ước tính chi phí	/uoc-tinh-chi-phi/	cta_click	san_pham_final_uoc_tinh_chi_phi	derived	product_hub
+/san-pham/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/san-pham/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/san-pham/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/san-pham/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/gcalls-plus-webphone/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/gcalls-plus-webphone/	Đăng ký tư vấn	/lien-he/	cta_click	gcalls_plus_webphone_gcalls_plus_consultation	derived	page
+/gcalls-plus-webphone/	Khám phá Tổng đài tích hợp CRM	/tong-dai-tich-hop-crm/	cta_click	gcalls_plus_webphone_tich_hop_he_thong_tong_dai_tich_hop_crm	derived	page
+/gcalls-plus-webphone/	Ước tính cấu hình & chi phí	/uoc-tinh-chi-phi/	cta_click	gcalls_plus_webphone_chi_phi_uoc_tinh_chi_phi	derived	page
+/gcalls-plus-webphone/	Xem bảng giá Gcalls	/bang-gia/	cta_click	gcalls_plus_webphone_chi_phi_bang_gia	derived	page
+/gcalls-plus-webphone/	Xem các câu chuyện khách hàng	/tai-nguyen/case-studies/	cta_click	gcalls_plus_webphone_cau_chuyen_khach_hang_tai_nguyen_case_studies	derived	page
+/gcalls-plus-webphone/	Đăng ký tư vấn	/lien-he/	cta_click	gcalls_plus_webphone_final_consultation	derived	page
+/gcalls-plus-webphone/	Ước tính cấu hình	/uoc-tinh-chi-phi/	cta_click	gcalls_plus_webphone_final_uoc_tinh_chi_phi	derived	page
+/gcalls-plus-webphone/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/gcalls-plus-webphone/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/gcalls-plus-webphone/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/gcalls-plus-webphone/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/qc-bot-ai/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/qc-bot-ai/	Yêu cầu demo QA QC Center	/lien-he/	cta_click	qc_bot_ai_qa_qc_center_demo	derived	page
+/qc-bot-ai/	Yêu cầu demo theo quy trình QA của doanh nghiệp	/lien-he/	cta_click	qc_bot_ai_quy_trinh_qa_demo	derived	page
+/qc-bot-ai/	Ước tính cấu hình & chi phí	/uoc-tinh-chi-phi/	cta_click	qc_bot_ai_cau_hinh_chi_phi_uoc_tinh_chi_phi	derived	page
+/qc-bot-ai/	Xem bảng giá Gcalls	/bang-gia/	cta_click	qc_bot_ai_cau_hinh_chi_phi_bang_gia	derived	page
+/qc-bot-ai/	Yêu cầu demo QA QC Center	/lien-he/	cta_click	qc_bot_ai_final_demo	derived	page
+/qc-bot-ai/	Đăng ký tư vấn	/lien-he/	cta_click	qc_bot_ai_final_consultation	derived	page
+/qc-bot-ai/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/qc-bot-ai/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/qc-bot-ai/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/qc-bot-ai/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/voicebot-ai/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/voicebot-ai/	Tư vấn Voicebot	/lien-he/	cta_click	voicebot_ai_consultation	derived	page
+/voicebot-ai/	Đăng ký tư vấn Voicebot	/lien-he/	cta_click	voicebot_ai_quy_trinh_trien_khai_consultation	derived	page
+/voicebot-ai/	Đăng ký tư vấn Voicebot	/lien-he/	cta_click	voicebot_ai_final_consultation	derived	page
+/voicebot-ai/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/voicebot-ai/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/voicebot-ai/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/voicebot-ai/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/giai-phap/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/giai-phap/	Đăng ký tư vấn giải pháp	/lien-he/	cta_click	giai_phap_solutions_h1_consultation	derived	solution_hub
+/giai-phap/	Ước tính chi phí	/uoc-tinh-chi-phi/	cta_click	giai_phap_solutions_h1_uoc_tinh_chi_phi	derived	solution_hub
+/giai-phap/	Đăng ký tư vấn	/lien-he/	cta_click	giai_phap_final_consultation	derived	solution_hub
+/giai-phap/	Ước tính chi phí	/uoc-tinh-chi-phi/	cta_click	giai_phap_final_uoc_tinh_chi_phi	derived	solution_hub
+/giai-phap/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/giai-phap/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/giai-phap/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/giai-phap/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/bang-gia/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/bang-gia/	Ước tính chi phí	/uoc-tinh-chi-phi/	cta_click	bang_gia_body_uoc_tinh_chi_phi	derived	pricing
+/bang-gia/	Nhận báo giá	/lien-he/	cta_click	bang_gia_pricing_quote	derived	pricing
+/bang-gia/	Tư vấn gói Startup	/uoc-tinh-chi-phi/	cta_click	bang_gia_plan_startup	authored	pricing
+/bang-gia/	Tư vấn gói Business	/uoc-tinh-chi-phi/	cta_click	bang_gia_plan_business	authored	pricing
+/bang-gia/	Tư vấn gói Professional	/uoc-tinh-chi-phi/	cta_click	bang_gia_plan_professional	authored	pricing
+/bang-gia/	Trao đổi với Gcalls	/uoc-tinh-chi-phi/	cta_click	bang_gia_plan_enterprise	authored	pricing
+/bang-gia/	Xem Gcalls Plus	/gcalls-plus-webphone/	cta_click	bang_gia_solution_gcalls_plus	authored	pricing
+/bang-gia/	Xem tích hợp CRM	/tong-dai-tich-hop-crm/	cta_click	bang_gia_solution_crm	authored	pricing
+/bang-gia/	Xem tích hợp Helpdesk	/tong-dai-tich-hop-helpdesk/	cta_click	bang_gia_solution_helpdesk	authored	pricing
+/bang-gia/	Xem tích hợp POS	/tong-dai-tich-hop-pos/	cta_click	bang_gia_solution_pos	authored	pricing
+/bang-gia/	Xem tổng đài quốc tế	/tong-dai-quoc-te/	cta_click	bang_gia_solution_international	authored	pricing
+/bang-gia/	Xem QA QC Center	/qc-bot-ai/	cta_click	bang_gia_solution_qa_qc	authored	pricing
+/bang-gia/	Xem Gcalls CX	/gcalls-cx/	cta_click	bang_gia_solution_cx	authored	pricing
+/bang-gia/	Ước tính chi phí chi tiết	/uoc-tinh-chi-phi/	cta_click	bang_gia_uoc_tinh_chi_phi_uoc_tinh_chi_phi	derived	pricing
+/bang-gia/	Nhận báo giá	/lien-he/	cta_click	bang_gia_uoc_tinh_chi_phi_quote	derived	pricing
+/bang-gia/	Nhận báo giá Enterprise	/lien-he/	cta_click	bang_gia_enterprise_heading_quote	derived	pricing
+/bang-gia/	Ước tính chi phí	/uoc-tinh-chi-phi/	cta_click	bang_gia_cta_cuoi_uoc_tinh_chi_phi	derived	pricing
+/bang-gia/	Đăng ký tư vấn	/lien-he/	cta_click	bang_gia_cta_cuoi_consultation	derived	pricing
+/bang-gia/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/bang-gia/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/bang-gia/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/bang-gia/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/uoc-tinh-chi-phi/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/uoc-tinh-chi-phi/	Xem bảng giá	/bang-gia/	cta_click	uoc_tinh_chi_phi_body_bang_gia	derived	page
+/uoc-tinh-chi-phi/	Bắt đầu ước tính	/uoc-tinh-chi-phi/#estimator	cta_click	uoc_tinh_chi_phi_final_uoc_tinh_chi_phi	derived	page
+/uoc-tinh-chi-phi/	Xem bảng giá	/bang-gia/	cta_click	uoc_tinh_chi_phi_final_bang_gia	derived	page
+/uoc-tinh-chi-phi/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/uoc-tinh-chi-phi/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/uoc-tinh-chi-phi/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/uoc-tinh-chi-phi/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tich-hop/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/tich-hop/	Tư vấn tích hợp	/lien-he/	cta_click	tich_hop_integrations_h1_integration	derived	integration
+/tich-hop/	Xem tất cả giải pháp	/giai-phap/	cta_click	tich_hop_integrations_h1_giai_phap	derived	integration
+/tich-hop/	Đăng ký tư vấn tích hợp	/lien-he/	cta_click	tich_hop_final_integration	derived	integration
+/tich-hop/	Ước tính chi phí	/uoc-tinh-chi-phi/	cta_click	tich_hop_final_uoc_tinh_chi_phi	derived	integration
+/tich-hop/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/tich-hop/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tich-hop/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/tich-hop/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tich-hop/hubspot/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/tich-hop/hubspot/	Xem demo tích hợp HubSpot	/lien-he/	cta_click	tich_hop_hubspot_crm_integration_demo	derived	integration
+/tich-hop/hubspot/	Trao đổi về workflow HubSpot hiện tại	/lien-he/	cta_click	tich_hop_hubspot_pham_vi_hubspot_consultation	derived	integration
+/tich-hop/hubspot/	Xem demo tích hợp HubSpot	/lien-he/	cta_click	tich_hop_hubspot_final_demo	derived	integration
+/tich-hop/hubspot/	Tư vấn tích hợp	/lien-he/	cta_click	tich_hop_hubspot_final_consultation	derived	integration
+/tich-hop/hubspot/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/tich-hop/hubspot/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tich-hop/hubspot/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/tich-hop/hubspot/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tich-hop/salesforce/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/tich-hop/salesforce/	Xem demo tích hợp Salesforce	/lien-he/	cta_click	tich_hop_salesforce_crm_integration_demo	derived	integration
+/tich-hop/salesforce/	Trao đổi về Salesforce workflow hiện tại	/lien-he/	cta_click	tich_hop_salesforce_pham_vi_salesforce_consultation	derived	integration
+/tich-hop/salesforce/	Xem demo tích hợp Salesforce	/lien-he/	cta_click	tich_hop_salesforce_final_demo	derived	integration
+/tich-hop/salesforce/	Tư vấn tích hợp	/lien-he/	cta_click	tich_hop_salesforce_final_consultation	derived	integration
+/tich-hop/salesforce/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/tich-hop/salesforce/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tich-hop/salesforce/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/tich-hop/salesforce/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tich-hop/zendesk/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/tich-hop/zendesk/	Xem demo tích hợp Zendesk	/lien-he/	cta_click	tich_hop_zendesk_helpdesk_integration_demo	derived	integration
+/tich-hop/zendesk/	Trao đổi về workflow Zendesk hiện tại	/lien-he/	cta_click	tich_hop_zendesk_pham_vi_zendesk_consultation	derived	integration
+/tich-hop/zendesk/	Xem demo tích hợp Zendesk	/lien-he/	cta_click	tich_hop_zendesk_final_demo	derived	integration
+/tich-hop/zendesk/	Tư vấn tích hợp	/lien-he/	cta_click	tich_hop_zendesk_final_consultation	derived	integration
+/tich-hop/zendesk/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/tich-hop/zendesk/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tich-hop/zendesk/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/tich-hop/zendesk/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tich-hop/zoho-crm/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/tich-hop/zoho-crm/	Xem demo tích hợp Zoho CRM	/lien-he/	cta_click	tich_hop_zoho_crm_crm_integration_demo	derived	integration
+/tich-hop/zoho-crm/	Trao đổi về workflow Zoho CRM hiện tại	/lien-he/	cta_click	tich_hop_zoho_crm_pham_vi_zoho_crm_consultation	derived	integration
+/tich-hop/zoho-crm/	Xem demo tích hợp Zoho CRM	/lien-he/	cta_click	tich_hop_zoho_crm_final_demo	derived	integration
+/tich-hop/zoho-crm/	Tư vấn tích hợp	/lien-he/	cta_click	tich_hop_zoho_crm_final_consultation	derived	integration
+/tich-hop/zoho-crm/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/tich-hop/zoho-crm/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tich-hop/zoho-crm/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/tich-hop/zoho-crm/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tich-hop/freshdesk/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/tich-hop/freshdesk/	Xem demo tích hợp Freshdesk	/lien-he/	cta_click	tich_hop_freshdesk_helpdesk_integration_demo	derived	integration
+/tich-hop/freshdesk/	Trao đổi về workflow Freshdesk hiện tại	/lien-he/	cta_click	tich_hop_freshdesk_pham_vi_freshdesk_consultation	derived	integration
+/tich-hop/freshdesk/	Xem demo tích hợp Freshdesk	/lien-he/	cta_click	tich_hop_freshdesk_final_demo	derived	integration
+/tich-hop/freshdesk/	Tư vấn tích hợp	/lien-he/	cta_click	tich_hop_freshdesk_final_consultation	derived	integration
+/tich-hop/freshdesk/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/tich-hop/freshdesk/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tich-hop/freshdesk/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/tich-hop/freshdesk/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tong-dai-tich-hop-crm/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/tong-dai-tich-hop-crm/	Tư vấn tích hợp CRM	/lien-he/	cta_click	tong_dai_tich_hop_crm_crm_integration_consultation	derived	page
+/tong-dai-tich-hop-crm/	Trao đổi về hệ thống CRM đang sử dụng	/lien-he/	cta_click	tong_dai_tich_hop_crm_boi_canh_trien_khai_consultation	derived	page
+/tong-dai-tich-hop-crm/	Ước tính cấu hình & chi phí	/uoc-tinh-chi-phi/	cta_click	tong_dai_tich_hop_crm_chi_phi_crm_uoc_tinh_chi_phi	derived	page
+/tong-dai-tich-hop-crm/	Xem bảng giá Gcalls	/bang-gia/	cta_click	tong_dai_tich_hop_crm_chi_phi_crm_bang_gia	derived	page
+/tong-dai-tich-hop-crm/	Tư vấn tích hợp CRM	/lien-he/	cta_click	tong_dai_tich_hop_crm_final_consultation	derived	page
+/tong-dai-tich-hop-crm/	Ước tính cấu hình	/uoc-tinh-chi-phi/	cta_click	tong_dai_tich_hop_crm_final_uoc_tinh_chi_phi	derived	page
+/tong-dai-tich-hop-crm/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/tong-dai-tich-hop-crm/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tong-dai-tich-hop-crm/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/tong-dai-tich-hop-crm/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tong-dai-tich-hop-helpdesk/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/tong-dai-tich-hop-helpdesk/	Tư vấn Helpdesk	/lien-he/	cta_click	tong_dai_tich_hop_helpdesk_helpdesk_integration_consultation	derived	page
+/tong-dai-tich-hop-helpdesk/	Trao đổi về Helpdesk đang sử dụng	/lien-he/	cta_click	tong_dai_tich_hop_helpdesk_workflow_thuc_te_consultation	derived	page
+/tong-dai-tich-hop-helpdesk/	Ước tính cấu hình & chi phí	/uoc-tinh-chi-phi/	cta_click	tong_dai_tich_hop_helpdesk_chi_phi_helpdesk_uoc_tinh_chi_phi	derived	page
+/tong-dai-tich-hop-helpdesk/	Xem bảng giá Gcalls	/bang-gia/	cta_click	tong_dai_tich_hop_helpdesk_chi_phi_helpdesk_bang_gia	derived	page
+/tong-dai-tich-hop-helpdesk/	Tư vấn tích hợp Helpdesk	/lien-he/	cta_click	tong_dai_tich_hop_helpdesk_final_consultation	derived	page
+/tong-dai-tich-hop-helpdesk/	Ước tính cấu hình	/uoc-tinh-chi-phi/	cta_click	tong_dai_tich_hop_helpdesk_final_uoc_tinh_chi_phi	derived	page
+/tong-dai-tich-hop-helpdesk/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/tong-dai-tich-hop-helpdesk/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tong-dai-tich-hop-helpdesk/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/tong-dai-tich-hop-helpdesk/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tong-dai-tich-hop-pos/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/tong-dai-tich-hop-pos/	Tư vấn tích hợp POS	/lien-he/	cta_click	tong_dai_tich_hop_pos_pos_integration_consultation	derived	page
+/tong-dai-tich-hop-pos/	Trao đổi về hệ thống bán hàng hiện tại	/lien-he/	cta_click	tong_dai_tich_hop_pos_du_lieu_thuc_te_consultation	derived	page
+/tong-dai-tich-hop-pos/	Ước tính cấu hình & chi phí	/uoc-tinh-chi-phi/	cta_click	tong_dai_tich_hop_pos_chi_phi_pos_uoc_tinh_chi_phi	derived	page
+/tong-dai-tich-hop-pos/	Xem bảng giá Gcalls	/bang-gia/	cta_click	tong_dai_tich_hop_pos_chi_phi_pos_bang_gia	derived	page
+/tong-dai-tich-hop-pos/	Tư vấn tích hợp POS	/lien-he/	cta_click	tong_dai_tich_hop_pos_final_consultation	derived	page
+/tong-dai-tich-hop-pos/	Ước tính cấu hình	/uoc-tinh-chi-phi/	cta_click	tong_dai_tich_hop_pos_final_uoc_tinh_chi_phi	derived	page
+/tong-dai-tich-hop-pos/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/tong-dai-tich-hop-pos/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tong-dai-tich-hop-pos/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/tong-dai-tich-hop-pos/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tong-dai-quoc-te/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/tong-dai-quoc-te/	Tư vấn tổng đài quốc tế	/lien-he/	cta_click	tong_dai_quoc_te_international_consultation	derived	page
+/tong-dai-quoc-te/	Ước tính cấu hình & chi phí	/uoc-tinh-chi-phi/	cta_click	tong_dai_quoc_te_uoc_tinh_quoc_te_uoc_tinh_chi_phi	derived	page
+/tong-dai-quoc-te/	Xem bảng giá Gcalls	/bang-gia/	cta_click	tong_dai_quoc_te_uoc_tinh_quoc_te_bang_gia	derived	page
+/tong-dai-quoc-te/	Trao đổi về thị trường cần mở	/lien-he/	cta_click	tong_dai_quoc_te_cach_lam_viec_consultation	derived	page
+/tong-dai-quoc-te/	Tư vấn tổng đài quốc tế	/lien-he/	cta_click	tong_dai_quoc_te_final_consultation	derived	page
+/tong-dai-quoc-te/	Ước tính cấu hình	/uoc-tinh-chi-phi/	cta_click	tong_dai_quoc_te_final_uoc_tinh_chi_phi	derived	page
+/tong-dai-quoc-te/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/tong-dai-quoc-te/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tong-dai-quoc-te/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/tong-dai-quoc-te/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/gcalls-cx/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/gcalls-cx/	Yêu cầu demo Gcalls CX	/lien-he/	cta_click	gcalls_cx_demo	derived	page
+/gcalls-cx/	Tổng đài tích hợp CRM	/tong-dai-tich-hop-crm/	cta_click	gcalls_cx_ket_noi_he_thong_tong_dai_tich_hop_crm	derived	page
+/gcalls-cx/	Yêu cầu demo theo workflowYêu cầu demo theo work	/lien-he/	cta_click	gcalls_cx_trien_khai_thuc_te_demo	derived	page
+/gcalls-cx/	Ước tính cấu hình & chi phí	/uoc-tinh-chi-phi/	cta_click	gcalls_cx_cau_hinh_chi_phi_cx_uoc_tinh_chi_phi	derived	page
+/gcalls-cx/	Xem bảng giá Gcalls	/bang-gia/	cta_click	gcalls_cx_cau_hinh_chi_phi_cx_bang_gia	derived	page
+/gcalls-cx/	Yêu cầu demo Gcalls CX	/lien-he/	cta_click	gcalls_cx_final_demo	derived	page
+/gcalls-cx/	Đăng ký tư vấn	/lien-he/	cta_click	gcalls_cx_final_consultation	derived	page
+/gcalls-cx/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/gcalls-cx/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/gcalls-cx/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/gcalls-cx/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/nganh/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/nganh/	Đăng ký tư vấn theo ngành	/lien-he/	cta_click	nganh_industries_h1_consultation	derived	industry
+/nganh/	Xem tất cả giải pháp	/giai-phap/	cta_click	nganh_industries_h1_giai_phap	derived	industry
+/nganh/	Đăng ký tư vấn	/lien-he/	cta_click	nganh_final_consultation	derived	industry
+/nganh/	Xem bảng giá	/bang-gia/	cta_click	nganh_final_bang_gia	derived	industry
+/nganh/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/nganh/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/nganh/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/nganh/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/nganh/bao-hiem/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/nganh/bao-hiem/	Tư vấn cho doanh nghiệp bảo hiểm	/lien-he/	cta_click	nganh_bao_hiem_consultation_consultation	derived	industry
+/nganh/bao-hiem/	Tư vấn cho doanh nghiệp bảo hiểm	/lien-he/	cta_click	nganh_bao_hiem_final_consultation	derived	industry
+/nganh/bao-hiem/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/nganh/bao-hiem/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/nganh/bao-hiem/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/nganh/bao-hiem/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/nganh/bat-dong-san/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/nganh/bat-dong-san/	Tư vấn cho doanh nghiệp bất động sản	/lien-he/	cta_click	nganh_bat_dong_san_consultation_consultation	derived	industry
+/nganh/bat-dong-san/	Tư vấn cho doanh nghiệp bất động sản	/lien-he/	cta_click	nganh_bat_dong_san_final_consultation	derived	industry
+/nganh/bat-dong-san/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/nganh/bat-dong-san/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/nganh/bat-dong-san/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/nganh/bat-dong-san/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/nganh/bpo/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/nganh/bpo/	Tư vấn cho doanh nghiệp BPO	/lien-he/	cta_click	nganh_bpo_consultation_consultation	derived	industry
+/nganh/bpo/	Tư vấn cho doanh nghiệp BPO	/lien-he/	cta_click	nganh_bpo_final_consultation	derived	industry
+/nganh/bpo/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/nganh/bpo/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/nganh/bpo/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/nganh/bpo/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/nganh/giao-duc/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/nganh/giao-duc/	Tư vấn cho tổ chức giáo dục	/lien-he/	cta_click	nganh_giao_duc_consultation_consultation	derived	industry
+/nganh/giao-duc/	Tư vấn cho tổ chức giáo dục	/lien-he/	cta_click	nganh_giao_duc_final_consultation	derived	industry
+/nganh/giao-duc/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/nganh/giao-duc/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/nganh/giao-duc/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/nganh/giao-duc/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/nganh/tai-chinh/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/nganh/tai-chinh/	Tư vấn cho doanh nghiệp tài chính	/lien-he/	cta_click	nganh_tai_chinh_consultation_consultation	derived	industry
+/nganh/tai-chinh/	Tư vấn cho doanh nghiệp tài chính	/lien-he/	cta_click	nganh_tai_chinh_final_consultation	derived	industry
+/nganh/tai-chinh/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/nganh/tai-chinh/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/nganh/tai-chinh/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/nganh/tai-chinh/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/nganh/thuong-mai-dien-tu/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/nganh/thuong-mai-dien-tu/	Tư vấn cho doanh nghiệp TMĐT	/lien-he/	cta_click	nganh_thuong_mai_dien_tu_consultation_consultation	derived	industry
+/nganh/thuong-mai-dien-tu/	Tư vấn cho doanh nghiệp TMĐT	/lien-he/	cta_click	nganh_thuong_mai_dien_tu_final_consultation	derived	industry
+/nganh/thuong-mai-dien-tu/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/nganh/thuong-mai-dien-tu/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/nganh/thuong-mai-dien-tu/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/nganh/thuong-mai-dien-tu/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tai-nguyen/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/tai-nguyen/	Đăng ký tư vấn	/lien-he/	cta_click	tai_nguyen_resources_h1_product_information	derived	resource
+/tai-nguyen/	Xem tất cả sản phẩm	/san-pham/	cta_click	tai_nguyen_resources_h1_san_pham	derived	resource
+/tai-nguyen/	Đặt câu hỏi cho Gcalls	/lien-he/	cta_click	tai_nguyen_final_product_information	derived	resource
+/tai-nguyen/	Xem bảng giá	/bang-gia/	cta_click	tai_nguyen_final_bang_gia	derived	resource
+/tai-nguyen/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/tai-nguyen/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tai-nguyen/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/tai-nguyen/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tai-nguyen/case-studies/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/tai-nguyen/case-studies/	Trao đổi về triển khai thực tế	/lien-he/	cta_click	tai_nguyen_case_studies_consultation_consultation	derived	resource
+/tai-nguyen/case-studies/	Trao đổi về triển khai thực tế	/lien-he/	cta_click	tai_nguyen_case_studies_final_consultation	derived	resource
+/tai-nguyen/case-studies/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/tai-nguyen/case-studies/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tai-nguyen/case-studies/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/tai-nguyen/case-studies/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tai-nguyen/ebook/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/tai-nguyen/ebook/	Đăng ký tư vấn chuyên sâu	/lien-he/	cta_click	tai_nguyen_ebook_consultation_consultation	derived	resource
+/tai-nguyen/ebook/	Đăng ký tư vấn chuyên sâu	/lien-he/	cta_click	tai_nguyen_ebook_final_consultation	derived	resource
+/tai-nguyen/ebook/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/tai-nguyen/ebook/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tai-nguyen/ebook/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/tai-nguyen/ebook/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tai-nguyen/faq/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/tai-nguyen/faq/	Đăng ký tư vấn giải pháp	/lien-he/	cta_click	tai_nguyen_faq_consultation_consultation	derived	resource
+/tai-nguyen/faq/	Đăng ký tư vấn giải pháp	/lien-he/	cta_click	tai_nguyen_faq_final_consultation	derived	resource
+/tai-nguyen/faq/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/tai-nguyen/faq/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tai-nguyen/faq/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/tai-nguyen/faq/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tai-nguyen/glossary/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/tai-nguyen/glossary/	Đăng ký tư vấn giải pháp	/lien-he/	cta_click	tai_nguyen_glossary_consultation_consultation	derived	resource
+/tai-nguyen/glossary/	Đăng ký tư vấn giải pháp	/lien-he/	cta_click	tai_nguyen_glossary_final_consultation	derived	resource
+/tai-nguyen/glossary/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/tai-nguyen/glossary/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tai-nguyen/glossary/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/tai-nguyen/glossary/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tai-nguyen/guides/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/tai-nguyen/guides/	Đăng ký tư vấn theo lộ trình	/lien-he/	cta_click	tai_nguyen_guides_consultation_consultation	derived	resource
+/tai-nguyen/guides/	Đăng ký tư vấn theo lộ trình	/lien-he/	cta_click	tai_nguyen_guides_final_consultation	derived	resource
+/tai-nguyen/guides/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/tai-nguyen/guides/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/tai-nguyen/guides/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/tai-nguyen/guides/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/cong-ty/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/cong-ty/	Liên hệ đội ngũ Gcalls	/lien-he/	cta_click	cong_ty_company_h1_consultation	derived	company
+/cong-ty/	Xem tất cả sản phẩm	/san-pham/	cta_click	cong_ty_company_h1_san_pham	derived	company
+/cong-ty/	Liên hệ Gcalls	/lien-he/	cta_click	cong_ty_final_consultation	derived	company
+/cong-ty/	Xem bảng giá	/bang-gia/	cta_click	cong_ty_final_bang_gia	derived	company
+/cong-ty/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/cong-ty/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/cong-ty/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/cong-ty/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/cong-ty/doi-tac/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/cong-ty/doi-tac/	Trao đổi về hợp tác	/lien-he/	cta_click	cong_ty_doi_tac_contact_partnership	derived	company
+/cong-ty/doi-tac/	Trao đổi về hợp tác	/lien-he/	cta_click	cong_ty_doi_tac_final_partnership	derived	company
+/cong-ty/doi-tac/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/cong-ty/doi-tac/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/cong-ty/doi-tac/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/cong-ty/doi-tac/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/cong-ty/khach-hang/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/cong-ty/khach-hang/	Đăng ký tư vấn cho đội ngũ của bạn	/lien-he/	cta_click	cong_ty_khach_hang_consultation_consultation	derived	company
+/cong-ty/khach-hang/	Đăng ký tư vấn cho đội ngũ của bạn	/lien-he/	cta_click	cong_ty_khach_hang_final_consultation	derived	company
+/cong-ty/khach-hang/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/cong-ty/khach-hang/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/cong-ty/khach-hang/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/cong-ty/khach-hang/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/referral/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/referral/	Trở thành đối tác giới thiệu Gcalls	/lien-he/	cta_click	referral_contact_partnership	derived	page
+/referral/	Đăng ký tư vấn	/lien-he/	cta_click	referral_final_consultation	derived	page
+/referral/	Xem bảng giá	/bang-gia/	cta_click	referral_final_bang_gia	derived	page
+/referral/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/referral/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/referral/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/referral/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/lien-he/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/lien-he/	Đăng ký tư vấn	/lien-he/	cta_click	lien_he_final_consultation	derived	contact
+/lien-he/	Xem bảng giá	/bang-gia/	cta_click	lien_he_final_bang_gia	derived	contact
+/lien-he/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/lien-he/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/lien-he/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/lien-he/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/blog/	Đăng ký tư vấn	/lien-he/	cta_click	header_consultation	derived	header
+/blog/	Đọc bài viết	https://gcalls.co/ho-so-yeu-cau-dang-ky-dau-so-quoc-te/	cta_click	blog_body_ho_so_yeu_cau_dang_ky_dau_so_quoc_te	derived	blog
+/blog/	Đăng ký tư vấn	/lien-he/	cta_click	blog_final_consultation	derived	blog
+/blog/		tel:+842873025469	phone_click	floating_phone	derived	floating
+/blog/		https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
+/blog/	Gọi ngay	tel:+842873025469	phone_click	floating_phone	derived	floating
+/blog/	Messenger	https://m.me/gcallsvietnam	messenger_click	floating_messenger	derived	floating
