@@ -498,6 +498,7 @@ export function CallTimelineSection() {
 
           <Link
                 {...ctaAttrs('primary')}
+                data-cta-id="home_timeline_explore_webphone"
                 to={ROUTES.gcallsPlus}
             className="flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-bold text-sm flex-shrink-0 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#673ab7]"
             style={{

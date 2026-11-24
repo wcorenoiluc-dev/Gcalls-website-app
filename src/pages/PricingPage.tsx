@@ -139,6 +139,7 @@ export function PricingPage() {
 
                     <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                       <CtaLink
+                        data-cta-id={`bang_gia_selected_${selected.id}`}
                         variant="primary"
                         size="sm"
                         fullWidth

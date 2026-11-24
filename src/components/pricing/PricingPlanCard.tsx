@@ -68,6 +68,7 @@ export function PricingPlanCard({ plan }: { plan: PricingPlan }) {
       />
 
       <CtaLink
+        data-cta-id={`bang_gia_plan_${plan.id}`}
         to={plan.cta.path}
         variant={highlighted ? 'primary' : 'outline'}
         size="sm"

@@ -44,6 +44,10 @@ export function FinalCtaBand({
     <Container>
       <div
         id={anchorId}
+        /* Names this band for measurement. Without it every closing CTA derived
+           the same id as its page's hero CTA — both carry the same lead-CTA
+           `source`, so `source` alone could not tell the two apart. */
+        data-cta-section="final"
         className="scroll-mt-24 rounded-[24px] px-6 py-12 text-center sm:px-10 sm:py-16"
         style={{
           backgroundImage: 'var(--brand-gradient)',

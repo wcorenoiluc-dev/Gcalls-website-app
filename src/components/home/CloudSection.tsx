@@ -414,6 +414,7 @@ export function CloudSection() {
           </div>
           <Link
                 {...ctaAttrs('light')}
+                data-cta-id="home_cloud_pbx_explore_webphone"
                 to={ROUTES.gcallsPlus}
             className="flex items-center gap-2 px-7 py-4 rounded-2xl font-bold text-sm flex-shrink-0 transition-all duration-150 whitespace-nowrap relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             style={{ background: "#fff", color: "#673ab7", boxShadow: "0 4px 20px rgba(0,0,0,0.15)" }}

@@ -71,11 +71,28 @@ window.gcallsMeasurement = {"mode":"${mode}","origin":"http://127.0.0.1/","campa
   <section id="hero">
     <a href="/lien-he/?intent=demo&source=home_hero" data-gcalls-button data-variant="primary" data-cta-id="home_hero_demo">Đăng ký demo</a>
     <a href="/gcalls-plus-webphone/" data-gcalls-button data-variant="outline">Khám phá Webphone</a>
+    <a href="/lien-he/?intent=consultation&source=home_hero" data-gcalls-button data-variant="outline">Nhận tư vấn</a>
     <a href="#estimator">Xem ước tính</a>
   </section>
-  <section id="final-cta">
-    <a href="/lien-he/?intent=consultation&source=home_final" data-gcalls-button data-variant="light">Đăng ký tư vấn</a>
+  <!-- The closing band, marked exactly as FinalCtaBand.tsx marks it. It carries
+       the SAME lead source value as the hero on purpose: that is the real-world
+       case that collapsed nineteen pages' hero and closing CTAs into one id. -->
+  <!-- The "bối cảnh triển khai" band as the content-driven pages ship it: a
+       landmark labelled by aria-labelledby with NO id, whose CTA carries the
+       same lead source as the hero. Section and source disagree here, which is
+       what makes this the case that decides their precedence. -->
+  <section aria-labelledby="boi-canh-trien-khai">
+    <h2 id="boi-canh-trien-khai">Bối cảnh triển khai</h2>
+    <a href="/lien-he/?intent=consultation&source=home_hero" data-gcalls-button data-variant="outline">Trao đổi về hệ thống đang dùng</a>
   </section>
+  <form id="lead-form" data-gcalls-form="contact">
+    <input name="email" value="someone@example.com">
+    <input name="phone" value="0912345678">
+    <button type="button" data-gcalls-lead-submit>Gửi yêu cầu</button>
+  </form>
+  <div data-cta-section="final">
+    <a href="/lien-he/?intent=consultation&source=home_hero" data-gcalls-button data-variant="light">Đăng ký tư vấn</a>
+  </div>
 </main>
 <div class="gcalls-contact" data-gcalls-contact data-collapsed="false">
   <div class="gcalls-floating-contact" role="group" aria-label="Lien he">
@@ -150,7 +167,10 @@ async function run(mode) {
 
   await page.click('[data-cta-id="home_hero_demo"]')
   await page.click('header a[data-gcalls-button]')
-  await page.click('#final-cta a')
+  await page.click('#hero a[href="/gcalls-plus-webphone/"]')
+  await page.click('#hero a[href*="intent=consultation"]')
+  await page.click('section[aria-labelledby] a[data-gcalls-button]')
+  await page.click('[data-cta-section="final"] a')
   await page.click('.gcalls-contact-bar a[href^="tel:"]')
   await page.click('.gcalls-contact-bar a[href^="https://m.me"]')
   /* The desktop dock renders a SECOND phone link; it must identify identically. */
@@ -168,7 +188,33 @@ async function run(mode) {
   check('header CTA derives header_consultation', byId('header_consultation').length === 1,
     JSON.stringify(events.map((e) => e.cta_id)))
   check('final-band CTA derives home_final_consultation',
-    byId('home_final_consultation').length === 1)
+    byId('home_final_consultation').length === 1,
+    JSON.stringify(events.map((e) => e.cta_id)))
+  /* The precedence that stops a page's hero and its closing band sharing an id.
+     Both links below carry source=home_hero; only the band is marked. */
+  check('data-cta-section beats the lead source',
+    byId('home_final_consultation').length === 1 && byId('home_home_hero_consultation').length === 0)
+  check('hero and closing CTA with the SAME source get different ids',
+    byId('home_hero_consultation').length === 1 &&
+      byId('home_hero_consultation')[0].cta_id !== byId('home_final_consultation')[0].cta_id,
+    JSON.stringify(events.map((e) => e.cta_id)))
+  /* Destination is part of a derived id, so two different wayfinding CTAs on
+     one page no longer collapse into `<page>_body_click`. */
+  check('un-authored CTA derives from its destination, not "click"',
+    byId('home_hero_gcalls_plus_webphone').length === 1,
+    JSON.stringify(events.map((e) => e.cta_id)))
+  /* The ordering mutation that this is here to catch: with `source` consulted
+     before the section, this CTA and the hero CTA both become
+     home_hero_consultation and nineteen production pages lose the distinction. */
+  check('an aria-labelledby section names the CTA, not its lead source',
+    byId('home_boi_canh_trien_khai_consultation').length === 1,
+    JSON.stringify(events.map((e) => e.cta_id)))
+  check('section CTA and hero CTA sharing a source stay distinct',
+    new Set(events.filter((e) => e.event === 'cta_click').map((e) => e.cta_id)).size ===
+      events.filter((e) => e.event === 'cta_click').length,
+    JSON.stringify(events.filter((e) => e.event === 'cta_click').map((e) => e.cta_id)))
+  check('no derived cta_id exceeds the GA4 100-char parameter limit',
+    events.every((e) => !e.cta_id || e.cta_id.length <= 100))
   check('phone_click fires for both docks',
     events.filter((e) => e.event === 'phone_click').length === 2)
   check('both docks produce the same cta_id',
@@ -181,7 +227,8 @@ async function run(mode) {
     !events.some((e) => e.cta_destination === '/san-pham/'))
   check('in-page hash link produced no event',
     !events.some((e) => String(e.cta_destination).includes('estimator')))
-  check('exactly 6 click events total', events.length === 6,
+  check('exactly 9 click events total — one per click, never two',
+    events.length === 9,
     `got ${events.length}: ${JSON.stringify(events.map((e) => e.event))}`)
 
   const badIds = events.filter((e) => e.cta_id && !/^[a-z0-9]+(_[a-z0-9]+)*$/.test(e.cta_id))
@@ -205,15 +252,95 @@ async function run(mode) {
   check('page_type recomputed after navigation',
     views[views.length - 1] && views[views.length - 1].page_type === 'contact')
 
+  /* ------------------------------------------------------- the lead flow */
+  /*
+   * A press of the submit button must NOT be a conversion, and a conversion
+   * must be countable exactly once however many times the server answer
+   * arrives. Both halves are asserted, plus the PII rule: the form above holds
+   * a real-looking email and phone, and a detail is dispatched that smuggles a
+   * third one, so a handler that spread `detail` would be caught here.
+   */
+  const beforeLead = (await readDl()).length
+  await page.click('[data-gcalls-lead-submit]')
+
+  const midLead = (await readDl()).slice(beforeLead).filter((d) => d.event)
+  check('pressing submit is an attempt, never a conversion',
+    midLead.some((e) => e.event === 'lead_submit_click') &&
+      !midLead.some((e) => e.event === 'generate_lead'),
+    JSON.stringify(midLead.map((e) => e.event)))
+
+  await page.evaluate(() => {
+    const fire = () =>
+      document.dispatchEvent(
+        new CustomEvent('gcalls:lead-submitted', {
+          detail: {
+            leadId: 'lead-4471',
+            formId: 'contact',
+            intent: 'demo',
+            source: 'consultation',
+            /* Everything below MUST be ignored. */
+            name: 'Nguyễn Văn A',
+            email: 'leaked@example.com',
+            phone: '0912345678',
+            message: 'Tôi muốn dùng thử',
+          },
+        }),
+      )
+    fire()
+    /* The retry / double-submit / remount case. */
+    fire()
+  })
+  await page.waitForTimeout(60)
+
+  const leadEvents = (await readDl()).slice(beforeLead).filter((d) => d.event === 'generate_lead')
+  check('generate_lead fires once the server confirms', leadEvents.length >= 1)
+  check('a repeated confirmation does NOT add a second conversion',
+    leadEvents.length === 1, `got ${leadEvents.length}`)
+  check('generate_lead carries only categorical fields',
+    leadEvents.length === 1 &&
+      Object.keys(leadEvents[0]).sort().join(',') ===
+        'event,form_id,language,lead_intent,lead_source,page_path,page_type',
+    JSON.stringify(leadEvents[0] || {}))
+
+  /* ------------------------------------------ one control, several routes */
+  /*
+   * The same markup is reachable on many routes — the closing band ships on
+   * nineteen pages, the header on all of them. A report has to be able to say
+   * WHICH page a click happened on, and a derived id is the only handle a
+   * report has before every call site is annotated.
+   *
+   * Asserted by replaying one identical control after a route change: the
+   * in-page CTA must take the new route's scope, while the header CTA must NOT
+   * — global chrome keeps one id across the site and is separated by page_path,
+   * otherwise the "header CTA" figure fragments into thirty-seven rows.
+   */
+  const beforeReplay = (await readDl()).length
+  await page.click('#hero a[href="/gcalls-plus-webphone/"]')
+  await page.click('header a[data-gcalls-button]')
+  const replay = (await readDl()).slice(beforeReplay).filter((d) => d.event)
+
+  check('in-page CTA is scoped to the route it was clicked on',
+    replay.some((e) => e.cta_id === 'lien_he_hero_gcalls_plus_webphone'),
+    JSON.stringify(replay.map((e) => e.cta_id)))
+  check('the same control on two routes yields two different ids',
+    !replay.some((e) => e.cta_id === 'home_hero_gcalls_plus_webphone'),
+    JSON.stringify(replay.map((e) => e.cta_id)))
+  check('header CTA keeps ONE id across routes',
+    replay.some((e) => e.cta_id === 'header_consultation'),
+    JSON.stringify(replay.map((e) => e.cta_id)))
+  check('every replayed event still carries the route in page_path',
+    replay.every((e) => e.page_path === '/lien-he/'),
+    JSON.stringify(replay.map((e) => e.page_path)))
+
   /* --------------------------------------------- GA4 transport (ga4 only) */
   const gtagCalls = await readGtag()
   const gtagEvents = gtagCalls.filter((c) => c[0] === 'event')
 
   if (mode === 'ga4') {
-    check('every action reached gtag exactly once', gtagEvents.length === 8,
+    check('every action reached gtag exactly once', gtagEvents.length === 15,
       `got ${gtagEvents.length}: ${JSON.stringify(gtagEvents.map((c) => c[1]))}`)
-    check('gtag got the 6 click events',
-      gtagEvents.filter((c) => c[1] !== 'page_view').length === 6,
+    check('gtag got the 13 non-page_view events',
+      gtagEvents.filter((c) => c[1] !== 'page_view').length === 13,
       JSON.stringify(gtagEvents.map((c) => c[1])))
     check('gtag got exactly 2 page_view events',
       gtagEvents.filter((c) => c[1] === 'page_view').length === 2)

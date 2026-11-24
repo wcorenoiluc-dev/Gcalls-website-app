@@ -343,6 +343,7 @@ export function AnalyticsSection() {
           </div>
           <Link
                 {...ctaAttrs('primary')}
+                data-cta-id="home_analytics_explore_webphone"
                 to={ROUTES.gcallsPlus}
             className="flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold text-sm flex-shrink-0 transition-all duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#673ab7]"
             style={{ background: "#673ab7", color: "#fff", boxShadow: "0 4px 20px rgba(103,58,183,0.30)" }}

@@ -36,7 +36,13 @@ export function SolutionPricingCard({ solution }: { solution: SolutionPricing })
       </p>
 
       <div className="mt-auto pt-6">
-        <CtaLink to={solution.cta.path} variant="outline" size="sm" className="w-full">
+        <CtaLink
+          data-cta-id={`bang_gia_solution_${solution.id}`}
+          to={solution.cta.path}
+          variant="outline"
+          size="sm"
+          className="w-full"
+        >
           {solution.cta.label}
           <ArrowRight size={16} aria-hidden="true" />
         </CtaLink>
