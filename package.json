@@ -88,7 +88,8 @@
     "test:text-render": "node scripts/text-fields-render.mjs",
     "test:header-admin-bar": "node scripts/header-admin-bar-audit.mjs --serve",
     "test:public-ui": "node scripts/public-ui-audit.mjs",
-    "test:i18n": "node scripts/i18n-contract.mjs"
+    "test:i18n": "node scripts/i18n-contract.mjs",
+    "test:cta-inventory": "node scripts/measurement-cta-inventory.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "1.2.3",

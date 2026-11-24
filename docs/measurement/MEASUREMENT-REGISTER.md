@@ -51,6 +51,44 @@ To switch measurement off again, clear the field. That is the whole rollback.
 then GA4 -> Reports -> Realtime. The visit should appear with `page_type` set.
 Click the hero CTA and a `cta_click` with `cta_id = home_hero_demo` should follow.
 
+## 0. Live status — 2026-11-24
+
+GA4 is **live and receiving** on gcalls.co.
+
+| | |
+| --- | --- |
+| Mode | `ga4` (gtag.js direct, no container) |
+| Measurement ID | `G-65Y73EJ71J` |
+| Property | Gcalls - GA4, `a133186917/p374754611` |
+| Data stream | "Gcalls Website", id `16374330037` — the only stream on the property |
+| Enhanced measurement | on, but **"Page changes based on browser history events" is OFF** — required, see §5 |
+| First verified | 2026-11-21, `page_view` in Realtime |
+
+### What had actually been wrong (2026-11-21)
+
+The plugin was installed, active and correct, and the Settings page said
+"active — sending straight to GA4". No `collect` request was ever made, because
+the cutover mu-plugin `gcalls-staging-guard.php` still had its `trackers` switch
+on and rewrote every matching `<script>` into `<!-- staging: tracker removed -->`
+— *between this plugin's own opening and closing HTML comments*, so the block
+looked present in the page source. Fixed by deleting the `trackers` line from
+`~/gcalls-next-private/guard-switches.txt` (that file is one switch PER LINE).
+
+Two things to carry forward:
+
+- **A settings page is not evidence.** Read the anonymous HTML.
+- **A logged-in browser sees no tag at all**, by design (`should_emit()` excludes
+  `is_user_logged_in()`), and `wordpress_logged_in` is HttpOnly so
+  `document.cookie` cannot see it. Look for `admin-bar-js` in the page instead.
+  Verifying in the owner's normal Chrome always looks like a failure.
+
+The guard's `trackers` switch also gated HubSpot, Facebook Pixel, Clarity,
+Hotjar, DoubleClick and two unexplained domains (`trafficls.com`,
+`what-on.com`). None was being suppressed on five sampled routes — exactly two
+stripped tags per page, both ours — so removing the switch released nothing. But
+the net is gone now and a future injection would ship silently; a guard that
+blocks everything except `G-65Y73EJ71J` is the open follow-up.
+
 ## 1. Production
 
 | | |
@@ -421,6 +459,74 @@ annotation backlog is visible in the data itself:
 the generic `source: 'consultation'`, so the derived tier gives the integration-band
 demo button and the final-band demo button the *same* id. They are indistinguishable
 without `data-cta-id`. That is why the seven home CTAs were annotated first.
+
+### The derivation, as rebuilt on 2026-11-24
+
+The first production inventory showed the derived tier was not good enough to
+report on. Walking all 37 routes in a real browser and letting the shipped
+script identify every control: **343 measured anchors produced 46 distinct
+`cta_id`s, 32 of which covered more than one button.** `pricing_body_click`
+stood for thirteen different buttons on /bang-gia/; `page_body_click` for the
+CTAs of nine separate marketing pages.
+
+Two causes, both now fixed:
+
+- **Scope was `page_type`.** That vocabulary is coarse on purpose — nine
+  marketing pages all report as `page`, every /nganh/ child as `industry` —
+  which is right for grouping a report and wrong for naming a control. Scope is
+  now the route (`/nganh/bao-hiem/` -> `nganh_bao_hiem`), and the action is the
+  destination (`uoc_tinh_chi_phi`) instead of the constant `click`.
+- **The lead `source` outranked the section.** A page's hero CTA and its closing
+  band carry the *same* `source`, so `source` could never separate them. Section
+  now wins, and `section[aria-labelledby]` counts as a section — the
+  content-driven pages label their landmarks that way and give them no `id`,
+  so the whole "bối cảnh triển khai" band had been falling through to `source`.
+
+Measured on the live DOM, same 37 routes: **46 -> 141 distinct ids, 27 -> 2
+colliding ids.** The last two were closed with authored ids (the four pricing
+plan cards, the three home product sections) and `data-cta-section="final"` on
+`FinalCtaBand`, one attribute that covers nineteen pages.
+
+Precedence, highest first: authored `data-cta-id` -> `data-cta-section` ->
+`section[data-section|id|aria-labelledby]` -> lead `source` -> `body`.
+
+**Global chrome is deliberately NOT route-scoped.** A header or contact-dock CTA
+keeps one id site-wide (`header_consultation`, `floating_phone`) and is
+separated by `page_path`; scoping it per route would fragment one figure into
+thirty-seven rows. The two contact docks (desktop and mobile) share an id on
+purpose — they are one button at two breakpoints.
+
+**This renames existing ids.** Derived ids carry `cta_id_source: "derived"`, GA4
+had three days of data when it changed, and the old ids were not usable anyway.
+
+### The lead: an attempt and a result are different events
+
+`lead_submit_click` means the visitor pressed the button. It is not a
+conversion: validation may reject the form, the request may fail, the guard may
+refuse it.
+
+`generate_lead` is the only event that may be marked as a conversion. It is
+emitted from exactly one place — a `gcalls:lead-submitted` DOM event the form
+dispatches **after the server confirms the lead was stored** — and is
+deduplicated by `detail.leadId`, so a retry, a double submit or a remount cannot
+produce a second conversion. The measurement layer does not try to infer the
+save itself: a 200 is not a save, and a submit is not a 200.
+
+Its `detail` is read field by field (`formId`, `intent`, `source`), never
+spread, so a form's own name/email/phone fields cannot reach GA4. The guard
+proves this: the fixture form holds a real-looking email and phone and
+dispatches a detail smuggling a third, and spreading the detail trips four
+checks.
+
+**Nothing of this fires today.** No form on gcalls.co dispatches the event yet —
+the lead form is still behind the `forms` guard switch, untouched. The contract
+ships first so the form has something to call, and so a conversion can never be
+wired to a button press by mistake.
+
+**GA4 Enhanced Measurement "Form interactions" is ON** and sends its own
+`form_start` / `form_submit`. Those fire on *submission*, not on a confirmed
+save, so neither may be used as the lead conversion. Turn them off once
+`generate_lead` is live.
 
 ## 7. Redirect registry
 
