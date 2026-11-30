@@ -34,6 +34,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	 * header — never a blank or logo-only bar.
 	 */
 	echo class_exists( 'Gcalls_React_Shell_Public_UI' ) ? Gcalls_React_Shell_Public_UI::boot_header_markup() : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+	// A WordPress page served in the Shell (0.4.11): its text, readable before/without JS.
+	if ( ! empty( $config['wpPage'] ) && is_array( $config['wpPage'] ) ) {
+		echo Gcalls_React_Shell::wp_page_boot_markup( $config['wpPage'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+	}
 ?></div>
 <script>
 	window.__GCALLS_SHELL_CONFIG__ = <?php echo wp_json_encode( $config ); ?>;

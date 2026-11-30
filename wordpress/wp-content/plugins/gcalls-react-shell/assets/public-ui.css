@@ -311,10 +311,21 @@
 }
 .gcalls-boot__panel a { display: flex; align-items: center; min-height: 48px; font-size: 16px; }
 
-@media (min-width: 48rem) {
+/* 0.4.11: same breakpoint as React's header — full menu from 1024 CSS px
+   (px, not rem, so a larger default font size cannot move it). */
+@media (min-width: 1024px) {
 	.gcalls-boot__nav { display: block; }
 	.gcalls-boot .gcalls-boot__menu { display: none; }
 }
+.gcalls-boot__nav a { white-space: nowrap; }
+
+/* WordPress page served in the Shell, before/without JS (0.4.11). */
+.gcalls-boot-page { max-width: 920px; margin: 0 auto; padding: 112px 20px 80px; color: #2d3039; font-size: 16px; line-height: 1.7; }
+.gcalls-boot-page h1 { margin: 0 0 24px; color: #1e2026; font-size: 28px; line-height: 1.25; }
+.gcalls-boot-page__content { overflow-wrap: anywhere; }
+.gcalls-boot-page__content table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.gcalls-boot-page__content th, .gcalls-boot-page__content td { padding: 8px 12px; border: 1px solid rgba(103, 58, 183, 0.16); text-align: left; }
+@media (min-width: 640px) { .gcalls-boot-page { padding-left: 32px; padding-right: 32px; } }
 @media (min-width: 64rem) {
 	.gcalls-boot__inner { padding: 0 32px; }
 }

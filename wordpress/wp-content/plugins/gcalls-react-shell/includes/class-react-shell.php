@@ -216,6 +216,7 @@ class Gcalls_React_Shell {
 
 		$routes = self::get_routes();
 		if ( ! isset( $routes[ $path ] ) ) {
+			self::maybe_serve_wp_page( $path, $scope );
 			return;
 		}
 
@@ -227,6 +228,69 @@ class Gcalls_React_Shell {
 		nocache_headers();
 		echo self::render_root_html( $path, $routes[ $path ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- render_root_html() escapes every dynamic value itself; this is its own finished document.
 		exit;
+	}
+
+	/**
+	 * WordPress pages rendered inside the Shell layout (0.4.11). Their text
+	 * stays in WordPress: it is read from the database on every request and
+	 * passed to the bundle in `window.__GCALLS_SHELL_CONFIG__.wpPage`, so the
+	 * page gets the same header and footer as the Shell routes while wp-admin
+	 * stays the only place its content is edited.
+	 *
+	 * @return string[] Normalized paths.
+	 */
+	private static function wp_page_paths() {
+		$paths = apply_filters( 'gcalls_react_shell_wp_page_paths', array( '/chinh-sach-bao-mat/' ) );
+		return array_values( array_map( array( __CLASS__, 'normalize_path' ), array_filter( (array) $paths, 'is_string' ) ) );
+	}
+
+	/**
+	 * Serves an allow-listed, published, non-password page through the Shell
+	 * document. Anything else (draft, private, other path, scope not "all")
+	 * falls through to the theme exactly as before.
+	 */
+	private static function maybe_serve_wp_page( $path, $scope ) {
+		if ( Gcalls_React_Shell_Settings::SCOPE_ALL !== $scope ) {
+			return;
+		}
+		if ( ! in_array( $path, self::wp_page_paths(), true ) || ! is_page() ) {
+			return;
+		}
+		$post = get_queried_object();
+		if ( ! ( $post instanceof WP_Post ) || 'page' !== $post->post_type || 'publish' !== $post->post_status || post_password_required( $post ) ) {
+			return;
+		}
+		$permalink_path = wp_parse_url( (string) get_permalink( $post ), PHP_URL_PATH );
+		if ( self::normalize_path( is_string( $permalink_path ) ? $permalink_path : '' ) !== $path ) {
+			return;
+		}
+		$content = (string) $post->post_content;
+		$html    = has_blocks( $content ) ? do_blocks( $content ) : wpautop( $content );
+		$page    = array(
+			'title'    => html_entity_decode( wp_strip_all_tags( get_the_title( $post ) ), ENT_QUOTES, 'UTF-8' ),
+			'html'     => wp_kses_post( $html ),
+			'modified' => (string) get_post_modified_time( 'c', true, $post ),
+		);
+		if ( '' === trim( $page['html'] ) ) {
+			return;
+		}
+
+		status_header( 200 );
+		nocache_headers();
+		echo self::render_root_html( $path, 'wpPage', array( 'wpPage' => $page ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- render_root_html() escapes every dynamic value itself; the page HTML went through wp_kses_post().
+		exit;
+	}
+
+	/**
+	 * Plain-HTML copy of a served WordPress page, printed inside #root next to
+	 * the pre-mount header: readable with no JavaScript and before the bundle
+	 * mounts (React then replaces #root).
+	 *
+	 * @param array{title:string,html:string} $page
+	 */
+	public static function wp_page_boot_markup( array $page ) {
+		return '<main class="gcalls-boot-page" data-gcalls-boot-page><article><h1>' . esc_html( (string) ( $page['title'] ?? '' ) ) . '</h1>'
+			. '<div class="gcalls-boot-page__content">' . wp_kses_post( (string) ( $page['html'] ?? '' ) ) . '</div></article></main>';
 	}
 
 	/**

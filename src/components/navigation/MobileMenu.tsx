@@ -126,7 +126,7 @@ export function MobileMenu({ open, onClose, triggerRef, anyWidth = false }: Mobi
     'focus-visible:outline-offset-2 focus-visible:outline-[#673ab7]'
 
   return (
-    <div className={`${anyWidth ? '' : 'md:hidden '}fixed inset-0 z-[60]`} data-gcalls-mobile-menu role="presentation" style={{ top: adminBarOffset }}>
+    <div className={`${anyWidth ? '' : 'min-[1024px]:hidden '}fixed inset-0 z-[60]`} data-gcalls-mobile-menu role="presentation" style={{ top: adminBarOffset }}>
       {/* Backdrop — blocks interaction with the page behind. */}
       <button
         type="button"

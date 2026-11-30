@@ -146,8 +146,8 @@ const ReferralPage = lazy(() =>
 const ShellPage = lazy(() =>
   import('@/pages/ShellPage').then((m) => ({ default: m.ShellPage })),
 )
-const NotFoundPage = lazy(() =>
-  import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
+const WpContentPage = lazy(() =>
+  import('@/pages/WpContentPage').then((m) => ({ default: m.WpContentPage })),
 )
 /**
  * Blog articles — Checkpoint GCALLS-BLOG-BATCH-01-CORRECTION-AUTHORING.
@@ -281,7 +281,12 @@ export const router = createBrowserRouter([
         ...lazyError, element: lazyRoute(<BlogArticlePage slug={article.slug} />),
       })),
 
-      { path: '*', ...lazyError, element: lazyRoute(<NotFoundPage />) },
+      /**
+       * Unknown paths. WpContentPage renders a WordPress page when the server
+       * attached one to this document (0.4.11: /chinh-sach-bao-mat/), and the
+       * 404 page otherwise — so no new client route or routes.json entry.
+       */
+      { path: '*', ...lazyError, element: lazyRoute(<WpContentPage />) },
     ],
   },
 ])

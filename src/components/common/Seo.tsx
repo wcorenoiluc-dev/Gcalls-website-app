@@ -10,6 +10,7 @@ import {
   getPageMeta,
 } from '@/config/seo'
 import type { GcallsSeoOverride } from '@/lib/gcallsContent/types'
+import { readWpPage } from '@/lib/wp/page'
 
 /**
  * Applies per-route document metadata.
@@ -75,6 +76,13 @@ export function Seo() {
   const { pathname } = useLocation()
 
   useEffect(() => {
+    // A WordPress page served inside the Shell (0.4.11): its title, robots,
+    // canonical and social tags come from WordPress/Rank Math in wp_head().
+    // Rewriting them here would replace them with the 404 fallback meta.
+    if (readWpPage(pathname)) {
+      document.documentElement.lang = 'vi'
+      return
+    }
     const meta = getPageMeta(pathname)
     const override = readSeoOverride(pathname)
     const title = override.title ?? buildTitle(meta)

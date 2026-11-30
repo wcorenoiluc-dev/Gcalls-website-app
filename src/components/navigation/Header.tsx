@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { MoreHorizontal, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { Link } from 'react-router'
 import { ctaAttrs } from '@/components/common/Button'
 import { PRIMARY_CTA } from '@/config/navigation'
@@ -29,7 +29,14 @@ import { useAdminBarOffset } from './useAdminBarOffset'
  * the normal state exactly one of the two shows. Measured on layout and then
  * by a ResizeObserver on the nav (event-driven; no polling watchdog).
  */
-const MD = '(min-width: 48rem)'
+/**
+ * Desktop nav from 1024 CSS px (0.4.11). Written in px, not rem: a rem query
+ * moves with the visitor's default font size, so on a browser set to a larger
+ * text size the full menu used to give way to the button on a wide screen.
+ * Below 1024px the six groups + CTA do not fit on one line, so the hamburger
+ * takes over there instead of the labels wrapping onto two lines.
+ */
+const MD = '(min-width: 1024px)'
 
 function navHasBox(el: Element | null): boolean {
   if (!el) return false
@@ -101,14 +108,14 @@ export function Header() {
           boxShadow: scrolled ? '0 1px 12px rgba(103,58,183,0.07)' : 'none',
         }}
       >
-        <div className="max-w-7xl mx-auto px-5 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-5 min-[1024px]:px-6 xl:px-8 h-16 flex items-center justify-between gap-3 min-[1024px]:gap-2 xl:gap-3">
           <GcallsLogo variant="header" />
 
           <SafeBoundary onError={onNavError}>
             <DesktopNav />
           </SafeBoundary>
 
-          <div className="flex items-center gap-2 lg:gap-3">
+          <div className="flex flex-none items-center gap-2 xl:gap-3">
             <SafeBoundary fallback={<LanguageSwitcherFallback />}>
               <LanguageSwitcher />
             </SafeBoundary>
@@ -117,7 +124,7 @@ export function Header() {
               /* Carries conversion context so a header lead is attributed to
                  the header, not recorded as an untracked direct visit. */
               to={leadCtaHref({ intent: 'consultation', source: 'consultation' })}
-              className="hidden md:inline-flex items-center justify-center gap-1.5 text-sm font-semibold px-5 py-2.5 max-lg:min-h-11 rounded-xl transition-colors duration-150 hover:bg-[#5929a8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#673ab7]"
+              className="hidden md:inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-sm font-semibold px-4 xl:px-5 py-2.5 max-lg:min-h-11 rounded-xl transition-colors duration-150 hover:bg-[#5929a8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#673ab7]"
               style={{
                 background: '#673ab7',
                 color: '#fff',
@@ -141,7 +148,7 @@ export function Header() {
               aria-haspopup="dialog"
               aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}
             >
-              {mobileOpen ? <X size={22} /> : <MoreHorizontal size={22} />}
+              {mobileOpen ? <X size={22} /> : <Menu size={24} aria-hidden="true" />}
             </button>
           </div>
         </div>

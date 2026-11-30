@@ -1,0 +1,62 @@
+/*
+ * Body text of a WordPress page rendered by the Shell (WpContentPage).
+ * Scoped to .gcalls-wp-content: these are element selectors on markup that
+ * comes from the WordPress editor, so nothing here can reach Shell components.
+ */
+.gcalls-wp-content {
+  color: #2d3039;
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.gcalls-wp-content > * + * { margin-top: 1em; }
+.gcalls-wp-content h2 {
+  margin-top: 2em;
+  color: #1e2026;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 800;
+}
+.gcalls-wp-content h3 {
+  margin-top: 1.6em;
+  color: #1e2026;
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.gcalls-wp-content ul,
+.gcalls-wp-content ol { padding-left: 1.5em; }
+.gcalls-wp-content ul { list-style: disc; }
+.gcalls-wp-content ol { list-style: decimal; }
+.gcalls-wp-content li + li { margin-top: 0.4em; }
+.gcalls-wp-content strong { font-weight: 700; color: #1e2026; }
+.gcalls-wp-content a { color: #673ab7; text-decoration: underline; text-underline-offset: 2px; }
+.gcalls-wp-content a:hover { color: #5929a8; }
+.gcalls-wp-content code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: #f6f3fc;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+/* A wide table scrolls by itself; the page never scrolls sideways. */
+.gcalls-wp-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  -webkit-overflow-scrolling: touch;
+}
+.gcalls-wp-content th,
+.gcalls-wp-content td {
+  padding: 10px 14px;
+  border: 1px solid rgba(103, 58, 183, 0.16);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: normal;
+}
+.gcalls-wp-content th { background: #f6f3fc; color: #1e2026; font-weight: 700; }
+@media (max-width: 639.98px) {
+  .gcalls-wp-content h2 { font-size: 20px; }
+}

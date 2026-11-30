@@ -78,6 +78,21 @@ export interface GcallsShellConfig {
   routePath: string;
   routeKey: string;
   gcallsContent?: GcallsContentBootstrap;
+  /**
+   * A published WordPress page rendered inside the Shell layout (0.4.11,
+   * e.g. /chinh-sach-bao-mat/). PHP reads it from the database on every
+   * request; the Shell never hard-codes its text. Present only on that path.
+   */
+  wpPage?: WpPageBootstrap;
+}
+
+export interface WpPageBootstrap {
+  /** Plain-text page title (entities decoded server-side). */
+  title: string;
+  /** Post content, rendered and passed through wp_kses_post() by WordPress. */
+  html: string;
+  /** ISO 8601 last-modified time, informational. */
+  modified?: string;
 }
 
 /** Fields every Content Studio message carries (contract §4). */
