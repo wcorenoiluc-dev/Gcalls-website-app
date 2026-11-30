@@ -237,12 +237,15 @@ interface Touch {
   fbclid?: string
 }
 
+/** Same rule as the CRM's Leads::attr_value(): a value that looks like an email or phone is dropped. */
+const PII_LIKE = /@|\+?\d[\d\s.-]{8,}\d/
+
 /** URL without anything but UTM/click-id params (no email/phone/other query ever leaves the page). */
 export function cleanUrl(href: string): string {
   try {
     const u = new URL(href)
     const q = new URLSearchParams()
-    for (const [k, v] of u.searchParams) if (KEEP.has(k) && v) q.set(k, v.slice(0, 200))
+    for (const [k, v] of u.searchParams) if (KEEP.has(k) && v && !PII_LIKE.test(v)) q.set(k, v.slice(0, 200))
     const s = q.toString()
     return `${u.origin}${u.pathname}${s ? `?${s}` : ''}`.slice(0, 500)
   } catch {
@@ -265,12 +268,12 @@ function touchFrom(href: string, referrer: string): Touch {
   const utm: Utm = {}
   for (const k of UTM_KEYS) {
     const v = u.searchParams.get(k)
-    if (v) utm[k] = v.slice(0, 200)
+    if (v && !PII_LIKE.test(v)) utm[k] = v.slice(0, 200)
   }
   const t: Touch = { landing: cleanUrl(href), referrer: cleanReferrer(referrer), at: new Date().toISOString(), utm }
   for (const k of CLICK_KEYS) {
     const v = u.searchParams.get(k)
-    if (v) t[k] = v.slice(0, 200)
+    if (v && !PII_LIKE.test(v)) t[k] = v.slice(0, 200)
   }
   return t
 }

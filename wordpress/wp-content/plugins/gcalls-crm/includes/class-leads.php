@@ -341,7 +341,21 @@ final class Leads {
 		return 1 === preg_match( '/^[a-z0-9][a-z0-9_.:\-]{0,119}$/', $v ) ? $v : '';
 	}
 
-	/** UTM first, then click id, then referrer, else Direct. */
+	/**
+	 * Category labels, in filter order. 'Other/Unknown' is only read from rows saved
+	 * before 0.1.3; classify() no longer produces it (an unmapped UTM is 'Other (UTM)'
+	 * and its filtered value stays visible through origin()).
+	 */
+	const SOURCE_LABELS = array( 'Facebook', 'LinkedIn', 'TikTok', 'Zalo', 'Google Ads', 'Google Organic', 'AI Assistant', 'Email', 'Referral', 'Affiliate/Partner', 'Direct', 'Other (UTM)', 'Other/Unknown' );
+
+	/** AI assistants that send visitors (utm_source value or referrer host). */
+	const AI_SOURCE_RE = '/(^|[^a-z])(chatgpt|openai|perplexity|gemini|copilot|claude|bard)([^a-z]|$)/';
+	const AI_HOST_RE   = '/(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|gemini\.google\.com|bard\.google\.com|copilot\.microsoft\.com|claude\.ai)$/';
+
+	/**
+	 * UTM first, then click id, then referrer, else Direct. Only the stored, already
+	 * filtered values are read: nothing is guessed when there is no data.
+	 */
 	public static function classify( array $utm, string $gclid, string $fbclid, string $referrer ): string {
 		$src = strtolower( (string) ( $utm['utm_source'] ?? '' ) );
 		$med = strtolower( (string) ( $utm['utm_medium'] ?? '' ) );
@@ -355,6 +369,10 @@ final class Leads {
 			if ( 1 === preg_match( '/affiliate|partner/', $med . ' ' . $src ) ) {
 				return 'Affiliate/Partner';
 			}
+			// Before Google Organic: gemini.google.com is an assistant, not search.
+			if ( 1 === preg_match( self::AI_SOURCE_RE, $src ) ) {
+				return 'AI Assistant';
+			}
 			$map = array(
 				'Facebook'       => '/facebook|^fb$|instagram|meta/',
 				'LinkedIn'       => '/linkedin|lnkd/',
@@ -367,7 +385,7 @@ final class Leads {
 					return $label;
 				}
 			}
-			return 'referral' === $med ? 'Referral' : 'Other/Unknown';
+			return 'referral' === $med ? 'Referral' : 'Other (UTM)';
 		}
 		if ( '' !== $gclid ) {
 			return 'Google Ads';
@@ -383,6 +401,7 @@ final class Leads {
 			return 'Direct';
 		}
 		$hosts = array(
+			'AI Assistant'   => self::AI_HOST_RE,
 			'Email'          => '/^(mail\.google\.com|outlook\.live\.com|outlook\.office\.com|mail\.yahoo\.com)$/',
 			'Facebook'       => '/(^|\.)(facebook\.com|fb\.com|instagram\.com|messenger\.com)$/',
 			'LinkedIn'       => '/(^|\.)(linkedin\.com|lnkd\.in)$/',
@@ -396,6 +415,34 @@ final class Leads {
 			}
 		}
 		return 'Referral';
+	}
+
+	/**
+	 * Where the label came from, built only from the stored (already filtered) columns,
+	 * so an Admin can see e.g. "utm_source=chatgpt.com" next to the category. Empty
+	 * string when the lead carried no UTM, click id or external referrer.
+	 */
+	public static function origin( array $l ): string {
+		$parts = array();
+		foreach ( array( 'utm_source', 'utm_medium', 'utm_campaign' ) as $k ) {
+			if ( '' !== (string) ( $l[ $k ] ?? '' ) ) {
+				$parts[] = $k . '=' . $l[ $k ];
+			}
+		}
+		if ( ! $parts ) {
+			if ( '' !== (string) ( $l['gclid'] ?? '' ) ) {
+				$parts[] = 'gclid';
+			} elseif ( '' !== (string) ( $l['fbclid'] ?? '' ) ) {
+				$parts[] = 'fbclid';
+			} else {
+				$ref  = (string) ( $l['referrer_url'] ?? '' ) ?: (string) ( $l['first_referrer'] ?? '' );
+				$host = '' !== $ref ? strtolower( (string) wp_parse_url( $ref, PHP_URL_HOST ) ) : '';
+				if ( '' !== $host && $host !== strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) ) {
+					$parts[] = 'referrer=' . $host;
+				}
+			}
+		}
+		return implode( ' · ', $parts );
 	}
 
 	// ------------------------------------------------------------------ spam

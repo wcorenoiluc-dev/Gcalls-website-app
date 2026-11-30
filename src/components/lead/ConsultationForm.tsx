@@ -8,6 +8,7 @@ import {
   CAPS,
   buildAttribution,
   buildPayload,
+  cleanUrl,
   newSubmissionUuid,
   normalizePhone,
   readFormConfig,
@@ -139,6 +140,15 @@ export function ConsultationForm({ placement, initialInterest, cta, labelledBy, 
         uuidRef.current = null
         if (config.thankYouUrl) {
           setPhase('success')
+          // The thank-you page's referrer is this URL. Reduce it first to the path plus
+          // UTM/click ids (cleanUrl), so analytics on the next page never receives any
+          // other query value the visitor arrived with.
+          try {
+            const clean = cleanUrl(window.location.href)
+            if (clean && clean !== window.location.href) window.history.replaceState(window.history.state, '', clean)
+          } catch {
+            /* best effort */
+          }
           ;(navigate ?? ((u: string) => window.location.assign(u)))(config.thankYouUrl)
           return
         }

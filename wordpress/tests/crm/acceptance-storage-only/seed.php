@@ -24,9 +24,11 @@ if ( ! get_page_by_path( 'chinh-sach-bao-mat' ) ) {
 	wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'chinh-sach-bao-mat', 'post_title' => 'TEST privacy placeholder (local only)' ) );
 }
 // Every flag ON in the stored settings: the storage-only lock must still keep all but public_form off.
-$s = (array) get_option( 'gcalls_crm_settings', array() );
+// /seed/flags-off.txt (one flag per line) stores those OFF instead, e.g. thankyou for the storage-only regression.
+$s   = (array) get_option( 'gcalls_crm_settings', array() );
+$off = file_exists( '/seed/flags-off.txt' ) ? array_filter( array_map( 'trim', (array) file( '/seed/flags-off.txt' ) ) ) : array();
 foreach ( array( 'email', 'thankyou', 'lark', 'public_form', 'hubspot', 'pii_delete', 'lark_notify', 'hubspot_overwrite_names' ) as $f ) {
-	$s[ 'flag_' . $f ] = true;
+	$s[ 'flag_' . $f ] = ! in_array( $f, $off, true );
 }
 update_option( 'gcalls_crm_settings', $s, false );
 foreach ( array( 'editor', 'author', 'contributor', 'subscriber' ) as $role ) {

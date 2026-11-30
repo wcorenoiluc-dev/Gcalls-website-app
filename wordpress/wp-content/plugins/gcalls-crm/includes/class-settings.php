@@ -51,8 +51,11 @@ final class Settings {
 		return self::all()[ $key ] ?? null;
 	}
 
-	/** Flags that the storage-only build ignores (always off). Only public_form stays switchable. */
-	const LOCKED_IN_STORAGE_ONLY = array( 'email', 'thankyou', 'lark', 'hubspot', 'pii_delete', 'lark_notify', 'hubspot_overwrite_names' );
+	/**
+	 * Flags that the storage-only build ignores (always off): everything that sends data
+	 * out of WordPress or deletes it. public_form and thankyou (a local page) stay switchable.
+	 */
+	const LOCKED_IN_STORAGE_ONLY = array( 'email', 'lark', 'hubspot', 'pii_delete', 'lark_notify', 'hubspot_overwrite_names' );
 
 	public static function storage_only(): bool {
 		return defined( 'GCALLS_CRM_STORAGE_ONLY' ) && true === GCALLS_CRM_STORAGE_ONLY;

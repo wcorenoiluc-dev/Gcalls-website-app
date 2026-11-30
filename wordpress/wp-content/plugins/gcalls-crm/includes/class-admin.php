@@ -184,7 +184,7 @@ final class Admin {
 		echo '<form method="get" style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0"><input type="hidden" name="page" value="' . esc_attr( self::SLUG . '-' . $view ) . '">';
 		echo '<input type="date" name="date_from" value="' . esc_attr( $f['date_from'] ) . '" aria-label="Từ ngày"><input type="date" name="date_to" value="' . esc_attr( $f['date_to'] ) . '" aria-label="Đến ngày">';
 		self::select( 'product', 'Sản phẩm', Leads::products(), $f['product'] );
-		self::select( 'source', 'Lead source', array_combine( $s = array( 'Facebook', 'LinkedIn', 'TikTok', 'Zalo', 'Google Ads', 'Google Organic', 'Email', 'Referral', 'Affiliate/Partner', 'Direct', 'Other/Unknown' ), $s ), $f['source'] );
+		self::select( 'source', 'Lead source', array_combine( Leads::SOURCE_LABELS, Leads::SOURCE_LABELS ), $f['source'] );
 		echo '<input name="campaign" placeholder="UTM campaign" value="' . esc_attr( $f['campaign'] ) . '"><input name="page_url" placeholder="Trang đăng ký" value="' . esc_attr( $f['page_url'] ) . '"><input name="cta" placeholder="CTA ID" value="' . esc_attr( $f['cta'] ) . '">';
 		self::select( 'spam', 'Spam', array( '1' => 'Nghi ngờ spam', '0' => 'Không' ), $f['spam'] );
 		self::select( 'repeat', 'Đăng ký lặp', array( '1' => 'Đã từng đăng ký' ), $f['repeat'] );
@@ -218,7 +218,8 @@ final class Admin {
 				// How many times this exact request arrived inside its 10-minute window.
 				// 1 is the ordinary case; >1 means the visitor pressed send again.
 				(int) ( $r['submission_count'] ?? 1 ),
-				$r['lead_source'],
+				// Category, then the filtered value it was derived from (never a guess).
+				$r['lead_source'] . ( '' !== ( $o = Leads::origin( $r ) ) ? ' — ' . $o : ( 'Direct' === $r['lead_source'] ? ' — không có UTM/referrer' : '' ) ),
 				$r['form_page_title'] ?: (string) wp_parse_url( (string) $r['form_page_url'], PHP_URL_PATH ),
 				$r['cta_id'],
 				(int) $r['repeat_count'] > 0 ? 'Khách đã từng đăng ký (' . (int) $r['repeat_count'] . ')' : '0',
@@ -378,7 +379,7 @@ final class Admin {
 		wp_nonce_field( 'gcalls_crm_settings' );
 		echo '<input type="hidden" name="action" value="gcalls_crm"><input type="hidden" name="op" value="settings">';
 		if ( Settings::storage_only() ) {
-			echo '<div class="notice notice-info inline"><p><strong>Chế độ chỉ lưu (GCALLS_CRM_STORAGE_ONLY).</strong> Form chỉ lưu đăng ký vào WordPress. Email, trang cảm ơn, Lark, HubSpot, thông báo, xóa PII và nút kiểm tra kết nối bị khóa trong mã, kể cả khi tick bên dưới.</p></div>';
+			echo '<div class="notice notice-info inline"><p><strong>Chế độ chỉ lưu (GCALLS_CRM_STORAGE_ONLY).</strong> Form chỉ lưu đăng ký vào WordPress. Email, Lark, HubSpot, thông báo, xóa PII và nút kiểm tra kết nối bị khóa trong mã, kể cả khi tick bên dưới. Trang cảm ơn (không gửi dữ liệu ra ngoài) bật/tắt được.</p></div>';
 		}
 		echo '<h2>Bật tính năng (theo thứ tự)</h2><table class="form-table">';
 		$flags = array( 'email' => '1. Email xác nhận', 'thankyou' => '2. Trang cảm ơn', 'lark' => '3. Lark Base', 'public_form' => '4. Form công khai', 'hubspot' => '5. HubSpot đồng bộ thủ công', 'pii_delete' => '6. Xóa PII', 'lark_notify' => 'Lark notification (tùy chọn)', 'hubspot_overwrite_names' => 'HubSpot: cho phép ghi đè firstname/lastname của contact đã có (mặc định tắt)' );

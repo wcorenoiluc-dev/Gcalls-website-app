@@ -100,6 +100,40 @@ add_action( 'rest_api_init', static function () {
 		},
 	) );
 
+	// Phase A: attribution columns as stored (test harness only; never shipped).
+	register_rest_route( 'gcalls-acc/v1', '/attr', array(
+		'methods'             => 'GET',
+		'permission_callback' => '__return_true',
+		'callback'            => static function () {
+			global $wpdb;
+			return $wpdb->get_results( 'SELECT id, lead_code, lead_source, first_source, utm_source, utm_medium, utm_campaign, utm_content, utm_term, gclid, fbclid, first_utm, first_landing_page, first_referrer, referrer_url, form_page_url, submission_count FROM ' . $wpdb->prefix . 'gcalls_crm_leads ORDER BY id', ARRAY_A );
+		},
+	) );
+
+	// Phase A: make one row look like a 0.1.2 row (old label) to test the Admin display.
+	register_rest_route( 'gcalls-acc/v1', '/legacy', array(
+		'methods'             => 'POST',
+		'permission_callback' => '__return_true',
+		'callback'            => static function ( WP_REST_Request $r ) {
+			global $wpdb;
+			$wpdb->update( $wpdb->prefix . 'gcalls_crm_leads', array( 'lead_source' => 'Other/Unknown', 'first_source' => 'Other/Unknown', 'utm_source' => (string) $r->get_param( 'utm_source' ), 'utm_medium' => (string) $r->get_param( 'utm_medium' ) ), array( 'id' => (int) $r->get_param( 'id' ) ) );
+			return array( 'ok' => true );
+		},
+	) );
+
+	// Phase A: flip one stored flag (thankyou) to test both paths in one boot.
+	register_rest_route( 'gcalls-acc/v1', '/flag', array(
+		'methods'             => 'POST',
+		'permission_callback' => '__return_true',
+		'callback'            => static function ( WP_REST_Request $r ) {
+			$f = (string) $r->get_param( 'flag' );
+			$s = (array) get_option( 'gcalls_crm_settings', array() );
+			$s[ 'flag_' . $f ] = (bool) $r->get_param( 'on' );
+			update_option( 'gcalls_crm_settings', $s, false );
+			return array( $f => \GcallsCrm\Settings::on( $f ) );
+		},
+	) );
+
 	register_rest_route( 'gcalls-acc/v1', '/fail', array(
 		'methods'             => 'POST',
 		'permission_callback' => '__return_true',

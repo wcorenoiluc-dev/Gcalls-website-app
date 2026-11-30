@@ -87,7 +87,11 @@ for (const p of [crm, shell]) {
   const hits = grep("gcalls-crm-test|gcrmt_|gcalls-acc|['\"/]dump['\"/]")
   check(`package.${name}.no_harness_or_dump_route`, hits === '', hits || 'no gcalls-crm-test / gcrmt_ / gcalls-acc / dump')
 }
-check('package.crm.version', /Version:\s+0\.1\.2/.test(fs.readFileSync(path.join(S, 'stage/gcalls-crm/gcalls-crm.php'), 'utf8')))
+const CRM_VERSION = (fs.readFileSync(path.join(S, 'stage/gcalls-crm/gcalls-crm.php'), 'utf8').match(/Version:\s+(\S+)/) || [])[1]
+check('package.crm.version', /^0\.1\.[23]$/.test(CRM_VERSION ?? ''), CRM_VERSION)
+// From 0.1.3 the thank-you page is a local, switchable page (not locked). This suite keeps
+// testing the in-place success path, so it stores that one flag OFF; phase-a covers it ON.
+const FLAGS_OFF = CRM_VERSION === '0.1.2' ? [] : ['thankyou']
 
 /* ------------------------------------------------------------ 2. site */
 const SITE = path.join(S, 'site'); const PL = path.join(SITE, 'plugins'); const MU = path.join(SITE, 'mu'); const SEED = path.join(SITE, 'seed')
@@ -98,6 +102,7 @@ fs.cpSync(path.join(ROOT, 'wordpress/wp-content/themes/gcalls-theme'), path.join
 fs.copyFileSync(path.join(ROOT, 'wordpress/wp-content/mu-plugins/gcalls-i18n-guard.php'), path.join(MU, 'gcalls-i18n-guard.php'))
 fs.copyFileSync(path.join(HERE, '000-acceptance-guard.php'), path.join(MU, '000-acceptance-guard.php'))
 fs.copyFileSync(path.join(HERE, 'seed.php'), path.join(SEED, 'seed.php'))
+fs.writeFileSync(path.join(SEED, 'flags-off.txt'), FLAGS_OFF.join('\n') + '\n')
 if (BREAK === 'lock') fs.writeFileSync(path.join(MU, '001-break-lock.php'), "<?php define( 'GCALLS_CRM_STORAGE_ONLY', false );\n")
 if (BREAK) console.log(`NEGATIVE CONTROL --break=${BREAK}: this run must FAIL`)
 fs.writeFileSync(path.join(SEED, 'blueprint.json'), JSON.stringify({ preferredVersions: { php: '8.3', wp: '7.1.5' }, steps: [{ step: 'runPHP', code: "<?php require '/seed/seed.php';" }] }))
@@ -141,8 +146,8 @@ try {
   /* -------------------------------------------------------- 3. lock state */
   let st = await state()
   fs.writeFileSync(path.join(EV, 'STATE-0.json'), JSON.stringify(st, null, 2))
-  check('lock.storage_only_on', st.storage_only === true && st.crm_version === '0.1.2')
-  check('lock.all_flags_stored_on', st.stored_flags_on.length === 8, st.stored_flags_on.join(','))
+  check('lock.storage_only_on', st.storage_only === true && st.crm_version === CRM_VERSION)
+  check('lock.all_flags_stored_on', st.stored_flags_on.length === 8 - FLAGS_OFF.length, st.stored_flags_on.join(','))
   const eff = Object.entries(st.effective_flags).filter(([, v]) => v).map(([k]) => k)
   check('lock.only_public_form_effective', eff.length === 1 && eff[0] === 'public_form', eff.join(','))
   check('lock.no_cron_event', st.cron_scheduled === false)

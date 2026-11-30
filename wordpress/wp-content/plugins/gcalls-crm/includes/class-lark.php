@@ -34,7 +34,7 @@ final class Lark {
 			'Nội dung cần tư vấn'      => array( 1, null ),
 			'Đồng ý chính sách'        => array( 7, null ),
 			'Thời điểm đồng ý'         => array( 5, array( 'date_formatter' => 'yyyy/MM/dd HH:mm', 'auto_fill' => false ) ),
-			'Lead Source'              => array( 3, $opts( array( 'Facebook', 'LinkedIn', 'TikTok', 'Zalo', 'Google Ads', 'Google Organic', 'Email', 'Referral', 'Affiliate/Partner', 'Direct', 'Other/Unknown' ) ) ),
+			'Lead Source'              => array( 3, $opts( Leads::SOURCE_LABELS ) ),
 			'First Landing Page'       => array( 15, null ),
 			'First Referrer'           => array( 15, null ),
 			'First Source'             => array( 1, null ),
