@@ -67,8 +67,18 @@ function pack(slug) {
   execFileSync('zip', ['-X', '-D', '-q', zip, '-@'], { cwd: path.dirname(stage), input: files.join('\n') })
   return { zip, files, sha: sh('shasum', ['-a', '256', zip]).split(' ')[0] }
 }
-const crm = pack('gcalls-crm')
-const shell = pack('gcalls-react-shell')
+// --crm-zip / --shell-zip: accept the exact release ZIPs instead of packing the working tree.
+function given(slug, zip) {
+  const files = sh('zipinfo', ['-1', zip]).trim().split('\n').filter((f) => !f.endsWith('/')).sort()
+  const stageRoot = path.join(S, 'stage'); fs.mkdirSync(stageRoot, { recursive: true })
+  sh('unzip', ['-q', '-o', zip, '-d', stageRoot])
+  const copy = path.join(PKG, `${slug}.zip`); fs.copyFileSync(zip, copy)
+  return { zip: copy, files, sha: sh('shasum', ['-a', '256', copy]).split(' ')[0] }
+}
+const CRM_ZIP = arg('--crm-zip', ''); const SHELL_ZIP = arg('--shell-zip', '')
+if ((CRM_ZIP || SHELL_ZIP) && BREAK === 'log') throw new Error('--break=log needs the working tree')
+const crm = CRM_ZIP ? given('gcalls-crm', path.resolve(CRM_ZIP)) : pack('gcalls-crm')
+const shell = SHELL_ZIP ? given('gcalls-react-shell', path.resolve(SHELL_ZIP)) : pack('gcalls-react-shell')
 fs.writeFileSync(path.join(EV, 'PACKAGES.txt'), [crm, shell].map((p) => `${p.sha}  ${path.basename(p.zip)}\n${p.files.map((f) => '  ' + f).join('\n')}`).join('\n\n') + '\n')
 for (const p of [crm, shell]) {
   const name = path.basename(p.zip)
