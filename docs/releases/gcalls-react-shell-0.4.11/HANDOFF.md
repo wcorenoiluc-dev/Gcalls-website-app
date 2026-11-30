@@ -1,6 +1,6 @@
 # React Shell 0.4.11 — header 1024px + privacy page in the Shell layout
 
-Status 2026-12-01: **built and tested locally, NOT deployed.** Waiting for the owner to review the screenshots.
+Status 2026-12-01: **DEPLOYED to gcalls.co ~09:30 +07 (owner-approved).** See "Deploy record" below.
 Base: Shell 0.4.10 as live (`feature/gcalls-crm-0.1.0`, which carries the CRM form), not the old
 `hotfix/gcalls-react-shell-0.4.9` header lineage. CRM 0.1.2, API, guard, DB, policy text and CRM config are untouched.
 
@@ -55,3 +55,15 @@ Screenshots: `task-5-shell-0.4.11/evidence-visual/screenshots/` (37 files; `*.fu
 
 Upload `gcalls-react-shell-0.4.10.zip` (sha256 `ecbe0503…`, = live now) with Replace current. The privacy page then
 renders with the theme again; its content is untouched either way.
+
+## Deploy record (2026-12-01)
+
+- Pre-check: live `Version: 0.4.10`, bundle `main-BlXqTzmp.js`. Snapshot outside webroot:
+  `~/gcalls-next-private/snapshots/pre-shell-0411-20261201-022948/gcalls-react-shell-0.4.10.tgz` (sha256sum -c OK).
+- wp-admin upload of `gcalls-react-shell-0.4.11.zip` (sha256 da347b2a…, 756032 bytes) → Replace current → "cập nhật thành công".
+- Installed tree = ZIP tree (sorted per-file sha256 → `88c897af…`, 112 files both sides). Shell 0.4.11 active, CRM 0.1.2 active.
+- Live check `wordpress/tests/shell-0.4.11/live.mjs` (read-only, GA collect aborted, no form submit): **213/213 PASS**;
+  38 routes + privacy 200; leads GET 404, health 401. Owner Chrome (1665 CSS px, DPR 2, root 16px, admin bar):
+  desktop mode, header top 32, privacy block 373/373 px margins, width 920, no overflow.
+- CRM after deploy unchanged: leads 1, submissions 1, jobs 0, CRM cron 0, public_form 1, other flags 0.
+- Evidence: `task-5-shell-0.4.11/evidence-live-after-deploy/`, `LIVE-OUTPUT.txt`.
