@@ -54,9 +54,8 @@ lưu ở đâu, ai được xem và bạn có thể yêu cầu gì đối với 
   thật không điền.
 
 **Thông tin chúng tôi không lưu:**
-- Chúng tôi không lưu địa chỉ IP của bạn. Để hạn chế gửi form hàng loạt, hệ thống chỉ giữ tạm một
-  mã băm một chiều được tạo từ địa chỉ IP. Từ mã này không thể khôi phục lại địa chỉ IP. Mã hết
-  hiệu lực sau 20 phút và bị xóa ở lần xử lý kế tiếp.
+- Form không ghi địa chỉ IP thô vào hồ sơ đăng ký. Để hạn chế gửi hàng loạt, hệ thống sử dụng một
+  mã băm tạm thời được tạo từ địa chỉ IP.
 - Form không đặt cookie và không ghi thông tin vào bộ nhớ trình duyệt của bạn.
 
 ## 3. Mục đích sử dụng
@@ -71,8 +70,8 @@ nhắn quảng cáo. Nếu sau này Gcalls gửi bản tin hoặc thông tin khu
 
 Khi bạn gửi nhiều lần trong vòng 10 phút kể từ lượt gửi đầu, với cùng email, số điện thoại và sản
 phẩm quan tâm, Gcalls ghi nhận một yêu cầu tư vấn và lưu số lần gửi. Sau thời gian này hoặc khi bạn
-chọn sản phẩm khác, hệ thống ghi nhận yêu cầu mới. Gửi lại cùng yêu cầu do lỗi kết nối không làm
-tăng số lượt.
+chọn sản phẩm khác, hệ thống ghi nhận yêu cầu mới. Khi trình duyệt gửi lại cùng yêu cầu do lỗi kết
+nối trong cùng phiên đăng ký, hệ thống không tính thêm lượt.
 
 Khi bạn gửi thành công, màn hình hiển thị một mã đăng ký dạng `GC-…`. Bạn có thể dùng mã này khi
 liên hệ với Gcalls.
@@ -169,7 +168,7 @@ Những gì phần mềm thực sự làm, để đối chiếu với câu chữ
 
 
 **Đã xác minh từ mã nguồn và nghiệm thu:** danh sách trường, dữ liệu ghi tự động, không lưu IP,
-mã băm IP hết hạn sau 20 phút, không cookie/localStorage từ form, không gửi ra ngoài (0
+không cookie/localStorage từ form, không gửi ra ngoài (0
 HTTP và 0 mail từ CRM), GA4 không nhận nội dung form, phân quyền xem danh sách, quy tắc tính
 trùng 10 phút (gửi dồn đồng thời, retry cùng UUID, mốc 590 giây và đúng 10 phút, khác sản phẩm, bộ
 đếm trong Admin), mã `GC-…`, ô đồng ý mặc định không chọn và bắt buộc. Nghiệm thu CRM 0.1.2 từ chính
@@ -183,6 +182,12 @@ ZIP sẽ cài: 67/67.
    (ví dụ «iNET, máy chủ đặt tại Việt Nam»), có thể thêm một câu vào mục 4.
 2. **Căn cứ pháp lý.** Chưa có nội dung được chốt, nên văn bản không viện dẫn điều luật cụ thể. Nếu
    cần, bộ phận pháp lý bổ sung trước khi công bố.
+
+**Người kỹ thuật tiếp nhận việc xóa (nội bộ, KHÔNG đăng):** Marketing chuyển yêu cầu xóa (mục 6) và
+danh sách hồ sơ quá 12 tháng (mục 5) cho người kỹ thuật này để xóa thủ công trên cơ sở dữ liệu.
+Tên người phụ trách: [chủ site điền, lưu nội bộ]. Không đưa tên này lên trang công khai.
+
+**Ngày công bố:** điền ngày thực tế vào «Cập nhật lần cuối» ngay lúc đăng trang.
 
 **Điều cần biết khi vận hành:**
 - Bản 0.1.2 **không có** chức năng xóa trong giao diện vì chức năng xóa PII đang bị khóa. Vì vậy cả
