@@ -169,9 +169,11 @@ Những gì phần mềm thực sự làm, để đối chiếu với câu chữ
 
 
 **Đã xác minh từ mã nguồn và nghiệm thu:** danh sách trường, dữ liệu ghi tự động, không lưu IP,
-mã băm IP hết hạn sau 20 phút, không cookie/localStorage từ form, không gửi ra ngoài (54/54, 0
-HTTP và 0 mail từ CRM), GA4 không nhận nội dung form, phân quyền xem danh sách, mỗi lần gửi là
-một dòng, mã `GC-…`, ô đồng ý mặc định không chọn và bắt buộc.
+mã băm IP hết hạn sau 20 phút, không cookie/localStorage từ form, không gửi ra ngoài (0
+HTTP và 0 mail từ CRM), GA4 không nhận nội dung form, phân quyền xem danh sách, quy tắc tính
+trùng 10 phút (gửi dồn đồng thời, retry cùng UUID, mốc 590 giây và đúng 10 phút, khác sản phẩm, bộ
+đếm trong Admin), mã `GC-…`, ô đồng ý mặc định không chọn và bắt buộc. Nghiệm thu CRM 0.1.2 từ chính
+ZIP sẽ cài: 67/67.
 
 **Chưa xác minh, nên không ghi vào văn bản:**
 1. **Tên nhà cung cấp hosting và vị trí trung tâm dữ liệu.** Hồ sơ hosting chỉ cho biết production
@@ -183,7 +185,7 @@ một dòng, mã `GC-…`, ô đồng ý mặc định không chọn và bắt b
    cần, bộ phận pháp lý bổ sung trước khi công bố.
 
 **Điều cần biết khi vận hành:**
-- Bản 0.1.1 **không có** chức năng xóa trong giao diện vì chức năng xóa PII đang bị khóa. Vì vậy cả
+- Bản 0.1.2 **không có** chức năng xóa trong giao diện vì chức năng xóa PII đang bị khóa. Vì vậy cả
   hai việc sau hiện đều cần một thao tác kỹ thuật thủ công trên cơ sở dữ liệu:
   - yêu cầu xóa của khách (mục 6);
   - rà soát hồ sơ quá 12 tháng (mục 5).

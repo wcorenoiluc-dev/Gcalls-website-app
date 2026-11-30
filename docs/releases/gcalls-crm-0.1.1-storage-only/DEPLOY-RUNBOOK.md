@@ -52,7 +52,7 @@ Measurement, theme and mu-plugins are untouched.
 The Shell ZIP is **reused unchanged**: 0.1.2 touches no UI, so `gcalls-react-shell-0.4.10.zip`
 (`ecbe0503…`) is still the package to install and 0.4.9 is still the rollback.
 
-Acceptance for 0.1.2: **67/67** from the ZIP that gets installed (`run.mjs --scratch … --evidence …`),
+Acceptance for 0.1.2: **67/67** (re-run 2026-11-30, evidence `GCALLS-CRM-RECOVERY-20261126/task-4-dedupe/`) from the ZIP that gets installed (`run.mjs --scratch … --evidence …`),
 including the five counting cases the policy names. A deliberate sliding-window mutation fails it
 57/67, so the suite is known to discriminate. The `--break=lock` control
 fails as it should.
@@ -74,7 +74,7 @@ fails as it should.
 
 ## 2. Deploy with the form OFF
 
-1. Plugins → Upload `gcalls-crm-0.1.1.zip` → Activate. Settings: every flag stays as installed
+1. Plugins → Upload `gcalls-crm-0.1.2.zip` (sha256 `0d7efff6…`) → Activate. Settings: every flag stays as installed
    (all OFF), including "Form công khai".
    Check: Gcalls CRM → Đăng ký website = 0 rows. Cấu hình shows the "Chế độ chỉ lưu" notice.
 2. Plugins → Upload `gcalls-react-shell-0.4.10.zip` → "Replace current with uploaded".
