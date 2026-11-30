@@ -149,7 +149,7 @@ try {
     check(`${t}.thankyou_url_has_no_query`, new URL(tp.url).search === '' && piiIn(tp.url).length === 0, tp.url)
     if (c.ref) check(`${t}.thankyou_referrer_filtered`, tp.ref === BASE + c.ref, tp.ref)
     check(`${t}.thankyou_referrer_no_pii`, piiIn(tp.ref).length === 0 && !/[?&]email=|[?&]x=/.test(tp.ref), tp.ref)
-    check(`${t}.ga4_page_location_clean`, tp.gtagLocation === `"${BASE}/cam-on-dang-ky/"`, tp.gtagLocation ?? 'no gtag config')
+    check(`${t}.ga4_page_location_clean`, tp.gtagLocation !== null && JSON.parse(tp.gtagLocation) === `${BASE}/cam-on-dang-ky/`, tp.gtagLocation ?? 'no gtag config')
     check(`${t}.datalayer_no_pii`, piiIn(tp.dl).length === 0 && !/generate_lead|lead_submit/.test(tp.dl))
     if (c.n === 1) {
       check('thankyou.http_200_noindex_header', tr.status() === 200 && /noindex/.test(tr.headers()['x-robots-tag'] ?? ''), `HTTP ${tr.status()} X-Robots-Tag=${tr.headers()['x-robots-tag']}`)
@@ -162,6 +162,25 @@ try {
     }
     await ctx.close()
   }
+
+  // Anonymous checks run BEFORE any admin login: Playground keeps auth cookies server-side.
+  /* -------------------------------------------------- thank-you page itself */
+  for (const w of [390, 1280]) {
+    const ctx = await newCtx({ viewport: { width: w, height: w < 768 ? 844 : 900 } }); const p = await ctx.newPage()
+    await p.goto(`${BASE}/cam-on-dang-ky/?email=leak.person%40example.invalid`, { waitUntil: 'networkidle' })
+    const d = await p.evaluate(() => ({ adminBar: !!document.getElementById('wpadminbar'), mode: document.querySelector('header[data-gcalls-menu-mode]')?.dataset.gcallsMenuMode, html: document.documentElement.outerHTML, ov: document.documentElement.scrollWidth - document.documentElement.clientWidth }))
+    await p.screenshot({ path: path.join(SHOTS, `thankyou.${w}.png`) })
+    check(`thankyou.${w}.layout_anonymous`, !d.adminBar && d.mode === (w >= 1024 ? 'desktop' : 'button') && d.ov <= 0, `adminBar=${d.adminBar} mode=${d.mode} overflow=${d.ov}`)
+    check(`thankyou.${w}.query_not_echoed`, piiIn(d.html).length === 0, [...d.html.matchAll(/.{0,140}leak\.person.{0,40}/g)].map((x) => x[0]).join(' ||| ').slice(0, 600))
+    await ctx.close()
+  }
+  const sm = await http('GET', '/wp-sitemap.xml')
+  let smText = sm.text
+  for (const u of [...smText.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1])) smText += (await http('GET', new URL(u).pathname + new URL(u).search)).text
+  check('thankyou.not_in_sitemap', !smText.includes('cam-on-dang-ky'), `sitemap HTTP ${sm.status}, ${smText.length} bytes scanned`)
+  { const ctx = await newCtx({ javaScriptEnabled: false }); const p = await ctx.newPage(); await p.goto(`${BASE}/cam-on-dang-ky/`, { waitUntil: 'load' })
+    const t = await p.evaluate(() => document.querySelector('.gcalls-boot-page')?.textContent ?? '')
+    check('thankyou.no_js_readable', /Cảm ơn bạn đã đăng ký tư vấn Gcalls/.test(t) && /sẽ liên hệ tư vấn/.test(t)); await ctx.close() }
 
   /* -------------------------------------------------- admin shows origin next to the label */
   const admin = await newCtx({ viewport: { width: 1600, height: 1000 } })
@@ -191,24 +210,6 @@ try {
   check('legacy.label_kept_origin_shown', legacyCell === 'Other/Unknown — utm_source=chatgpt.com' && legacyRow.lead_source === 'Other/Unknown', legacyCell)
   const dbv = fs.readFileSync(path.join(PL, 'gcalls-crm/includes/class-schema.php'), 'utf8').match(/DB_VERSION\s*=\s*'?(\d+)/)?.[1]
   check('legacy.no_migration', dbv === '4', `DB_VERSION=${dbv} (0.1.2 = 4): no upgrade step rewrites existing rows`)
-
-  /* -------------------------------------------------- thank-you page itself */
-  for (const w of [390, 1280]) {
-    const ctx = await newCtx({ viewport: { width: w, height: w < 768 ? 844 : 900 } }); const p = await ctx.newPage()
-    await p.goto(`${BASE}/cam-on-dang-ky/?email=leak.person%40example.invalid`, { waitUntil: 'networkidle' })
-    const d = await p.evaluate(() => ({ mode: document.querySelector('header[data-gcalls-menu-mode]')?.dataset.gcallsMenuMode, html: document.documentElement.outerHTML, ov: document.documentElement.scrollWidth - document.documentElement.clientWidth }))
-    await p.screenshot({ path: path.join(SHOTS, `thankyou.${w}.png`) })
-    check(`thankyou.${w}.layout`, d.mode === (w >= 1024 ? 'desktop' : 'button') && d.ov <= 0, `mode=${d.mode} overflow=${d.ov}`)
-    check(`thankyou.${w}.query_not_echoed`, piiIn(d.html).length === 0)
-    await ctx.close()
-  }
-  const sm = await http('GET', '/wp-sitemap.xml')
-  let smText = sm.text
-  for (const u of [...smText.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1])) smText += (await http('GET', new URL(u).pathname + new URL(u).search)).text
-  check('thankyou.not_in_sitemap', !smText.includes('cam-on-dang-ky'), `sitemap HTTP ${sm.status}, ${smText.length} bytes scanned`)
-  { const ctx = await newCtx({ javaScriptEnabled: false }); const p = await ctx.newPage(); await p.goto(`${BASE}/cam-on-dang-ky/`, { waitUntil: 'load' })
-    const t = await p.evaluate(() => document.querySelector('.gcalls-boot-page')?.textContent ?? '')
-    check('thankyou.no_js_readable', /Cảm ơn bạn đã đăng ký tư vấn Gcalls/.test(t) && /sẽ liên hệ tư vấn/.test(t)); await ctx.close() }
 
   /* -------------------------------------------------- DB write fails: no redirect, content kept */
   await http('POST', '/wp-json/gcalls-acc/v1/fail', { body: { on: true } })
@@ -246,7 +247,9 @@ try {
     `crm_http=${st.outbound_crm} mail=${st.mail} jobs=${st.jobs} email=${st.email_status} lark=${st.lark_status} hubspot=${st.hubspot_status}`)
   check('scan.external_requests_no_pii', external.every((e) => piiIn(e.url + e.post).length === 0), `${external.length} external requests, all aborted`)
   check('scan.console_no_pii', consoleLines.every((l) => piiIn(l).length === 0), `${consoleLines.length} lines`)
-  check('scan.navigated_urls_no_form_pii', navs.filter((u) => !u.startsWith(BASE + '/lien-he/?utm_source=leak')).every((u) => piiIn(u).length === 0), `${navs.length} navigations (the deliberately dirty landing URL excluded)`)
+  const dirty = (u) => u.startsWith(BASE + '/lien-he/?utm_source=leak') || u.startsWith(BASE + '/cam-on-dang-ky/?email=leak')
+  const badNavs = navs.filter((u) => !dirty(u) && piiIn(u).length > 0)
+  check('scan.navigated_urls_no_form_pii', badNavs.length === 0, badNavs.join(' ; ') || `${navs.length} navigations (the two deliberately dirty test URLs excluded)`)
   fs.writeFileSync(path.join(EV, 'ATTRIBUTION-ROWS.json'), JSON.stringify(await attr(), (k, v) => (k === 'lead_code' ? undefined : v), 2))
 } catch (e) { check('runner.exception', false, String(e?.stack ?? e).split('\n').slice(0, 3).join(' | ')) } finally {
   await browser?.close(); await stop(); clearTimeout(cap)
