@@ -7,9 +7,21 @@ defined( 'ABSPATH' ) || exit;
  * Lead intake: allowlist, normalization, validation, attribution, spam scoring,
  * repeat detection and the idempotent insert.
  *
- * Policy: every submission with a new submission_uuid is stored as its own lead.
- * Nothing is merged, blocked or deleted for being a repeat or looking like spam.
- * Only a replay of the SAME submission_uuid is collapsed (UNIQUE key + INSERT IGNORE).
+ * Counting policy (approved by the site owner, 2026-11-30):
+ *
+ *   - Same email + phone + interested products, sent again LESS THAN 10 minutes
+ *     after the FIRST of those submissions: one lead row is kept and its
+ *     submission_count goes up. The first lead's content is never overwritten.
+ *   - 10 minutes or more after the first submission, or a different product
+ *     selection: a new lead row. It is not marked as a duplicate.
+ *   - A retry carrying the SAME submission_uuid adds no row and does not move
+ *     the counter, even when the retries arrive at the same moment.
+ *
+ * Nothing is merged, blocked or deleted for looking like spam.
+ *
+ * The window is anchored on the first row's created_at and is never extended by
+ * a later submission, so ten minutes after the first send the visitor always
+ * gets a fresh lead no matter how often they pressed the button in between.
  */
 final class Leads {
 	const CAPS = array(
@@ -392,6 +404,37 @@ final class Leads {
 		return '' === $v ? '' : hash_hmac( 'sha256', strtolower( $v ), wp_salt( 'auth' ) . '|gcalls-crm-identity' );
 	}
 
+	/** How long one lead keeps absorbing repeats, counted from its own created_at. */
+	const DEDUPE_WINDOW_SECONDS = 600;
+
+	/**
+	 * The identity of a submission for counting purposes: email + phone + products.
+	 *
+	 * Built from the ALREADY NORMALISED values, so "+84912..." and "0912 ..." and a
+	 * capitalised mail domain all land on the same key. Products are sorted first:
+	 * the stored list keeps the order the visitor ticked the boxes in, but ticking
+	 * A then B must count as the same choice as B then A.
+	 *
+	 * Keyed material only — the column holds an HMAC, never an address or a number,
+	 * so the dedupe index cannot become a second copy of the contact list.
+	 */
+	public static function dedupe_key( array $lead ): string {
+		$products = array_filter( explode( ',', (string) ( $lead['interested_products'] ?? '' ) ) );
+		sort( $products, SORT_STRING );
+		return hash_hmac(
+			'sha256',
+			implode(
+				'|',
+				array(
+					self::hash_identity( (string) $lead['email'] ),
+					self::hash_identity( (string) $lead['phone'] ),
+					implode( ',', $products ),
+				)
+			),
+			wp_salt( 'auth' ) . '|gcalls-crm-dedupe'
+		);
+	}
+
 	/** @return array{score:int, reasons:string[], rapid:int, invalid:int, repeat:int} */
 	public static function score( array $lead, int $recent_from_requester ): array {
 		global $wpdb;
@@ -458,8 +501,132 @@ final class Leads {
 	// ------------------------------------------------------------------ storage
 
 	/**
-	 * Idempotent insert. Returns [lead row, created?]. Exactly one concurrent caller
-	 * with a given submission_uuid gets created=true (UNIQUE key + INSERT IGNORE + re-read).
+	 * PORTABILITY NOTE for everything below.
+	 *
+	 * Production is MariaDB; the acceptance harness runs the same plugin on
+	 * SQLite inside WordPress Playground. The first version of this code used
+	 * DATE_SUB, FIND_IN_SET, CONCAT_WS and UPDATE ... ORDER BY ... LIMIT, all of
+	 * which the SQLite layer silently does not apply: every submission quietly
+	 * became its own lead and the counter never moved. So the window cutoff is
+	 * computed in PHP, and the only statements used here are INSERT IGNORE,
+	 * SELECT ... ORDER BY ... LIMIT 1 and UPDATE ... WHERE id = N.
+	 */
+
+	/** The oldest created_at that still belongs to an open window, as a SQL datetime. */
+	private static function window_floor( string $now ): string {
+		return gmdate( 'Y-m-d H:i:s', strtotime( $now . ' UTC' ) - self::DEDUPE_WINDOW_SECONDS );
+	}
+
+	/**
+	 * Claim this submission_uuid exactly once, process-wide.
+	 *
+	 * The PRIMARY KEY does the work: of any number of simultaneous retries
+	 * carrying the same uuid, exactly one INSERT lands and becomes the owner.
+	 * Everyone else is told "already seen" and is handed the lead the owner
+	 * ended up with, without touching the counter.
+	 *
+	 * @return array{0:bool,1:int} [we own this uuid?, lead already bound to it]
+	 */
+	private static function claim_submission( string $uuid, string $now ): array {
+		global $wpdb;
+		$t = Schema::table( 'submissions' );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from prefix.
+		$wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$t} (submission_uuid, lead_id, created_at) VALUES (%s, 0, %s)", $uuid, $now ) );
+		if ( 1 === (int) $wpdb->rows_affected ) {
+			return array( true, 0 );
+		}
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$bound = (int) $wpdb->get_var( $wpdb->prepare( "SELECT lead_id FROM {$t} WHERE submission_uuid = %s", $uuid ) );
+		return array( false, $bound );
+	}
+
+	/** Give the uuid back when nothing was stored, so a retry is not made to wait. */
+	private static function release_submission( string $uuid ): void {
+		global $wpdb;
+		$t = Schema::table( 'submissions' );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$t} WHERE submission_uuid = %s AND lead_id = 0", $uuid ) );
+	}
+
+	private static function bind_submission( string $uuid, int $lead_id ): void {
+		global $wpdb;
+		$t = Schema::table( 'submissions' );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$wpdb->query( $wpdb->prepare( "UPDATE {$t} SET lead_id = %d WHERE submission_uuid = %s", $lead_id, $uuid ) );
+	}
+
+	/** The lead currently holding the open window for this identity, or 0. */
+	private static function open_window_lead( string $dedupe_key, string $now ): int {
+		global $wpdb;
+		$t = Schema::table( 'leads' );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		return (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT id FROM {$t}
+				  WHERE dedupe_key = %s AND dedupe_key <> '' AND trashed_at IS NULL AND created_at > %s
+				  ORDER BY id DESC LIMIT 1",
+				$dedupe_key,
+				self::window_floor( $now )
+			)
+		);
+	}
+
+	/**
+	 * Count one more send against an existing lead.
+	 *
+	 * Increment by primary key, computed inside the database, so two owners that
+	 * both found the same open window add one each instead of both writing the
+	 * same number. `created_at` is never touched: the window belongs to the first
+	 * submission and a repeat must not push its end further away.
+	 */
+	private static function count_into( int $lead_id, string $now ): void {
+		global $wpdb;
+		$t = Schema::table( 'leads' );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$wpdb->query(
+			$wpdb->prepare(
+				"UPDATE {$t} SET submission_count = submission_count + 1, last_submission_at = %s, updated_at = %s WHERE id = %d",
+				$now,
+				$now,
+				$lead_id
+			)
+		);
+	}
+
+	/** Submissions older than a day can no longer match a 10-minute window. */
+	private static function prune_submissions( string $now ): void {
+		global $wpdb;
+		if ( 0 !== random_int( 0, 99 ) ) {
+			return;
+		}
+		$t = Schema::table( 'submissions' );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$t} WHERE created_at < %s", gmdate( 'Y-m-d H:i:s', strtotime( $now . ' UTC' ) - DAY_IN_SECONDS ) ) );
+	}
+
+	/** Next window number for this identity: windows are numbered, not timestamped. */
+	private static function next_slot( string $dedupe_key ): int {
+		global $wpdb;
+		$t = Schema::table( 'leads' );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		return 1 + (int) $wpdb->get_var(
+			$wpdb->prepare( "SELECT COALESCE(MAX(dedupe_slot), -1) FROM {$t} WHERE dedupe_key = %s", $dedupe_key )
+		);
+	}
+
+	/**
+	 * Idempotent insert. Returns [lead row, created?].
+	 *
+	 * Order of business, which is what makes it correct:
+	 *
+	 *   0. Claim the submission_uuid. Only the claim owner may change anything;
+	 *      every other retry of that uuid is handed the same lead and leaves the
+	 *      counter where it is, however many arrive at once.
+	 *   1. An open window for this identity -> count one more send into it.
+	 *   2. Otherwise -> insert a new lead in the next window slot for the identity.
+	 *
+	 * Losing the UNIQUE race on (dedupe_key, dedupe_slot) is not an error: the
+	 * next pass of the loop finds the winner's row and counts into it instead.
 	 */
 	public static function insert( array $lead, array $spam ): array {
 		global $wpdb;
@@ -470,6 +637,10 @@ final class Leads {
 			'lead_uuid'           => wp_generate_uuid4(),
 			'lead_code'           => self::new_code(),
 			'submission_uuid'     => $lead['submission_uuid'],
+			'dedupe_key'          => self::dedupe_key( $lead ),
+			'dedupe_slot'         => 0,
+			'submission_count'    => 1,
+			'last_submission_at'  => $now,
 			'created_at'          => $now,
 			'updated_at'          => $now,
 			'full_name'           => $lead['full_name'],
@@ -504,16 +675,46 @@ final class Leads {
 
 		$created = false;
 		$saved   = null;
+
+		// (0) Exactly one caller per submission_uuid gets to change anything.
+		list( $owns, $bound ) = self::claim_submission( $lead['submission_uuid'], $now );
+		if ( ! $owns ) {
+			for ( $wait = 0; $wait < 10 && $bound <= 0; $wait++ ) {
+				usleep( 30000 ); // the owner is mid-insert; give it a moment.
+				list( , $bound ) = self::claim_submission( $lead['submission_uuid'], $now );
+			}
+			if ( $bound > 0 ) {
+				return array( self::get( $bound ), false );
+			}
+			// The owner died before binding a lead. Fall through and store this one
+			// rather than drop a real enquiry; at worst the visitor is counted twice.
+		}
+		self::prune_submissions( $now );
 		// A failed INSERT must not put the query (name, email, phone) into the PHP error log:
 		// wpdb::print_error() logs the full SQL. Errors are suppressed here and replaced by a
 		// fixed, PII-free line; the visitor gets storage_failed and keeps the form to retry.
 		$prev_suppress = $wpdb->suppress_errors( true );
 		// A lead_code collision (UNIQUE) also makes INSERT IGNORE a no-op; that case
 		// is told apart from a submission replay by the missing row, and retried.
-		for ( $try = 0; $try < 4 && ! $created && ! $saved; $try++ ) {
+		for ( $try = 0; $try < 6 && ! $created && ! $saved; $try++ ) {
 			if ( $try > 0 ) {
 				$row['lead_code'] = self::new_code();
 			}
+
+			// (1) the same person asking about the same thing again, inside the window.
+			$open = self::open_window_lead( $row['dedupe_key'], $now );
+			if ( $open > 0 ) {
+				self::count_into( $open, $now );
+				self::bind_submission( $lead['submission_uuid'], $open );
+				$saved = self::get( $open );
+				if ( $saved ) {
+					Audit::event( $open, 'repeat_counted', 'submission_count=' . (int) $saved['submission_count'] );
+					break;
+				}
+			}
+
+			// (2) a new lead, in the next window for this identity.
+			$row['dedupe_slot'] = self::next_slot( $row['dedupe_key'] );
 			$cols  = array_keys( $row );
 			$place = array();
 			$vals  = array();
@@ -531,12 +732,21 @@ final class Leads {
 			$created = 1 === (int) $wpdb->rows_affected;
 			$failed  = '' !== (string) $wpdb->last_error;
 			$saved   = self::by_submission( $lead['submission_uuid'] );
+			if ( $created && $saved ) {
+				self::bind_submission( $lead['submission_uuid'], (int) $saved['id'] );
+			}
+			// A lost (dedupe_key, dedupe_slot) race leaves created=false and no row of
+			// our own: that is the normal concurrent path, so loop and let pass (1) or
+			// (2) above pick up the winner instead of reporting a storage failure.
 			if ( $failed && ! $saved ) {
 				error_log( 'gcalls-crm: lead insert failed (db_error)' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 				break;
 			}
 		}
 		$wpdb->suppress_errors( $prev_suppress );
+		if ( ! $saved ) {
+			self::release_submission( $lead['submission_uuid'] );
+		}
 		if ( $created && $saved ) {
 			Audit::event( (int) $saved['id'], 'created', 'source=' . $row['lead_source'] . ' repeat=' . $row['repeat_count'] . ' spam=' . $row['spam_score'] );
 			if ( $row['repeat_count'] > 0 ) {

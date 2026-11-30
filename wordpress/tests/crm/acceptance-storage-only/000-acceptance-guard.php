@@ -79,6 +79,9 @@ add_action( 'rest_api_init', static function () {
 				'effective_flags'   => $flags,
 				'cron_scheduled'    => (bool) wp_next_scheduled( 'gcalls_crm_run_jobs' ),
 				'leads'             => (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$t}" ),
+				'counts'            => array_map( 'intval', (array) $wpdb->get_col( "SELECT submission_count FROM {$t} ORDER BY id" ) ),
+				'codes'             => (array) $wpdb->get_col( "SELECT lead_code FROM {$t} ORDER BY id" ),
+				'slots'             => array_map( 'intval', (array) $wpdb->get_col( "SELECT dedupe_slot FROM {$t} ORDER BY id" ) ),
 				'jobs'              => (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . $wpdb->prefix . 'gcalls_crm_jobs' ),
 				'email_status'      => $wpdb->get_col( "SELECT DISTINCT customer_email_status FROM {$t}" ),
 				'lark_status'       => $wpdb->get_col( "SELECT DISTINCT lark_sync_status FROM {$t}" ),
@@ -103,6 +106,45 @@ add_action( 'rest_api_init', static function () {
 		'callback'            => static function ( WP_REST_Request $r ) {
 			update_option( 'gcacc_fail_insert', $r->get_param( 'on' ) ? 1 : 0, false );
 			return array( 'fail_insert' => (bool) get_option( 'gcacc_fail_insert' ) );
+		},
+	) );
+
+	/*
+	 * Move a lead's window back in time so the 10-minute boundary can be tested
+	 * without waiting ten minutes. Shifts created_at only — the window is anchored
+	 * on it — so "exactly 600 s old" and "599 s old" become reachable in one run.
+	 */
+	register_rest_route( 'gcalls-acc/v1', '/age', array(
+		'methods'             => 'POST',
+		'permission_callback' => '__return_true',
+		'callback'            => static function ( $r ) {
+			global $wpdb;
+			$t    = $wpdb->prefix . 'gcalls_crm_leads';
+			$secs = (int) $r->get_param( 'seconds' );
+			$code = (string) $r->get_param( 'lead_code' );
+			// Computed in PHP on purpose: DATE_SUB/TIMESTAMPDIFF are MySQL-only and the
+			// SQLite layer under Playground ignores them, which would make this helper
+			// report a shift it never performed.
+			$was = (string) $wpdb->get_var( $wpdb->prepare( "SELECT created_at FROM {$t} WHERE lead_code = %s", $code ) );
+			if ( '' === $was ) {
+				return array( 'moved' => 0, 'was' => '', 'now' => '', 'age_seconds' => -1 );
+			}
+			// Two modes. `age_seconds` SETS the age from now (deterministic, used when a
+			// case needs "exactly this old"); `seconds` SHIFTS the existing value (used to
+			// prove the anchor did not move when a repeat was counted).
+			$abs = $r->get_param( 'age_seconds' );
+			$new = null === $abs
+				? gmdate( 'Y-m-d H:i:s', strtotime( $was . ' UTC' ) - $secs )
+				: gmdate( 'Y-m-d H:i:s', time() - (int) $abs );
+			$wpdb->query( $wpdb->prepare( "UPDATE {$t} SET created_at = %s WHERE lead_code = %s", $new, $code ) );
+			$after = (string) $wpdb->get_var( $wpdb->prepare( "SELECT created_at FROM {$t} WHERE lead_code = %s", $code ) );
+			return array(
+				'moved'       => (int) $wpdb->rows_affected,
+				'was'         => $was,
+				'now'         => $after,
+				'shifted_by'  => strtotime( $was . ' UTC' ) - strtotime( $after . ' UTC' ),
+				'age_seconds' => time() - strtotime( $after . ' UTC' ),
+			);
 		},
 	) );
 

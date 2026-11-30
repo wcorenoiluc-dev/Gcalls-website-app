@@ -5,7 +5,7 @@ defined( 'ABSPATH' ) || exit;
 
 /** Custom tables (dynamic prefix), capabilities, activation. PII never goes to posts/postmeta. */
 final class Schema {
-	const DB_VERSION = '2';
+	const DB_VERSION = '4';
 
 	const CAPS = array(
 		'view_gcalls_crm',
@@ -38,15 +38,60 @@ final class Schema {
 		}
 	}
 
+	/**
+	 * Add the dedupe columns and give every pre-existing row a slot of its own
+	 * BEFORE dbDelta tries to put a UNIQUE key on (dedupe_key, dedupe_slot).
+	 *
+	 * Old rows all have dedupe_key '' and would collide on slot 0, and dbDelta
+	 * does not report the failed index — the table would silently keep working
+	 * without the key the 10-minute rule depends on. Using the row id as the
+	 * slot keeps them distinct and keeps them out of every future window, since
+	 * a real window always carries a non-empty dedupe_key.
+	 */
+	private static function prepare_dedupe_columns(): void {
+		global $wpdb;
+		$t = self::table( 'leads' );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name from prefix.
+		if ( (string) $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) !== $t ) {
+			return; // fresh install: dbDelta creates the table complete.
+		}
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$cols = $wpdb->get_col( "SHOW COLUMNS FROM {$t}" );
+		if ( in_array( 'dedupe_key', (array) $cols, true ) ) {
+			return;
+		}
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$wpdb->query( "ALTER TABLE {$t}
+			ADD COLUMN dedupe_key char(64) NOT NULL DEFAULT '',
+			ADD COLUMN dedupe_slot int(10) unsigned NOT NULL DEFAULT 0,
+			ADD COLUMN submission_count int(10) unsigned NOT NULL DEFAULT 1,
+			ADD COLUMN last_submission_at datetime NULL" );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$wpdb->query( "UPDATE {$t} SET dedupe_slot = id WHERE dedupe_key = ''" );
+	}
+
+	/**
+	 * NOTE on the SQL below: dbDelta parses it line by line and does not
+	 * understand SQL comments, so nothing in that string may be commented.
+	 *
+	 * The key that matters is UNIQUE KEY dedupe_window (dedupe_key, dedupe_slot).
+	 * The whole concurrency story of the 10-minute rule rests on it: two
+	 * simultaneous submissions of the same identity and product compute the same
+	 * pair, the database lets exactly one INSERT through, and the loser counts
+	 * itself against the winner instead of inserting. Without the UNIQUE a
+	 * read-then-write check races and quietly produces two rows.
+	 */
 	public static function install(): void {
 		global $wpdb;
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+		self::prepare_dedupe_columns();
 		$c     = $wpdb->get_charset_collate();
 		$leads = self::table( 'leads' );
 		$ev    = self::table( 'events' );
 		$jobs  = self::table( 'jobs' );
 		$audit = self::table( 'audit' );
 		$rate  = self::table( 'rate' );
+		$subs  = self::table( 'submissions' );
 
 		dbDelta(
 			"CREATE TABLE {$leads} (
@@ -54,6 +99,10 @@ final class Schema {
   lead_uuid char(36) NOT NULL,
   lead_code varchar(20) NOT NULL DEFAULT '',
   submission_uuid char(36) NOT NULL,
+  dedupe_key char(64) NOT NULL DEFAULT '',
+  dedupe_slot int(10) unsigned NOT NULL DEFAULT 0,
+  submission_count int(10) unsigned NOT NULL DEFAULT 1,
+  last_submission_at datetime NULL,
   created_at datetime NOT NULL,
   updated_at datetime NOT NULL,
   full_name varchar(120) NULL,
@@ -117,6 +166,7 @@ final class Schema {
   audit_hash char(64) NULL,
   PRIMARY KEY  (id),
   UNIQUE KEY submission_uuid (submission_uuid),
+  UNIQUE KEY dedupe_window (dedupe_key,dedupe_slot),
   UNIQUE KEY lead_uuid (lead_uuid),
   UNIQUE KEY lead_code (lead_code),
   KEY created_at (created_at),
@@ -125,6 +175,13 @@ final class Schema {
   KEY lark_sync_status (lark_sync_status),
   KEY hubspot_sync_status (hubspot_sync_status),
   KEY processing_status (processing_status)
+) {$c};
+CREATE TABLE {$subs} (
+  submission_uuid char(36) NOT NULL,
+  lead_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  created_at datetime NOT NULL,
+  PRIMARY KEY  (submission_uuid),
+  KEY created_at (created_at)
 ) {$c};
 CREATE TABLE {$ev} (
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,

@@ -199,7 +199,7 @@ final class Admin {
 		wp_nonce_field( 'gcalls_crm_bulk' );
 		echo '<input type="hidden" name="action" value="gcalls_crm"><input type="hidden" name="op" value="bulk_hubspot"><input type="hidden" name="back" value="' . esc_attr( self::SLUG . '-' . $view ) . '">';
 		echo '<table class="widefat striped"><thead><tr><td class="check-column"></td>';
-		foreach ( array( 'Mã lead', 'Thời gian', 'Họ tên', 'Email', 'Số điện thoại', 'Sản phẩm', 'Nhu cầu', 'Nguồn', 'Trang đăng ký', 'CTA', 'Lặp', 'Spam', 'Email', 'Lark', 'HubSpot', 'Phụ trách', 'Thao tác' ) as $h ) {
+		foreach ( array( 'Mã lead', 'Thời gian', 'Họ tên', 'Email', 'Số điện thoại', 'Sản phẩm', 'Nhu cầu', 'Số lượt gửi', 'Nguồn', 'Trang đăng ký', 'CTA', 'Lặp', 'Spam', 'Email', 'Lark', 'HubSpot', 'Phụ trách', 'Thao tác' ) as $h ) {
 			echo '<th>' . esc_html( $h ) . '</th>';
 		}
 		echo '</tr></thead><tbody>';
@@ -215,6 +215,9 @@ final class Admin {
 				$purged ? '—' : $r['phone_display'],
 				Leads::product_labels( (string) $r['interested_products'] ),
 				$purged ? '—' : mb_strimwidth( (string) $r['message'], 0, 80, '…' ),
+				// How many times this exact request arrived inside its 10-minute window.
+				// 1 is the ordinary case; >1 means the visitor pressed send again.
+				(int) ( $r['submission_count'] ?? 1 ),
 				$r['lead_source'],
 				$r['form_page_title'] ?: (string) wp_parse_url( (string) $r['form_page_url'], PHP_URL_PATH ),
 				$r['cta_id'],
@@ -287,7 +290,7 @@ final class Admin {
 			return;
 		}
 		$purged = 'purged' === $l['local_pii_status'];
-		echo '<h2>' . esc_html( $l['lead_code'] ) . ( $l['suspected_spam'] ? ' <span style="color:#b32d2e">Nghi ngờ spam</span>' : '' ) . ( $l['repeat_count'] > 0 ? ' <span style="color:#996800">Khách đã từng đăng ký (' . (int) $l['repeat_count'] . ')</span>' : '' ) . '</h2>';
+		echo '<h2>' . esc_html( $l['lead_code'] ) . ( $l['suspected_spam'] ? ' <span style="color:#b32d2e">Nghi ngờ spam</span>' : '' ) . ( $l['repeat_count'] > 0 ? ' <span style="color:#996800">Khách đã từng đăng ký (' . (int) $l['repeat_count'] . ')</span>' : '' ) . ( (int) ( $l['submission_count'] ?? 1 ) > 1 ? ' <span style="color:#2271b1">Số lượt gửi: ' . (int) $l['submission_count'] . '</span>' : '' ) . '</h2>';
 		$skip = array( 'email_hash', 'phone_hash', 'audit_hash' );
 		echo '<table class="widefat striped" style="max-width:960px"><tbody>';
 		foreach ( $l as $k => $v ) {

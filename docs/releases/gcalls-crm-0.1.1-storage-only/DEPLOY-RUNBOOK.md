@@ -1,6 +1,27 @@
-# Deploy runbook: Gcalls CRM 0.1.1 + Shell 0.4.10 (form /lien-he/, storage-only)
+# Deploy runbook: Gcalls CRM 0.1.2 + Shell 0.4.10 (form /lien-he/, storage-only)
 
-Status 2026-11-30: **packages ready, NOT deployed.** The owner inputs in step 0 are still missing.
+Status 2026-11-30: **packages ready, NOT deployed.** Waiting on the owner's approval of the full
+privacy policy text (PRIVACY-POLICY-DRAFT.md) plus the step-0 owner inputs.
+
+## What changed in 0.1.2 (counting rule)
+
+0.1.1 stored every submission as its own lead. 0.1.2 implements the counting rule the owner
+approved on 2026-11-30: same email + phone + products inside 10 minutes of the FIRST send keeps one
+row and raises `submission_count`; ten minutes on, or a different product, is a new lead; a retry
+carrying the same `submission_uuid` changes nothing. Lark, HubSpot, SMTP, notifications and the
+automatic delete stay OFF — the storage-only lock is untouched.
+
+Schema: `leads` gains `dedupe_key`, `dedupe_slot`, `submission_count`, `last_submission_at` and
+`UNIQUE KEY dedupe_window (dedupe_key, dedupe_slot)`; a new `gcalls_crm_submissions` table claims
+each `submission_uuid` once. DB_VERSION 2 -> 4. There is no CRM data on production to migrate.
+
+**Portability warning for anyone editing this code.** Production is MariaDB; the acceptance harness
+runs the same plugin on SQLite inside Playground. The first attempt used `DATE_SUB`, `FIND_IN_SET`,
+`CONCAT_WS` and `UPDATE ... ORDER BY ... LIMIT`; the SQLite layer ignored them **without an error**
+and every submission quietly became its own lead. The shipped code therefore uses only
+`INSERT IGNORE`, `SELECT ... ORDER BY ... LIMIT 1` and `UPDATE ... WHERE id = N`, and computes the
+10-minute cutoff in PHP. `rows_affected` after an UPDATE is also unreliable on SQLite, so nothing
+depends on it; only the INSERT paths read it.
 
 ## Verified live state (2026-11-30, public reads only)
 

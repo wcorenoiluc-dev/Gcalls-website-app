@@ -39,10 +39,9 @@ const sh = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: 'utf8',
 
 // Fake visitor data. Every spelling the stack could log it in is a scan needle.
 const P1 = { name: 'Nguyễn Thử Nghiệm Acc', email: 'acc.lead+1@example.invalid', phone: '0912 000 111', msg: 'Nhu cau thu nghiem ACCMSG123' }
-const P2 = { name: 'Trần Lần Hai Acc', email: P1.email, phone: P1.phone, msg: 'Lan dang ky thu hai ACCMSG456' }
 const P3 = { name: 'Lê Lỗi Lưu Acc', email: 'acc.lead+3@example.invalid', phone: '0987 000 333', msg: 'Thu loi DB ACCMSG789' }
 const NEEDLES = [
-  'Thử Nghiệm', 'Lần Hai', 'Lỗi Lưu', 'acc.lead', 'acc.lead%2B', '912000111', '0912 000 111', '0912000111', '0912%20000', '987000333', '0987 000 333', 'ACCMSG',
+  'Thử Nghiệm', 'Lỗi Lưu', 'acc.lead', 'acc.lead%2B', '912000111', '0912 000 111', '0912000111', '0912%20000', '987000333', '0987 000 333', 'ACCMSG',
   encodeURIComponent('Thử'), 'Th\\u1eed',
 ]
 const piiIn = (text) => NEEDLES.filter((n) => String(text).includes(n))
@@ -88,7 +87,7 @@ for (const p of [crm, shell]) {
   const hits = grep("gcalls-crm-test|gcrmt_|gcalls-acc|['\"/]dump['\"/]")
   check(`package.${name}.no_harness_or_dump_route`, hits === '', hits || 'no gcalls-crm-test / gcrmt_ / gcalls-acc / dump')
 }
-check('package.crm.version', /Version:\s+0\.1\.1/.test(fs.readFileSync(path.join(S, 'stage/gcalls-crm/gcalls-crm.php'), 'utf8')))
+check('package.crm.version', /Version:\s+0\.1\.2/.test(fs.readFileSync(path.join(S, 'stage/gcalls-crm/gcalls-crm.php'), 'utf8')))
 
 /* ------------------------------------------------------------ 2. site */
 const SITE = path.join(S, 'site'); const PL = path.join(SITE, 'plugins'); const MU = path.join(SITE, 'mu'); const SEED = path.join(SITE, 'seed')
@@ -142,7 +141,7 @@ try {
   /* -------------------------------------------------------- 3. lock state */
   let st = await state()
   fs.writeFileSync(path.join(EV, 'STATE-0.json'), JSON.stringify(st, null, 2))
-  check('lock.storage_only_on', st.storage_only === true && st.crm_version === '0.1.1')
+  check('lock.storage_only_on', st.storage_only === true && st.crm_version === '0.1.2')
   check('lock.all_flags_stored_on', st.stored_flags_on.length === 8, st.stored_flags_on.join(','))
   const eff = Object.entries(st.effective_flags).filter(([, v]) => v).map(([k]) => k)
   check('lock.only_public_form_effective', eff.length === 1 && eff[0] === 'public_form', eff.join(','))
@@ -214,28 +213,95 @@ try {
   const dWant = ['form_page_url http://127.0.0.1:' + PORT + '/lien-he/', 'utm_source facebook', 'utm_medium cpc', 'utm_campaign acc_campaign', 'created_at 20', 'consent 1']
   check('admin.detail_page_time_utm', dWant.every((w) => detail.includes(w)), dWant.filter((w) => !detail.includes(w)).join(' | ') || 'page, time, utm, consent')
 
-  // 5. same submission_uuid again (network retry) → same lead, no new row; also 8 concurrent.
+  // 5. The approved counting rule. Window = 10 minutes from the FIRST submission,
+  //    keyed on email + phone + product. Four cases, each with the row count AND
+  //    the counter asserted, because "one row" alone would also pass if the
+  //    counter silently stayed at 1.
   const hdr = { origin: BASE }
+  const resend = (over = {}) => ({ ...payload1, submission_uuid: crypto.randomUUID(), form_opened_at: Date.now() - 10000, ...over })
+
+  // 5a. retry of the same submission_uuid: same answer, no row, no count.
   const replay = await http('POST', '/wp-json/gcalls-crm/v1/leads', { body: payload1, headers: hdr })
   st = await state()
-  check('dedupe.same_uuid_replay', replay.status === 200 && replay.json?.replay === true && replay.json?.lead_code === code1 && st.leads === 1, `HTTP ${replay.status} leads=${st.leads}`)
-  const race = { ...payload1, submission_uuid: crypto.randomUUID(), form_opened_at: Date.now() - 10000 }
-  const raced = await Promise.all(Array.from({ length: 8 }, () => http('POST', '/wp-json/gcalls-crm/v1/leads', { body: race, headers: hdr })))
-  st = await state()
-  const codes = new Set(raced.map((r) => r.json?.lead_code))
-  check('dedupe.8_concurrent_same_uuid', st.leads === 2 && codes.size === 1 && raced.filter((r) => r.status === 201).length === 1, `leads=${st.leads} codes=${codes.size} 201s=${raced.filter((r) => r.status === 201).length}`)
+  check('dedupe.same_uuid_replay', replay.status === 200 && replay.json?.replay === true && replay.json?.lead_code === code1 && st.leads === 1 && st.counts[0] === 1,
+    `HTTP ${replay.status} leads=${st.leads} counts=${st.counts}`)
 
-  // 6. a new, intentional registration with the same email + phone → its own row, marked repeat.
-  const p2 = await anon.newPage()
-  await p2.goto(`${BASE}/lien-he/`, { waitUntil: 'networkidle' })
-  await fill(p2, P2)
-  await p2.locator('form[data-lead-form] button[type=submit]').click()
-  await p2.getByText(successText).waitFor({ timeout: 30000 })
-  const code2 = (await p2.locator('[data-lead-code]').textContent())?.trim()
+  // 5b. eight retries of ONE uuid arriving together: still one send.
+  const sameUuid = resend()
+  const racedSame = await Promise.all(Array.from({ length: 8 }, () => http('POST', '/wp-json/gcalls-crm/v1/leads', { body: sameUuid, headers: hdr })))
   st = await state()
+  check('dedupe.8_concurrent_same_uuid_counts_once', st.leads === 1 && st.counts[0] === 2 && new Set(racedSame.map((r) => r.json?.lead_code)).size === 1,
+    `leads=${st.leads} counts=${st.counts} codes=${new Set(racedSame.map((r) => r.json?.lead_code)).size}`)
+
+  // 5c. eight DIFFERENT uuids at the same moment: one row, counter +8.
+  const before = st.counts[0]
+  const racedDiff = await Promise.all(Array.from({ length: 8 }, () => http('POST', '/wp-json/gcalls-crm/v1/leads', { body: resend(), headers: hdr })))
+  st = await state()
+  check('dedupe.8_concurrent_diff_uuid_one_row', st.leads === 1 && st.counts[0] === before + 8 && new Set(racedDiff.map((r) => r.json?.lead_code)).size === 1,
+    `leads=${st.leads} counts=${st.counts} (was ${before}) codes=${new Set(racedDiff.map((r) => r.json?.lead_code)).size}`)
+  check('dedupe.first_lead_not_overwritten', (await http('POST', '/wp-json/gcalls-acc/v1/age', { body: { lead_code: code1, seconds: 0 } })).json?.age_seconds < 600)
+
+  // 5c-bis. The window must NOT slide forward when a repeat is counted.
+  //   Age the lead to 590 s (still open) -> a send is counted into it. Age it by a
+  //   further 20 s: anchored on the FIRST send it is now 610 s old and closed, but
+  //   an implementation that re-stamps created_at on every repeat would read 20 s
+  //   and keep absorbing. The two behaviours only diverge here, which is why this
+  //   case exists: without it, moving the anchor to the last send passes the suite.
+  const beforeSlide = (await state()).counts[0]
+  // Set the age absolutely: by now this lead is already tens of seconds old from the
+  // steps above, so SUBTRACTING 590 would push it past the window and test nothing.
+  await http('POST', '/wp-json/gcalls-acc/v1/age', { body: { lead_code: code1, age_seconds: 590 } })
+  await http('POST', '/wp-json/gcalls-crm/v1/leads', { body: resend(), headers: hdr })
+  st = await state()
+  check('dedupe.inside_window_at_590s_counts', st.leads === 1 && st.counts[0] === beforeSlide + 1, `leads=${st.leads} counts=${st.counts}`)
+  await http('POST', '/wp-json/gcalls-acc/v1/age', { body: { lead_code: code1, seconds: 20 } })
+  const afterSlide = await http('POST', '/wp-json/gcalls-crm/v1/leads', { body: resend(), headers: hdr })
+  st = await state()
+  check('dedupe.window_not_extended_by_repeat',
+    st.leads === 2 && afterSlide.status === 201 && st.counts[0] === beforeSlide + 1 && st.counts[1] === 1,
+    `leads=${st.leads} counts=${st.counts} HTTP ${afterSlide.status}`)
+  const slideCode = afterSlide.json?.lead_code
+
+  // 5d. a different product is a different request: new row, counter starts at 1.
+  const otherProduct = resend({ interested_products: ['gcalls_cx'] })
+  const rDiffProd = await http('POST', '/wp-json/gcalls-crm/v1/leads', { body: otherProduct, headers: hdr })
+  st = await state()
+  check('dedupe.different_product_is_new_lead', st.leads === 3 && rDiffProd.status === 201 && st.counts[2] === 1 && rDiffProd.json?.lead_code !== code1,
+    `leads=${st.leads} counts=${st.counts} HTTP ${rDiffProd.status}`)
+
+  // 5e. the boundary. Age the first lead to exactly 600 s: "less than 10 minutes"
+  //     is over, so the next send is a new lead and must NOT be counted as a repeat.
+  const aged = await http('POST', '/wp-json/gcalls-acc/v1/age', { body: { lead_code: slideCode, seconds: 600 } })
+  // Prove the clock really moved before trusting what the boundary test concludes:
+  // a helper that silently did nothing would make "new lead" pass for the wrong reason.
+  // Judged on the timestamps, not on rows_affected: SQLite reports 0 rows for an
+  // UPDATE that did change the row, so rows_affected would fail a working fixture.
+  check('dedupe.boundary_fixture_actually_aged', aged.json?.shifted_by === 600 && aged.json?.age_seconds >= 600,
+    JSON.stringify(aged.json))
+  const atBoundary = await http('POST', '/wp-json/gcalls-crm/v1/leads', { body: resend(), headers: hdr })
+  st = await state()
+  const code1b = atBoundary.json?.lead_code
+  check('dedupe.exactly_10_minutes_is_new_lead', st.leads === 4 && atBoundary.status === 201 && code1b !== code1 && st.counts[3] === 1,
+    `age=${aged.json?.age_seconds}s leads=${st.leads} counts=${st.counts} HTTP ${atBoundary.status}`)
+  check('dedupe.earlier_leads_untouched', st.counts[0] === beforeSlide + 1, `first lead counter still ${st.counts[0]}`)
+
+  // 5f. inside the NEW window the counting starts again on the new row only.
+  const afterBoundary = await http('POST', '/wp-json/gcalls-crm/v1/leads', { body: resend(), headers: hdr })
+  st = await state()
+  check('dedupe.new_window_counts_on_new_row', st.leads === 4 && st.counts[3] === 2 && afterBoundary.json?.lead_code === code1b,
+    `leads=${st.leads} counts=${st.counts}`)
+  check('dedupe.slots_increment_per_identity', st.slots[0] === 0 && st.slots[1] === 1 && st.slots[3] === 2, `slots=${st.slots}`)
+
+  // 6. the counter is visible to the owner in wp-admin, on the row and the detail page.
   await ap.goto(`${BASE}/wp-admin/admin.php?page=gcalls-crm-all`, { waitUntil: 'load' })
-  const r2 = (await ap.locator('table.widefat tbody tr', { hasText: code2 }).innerText()).replace(/\s+/g, ' ')
-  check('dedupe.new_submission_same_email_phone_kept', st.leads === 3 && code2 !== code1 && r2.includes('Khách đã từng đăng ký'), `leads=${st.leads} ${code2}`)
+  const headers = (await ap.locator('table.widefat thead').innerText()).replace(/\s+/g, ' ')
+  const rowFirst = (await ap.locator('table.widefat tbody tr', { hasText: code1 }).innerText()).replace(/\s+/g, ' ')
+  check('admin.counter_column_present', headers.includes('Số lượt gửi'), headers)
+  check('admin.counter_value_on_row', new RegExp(`\\b${beforeSlide + 1}\\b`).test(rowFirst), rowFirst)
+  check('admin.rows_match_db', await ap.locator('table.widefat tbody tr').count() === st.leads, `admin=${await ap.locator('table.widefat tbody tr').count()} db=${st.leads}`)
+  const detailHref = await ap.locator('table.widefat tbody tr', { hasText: code1 }).locator('a').first().getAttribute('href')
+  await ap.goto(new URL(detailHref, BASE).toString(), { waitUntil: 'load' })
+  check('admin.counter_on_detail', (await ap.locator('h2').first().innerText()).includes(`Số lượt gửi: ${beforeSlide + 1}`), (await ap.locator('h2').first().innerText()).trim())
 
   // 7. DB write fails → error shown, form content kept, no success; retry after recovery saves once.
   await http('POST', '/wp-json/gcalls-acc/v1/fail', { body: { on: true } })
@@ -250,14 +316,14 @@ try {
   const failResp = crmResponses[0] ?? {}
   check('dbfail.http_500_storage_failed', failResp.status === 500 && JSON.parse(failResp.body || '{}').code === 'storage_failed', `HTTP ${failResp.status}`)
   check('dbfail.public_error_has_no_pii', piiIn(failResp.body).length === 0, failResp.body)
-  check('dbfail.no_success_no_row', st.leads === 3 && await p3.getByText(successText).count() === 0)
+  check('dbfail.no_success_no_row', st.leads === 4 && await p3.getByText(successText).count() === 0)
   check('dbfail.form_content_kept', kept.n === P3.name && kept.e === P3.email && kept.ph.replace(/\s/g, '') === P3.phone.replace(/\s/g, '') && kept.m === P3.msg && kept.c && kept.p === 'gcalls_plus_webphone', JSON.stringify({ ...kept, n: !!kept.n, e: !!kept.e, ph: !!kept.ph, m: !!kept.m }))
   check('dbfail.error_message_visible', await p3.locator('[role=alert]', { hasText: 'Chưa gửi được yêu cầu' }).count() === 1)
   await http('POST', '/wp-json/gcalls-acc/v1/fail', { body: { on: false } })
   await p3.locator('form[data-lead-form] button[type=submit]').click()
   await p3.getByText(successText).waitFor({ timeout: 30000 })
   st = await state()
-  check('dbfail.retry_saves_once', st.leads === 4)
+  check('dbfail.retry_saves_once', st.leads === 5)
 
   // 8. privacy page unpublished → no form, endpoint refuses; republished → back.
   await http('POST', '/wp-json/gcalls-acc/v1/privacy', { body: { publish: false } })
@@ -266,7 +332,7 @@ try {
   check('privacy.gate_closes_form', await p4.locator('[data-lead-notice=disabled]').count() === 1 && await p4.locator('form[data-lead-form]').count() === 0 && closed.status === 503 && closed.json?.code === 'privacy_policy_missing', `HTTP ${closed.status}`)
   await http('POST', '/wp-json/gcalls-acc/v1/privacy', { body: { publish: true } })
   st = await state()
-  check('privacy.refused_submit_not_stored', st.leads === 4)
+  check('privacy.refused_submit_not_stored', st.leads === 5)
 
   // 9. permissions: non-CRM roles and anonymous cannot see leads.
   for (const role of ['editor', 'author', 'contributor', 'subscriber']) {
@@ -277,12 +343,12 @@ try {
     const body = await pp.content()
     const res2 = await pp.goto(`${BASE}/wp-admin/admin.php?page=gcalls-crm&lead=1`, { waitUntil: 'load' })
     const body2 = await pp.content()
-    check(`perm.${role}_cannot_list`, ![code1, code2].some((c) => body.includes(c) || body2.includes(c)) && piiIn(body + body2).length === 0 && res.status() >= 400 && res2.status() >= 400, `HTTP ${res.status()}/${res2.status()}`)
+    check(`perm.${role}_cannot_list`, ![code1, code1b].some((c) => body.includes(c) || body2.includes(c)) && piiIn(body + body2).length === 0 && res.status() >= 400 && res2.status() >= 400, `HTTP ${res.status()}/${res2.status()}`)
     await ctx.close()
   }
   const anonAdmin = await http('GET', '/wp-admin/admin.php?page=gcalls-crm-all')
   fs.writeFileSync(path.join(EV, 'ANON-ADMIN.txt'), `HTTP ${anonAdmin.status}\nlocation=${anonAdmin.headers.get('location') ?? ''}\ntitle=${(anonAdmin.text.match(/<title>([^<]*)/) ?? [])[1] ?? ''}\nbody_head=${anonAdmin.text.replace(/\s+/g, ' ').slice(0, 400)}\n`)
-  check('perm.anonymous_cannot_list', [302, 401, 403].includes(anonAdmin.status) && ![code1, code2].some((c) => anonAdmin.text.includes(c)) && piiIn(anonAdmin.text).length === 0, `HTTP ${anonAdmin.status} ${anonAdmin.headers.get('location') ?? ''}`)
+  check('perm.anonymous_cannot_list', [302, 401, 403].includes(anonAdmin.status) && ![code1, code1b].some((c) => anonAdmin.text.includes(c)) && piiIn(anonAdmin.text).length === 0, `HTTP ${anonAdmin.status} ${anonAdmin.headers.get('location') ?? ''}`)
   const noList = await http('GET', '/wp-json/gcalls-crm/v1/leads')
   const health = await http('GET', '/wp-json/gcalls-crm/v1/health')
   check('perm.no_public_read_route', noList.status === 404 && [401, 403].includes(health.status) && piiIn(noList.text + health.text).length === 0, `GET leads ${noList.status}, health ${health.status}`)

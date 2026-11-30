@@ -2,7 +2,9 @@
 
 > **TRẠNG THÁI: POLICY_READY_FOR_OWNER_REVIEW.** Bản soạn ngày 2026-11-30. Trang này chưa được
 > công bố, form vẫn tắt.
-> Văn bản mô tả đúng những gì Gcalls CRM 0.1.1 (chỉ lưu) và React Shell 0.4.10 thực sự làm.
+> Văn bản mô tả đúng những gì Gcalls CRM 0.1.2 (chỉ lưu) và React Shell 0.4.10 thực sự làm.
+> **Thay đổi so với bản gửi trước:** đoạn về nhiều lượt gửi trong mục 3 đã viết lại theo quy tắc
+> tính trùng 10 phút mà chủ site duyệt ngày 2026-11-30 (xem "Ghi chú cho người duyệt").
 > Phần "Ghi chú cho người duyệt" ở cuối file **không đăng** lên trang.
 
 ---
@@ -67,9 +69,13 @@ Việc bạn đồng ý cho Gcalls liên hệ tư vấn **không** đồng nghĩ
 nhắn quảng cáo. Nếu sau này Gcalls gửi bản tin hoặc thông tin khuyến mại, chúng tôi sẽ xin sự đồng
 ý riêng.
 
-Mỗi lần bạn gửi form được lưu thành một yêu cầu riêng. Nếu bạn gửi nhiều lần, các yêu cầu được đánh
-dấu là liên quan đến nhau để tránh liên hệ trùng lặp, nhưng không bị gộp hay xóa. Khi bạn gửi thành
-công, màn hình hiển thị một mã đăng ký dạng `GC-…`. Bạn có thể dùng mã này khi liên hệ với Gcalls.
+Khi bạn gửi nhiều lần trong vòng 10 phút kể từ lượt gửi đầu, với cùng email, số điện thoại và sản
+phẩm quan tâm, Gcalls ghi nhận một yêu cầu tư vấn và lưu số lần gửi. Sau thời gian này hoặc khi bạn
+chọn sản phẩm khác, hệ thống ghi nhận yêu cầu mới. Gửi lại cùng yêu cầu do lỗi kết nối không làm
+tăng số lượt.
+
+Khi bạn gửi thành công, màn hình hiển thị một mã đăng ký dạng `GC-…`. Bạn có thể dùng mã này khi
+liên hệ với Gcalls.
 
 ## 4. Nơi lưu trữ và ai được truy cập
 
@@ -134,6 +140,33 @@ website, mở ở tab mới. Nếu trang này chưa ở trạng thái công bố
 ---
 
 ## Ghi chú cho người duyệt (KHÔNG đăng)
+
+### Đoạn duy nhất thay đổi lần này (mục 3)
+
+Toàn văn đoạn mới, đúng câu chữ đã duyệt:
+
+> Khi bạn gửi nhiều lần trong vòng 10 phút kể từ lượt gửi đầu, với cùng email, số điện thoại và
+> sản phẩm quan tâm, Gcalls ghi nhận một yêu cầu tư vấn và lưu số lần gửi. Sau thời gian này hoặc
+> khi bạn chọn sản phẩm khác, hệ thống ghi nhận yêu cầu mới. Gửi lại cùng yêu cầu do lỗi kết nối
+> không làm tăng số lượt.
+
+Đoạn cũ bị thay (mô tả hành vi của 0.1.1, nay không còn đúng):
+
+> Mỗi lần bạn gửi form được lưu thành một yêu cầu riêng. Nếu bạn gửi nhiều lần, các yêu cầu được
+> đánh dấu là liên quan đến nhau để tránh liên hệ trùng lặp, nhưng không bị gộp hay xóa.
+
+Câu đồng ý ở mục "Câu chữ đề xuất cho ô đồng ý" **giữ nguyên**, không sửa chữ nào.
+
+Những gì phần mềm thực sự làm, để đối chiếu với câu chữ:
+
+| Câu trong chính sách | Hành vi của CRM 0.1.2 |
+|---|---|
+| "trong vòng 10 phút kể từ lượt gửi đầu" | Cửa sổ 600 giây tính từ `created_at` của lead đầu; lượt gửi sau **không** kéo dài cửa sổ |
+| "cùng email, số điện thoại và sản phẩm quan tâm" | Khoá so trùng = HMAC của (email đã chuẩn hoá, SĐT dạng E.164, danh sách sản phẩm đã sắp xếp) |
+| "ghi nhận một yêu cầu tư vấn và lưu số lần gửi" | Giữ một dòng, cột `submission_count` tăng; nội dung lead đầu không bị ghi đè |
+| "Sau thời gian này hoặc khi bạn chọn sản phẩm khác" | Đúng mốc 600 giây trở đi, hoặc khoá so trùng khác → lead mới, không đánh dấu trùng |
+| "Gửi lại cùng yêu cầu do lỗi kết nối không làm tăng số lượt" | `submission_uuid` được claim một lần duy nhất bằng PRIMARY KEY; mọi retry cùng UUID nhận lại đúng lead đó |
+
 
 **Đã xác minh từ mã nguồn và nghiệm thu:** danh sách trường, dữ liệu ghi tự động, không lưu IP,
 mã băm IP hết hạn sau 20 phút, không cookie/localStorage từ form, không gửi ra ngoài (54/54, 0
