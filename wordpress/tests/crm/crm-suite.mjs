@@ -2,7 +2,7 @@
 // Gcalls CRM 0.1.0 integration suite against a real WordPress (Playground) with
 // tests/crm/gcalls-crm-harness.php mounted as a mu-plugin. Exit code = failures.
 // Usage: node wordpress/tests/crm/crm-suite.mjs [baseUrl]
-import { randomUUID } from 'node:crypto';
+import { createHash, randomInt, randomUUID } from 'node:crypto';
 
 const BASE = process.argv[2] || 'http://127.0.0.1:9851';
 const HOST = new URL(BASE).host;
@@ -10,13 +10,80 @@ const results = [];
 // Playground auto-login redirects until this marker is present; it keeps every request anonymous.
 const COOKIE = { cookie: 'playground_auto_login_already_happened=1' };
 const get = (path) => fetch(BASE + path, { headers: COOKIE, redirect: 'manual', signal: AbortSignal.timeout(30000) });
-const check = (name, ok, detail = '') => { results.push({ name, ok: !!ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : '  ' + JSON.stringify(detail).slice(0, 400)}`); };
+
+// ---- PII-safe output. Every printed line goes through say() (captured for the output control),
+// and every failure detail through redact(): findings carry only source/type/count/3-char prefix/marker code.
+// Per-run scanner-control markers. Email/secret shapes are mirrored by gcrmt_markers() in the harness.
+const MK = (() => { const run = randomUUID().replace(/-/g, '').slice(0, 12); return { run, email: `zq${run}@ctl.invalid`, phone: `09${randomInt(10000000, 100000000)}`, secret: `ctlsecret-${run}-k` }; })();
+const MARKER_NEEDLES = [{ type: 'email', value: MK.email }, { type: 'phone', value: MK.phone }, { type: 'secret', value: MK.secret }];
+// Fixture identities this suite submits. Strong needles are scanned for in HTTP responses and suite output.
+const FIXTURE_NEEDLES = [
+  ['email', 'crm-test@example.test'], ['email', 'leak@example.test'], ['email', 'old@example.test'], ['email', 'noscope@example.test'], ['email', 'someone@example.com'],
+  ['phone', '0912345678'], ['phone', '0999000111'],
+  ['pii', 'GCALLS CRM TEST'], ['pii', 'Nguyễn Văn A'], ['pii', 'Trần Thị Bích Ngọc'],
+  ['secret', 'SHOULD-NEVER-LEAK'],
+].map(([type, value]) => ({ type, value }));
+const ALL_NEEDLES = [...FIXTURE_NEEDLES, ...MARKER_NEEDLES];
+// Weak fixture strings (too generic to scan for) are still masked when they appear in a detail.
+const MASK_ONLY = [['pii', 'Cần tư vấn tổng đài'], ['pii', 'Xin chào'], ['pii', 'Test Co'], ['pii', 'Mới Co']].map(([type, value]) => ({ type, value }));
+
+const mcode = (v) => 'm' + createHash('sha256').update(String(v).toLowerCase()).digest('hex').slice(0, 8);
+const pre3 = (type, v) => (type === 'phone' ? String(v).replace(/\D/g, '').slice(-9, -6) : String(v).slice(0, 3));
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// Mirrors gcrmt_scan_blob(): phones match on their last 9 digits with separators removed.
+function scanText(source, text, needles) {
+  const lower = String(text ?? '').toLowerCase();
+  const flat = lower.replace(/[\s.\-+()]/g, '');
+  const hits = [];
+  for (const { type, value } of needles) {
+    const v = String(value).toLowerCase();
+    if (!v) continue;
+    const tail = v.replace(/\D/g, '').slice(-9);
+    const n = type === 'phone' && tail.length === 9 ? flat.split(tail).length - 1 : lower.split(v).length - 1;
+    if (n) hits.push({ source, type, count: n, prefix: pre3(type, v), marker: mcode(v) });
+  }
+  return hits;
+}
+
+const KNOWN = [...ALL_NEEDLES, ...MASK_ONLY].filter((n) => n.type !== 'phone').sort((a, b) => b.value.length - a.value.length);
+function redactStr(s) {
+  let t = String(s);
+  for (const { type, value } of KNOWN) t = t.replace(new RegExp(reEsc(value), 'gi'), `‹${type}:${pre3(type, value)}›`);
+  t = t.replace(/\b(Bearer|Basic)\s+[^\s"',;]+/gi, '$1 ‹secret›');
+  t = t.replace(/((?:api[_-]?key|access[_-]?token|tenant_access_token|client_secret|app_secret|secret|password|authorization)["']?\s*[:=]\s*["']?)[^\s"'&,;}]+/gi, '$1‹secret›');
+  t = t.replace(/\b(?:pat-[\w-]+|ctlsecret-[\w-]+|[\w-]*SHOULD-NEVER-LEAK[\w-]*)/gi, '‹secret›');
+  t = t.replace(/\?([^\s"'#<>]+)/g, (_, q) => '?' + q.split('&').map((p) => p.split('=')[0].slice(0, 24) + '=‹q›').join('&'));
+  t = t.replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, (m) => `‹email:${m.slice(0, 3)}›`);
+  t = t.replace(/\+?\d[\d\s.\-()]{7,}\d/g, (m) => { const dg = m.replace(/\D/g, ''); return dg.length >= 9 && !/^\d{4}-\d{2}-\d{2}/.test(m) ? `‹phone:${dg.slice(-9, -6)}›` : m; });
+  return t;
+}
+const BODY_KEYS = new Set(['message', 'body', 'html', 'text', 'hs_note_body', 'content']);
+function redact(v, depth = 0, key = '') {
+  if (v == null || typeof v === 'number' || typeof v === 'boolean') return v;
+  if (typeof v === 'string') return BODY_KEYS.has(key) ? `‹body:${v.length}c›` : redactStr(v);
+  if (typeof v !== 'object') return redactStr(String(v));
+  if (depth > 6) return '‹deep›';
+  if (v instanceof Headers) return '‹headers›';
+  // j() results: keep status + error code + field codes, drop the response body.
+  if ('status' in v && 'json' in v && 'headers' in v) return redact({ status: v.status, code: v.json?.code, fields: v.json?.fields }, depth + 1);
+  if (Array.isArray(v)) return v.slice(0, 20).map((x) => redact(x, depth + 1, key));
+  return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, redact(x, depth + 1, k)]));
+}
+const safeDetail = (d) => { try { return redactStr(JSON.stringify(redact(d)) ?? '').slice(0, 300); } catch { return '‹unprintable›'; } };
+const OUT = [];
+const say = (line) => { OUT.push(line); console.log(line); };
+const check = (name, ok, detail = '') => { results.push({ name, ok: !!ok }); say(`${ok ? 'PASS' : 'FAIL'}  ${redactStr(name)}${ok ? '' : '  ' + safeDetail(detail)}`); };
+// Public (anonymous) response bodies, for the clean HTTP control.
+const PUBLIC = [];
 
 const j = async (method, path, body, headers = {}) => {
   const r = await fetch(BASE + path, { method, headers: { 'content-type': 'application/json', ...COOKIE, ...headers }, redirect: 'manual', signal: AbortSignal.timeout(30000), body: body === undefined ? undefined : JSON.stringify(body) });
-  let json = null; try { json = await r.json(); } catch {}
-  return { status: r.status, json, headers: r.headers };
+  const text = await r.text().catch(() => '');
+  let json = null; try { json = JSON.parse(text); } catch {}
+  return { status: r.status, json, text, headers: r.headers };
 };
+const pubText = (r) => (r.json ? JSON.stringify(r.json) : r.text);
 const state = (s) => j('POST', '/wp-json/gcalls-crm-test/v1/state', s);
 const call = (fn, extra = {}) => j('POST', '/wp-json/gcalls-crm-test/v1/call', { fn, ...extra }).then((r) => r.json);
 const dump = () => j('GET', '/wp-json/gcalls-crm-test/v1/dump').then((r) => r.json);
@@ -41,7 +108,7 @@ const lead = (over = {}) => ({
   },
   ...over,
 });
-const submit = (body, headers = ORIGIN) => j('POST', '/wp-json/gcalls-crm/v1/leads', body, headers);
+const submit = (body, headers = ORIGIN) => j('POST', '/wp-json/gcalls-crm/v1/leads', body, headers).then((r) => { PUBLIC.push(pubText(r)); return r; });
 
 async function main() {
   await call('activate');
@@ -55,7 +122,43 @@ async function main() {
   await state({ settings: { ...FLAGS_ON, privacy_url: '/khong-ton-tai/' } });
   r = await submit(lead());
   check('privacy page 404 → form stays closed', r.status === 503 && r.json?.code === 'privacy_policy_missing', r);
-  await state({ settings: FLAGS_ON });
+
+  // ---- privacy_url resolution (Task 1D). Config = the window.gcallsCrmForm the page prints.
+  r = await call('defaults');
+  check('defaults: every feature flag OFF (public form OFF by default)', r?.flags?.flag_public_form === false && Object.values(r?.flags || {}).length >= 7 && Object.values(r.flags).every((v) => v === false), r?.flags);
+  const formCfg = async () => {
+    const h = await get('/').then((x) => x.text()).catch(() => '');
+    const m = h.match(/window\.gcallsCrmForm=(\{.*?\});<\/script>/s);
+    try { return m ? JSON.parse(m[1]) : null; } catch { return null; }
+  };
+  await state({ settings: { ...FLAGS_ON, flag_public_form: false } });
+  let cfg = await formCfg();
+  check('privacy_url: flag OFF → page config enabled=false', cfg?.enabled === false, { enabled: cfg?.enabled });
+  const POLICY = `${BASE}/chinh-sach-bao-mat/`;
+  const HTTPS_SAME = `https://${HOST}/chinh-sach-bao-mat/`;
+  for (const [label, url, href] of [
+    ['relative /path/', '/chinh-sach-bao-mat/', POLICY],
+    ['relative without leading slash', 'chinh-sach-bao-mat/', POLICY],
+    ['absolute same site (site scheme) kept as-is', POLICY, POLICY],
+    ['absolute HTTPS same host kept as-is, no domain prepended', HTTPS_SAME, HTTPS_SAME],
+    ['absolute HTTPS external host', 'https://privacy.example/chinh-sach-bao-mat/', null],
+    ['protocol-relative external host', '//privacy.example/chinh-sach-bao-mat/', null],
+    ['same host, other port', `http://${new URL(BASE).hostname}:1/chinh-sach-bao-mat/`, null],
+    ['javascript: scheme', 'javascript:alert(1)', null],
+    ['credentials in URL', `https://u:p@${HOST}/chinh-sach-bao-mat/`, null],
+    ['dot-segment path', '/../chinh-sach-bao-mat/', null],
+    ['unpublished (draft) policy page', '/chinh-sach-nhap/', null],
+    ['empty', '', null],
+  ]) {
+    await state({ settings: { ...FLAGS_ON, privacy_url: url } });
+    cfg = await formCfg();
+    r = await submit(lead());
+    const ok = href
+      ? cfg?.enabled === true && cfg.privacyUrl === href && r.status === 201
+      : cfg?.enabled === false && cfg?.privacyUrl === null && r.status === 503 && r.json?.code === 'privacy_policy_missing';
+    check(`privacy_url ${label} → ${href ? 'form open, link exact' : 'form stays closed, no link'}`, ok, { enabled: cfg?.enabled, link_ok: href ? cfg?.privacyUrl === href : cfg?.privacyUrl === null, status: r.status, code: r.json?.code });
+  }
+  await state({ reset: true, settings: FLAGS_ON });
 
   // ---- validation
   for (const [k, v, code] of [['email', '', 'required'], ['phone', '', 'required'], ['consent', false, 'required'], ['email', 'a@b\r\nBcc: x@y.z', 'invalid'], ['phone', '12345', 'invalid'], ['submission_uuid', 'nope', 'invalid']]) {
@@ -211,6 +314,43 @@ async function main() {
   check('2 registrations → 2 notes; retry did not duplicate', Object.keys(d.hs_notes).length === 2, d.hs_notes);
   check('contact+note ids stored', d.leads.every((l) => l.hubspot_contact_id && l.hubspot_note_id));
   check('Lark mirrored HubSpot status', Object.values(d.lark_records).every((x) => x.fields['HubSpot Status'] === 'complete'));
+  {
+    const c = Object.values(d.hs_contacts)[0].properties;
+    check('new contact: gcalls_full_name = full name, split firstname/lastname', c.gcalls_full_name === 'GCALLS CRM TEST' && c.firstname === 'TEST' && c.lastname === 'GCALLS CRM', c);
+  }
+  // existing contact (created outside the website) keeps its names/phone
+  await state({ hs_contacts: { 'old@example.test': { id: '7001', properties: { email: 'old@example.test', firstname: 'Anh', lastname: 'Nguyễn', phone: '0999000111', company: '' } } } });
+  await submit(lead({ email: 'old@example.test', full_name: 'Trần Thị Bích Ngọc', company: 'Mới Co' })); await call('run_jobs');
+  d = await dump();
+  r = await call('hubspot', { id: +d.leads.at(-1).id });
+  d = await dump();
+  {
+    const c = d.hs_contacts['old@example.test'].properties;
+    check('existing contact: firstname/lastname/phone NOT overwritten', r.status === 'complete' && c.firstname === 'Anh' && c.lastname === 'Nguyễn' && c.phone === '0999000111', { r, c });
+    check('existing contact: gcalls_full_name always written, empty company filled', c.gcalls_full_name === 'Trần Thị Bích Ngọc' && c.company === 'Mới Co', c);
+    check('existing contact: id reused, no new contact', d.leads.at(-1).hubspot_contact_id === '7001' && Object.keys(d.hs_contacts).length === 1, { id: d.leads.at(-1).hubspot_contact_id, n: Object.keys(d.hs_contacts) });
+  }
+  await state({ settings: { flag_hubspot_overwrite_names: true } });
+  await submit(lead({ email: 'old@example.test', full_name: 'Trần Thị Bích Ngọc' })); await call('run_jobs');
+  d = await dump();
+  r = await call('hubspot', { id: +d.leads.at(-1).id });
+  d = await dump();
+  {
+    const c = d.hs_contacts['old@example.test'].properties;
+    check('owner-approved overwrite → firstname/lastname replaced (phone still kept)', c.firstname === 'Ngọc' && c.lastname === 'Trần Thị Bích' && c.phone === '0999000111', c);
+  }
+  await state({ settings: { flag_hubspot_overwrite_names: false } });
+  // custom property missing → created once; missing scope → failed before touching the contact
+  await call('hs_reset_prop'); await state({ hs_prop: 'missing' });
+  r = await call('hs_test');
+  check('Kiểm tra HubSpot creates gcalls_full_name when missing', r.ok, r);
+  await call('hs_reset_prop'); await state({ hs_prop: 'denied' });
+  await submit(lead({ email: 'noscope@example.test' })); await call('run_jobs');
+  d = await dump();
+  r = await call('hubspot', { id: +d.leads.at(-1).id });
+  d = await dump();
+  check('property cannot be created → failed, no contact written, delete locked', !r.ok && r.status === 'failed' && /property_missing/.test(r.error) && !d.hs_contacts['noscope@example.test'], r);
+  await call('hs_reset_prop'); await state({ hs_prop: 'exists' });
   // lost note id: clear it, retry must find the note by code, not create a third
   await state({});
   for (const mode of ['400', '500', 'timeout']) {
@@ -259,8 +399,10 @@ async function main() {
 
   // ---- privacy / REST surface / secrets / caps
   r = await j('GET', '/wp-json/gcalls-crm/v1/leads');
+  PUBLIC.push(pubText(r));
   check('no public lead listing (GET → 404)', r.status === 404, r.status);
   r = await j('GET', '/wp-json/gcalls-crm/v1/health');
+  PUBLIC.push(pubText(r));
   check('health requires auth', r.status === 401 || r.status === 403, r.status);
   const idx = await j('GET', '/wp-json/');
   check('REST index has only POST /leads publicly', !JSON.stringify(idx.json?.routes?.['/gcalls-crm/v1/leads']?.methods || []).includes('GET'));
@@ -268,14 +410,48 @@ async function main() {
   check('administrator has all 6 caps', Object.values(caps.administrator).every(Boolean), caps.administrator);
   check('editor/author/subscriber have none', ['editor', 'author', 'subscriber'].every((ro) => Object.values(caps[ro]).every((v) => !v)), caps);
   d = await dump();
-  const blob = JSON.stringify({ ...d, options: d.options }) + d.error_log;
-  check('secret scan: no secret in DB/log/http capture', !/SHOULD-NEVER-LEAK/.test(blob));
-  check('PHP error log has no PII', !/example\.test|0912|GCALLS CRM TEST/.test(d.error_log), d.error_log.slice(0, 300));
+  // Effective logs (ini error_log / WP_DEBUG_LOG / wp-content/debug.log), discovered by the harness, labels only.
+  check('effective log sources discovered inside the sandbox, none rejected', d.log_sandbox === true && (d.log_sources || []).includes('php_error_log') && d.log_rejected === 0, { sandbox: d.log_sandbox, sources: d.log_sources, rejected: d.log_rejected });
+  const logs = Object.entries(d.logs || {});
+  const blob = JSON.stringify({ ...d, logs: undefined }) + logs.map(([, t]) => t).join('\n');
+  const secretHits = scanText('dump', blob, [{ type: 'secret', value: 'SHOULD-NEVER-LEAK' }]);
+  check('secret scan: no secret in DB/log/http capture', secretHits.length === 0, secretHits);
+  const logHits = logs.flatMap(([label, t]) => scanText(`log:${label}`, t, FIXTURE_NEEDLES));
+  check('effective PHP/WP logs have no PII or secret', logHits.length === 0, logHits);
+  r = await call('pii_scan');
+  check(`whole-DB + log scan (${r.tables} tables, ${r.tokens} PII tokens, logs: ${(r.log_sources || []).join('+') || 'none'}): PII only in gcalls_crm_leads, no raw IP, no secret`, r.sandbox === true && r.tokens > 5 && (r.log_sources || []).length >= 1 && r.hits.length === 0, r.hits.slice(0, 10));
   check('no unexpected outbound hosts (loopback cron excluded)', (d.foreign || []).filter((h) => h !== '127.0.0.1' && h !== 'localhost').length === 0, d.foreign);
+
+  // ---- PII scanner controls (Task 1C). Each proves a scanner can SEE what it claims to scan.
+  // Harness side: inject → scan → cleanup (finally) → rescan; markers are unique per run and never printed.
+  const ctl = (c) => call('pii_control', { case: c, markers: { run: MK.run, phone: MK.phone } });
+  const ctlView = (c) => ({ case: c?.case, sandbox: c?.sandbox, logs: c?.log_sources, injected: c?.injected, err: c?.inject_error || c?.code, during: c?.during, cleanup_ok: c?.cleanup_ok });
+  const has = (hits, source, type) => (hits || []).some((h) => h.source === source && h.type === type && h.count > 0);
+  let c = await ctl('clean');
+  check('control CLEAN: never-written markers → 0 hits across DB + effective logs (no false positive on WP data)', c?.sandbox === true && c.log_sources?.length >= 1 && c.during?.hits.length === 0 && c.during?.exempt.length === 0 && c.cleanup_ok === true, ctlView(c));
+  c = await ctl('allowed_lead');
+  check('control A allowed lead: marker PII in gcalls_crm_leads is exempt (0 forbidden, seen as exempt), cleaned', !c?.inject_error && c?.injected?.rows === 1 && c.during.hits.length === 0 && has(c.during.exempt, 'db:gcalls_crm_leads', 'email') && has(c.during.exempt, 'db:gcalls_crm_leads', 'phone') && c.cleanup_ok === true, ctlView(c));
+  c = await ctl('forbidden_db');
+  check('control B forbidden DB: marker email in events + marker phone in audit → caught, cleaned', !c?.inject_error && c?.injected?.rows === 2 && has(c.during.hits, 'db:gcalls_crm_events', 'email') && has(c.during.hits, 'db:gcalls_crm_audit', 'phone') && c.cleanup_ok === true, ctlView(c));
+  c = await ctl('forbidden_jobs');
+  check('control B2 forbidden DB (jobs): marker email + phone in gcalls_crm_jobs → caught in that table only, cleaned', !c?.inject_error && c?.injected?.rows === 2 && has(c.during.hits, 'db:gcalls_crm_jobs', 'email') && has(c.during.hits, 'db:gcalls_crm_jobs', 'phone') && c.during.hits.every((h) => h.source === 'db:gcalls_crm_jobs') && c.cleanup_ok === true, ctlView(c));
+  c = await ctl('error_log');
+  check('control C effective log: marker written to every discovered log → caught in each, cleaned', (c?.injected?.logs || []).includes('php_error_log') && c.injected.logs.every((l) => has(c.during.hits, `log:${l}`, 'email') && has(c.during.hits, `log:${l}`, 'phone')) && c.cleanup_ok === true, ctlView(c));
+  c = await ctl('secret_log');
+  const fakeTestLog = `[suite] retry Authorization: Bearer ${MK.secret} api_key=${MK.secret}`;
+  check('control F secret log: secret marker in effective log + synthetic test log → caught; masking removes it', (c?.injected?.logs || []).includes('php_error_log') && has(c.during.hits, 'log:php_error_log', 'secret') && c.cleanup_ok === true && has(scanText('testlog:synthetic', fakeTestLog, MARKER_NEEDLES), 'testlog:synthetic', 'secret') && scanText('testlog:masked', redactStr(fakeTestLog), MARKER_NEEDLES).length === 0, ctlView(c));
+  const he = await j('POST', '/wp-json/gcalls-crm-test/v1/call', { fn: 'ctl_http_error', markers: { run: MK.run, phone: MK.phone } });
+  const heHits = scanText('http:ctl_error', pubText(he), MARKER_NEEDLES);
+  check('control D HTTP error response: marker in error body → caught; masked detail is clean', he.status === 502 && has(heHits, 'http:ctl_error', 'email') && has(heHits, 'http:ctl_error', 'phone') && scanText('http:masked', safeDetail({ body: he.json, msg: he.json?.message }), MARKER_NEEDLES).length === 0, { status: he.status, hits: heHits });
+  const fakeOut = `FAIL  synthetic  ${JSON.stringify({ email: MK.email, phone: MK.phone })}`;
+  check('control E test output: marker in a synthetic (unprinted) output line → caught; masked line is clean', scanText('output:synthetic', fakeOut, MARKER_NEEDLES).length >= 2 && scanText('output:masked', redactStr(fakeOut), MARKER_NEEDLES).length === 0);
+  r = await call('pii_scan');
+  check('after controls: whole-DB + log scan still clean (controls left nothing behind)', r.sandbox === true && r.hits.length === 0, r.hits.slice(0, 10));
 
   // ---- thank-you page
   const ty = await get('/cam-on-dang-ky/?email=a@b.c');
   const html = await ty.text();
+  PUBLIC.push(html);
   check('thank-you 200 + copy', ty.status === 200 && html.includes('Thông tin đã được tiếp nhận') && html.includes('028 7302 5469'), ty.status);
   check('thank-you noindex', (ty.headers.get('x-robots-tag') || '').includes('noindex') && /noindex/.test(html));
   check('thank-you echoes no query PII', !html.includes('a@b.c'));
@@ -292,8 +468,14 @@ async function main() {
   r = await call('provision');
   check('provision is idempotent', r.ok && (await dump()).lark_fields.length === 47);
 
+  // ---- clean positive controls over what this suite itself observed and printed
+  const pubHits = scanText('http:public', PUBLIC.join('\n'), ALL_NEEDLES);
+  check(`control CLEAN HTTP: ${PUBLIC.length} public responses carry no fixture PII, marker or secret`, PUBLIC.length > 10 && pubHits.length === 0, pubHits);
+  const outHits = scanText('output:suite', OUT.join('\n'), ALL_NEEDLES);
+  check(`control CLEAN output: ${OUT.length} printed lines carry no fixture PII, marker or secret`, outHits.length === 0, outHits);
+
   const failed = results.filter((x) => !x.ok);
   console.log(`\n${results.length - failed.length}/${results.length} PASS`);
   process.exit(failed.length);
 }
-main().catch((e) => { console.error(e); process.exit(99); });
+main().catch((e) => { console.error('suite crashed:', redactStr(`${e?.name || 'Error'}: ${e?.message || e}`)); process.exit(99); });

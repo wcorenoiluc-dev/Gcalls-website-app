@@ -504,6 +504,10 @@ final class Leads {
 
 		$created = false;
 		$saved   = null;
+		// A failed INSERT must not put the query (name, email, phone) into the PHP error log:
+		// wpdb::print_error() logs the full SQL. Errors are suppressed here and replaced by a
+		// fixed, PII-free line; the visitor gets storage_failed and keeps the form to retry.
+		$prev_suppress = $wpdb->suppress_errors( true );
 		// A lead_code collision (UNIQUE) also makes INSERT IGNORE a no-op; that case
 		// is told apart from a submission replay by the missing row, and retried.
 		for ( $try = 0; $try < 4 && ! $created && ! $saved; $try++ ) {
@@ -525,8 +529,14 @@ final class Leads {
 			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- fixed column names + placeholders.
 			$wpdb->query( $wpdb->prepare( $sql, $vals ) );
 			$created = 1 === (int) $wpdb->rows_affected;
+			$failed  = '' !== (string) $wpdb->last_error;
 			$saved   = self::by_submission( $lead['submission_uuid'] );
+			if ( $failed && ! $saved ) {
+				error_log( 'gcalls-crm: lead insert failed (db_error)' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+				break;
+			}
 		}
+		$wpdb->suppress_errors( $prev_suppress );
 		if ( $created && $saved ) {
 			Audit::event( (int) $saved['id'], 'created', 'source=' . $row['lead_source'] . ' repeat=' . $row['repeat_count'] . ' spam=' . $row['spam_score'] );
 			if ( $row['repeat_count'] > 0 ) {

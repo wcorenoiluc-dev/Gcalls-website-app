@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Gcalls CRM
- * Description:       Consultation leads: local storage, customer confirmation email, Lark Base sync, manual HubSpot sync and guarded PII deletion.
- * Version:           0.1.0
+ * Description:       Consultation leads stored in WordPress (storage-only build: email, Lark, HubSpot and PII deletion are locked off).
+ * Version:           0.1.1
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            Gcalls
@@ -12,9 +12,16 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'GCALLS_CRM_VERSION', '0.1.0' );
+define( 'GCALLS_CRM_VERSION', '0.1.1' );
 define( 'GCALLS_CRM_FILE', __FILE__ );
 define( 'GCALLS_CRM_DIR', __DIR__ );
+// Storage-only build: the form saves leads to WordPress and nothing else. Email, thank-you page,
+// Lark, HubSpot, notifications, PII deletion, connection tests and the cron runner are locked
+// off in code, whatever the saved settings say. To lift the lock later, define it false in
+// wp-config.php after the owner has configured and approved those integrations.
+if ( ! defined( 'GCALLS_CRM_STORAGE_ONLY' ) ) {
+	define( 'GCALLS_CRM_STORAGE_ONLY', true );
+}
 
 foreach ( array( 'schema', 'audit', 'secrets', 'settings', 'leads', 'jobs', 'mailer', 'lark', 'hubspot', 'rest', 'thankyou', 'admin' ) as $gcalls_crm_part ) {
 	require_once GCALLS_CRM_DIR . '/includes/class-' . $gcalls_crm_part . '.php';

@@ -13,6 +13,24 @@ final class Rest {
 
 	public static function init(): void {
 		add_action( 'rest_api_init', array( self::class, 'routes' ) );
+		add_action( 'wp_head', array( self::class, 'print_form_config' ), 1 );
+	}
+
+	/**
+	 * Tells the React Shell form whether it may render (no extra request, no PII):
+	 * window.gcallsCrmForm = { enabled, endpoint, privacyUrl, thankYouUrl }.
+	 */
+	public static function print_form_config(): void {
+		if ( is_admin() ) {
+			return;
+		}
+		$cfg = array(
+			'enabled'     => '' === self::form_available(),
+			'endpoint'    => rest_url( self::NS . '/leads' ),
+			'privacyUrl'  => self::privacy_url() ?: null,
+			'thankYouUrl' => Settings::on( 'thankyou' ) ? home_url( '/cam-on-dang-ky/' ) : null,
+		);
+		wp_print_inline_script_tag( 'window.gcallsCrmForm=' . wp_json_encode( $cfg, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP ) . ';', array( 'id' => 'gcalls-crm-form-config' ) );
 	}
 
 	public static function routes(): void {
@@ -46,10 +64,50 @@ final class Rest {
 		return '';
 	}
 
-	/** Consent link must resolve to a published page, else the public form stays off. */
+	/**
+	 * The consent link as an absolute URL on this site, or '' when the setting is unusable.
+	 * A relative path resolves against home_url(). An absolute URL is kept exactly as entered,
+	 * but only on this site's own host and port, over https or the site's own scheme. Anything
+	 * else (other host, protocol-relative, other scheme, credentials, dot segments) is rejected.
+	 */
+	public static function privacy_url(): string {
+		$raw = trim( (string) Settings::get( 'privacy_url' ) );
+		if ( '' === $raw || str_starts_with( $raw, '//' ) || preg_match( '/[\s\\\\]/', $raw ) ) {
+			return '';
+		}
+		$p = wp_parse_url( $raw );
+		if ( ! is_array( $p ) || isset( $p['user'] ) || isset( $p['pass'] ) || preg_match( '#(^|/)\.{1,2}(/|$)#', (string) ( $p['path'] ?? '' ) ) ) {
+			return '';
+		}
+		if ( ! isset( $p['scheme'] ) && ! isset( $p['host'] ) ) {
+			return home_url( '/' . ltrim( $raw, '/' ) );
+		}
+		$home    = wp_parse_url( home_url() );
+		$schemes = array( 'https', strtolower( (string) ( $home['scheme'] ?? '' ) ) );
+		if ( ! in_array( strtolower( (string) ( $p['scheme'] ?? '' ) ), $schemes, true )
+			|| strtolower( (string) ( $p['host'] ?? '' ) ) !== strtolower( (string) ( $home['host'] ?? '' ) )
+			|| ( $p['port'] ?? null ) !== ( $home['port'] ?? null ) ) {
+			return '';
+		}
+		return $raw;
+	}
+
+	/** Consent link must be a same-site URL of a published page, else the public form stays off. */
 	public static function privacy_ready(): bool {
-		$path = (string) Settings::get( 'privacy_url' );
-		$page = '' === $path ? null : get_page_by_path( trim( (string) wp_parse_url( $path, PHP_URL_PATH ), '/' ) );
+		$url = self::privacy_url();
+		if ( '' === $url ) {
+			return false;
+		}
+		$path = (string) wp_parse_url( $url, PHP_URL_PATH );
+		$base = untrailingslashit( (string) wp_parse_url( home_url(), PHP_URL_PATH ) );
+		if ( '' !== $base ) {
+			if ( $path !== $base && ! str_starts_with( $path, $base . '/' ) ) {
+				return false;
+			}
+			$path = substr( $path, strlen( $base ) );
+		}
+		$slug = trim( $path, '/' );
+		$page = '' === $slug ? null : get_page_by_path( $slug );
 		return $page instanceof \WP_Post && 'publish' === $page->post_status;
 	}
 
@@ -78,6 +136,9 @@ final class Rest {
 		}
 		$bucket = hash_hmac( 'sha256', $ip . '|' . (int) floor( time() / 600 ), $salt );
 		$t      = Schema::table( 'rate' );
+		if ( Settings::storage_only() ) {
+			Jobs::cleanup_rate(); // No cron in this build; expired rate buckets (HMACs only, no lead data) go here.
+		}
 		$wpdb->query( $wpdb->prepare( "INSERT INTO {$t} (bucket, hits, expires_at) VALUES (%s, 1, %s) ON DUPLICATE KEY UPDATE hits = hits + 1", $bucket, gmdate( 'Y-m-d H:i:s', time() + 1200 ) ) );
 		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT hits FROM {$t} WHERE bucket = %s", $bucket ) ) - 1;
 	}
@@ -154,7 +215,7 @@ final class Rest {
 				'ok'        => true,
 				'replay'    => $replay,
 				'lead_code' => (string) $lead['lead_code'],
-				'redirect'  => home_url( '/cam-on-dang-ky/' ),
+				'redirect'  => Settings::on( 'thankyou' ) ? home_url( '/cam-on-dang-ky/' ) : null,
 			),
 			$replay ? 200 : 201
 		);

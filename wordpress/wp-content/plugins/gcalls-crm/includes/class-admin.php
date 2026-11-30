@@ -12,7 +12,7 @@ final class Admin {
 
 	const VIEWS = array(
 		'overview'        => array( 'Tổng quan', '' ),
-		'all'             => array( 'Người đăng ký', "local_pii_status <> 'trashed'" ),
+		'all'             => array( 'Đăng ký website', "local_pii_status <> 'trashed'" ),
 		'new'             => array( 'Lead mới', "processing_status = 'new' AND suspected_spam = 0 AND local_pii_status <> 'trashed'" ),
 		'in_progress'     => array( 'Đang xử lý', "processing_status = 'in_progress' AND local_pii_status <> 'trashed'" ),
 		'spam'            => array( 'Nghi ngờ spam', "suspected_spam = 1 AND local_pii_status <> 'trashed'" ),
@@ -199,7 +199,7 @@ final class Admin {
 		wp_nonce_field( 'gcalls_crm_bulk' );
 		echo '<input type="hidden" name="action" value="gcalls_crm"><input type="hidden" name="op" value="bulk_hubspot"><input type="hidden" name="back" value="' . esc_attr( self::SLUG . '-' . $view ) . '">';
 		echo '<table class="widefat striped"><thead><tr><td class="check-column"></td>';
-		foreach ( array( 'Mã lead', 'Thời gian', 'Họ tên', 'Email', 'Số điện thoại', 'Sản phẩm', 'Nguồn', 'Trang đăng ký', 'CTA', 'Lặp', 'Spam', 'Email', 'Lark', 'HubSpot', 'Phụ trách', 'Thao tác' ) as $h ) {
+		foreach ( array( 'Mã lead', 'Thời gian', 'Họ tên', 'Email', 'Số điện thoại', 'Sản phẩm', 'Nhu cầu', 'Nguồn', 'Trang đăng ký', 'CTA', 'Lặp', 'Spam', 'Email', 'Lark', 'HubSpot', 'Phụ trách', 'Thao tác' ) as $h ) {
 			echo '<th>' . esc_html( $h ) . '</th>';
 		}
 		echo '</tr></thead><tbody>';
@@ -214,6 +214,7 @@ final class Admin {
 				$purged ? '—' : $r['email'],
 				$purged ? '—' : $r['phone_display'],
 				Leads::product_labels( (string) $r['interested_products'] ),
+				$purged ? '—' : mb_strimwidth( (string) $r['message'], 0, 80, '…' ),
 				$r['lead_source'],
 				$r['form_page_title'] ?: (string) wp_parse_url( (string) $r['form_page_url'], PHP_URL_PATH ),
 				$r['cta_id'],
@@ -230,7 +231,7 @@ final class Admin {
 			echo '<td><a href="' . esc_url( self::url( array( 'page' => self::SLUG . '-' . $view, 'lead' => (int) $r['id'] ) ) ) . '">Xem</a></td></tr>';
 		}
 		if ( ! $rows ) {
-			echo '<tr><td colspan="17">Không có lead.</td></tr>';
+			echo '<tr><td colspan="18">Không có lead.</td></tr>';
 		}
 		echo '</tbody></table>';
 		if ( $can_sync ) {
@@ -373,8 +374,11 @@ final class Admin {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		wp_nonce_field( 'gcalls_crm_settings' );
 		echo '<input type="hidden" name="action" value="gcalls_crm"><input type="hidden" name="op" value="settings">';
+		if ( Settings::storage_only() ) {
+			echo '<div class="notice notice-info inline"><p><strong>Chế độ chỉ lưu (GCALLS_CRM_STORAGE_ONLY).</strong> Form chỉ lưu đăng ký vào WordPress. Email, trang cảm ơn, Lark, HubSpot, thông báo, xóa PII và nút kiểm tra kết nối bị khóa trong mã, kể cả khi tick bên dưới.</p></div>';
+		}
 		echo '<h2>Bật tính năng (theo thứ tự)</h2><table class="form-table">';
-		$flags = array( 'email' => '1. Email xác nhận', 'thankyou' => '2. Trang cảm ơn', 'lark' => '3. Lark Base', 'public_form' => '4. Form công khai', 'hubspot' => '5. HubSpot đồng bộ thủ công', 'pii_delete' => '6. Xóa PII', 'lark_notify' => 'Lark notification (tùy chọn)' );
+		$flags = array( 'email' => '1. Email xác nhận', 'thankyou' => '2. Trang cảm ơn', 'lark' => '3. Lark Base', 'public_form' => '4. Form công khai', 'hubspot' => '5. HubSpot đồng bộ thủ công', 'pii_delete' => '6. Xóa PII', 'lark_notify' => 'Lark notification (tùy chọn)', 'hubspot_overwrite_names' => 'HubSpot: cho phép ghi đè firstname/lastname của contact đã có (mặc định tắt)' );
 		foreach ( $flags as $k => $l ) {
 			echo '<tr><th>' . esc_html( $l ) . '</th><td><label><input type="checkbox" name="flag_' . esc_attr( $k ) . '" value="1"' . checked( ! empty( $s[ 'flag_' . $k ] ), true, false ) . '> Bật</label></td></tr>';
 		}
@@ -403,9 +407,13 @@ final class Admin {
 
 		echo '<h2>HubSpot</h2><table class="form-table">';
 		self::secret_row( 'hubspot_token', 'Service Key' );
-		echo '<tr><th>Mapping</th><td>email→email, họ tên→lastname+firstname, phone→phone, company→company, job_title→jobtitle; mỗi lượt đăng ký → 1 Note gắn Contact.</td></tr><tr><th>Lần kiểm tra</th><td>' . esc_html( (string) $s['hubspot_last_test'] ) . '</td></tr></table>';
+		echo '<tr><th>Mapping</th><td>email→email; họ tên đầy đủ→gcalls_full_name (luôn ghi); từ cuối→firstname, phần còn lại→lastname (chỉ khi contact mới hoặc chưa có tên, trừ khi đã duyệt ghi đè); phone/company/jobtitle chỉ điền khi contact đang trống; mỗi lượt đăng ký → 1 Note gắn Contact.</td></tr><tr><th>Lần kiểm tra</th><td>' . esc_html( (string) $s['hubspot_last_test'] ) . '</td></tr></table>';
 		submit_button( 'Lưu cấu hình' );
-		echo '</form><h2>Kiểm tra</h2>';
+		echo '</form>';
+		if ( Settings::storage_only() ) {
+			return;
+		}
+		echo '<h2>Kiểm tra</h2>';
 		foreach ( array( 'test_smtp' => 'Kiểm tra SMTP + gửi email thử', 'test_lark' => 'Kiểm tra Lark', 'provision_lark' => 'Tạo field Lark (chỉ bảng CRM - Website)', 'test_hubspot' => 'Kiểm tra HubSpot' ) as $op => $label ) {
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="display:inline-block;margin-right:8px">';
 			wp_nonce_field( 'gcalls_crm_' . $op );
@@ -437,6 +445,11 @@ final class Admin {
 		);
 		if ( ! isset( $caps[ $op ] ) || ! current_user_can( $caps[ $op ] ) ) {
 			wp_die( 'Forbidden', 403 );
+		}
+		// Storage-only build: only lead status/note edits and settings are allowed. Every op that
+		// would send mail, call Lark/HubSpot or delete data is refused before any work.
+		if ( Settings::storage_only() && ! in_array( $op, array( 'update', 'settings' ), true ) ) {
+			wp_die( 'storage_only', 403 );
 		}
 		$nonce = in_array( $op, array( 'settings', 'test_smtp', 'test_lark', 'provision_lark', 'test_hubspot' ), true ) ? 'gcalls_crm_' . $op : ( 'bulk_hubspot' === $op ? 'gcalls_crm_bulk' : 'gcalls_crm_' . $op . '_' . $id );
 		check_admin_referer( $nonce );
@@ -533,7 +546,7 @@ final class Admin {
 	private static function save_settings(): void {
 		$p     = wp_unslash( $_POST );
 		$patch = array();
-		foreach ( array( 'email', 'thankyou', 'lark', 'public_form', 'hubspot', 'pii_delete', 'lark_notify' ) as $f ) {
+		foreach ( array( 'email', 'thankyou', 'lark', 'public_form', 'hubspot', 'pii_delete', 'lark_notify', 'hubspot_overwrite_names' ) as $f ) {
 			$patch[ 'flag_' . $f ] = ! empty( $p[ 'flag_' . $f ] );
 		}
 		foreach ( array( 'smtp_host', 'smtp_username', 'from_name', 'email_subject', 'lark_app_token', 'lark_table_id', 'lark_view_id', 'privacy_url' ) as $k ) {

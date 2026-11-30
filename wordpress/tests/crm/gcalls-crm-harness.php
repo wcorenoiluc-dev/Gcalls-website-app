@@ -1,4 +1,8 @@
 <?php
+// The full integration suite exercises email/Lark/HubSpot mocks, so it runs with the storage-only lock lifted.
+if ( ! defined( 'GCALLS_CRM_STORAGE_ONLY' ) ) {
+	define( 'GCALLS_CRM_STORAGE_ONLY', false );
+}
 /**
  * TEST-ONLY mu-plugin for Gcalls CRM. Never shipped (lives under wordpress/tests/).
  * Simulates only the network boundary: Lark Open API, HubSpot API, SMTP (pre_wp_mail).
@@ -17,13 +21,303 @@ if ( ! defined( 'DISABLE_WP_CRON' ) ) {
 }
 
 ini_set( 'log_errors', '1' );
-ini_set( 'error_log', '/seed/php-error.log' );
+// Sandbox default only. Readers never assume this path: gcrmt_log_sources() discovers
+// whatever PHP/WordPress logging is effective at request time.
+if ( defined( 'ABSPATH' ) && '/wordpress/' === ABSPATH && is_dir( '/seed' ) ) {
+	ini_set( 'error_log', '/seed/php-error.log' );
+}
 
 function gcrmt( string $k, $d = null ) {
 	return get_option( 'gcalls_crmt_' . $k, $d );
 }
 function gcrmt_set( string $k, $v ): void {
 	update_option( 'gcalls_crmt_' . $k, $v, false );
+}
+
+/**
+ * True only inside the local Playground fixture (scripts/crm-form-fixture.mjs): WordPress at
+ * /wordpress/, the /seed scratch mount present, and a loopback site URL. Log reads and the
+ * PII scanner controls refuse to run anywhere else.
+ */
+function gcrmt_sandbox(): bool {
+	$host = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	return defined( 'ABSPATH' ) && '/wordpress/' === ABSPATH && is_dir( '/seed' )
+		&& in_array( $host, array( '127.0.0.1', 'localhost', '::1', '[::1]' ), true );
+}
+
+/** Real path of $p when it (or its parent dir, for a not-yet-written log) lies inside the sandbox. */
+function gcrmt_sandbox_path( string $p ): ?string {
+	if ( '' === $p || ! gcrmt_sandbox() ) {
+		return null;
+	}
+	if ( file_exists( $p ) ) {
+		$real = realpath( $p );
+	} else {
+		$dir  = realpath( dirname( $p ) );
+		$real = $dir ? $dir . '/' . basename( $p ) : false;
+	}
+	if ( ! $real ) {
+		return null;
+	}
+	foreach ( array( '/seed/', '/wordpress/', '/tmp/', '/internal/' ) as $root ) {
+		if ( str_starts_with( $real, $root ) ) {
+			return $real;
+		}
+	}
+	return null;
+}
+
+/**
+ * Effective log sources: ini error_log, WP_DEBUG_LOG (string path, or true → WP_CONTENT_DIR/debug.log),
+ * and WP_CONTENT_DIR/debug.log when it exists. Realpath-normalised, de-duplicated, sandbox-only.
+ * Returns [ 'sources' => [ realpath => label ], 'rejected' => n ]. Paths never leave this file.
+ */
+function gcrmt_log_sources(): array {
+	$cand = array( array( 'php_error_log', (string) ini_get( 'error_log' ) ) );
+	if ( defined( 'WP_DEBUG_LOG' ) ) {
+		if ( is_string( WP_DEBUG_LOG ) && '' !== WP_DEBUG_LOG ) {
+			$cand[] = array( 'wp_debug_log', WP_DEBUG_LOG );
+		} elseif ( true === WP_DEBUG_LOG ) {
+			$cand[] = array( 'wp_debug_log', WP_CONTENT_DIR . '/debug.log' );
+		}
+	}
+	if ( file_exists( WP_CONTENT_DIR . '/debug.log' ) ) {
+		$cand[] = array( 'wp_debug_log', WP_CONTENT_DIR . '/debug.log' );
+	}
+	$out      = array();
+	$used     = array();
+	$rejected = 0;
+	foreach ( $cand as $c ) {
+		if ( '' === $c[1] ) {
+			continue;
+		}
+		$real = gcrmt_sandbox_path( $c[1] );
+		if ( null === $real ) {
+			++$rejected;
+			continue;
+		}
+		if ( isset( $out[ $real ] ) ) {
+			continue;
+		}
+		$used[ $c[0] ] = ( $used[ $c[0] ] ?? 0 ) + 1;
+		$out[ $real ]  = $c[0] . ( $used[ $c[0] ] > 1 ? '_' . $used[ $c[0] ] : '' );
+	}
+	return array( 'sources' => $out, 'rejected' => $rejected );
+}
+
+/** [ label => text ] for every effective sandbox log (last 4 MiB each). */
+function gcrmt_read_logs(): array {
+	$out = array();
+	foreach ( gcrmt_log_sources()['sources'] as $path => $label ) {
+		$size          = is_file( $path ) ? (int) filesize( $path ) : 0;
+		$out[ $label ] = $size ? (string) file_get_contents( $path, false, null, max( 0, $size - 4194304 ) ) : '';
+	}
+	return $out;
+}
+
+function gcrmt_truncate_logs(): void {
+	foreach ( array_keys( gcrmt_log_sources()['sources'] ) as $path ) {
+		if ( is_file( $path ) ) {
+			file_put_contents( $path, '' );
+		}
+	}
+}
+
+/** Sanitised finding: never the value itself — type, 3-char prefix, sha256-derived marker code. */
+function gcrmt_hit( array &$hits, string $source, string $type, int $count, string $value ): void {
+	$prefix = 'phone' === $type ? substr( substr( preg_replace( '/\D/', '', $value ), -9 ), 0, 3 ) : mb_substr( $value, 0, 3 );
+	$marker = 'm' . substr( hash( 'sha256', $value ), 0, 8 );
+	$k      = $source . '|' . $type . '|' . $marker;
+	if ( isset( $hits[ $k ] ) ) {
+		$hits[ $k ]['count'] += $count;
+		return;
+	}
+	$hits[ $k ] = array( 'source' => $source, 'type' => $type, 'count' => $count, 'prefix' => $prefix, 'marker' => $marker );
+}
+
+/** Needles: [ [ 'type' => email|phone|pii|ip|secret, 'value' => string ], … ]. Phones match on their last 9 digits. */
+function gcrmt_scan_blob( string $source, string $blob, array $needles, array &$hits ): void {
+	$lower = mb_strtolower( $blob );
+	$flat  = null;
+	foreach ( $needles as $n ) {
+		$v = mb_strtolower( (string) $n['value'] );
+		if ( '' === $v ) {
+			continue;
+		}
+		$tail = substr( preg_replace( '/\D/', '', $v ), -9 );
+		if ( 'phone' === $n['type'] && 9 === strlen( $tail ) ) {
+			$flat ??= preg_replace( '/[\s.\-+()]/', '', $lower );
+			$c    = substr_count( $flat, $tail );
+		} else {
+			$c = substr_count( $lower, $v );
+		}
+		if ( $c > 0 ) {
+			gcrmt_hit( $hits, $source, (string) $n['type'], $c, $v );
+		}
+	}
+}
+
+/**
+ * Whole-database + effective-log scan. Lead PII types (email/phone/pii) are exempt inside
+ * {prefix}gcalls_crm_leads (reported separately as 'exempt'); ip/secret are forbidden everywhere.
+ * Harness bookkeeping options (gcalls_crmt_*) are skipped. $extra = [ label => text ].
+ */
+function gcrmt_scan( array $needles, array $extra = array() ): array {
+	global $wpdb;
+	$leads   = \GcallsCrm\Schema::table( 'leads' );
+	$exempt_types = array( 'email', 'phone', 'pii' );
+	$lead_n  = array_values( array_filter( $needles, static fn( $n ) => in_array( $n['type'], $exempt_types, true ) ) );
+	$other_n = array_values( array_filter( $needles, static fn( $n ) => ! in_array( $n['type'], $exempt_types, true ) ) );
+	$hits    = array();
+	$exempt  = array();
+	$tables  = $wpdb->get_col( 'SHOW TABLES' );
+	foreach ( $tables as $t ) {
+		$src = 'db:' . ( str_starts_with( $t, $wpdb->prefix ) ? substr( $t, strlen( $wpdb->prefix ) ) : $t );
+		foreach ( $wpdb->get_results( "SELECT * FROM `{$t}`", ARRAY_A ) as $row ) {
+			if ( isset( $row['option_name'] ) && str_starts_with( (string) $row['option_name'], 'gcalls_crmt_' ) ) {
+				continue;
+			}
+			$blob = implode( '|', array_map( 'strval', $row ) );
+			if ( $t === $leads ) {
+				gcrmt_scan_blob( $src, $blob, $lead_n, $exempt );
+				gcrmt_scan_blob( $src, $blob, $other_n, $hits );
+			} else {
+				gcrmt_scan_blob( $src, $blob, $needles, $hits );
+			}
+		}
+	}
+	$logs = gcrmt_read_logs();
+	foreach ( $logs as $label => $text ) {
+		gcrmt_scan_blob( 'log:' . $label, $text, $needles, $hits );
+	}
+	foreach ( $extra as $label => $text ) {
+		gcrmt_scan_blob( 'extra:' . sanitize_key( (string) $label ), (string) $text, $needles, $hits );
+	}
+	$ls = gcrmt_log_sources();
+	return array(
+		'sandbox'      => gcrmt_sandbox(),
+		'tables'       => count( $tables ),
+		'log_sources'  => array_values( $ls['sources'] ),
+		'log_rejected' => $ls['rejected'],
+		'hits'         => array_slice( array_values( $hits ), 0, 50 ),
+		'exempt'       => array_slice( array_values( $exempt ), 0, 50 ),
+	);
+}
+
+/** Per-run control markers. Email/secret are derived here from the run id so callers cannot inject arbitrary text. */
+function gcrmt_markers( array $m ): ?array {
+	$run   = (string) ( $m['run'] ?? '' );
+	$phone = (string) ( $m['phone'] ?? '' );
+	if ( ! preg_match( '/^[a-f0-9]{12}$/', $run ) || ! preg_match( '/^09\d{8}$/', $phone ) ) {
+		return null;
+	}
+	return array( 'run' => $run, 'email' => "zq{$run}@ctl.invalid", 'phone' => $phone, 'secret' => "ctlsecret-{$run}-k" );
+}
+
+function gcrmt_fmt_phone( string $p ): string {
+	return substr( $p, 0, 4 ) . ' ' . substr( $p, 4, 3 ) . ' ' . substr( $p, 7 );
+}
+
+/** Writes a tagged control line to every effective log: error_log() for PHP's own target, append for the rest. */
+function gcrmt_ctl_log( string $tag, string $payload ): array {
+	$written = array();
+	$ini     = gcrmt_sandbox_path( (string) ini_get( 'error_log' ) );
+	error_log( $tag . ' ' . $payload ); // phpcs:ignore -- test-only control
+	foreach ( gcrmt_log_sources()['sources'] as $path => $label ) {
+		if ( $path !== $ini ) {
+			file_put_contents( $path, '[ctl] ' . $tag . ' ' . $payload . PHP_EOL, FILE_APPEND );
+		}
+		$written[] = $label;
+	}
+	return $written;
+}
+
+function gcrmt_strip_log_tag( string $tag ): void {
+	foreach ( array_keys( gcrmt_log_sources()['sources'] ) as $path ) {
+		if ( ! is_file( $path ) ) {
+			continue;
+		}
+		$lines = file( $path );
+		if ( false === $lines ) {
+			continue;
+		}
+		$keep = array_filter( $lines, static fn( $l ) => ! str_contains( $l, $tag ) );
+		if ( count( $keep ) !== count( $lines ) ) {
+			file_put_contents( $path, implode( '', $keep ) );
+		}
+	}
+}
+
+/**
+ * Scanner negative/positive controls. Inject → scan → cleanup (finally) → rescan.
+ * Cases: clean | allowed_lead | forbidden_db | error_log | secret_log. No outbound calls.
+ */
+function gcrmt_control( string $case, array $raw ) {
+	global $wpdb;
+	$mk = gcrmt_markers( $raw );
+	if ( ! $mk ) {
+		return new WP_Error( 'bad_markers', 'bad markers', array( 'status' => 400 ) );
+	}
+	if ( ! in_array( $case, array( 'clean', 'allowed_lead', 'forbidden_db', 'forbidden_jobs', 'error_log', 'secret_log' ), true ) ) {
+		return new WP_Error( 'bad_case', 'bad case', array( 'status' => 400 ) );
+	}
+	$tag     = 'gcalls-crm-ctl:' . $mk['run'];
+	$needles = array(
+		array( 'type' => 'email', 'value' => $mk['email'] ),
+		array( 'type' => 'phone', 'value' => $mk['phone'] ),
+		array( 'type' => 'secret', 'value' => $mk['secret'] ),
+	);
+	$now     = current_time( 'mysql', true );
+	$rows    = array();
+	$logs    = array();
+	$err     = '';
+	try {
+		if ( 'allowed_lead' === $case ) {
+			$ok     = $wpdb->insert( \GcallsCrm\Schema::table( 'leads' ), array( 'lead_uuid' => wp_generate_uuid4(), 'lead_code' => 'CTL-' . substr( $mk['run'], 0, 8 ), 'submission_uuid' => wp_generate_uuid4(), 'created_at' => $now, 'updated_at' => $now, 'full_name' => 'Ctl ' . $mk['run'], 'email' => $mk['email'], 'phone' => '+84' . substr( $mk['phone'], 1 ), 'phone_display' => gcrmt_fmt_phone( $mk['phone'] ) ) );
+			$rows[] = array( 'leads', $ok ? (int) $wpdb->insert_id : 0 );
+		} elseif ( 'forbidden_db' === $case ) {
+			$ok     = $wpdb->insert( \GcallsCrm\Schema::table( 'events' ), array( 'lead_id' => 0, 'created_at' => $now, 'event' => 'ctl_marker', 'detail' => $tag . ' ' . $mk['email'] ) );
+			$rows[] = array( 'events', $ok ? (int) $wpdb->insert_id : 0 );
+			$ok     = $wpdb->insert( \GcallsCrm\Schema::table( 'audit' ), array( 'created_at' => $now, 'user_id' => 0, 'action' => 'ctl_marker', 'detail' => $tag . ' ' . gcrmt_fmt_phone( $mk['phone'] ) ) );
+			$rows[] = array( 'audit', $ok ? (int) $wpdb->insert_id : 0 );
+		} elseif ( 'forbidden_jobs' === $case ) {
+			// Status 'ctl_marker' is never picked up by the queue runner; rows are removed in finally.
+			$job    = array( 'lead_id' => 0, 'status' => 'ctl_marker', 'attempts' => 0, 'run_after' => $now, 'created_at' => $now, 'updated_at' => $now );
+			$ok     = $wpdb->insert( \GcallsCrm\Schema::table( 'jobs' ), $job + array( 'kind' => 'ctl_email', 'last_error' => $tag . ' ' . $mk['email'] ) );
+			$rows[] = array( 'jobs', $ok ? (int) $wpdb->insert_id : 0 );
+			$ok     = $wpdb->insert( \GcallsCrm\Schema::table( 'jobs' ), $job + array( 'kind' => 'ctl_phone', 'last_error' => $tag . ' ' . gcrmt_fmt_phone( $mk['phone'] ) ) );
+			$rows[] = array( 'jobs', $ok ? (int) $wpdb->insert_id : 0 );
+		} elseif ( 'error_log' === $case ) {
+			$logs = gcrmt_ctl_log( $tag, $mk['email'] . ' ' . gcrmt_fmt_phone( $mk['phone'] ) );
+		} elseif ( 'secret_log' === $case ) {
+			$logs = gcrmt_ctl_log( $tag, 'Authorization: Bearer ' . $mk['secret'] );
+		}
+		foreach ( $rows as $r ) {
+			if ( ! $r[1] ) {
+				$err = 'db_insert_failed:' . $r[0];
+			}
+		}
+		$during = gcrmt_scan( $needles );
+	} finally {
+		foreach ( $rows as $r ) {
+			if ( $r[1] ) {
+				$wpdb->delete( \GcallsCrm\Schema::table( $r[0] ), array( 'id' => $r[1] ) );
+			}
+		}
+		gcrmt_strip_log_tag( $tag );
+	}
+	$after = gcrmt_scan( $needles );
+	return array(
+		'case'         => $case,
+		'sandbox'      => $during['sandbox'],
+		'log_sources'  => $during['log_sources'],
+		'log_rejected' => $during['log_rejected'],
+		'injected'     => array( 'rows' => count( array_filter( $rows, static fn( $r ) => $r[1] > 0 ) ), 'logs' => $logs ),
+		'inject_error' => $err,
+		'during'       => array( 'hits' => $during['hits'], 'exempt' => $during['exempt'] ),
+		'after'        => array( 'hits' => $after['hits'], 'exempt' => $after['exempt'] ),
+		'cleanup_ok'   => array() === $after['hits'] && array() === $after['exempt'],
+	);
 }
 
 add_filter( 'gcalls_crm_requester_ip', static fn( $ip ) => (string) gcrmt( 'ip', '' ) ?: $ip );
@@ -137,13 +431,54 @@ add_filter( 'pre_http_request', static function ( $pre, $args, $url ) {
 		}
 		$contacts = (array) gcrmt( 'hs_contacts', array() );
 		$notes    = (array) gcrmt( 'hs_notes', array() );
-		if ( str_ends_with( $path, '/contacts/batch/upsert' ) ) {
-			$email = strtolower( $body['inputs'][0]['id'] );
-			if ( ! isset( $contacts[ $email ] ) ) {
-				$contacts[ $email ] = (string) ( 5000 + count( $contacts ) );
+		if ( str_contains( $path, '/properties/contacts' ) ) {
+			$pm = (string) gcrmt( 'hs_prop', 'exists' );
+			if ( 'GET' === $args['method'] ) {
+				return 'exists' === $pm ? gcrmt_resp( 200, array( 'name' => 'gcalls_full_name' ) ) : gcrmt_resp( 404, array( 'category' => 'OBJECT_NOT_FOUND' ) );
 			}
+			if ( 'denied' === $pm ) {
+				return gcrmt_resp( 403, array( 'category' => 'MISSING_SCOPES' ) );
+			}
+			gcrmt_set( 'hs_prop', 'exists' );
+			gcrmt_set( 'hs_prop_created', 1 );
+			return gcrmt_resp( 201, array( 'name' => 'gcalls_full_name' ) );
+		}
+		$find = static function ( $id ) use ( $contacts ) {
+			foreach ( $contacts as $c ) {
+				if ( (string) $c['id'] === (string) $id ) {
+					return $c;
+				}
+			}
+			return null;
+		};
+		if ( str_ends_with( $path, '/contacts/search' ) ) {
+			$email = strtolower( (string) ( $body['filterGroups'][0]['filters'][0]['value'] ?? '' ) );
+			return gcrmt_resp( 200, array( 'total' => isset( $contacts[ $email ] ) ? 1 : 0, 'results' => isset( $contacts[ $email ] ) ? array( $contacts[ $email ] ) : array() ) );
+		}
+		if ( 'POST' === $args['method'] && str_ends_with( $path, '/objects/contacts' ) ) {
+			$email = strtolower( (string) $body['properties']['email'] );
+			if ( isset( $contacts[ $email ] ) ) {
+				return gcrmt_resp( 409, array( 'category' => 'CONFLICT', 'message' => 'Contact already exists. Existing ID: ' . $contacts[ $email ]['id'] ) );
+			}
+			$contacts[ $email ] = array( 'id' => (string) ( 5000 + count( $contacts ) ), 'properties' => $body['properties'] );
 			gcrmt_set( 'hs_contacts', $contacts );
-			return gcrmt_resp( 200, array( 'status' => 'COMPLETE', 'results' => array( array( 'id' => $contacts[ $email ] ) ) ) );
+			return gcrmt_resp( 201, $contacts[ $email ] );
+		}
+		if ( preg_match( '#/objects/contacts/(\d+)#', $path, $m ) ) {
+			$c = $find( $m[1] );
+			if ( ! $c ) {
+				return gcrmt_resp( 404, array( 'category' => 'OBJECT_NOT_FOUND' ) );
+			}
+			if ( 'PATCH' === $args['method'] ) {
+				$email                              = strtolower( (string) $c['properties']['email'] );
+				$contacts[ $email ]['properties']   = array_merge( $c['properties'], (array) $body['properties'] );
+				$log                                = (array) gcrmt( 'hs_patches', array() );
+				$log[]                              = array_keys( (array) $body['properties'] );
+				gcrmt_set( 'hs_patches', $log );
+				gcrmt_set( 'hs_contacts', $contacts );
+				return gcrmt_resp( 200, $contacts[ $email ] );
+			}
+			return gcrmt_resp( 200, $c );
 		}
 		if ( str_starts_with( $path, '/crm/v3/objects/contacts' ) ) {
 			return gcrmt_resp( 200, array( 'results' => array() ) );
@@ -193,13 +528,14 @@ add_action( 'rest_api_init', static function () {
 				foreach ( array( 'leads', 'events', 'jobs', 'audit', 'rate' ) as $t ) {
 					$wpdb->query( 'TRUNCATE TABLE ' . \GcallsCrm\Schema::table( $t ) );
 				}
-				foreach ( array( 'mail', 'http', 'lark_records', 'hs_contacts', 'hs_notes', 'notify', 'foreign', 'lark_fields' ) as $k ) {
+				foreach ( array( 'mail', 'http', 'lark_records', 'hs_contacts', 'hs_notes', 'notify', 'foreign', 'lark_fields', 'hs_patches', 'hs_prop', 'hs_prop_created' ) as $k ) {
 					delete_option( 'gcalls_crmt_' . $k );
 				}
 				delete_transient( 'gcalls_crm_lark_tat' );
-				@file_put_contents( '/seed/php-error.log', '' );
+				delete_option( 'gcalls_crm_hs_prop_ok' );
+				gcrmt_truncate_logs();
 			}
-			foreach ( array( 'ip', 'lark_mode', 'hs_mode', 'mail_mode', 'notify_mode' ) as $k ) {
+			foreach ( array( 'ip', 'lark_mode', 'hs_mode', 'mail_mode', 'notify_mode', 'hs_prop', 'hs_contacts' ) as $k ) {
 				if ( array_key_exists( $k, $p ) ) {
 					gcrmt_set( $k, $p[ $k ] );
 				}
@@ -219,10 +555,15 @@ add_action( 'rest_api_init', static function () {
 			foreach ( array( 'leads', 'jobs', 'audit', 'events' ) as $t ) {
 				$d[ $t ] = $wpdb->get_results( 'SELECT * FROM ' . \GcallsCrm\Schema::table( $t ) . ' ORDER BY id', ARRAY_A );
 			}
-			foreach ( array( 'mail', 'http', 'lark_records', 'hs_contacts', 'hs_notes', 'notify', 'foreign', 'lark_fields' ) as $k ) {
+			foreach ( array( 'mail', 'http', 'lark_records', 'hs_contacts', 'hs_notes', 'notify', 'foreign', 'lark_fields', 'hs_patches', 'hs_prop', 'hs_prop_created' ) as $k ) {
 				$d[ $k ] = gcrmt( $k, array() );
 			}
-			$d['error_log'] = (string) @file_get_contents( '/seed/php-error.log' );
+			// Effective logs by label only (never their paths). Empty + log_sandbox=false outside the fixture.
+			$ls                = gcrmt_log_sources();
+			$d['logs']         = gcrmt_read_logs();
+			$d['log_sources']  = array_values( $ls['sources'] );
+			$d['log_rejected'] = $ls['rejected'];
+			$d['log_sandbox']  = gcrmt_sandbox();
 			$d['options']   = array( 'settings' => get_option( 'gcalls_crm_settings' ), 'secrets' => get_option( 'gcalls_crm_secrets' ), 'schema_before' => get_option( 'gcalls_crm_lark_schema_before' ) );
 			return $d;
 		},
@@ -253,6 +594,48 @@ add_action( 'rest_api_init', static function () {
 					return \GcallsCrm\Mailer::confirm( $id );
 				case 'provision':
 					return \GcallsCrm\Lark::provision();
+				case 'hs_reset_prop':
+					delete_option( 'gcalls_crm_hs_prop_ok' );
+					return array( 'ok' => true );
+				case 'hs_test':
+					return \GcallsCrm\HubSpot::test();
+				case 'pii_scan':
+					// Whole-database + effective-log proof: lead PII appears ONLY in gcalls_crm_leads; raw IP
+					// and secrets appear nowhere. Hits are sanitised (source/type/count/prefix/marker).
+					global $wpdb;
+					$leads   = \GcallsCrm\Schema::table( 'leads' );
+					$needles = array();
+					foreach ( $wpdb->get_results( "SELECT full_name, email, phone, phone_display, company, message FROM {$leads}", ARRAY_A ) as $l ) {
+						foreach ( $l as $col => $v ) {
+							$v = mb_strtolower( trim( (string) $v ) );
+							if ( mb_strlen( $v ) >= 6 ) {
+								$type              = 'email' === $col ? 'email' : ( in_array( $col, array( 'phone', 'phone_display' ), true ) ? 'phone' : 'pii' );
+								$needles[ $type . "\0" . $v ] = array( 'type' => $type, 'value' => $v );
+							}
+						}
+					}
+					$tokens = count( $needles );
+					foreach ( array_filter( array_unique( array( (string) gcrmt( 'ip', '' ), '203.0.113.10', '198.51.100.7' ) ) ) as $x ) {
+						$needles[] = array( 'type' => 'ip', 'value' => $x );
+					}
+					$needles[] = array( 'type' => 'secret', 'value' => 'SHOULD-NEVER-LEAK' );
+					$scan      = gcrmt_scan( array_values( $needles ) );
+					return array( 'tokens' => $tokens, 'tables' => $scan['tables'], 'sandbox' => $scan['sandbox'], 'log_sources' => $scan['log_sources'], 'log_rejected' => $scan['log_rejected'], 'hits' => $scan['hits'] );
+				case 'pii_control':
+					if ( ! gcrmt_sandbox() ) {
+						return new WP_Error( 'not_sandbox', 'controls run only in the local Playground fixture', array( 'status' => 403 ) );
+					}
+					return gcrmt_control( (string) ( $p['case'] ?? '' ), (array) ( $p['markers'] ?? array() ) );
+				case 'ctl_http_error':
+					// Control D: a fake upstream error whose body carries the run marker. Nothing is stored or sent.
+					if ( ! gcrmt_sandbox() ) {
+						return new WP_Error( 'not_sandbox', 'controls run only in the local Playground fixture', array( 'status' => 403 ) );
+					}
+					$mk = gcrmt_markers( (array) ( $p['markers'] ?? array() ) );
+					if ( ! $mk ) {
+						return new WP_Error( 'bad_markers', 'bad markers', array( 'status' => 400 ) );
+					}
+					return new WP_Error( 'ctl_upstream_error', 'Upstream rejected contact ' . $mk['email'] . ' / ' . gcrmt_fmt_phone( $mk['phone'] ), array( 'status' => 502 ) );
 				case 'caps':
 					$out = array();
 					foreach ( array( 'administrator', 'editor', 'author', 'subscriber' ) as $role ) {
@@ -267,7 +650,14 @@ add_action( 'rest_api_init', static function () {
 					if ( ! $page ) {
 						wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'chinh-sach-bao-mat', 'post_title' => 'TEST privacy placeholder' ) );
 					}
+					// An unpublished policy page, for the "draft page keeps the form closed" case.
+					if ( ! get_page_by_path( 'chinh-sach-nhap' ) ) {
+						wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'draft', 'post_name' => 'chinh-sach-nhap', 'post_title' => 'TEST draft privacy' ) );
+					}
 					return array( 'ok' => true );
+				case 'defaults':
+					$def = \GcallsCrm\Settings::DEFAULTS;
+					return array( 'flags' => array_filter( $def, static fn( $k ) => str_starts_with( $k, 'flag_' ), ARRAY_FILTER_USE_KEY ), 'privacy_url' => $def['privacy_url'] );
 				case 'activate':
 					\GcallsCrm\Schema::activate();
 					foreach ( array( 'editor' => 'ed', 'author' => 'au', 'subscriber' => 'su' ) as $role => $login ) {

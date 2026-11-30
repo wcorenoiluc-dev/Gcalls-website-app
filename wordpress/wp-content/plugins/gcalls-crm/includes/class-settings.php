@@ -16,6 +16,8 @@ final class Settings {
 		'flag_hubspot'        => false,
 		'flag_pii_delete'     => false,
 		'flag_lark_notify'    => false,
+		// Owner approval to overwrite firstname/lastname on an EXISTING HubSpot contact.
+		'flag_hubspot_overwrite_names' => false,
 		// Email.
 		'smtp_host'           => '',
 		'smtp_port'           => 587,
@@ -49,7 +51,17 @@ final class Settings {
 		return self::all()[ $key ] ?? null;
 	}
 
+	/** Flags that the storage-only build ignores (always off). Only public_form stays switchable. */
+	const LOCKED_IN_STORAGE_ONLY = array( 'email', 'thankyou', 'lark', 'hubspot', 'pii_delete', 'lark_notify', 'hubspot_overwrite_names' );
+
+	public static function storage_only(): bool {
+		return defined( 'GCALLS_CRM_STORAGE_ONLY' ) && true === GCALLS_CRM_STORAGE_ONLY;
+	}
+
 	public static function on( string $flag ): bool {
+		if ( self::storage_only() && in_array( $flag, self::LOCKED_IN_STORAGE_ONLY, true ) ) {
+			return false;
+		}
 		return (bool) self::get( 'flag_' . $flag );
 	}
 

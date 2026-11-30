@@ -6,7 +6,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Manual HubSpot sync via CRM v3 objects API with a bearer token (HubSpot service
  * key; no legacy private-app or Forms API dependency).
- * Contact: upsert by email (one contact per email).
+ * Contact: one per email, found by id/email search; an existing contact keeps its
+ * firstname/lastname/phone/company/jobtitle (only empty ones are filled) and always
+ * gets gcalls_full_name.
  * Note: one per lead, found again by its lead code before any create, so a retry
  * never duplicates it. `complete` only after the note is read back associated to the contact.
  */
@@ -41,7 +43,10 @@ final class HubSpot {
 			return array( 'ok' => false, 'error' => 'hubspot_not_configured' );
 		}
 		$r = self::request( 'GET', '/crm/v3/objects/contacts?limit=1&properties=email' );
-		return array( 'ok' => $r['ok'], 'error' => $r['error'] );
+		if ( ! $r['ok'] ) {
+			return array( 'ok' => false, 'error' => $r['error'] );
+		}
+		return self::ensure_property();
 	}
 
 	public static function note_body( array $l ): string {
@@ -64,20 +69,107 @@ final class HubSpot {
 		return $html;
 	}
 
+	const NAME_PROP = 'gcalls_full_name';
+
+	/** Vietnamese split: given name is the last word. The full name always goes to gcalls_full_name. */
 	public static function contact_props( array $l ): array {
 		$parts = preg_split( '/\s+/u', trim( (string) $l['full_name'] ) ) ?: array();
-		$first = (string) array_pop( $parts ); // Vietnamese given name is the last word.
+		$first = (string) array_pop( $parts );
 		return array_filter(
 			array(
-				'email'     => (string) $l['email'],
-				'firstname' => $first,
-				'lastname'  => implode( ' ', $parts ),
-				'phone'     => (string) $l['phone'],
-				'company'   => (string) $l['company'],
-				'jobtitle'  => (string) $l['job_title'],
+				'email'         => (string) $l['email'],
+				self::NAME_PROP => trim( (string) $l['full_name'] ),
+				'firstname'     => $first,
+				'lastname'      => implode( ' ', $parts ),
+				'phone'         => (string) $l['phone'],
+				'company'       => (string) $l['company'],
+				'jobtitle'      => (string) $l['job_title'],
 			),
 			static fn( $v ) => '' !== $v
 		);
+	}
+
+	/**
+	 * Properties to PATCH onto an existing contact: gcalls_full_name always; other
+	 * fields only where the contact has no value. firstname/lastname are never
+	 * overwritten unless the owner approved it (setting hubspot_overwrite_names).
+	 */
+	public static function patch_props( array $want, array $have ): array {
+		$out       = array( self::NAME_PROP => $want[ self::NAME_PROP ] ?? '' );
+		$overwrite = Settings::on( 'hubspot_overwrite_names' );
+		$no_name   = '' === trim( (string) ( $have['firstname'] ?? '' ) ) && '' === trim( (string) ( $have['lastname'] ?? '' ) );
+		foreach ( array( 'firstname', 'lastname' ) as $k ) {
+			if ( isset( $want[ $k ] ) && ( $overwrite || $no_name ) ) {
+				$out[ $k ] = $want[ $k ];
+			}
+		}
+		foreach ( array( 'phone', 'company', 'jobtitle' ) as $k ) {
+			if ( isset( $want[ $k ] ) && '' === trim( (string) ( $have[ $k ] ?? '' ) ) ) {
+				$out[ $k ] = $want[ $k ];
+			}
+		}
+		return array_filter( $out, static fn( $v ) => '' !== $v );
+	}
+
+	/** The custom contact property must exist; created once if missing (needs crm.schemas.contacts.write). */
+	public static function ensure_property(): array {
+		if ( get_option( 'gcalls_crm_hs_prop_ok' ) ) {
+			return array( 'ok' => true, 'error' => '' );
+		}
+		$r = self::request( 'GET', '/crm/v3/properties/contacts/' . self::NAME_PROP );
+		if ( ! $r['ok'] && 404 === $r['status'] ) {
+			$r = self::request(
+				'POST',
+				'/crm/v3/properties/contacts',
+				array( 'name' => self::NAME_PROP, 'label' => 'Gcalls full name', 'groupName' => 'contactinformation', 'type' => 'string', 'fieldType' => 'text', 'description' => 'Họ tên đầy đủ khách nhập trên website Gcalls' )
+			);
+			if ( ! $r['ok'] && 409 === $r['status'] ) {
+				$r['ok'] = true; // Created concurrently.
+			}
+		}
+		if ( ! $r['ok'] ) {
+			return array( 'ok' => false, 'error' => 0 === $r['status'] ? $r['error'] : 'hubspot_property_missing_' . $r['status'] );
+		}
+		update_option( 'gcalls_crm_hs_prop_ok', 1, false );
+		return array( 'ok' => true, 'error' => '' );
+	}
+
+	/** Find (by stored id, then by email), create if absent, otherwise patch without clobbering. */
+	private static function upsert_contact( array $l ): array {
+		$want  = self::contact_props( $l );
+		$props = array( 'email', 'firstname', 'lastname', 'phone', 'company', 'jobtitle' );
+		$found = null;
+		if ( '' !== (string) $l['hubspot_contact_id'] ) {
+			$g = self::request( 'GET', '/crm/v3/objects/contacts/' . rawurlencode( (string) $l['hubspot_contact_id'] ) . '?properties=' . implode( ',', $props ) );
+			if ( $g['ok'] ) {
+				$found = $g['body'];
+			} elseif ( 404 !== $g['status'] ) {
+				return array( 'id' => '', 'error' => $g['error'] );
+			}
+		}
+		if ( ! $found ) {
+			$s = self::request( 'POST', '/crm/v3/objects/contacts/search', array( 'filterGroups' => array( array( 'filters' => array( array( 'propertyName' => 'email', 'operator' => 'EQ', 'value' => (string) $l['email'] ) ) ) ), 'limit' => 1, 'properties' => $props ) );
+			if ( ! $s['ok'] ) {
+				return array( 'id' => '', 'error' => $s['error'] );
+			}
+			$found = $s['body']['results'][0] ?? null;
+		}
+		if ( ! $found ) {
+			$c = self::request( 'POST', '/crm/v3/objects/contacts', array( 'properties' => $want ) );
+			if ( $c['ok'] && '' !== (string) ( $c['body']['id'] ?? '' ) ) {
+				return array( 'id' => (string) $c['body']['id'], 'error' => '' );
+			}
+			// 409: created meanwhile (search index lag or a parallel sync) — patch it instead.
+			if ( 409 === $c['status'] && preg_match( '/Existing ID:\s*(\d+)/', (string) ( $c['body']['message'] ?? '' ), $m ) ) {
+				$g = self::request( 'GET', '/crm/v3/objects/contacts/' . $m[1] . '?properties=' . implode( ',', $props ) );
+				$found = $g['ok'] ? $g['body'] : array( 'id' => $m[1], 'properties' => array( 'firstname' => '?', 'lastname' => '?', 'phone' => '?', 'company' => '?', 'jobtitle' => '?' ) );
+			} else {
+				return array( 'id' => '', 'error' => $c['error'] ?: 'hubspot_no_contact_id' );
+			}
+		}
+		$cid = (string) ( $found['id'] ?? '' );
+		$p   = self::request( 'PATCH', '/crm/v3/objects/contacts/' . rawurlencode( $cid ), array( 'properties' => self::patch_props( $want, (array) ( $found['properties'] ?? array() ) ) ) );
+		return $p['ok'] ? array( 'id' => $cid, 'error' => '' ) : array( 'id' => '', 'error' => $p['error'] );
 	}
 
 	/** @return array{ok:bool, status:string, error:string} */
@@ -116,10 +208,14 @@ final class HubSpot {
 		$patch = array( 'hubspot_spam_confirmed' => ( $spam_confirmed || $l['hubspot_spam_confirmed'] ) ? 1 : 0 );
 
 		$contact = (string) $l['hubspot_contact_id'];
-		$c       = self::request( 'POST', '/crm/v3/objects/contacts/batch/upsert', array( 'inputs' => array( array( 'idProperty' => 'email', 'id' => (string) $l['email'], 'properties' => self::contact_props( $l ) ) ) ) );
-		$cid     = (string) ( $c['body']['results'][0]['id'] ?? '' );
-		if ( ! $c['ok'] || '' === $cid ) {
-			return self::save( $id, $patch + array( 'hubspot_sync_status' => '' !== $contact ? 'partial' : 'failed', 'hubspot_error_code' => Audit::code( $c['error'] ?: 'hubspot_no_contact_id' ) ), false );
+		$prop    = self::ensure_property();
+		if ( ! $prop['ok'] ) {
+			return self::save( $id, $patch + array( 'hubspot_sync_status' => '' !== $contact ? 'partial' : 'failed', 'hubspot_error_code' => Audit::code( $prop['error'] ) ), false );
+		}
+		$c   = self::upsert_contact( $l );
+		$cid = $c['id'];
+		if ( '' === $cid ) {
+			return self::save( $id, $patch + array( 'hubspot_sync_status' => '' !== $contact ? 'partial' : 'failed', 'hubspot_error_code' => Audit::code( $c['error'] ) ), false );
 		}
 		$patch['hubspot_contact_id'] = $cid;
 

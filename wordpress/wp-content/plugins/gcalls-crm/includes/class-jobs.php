@@ -13,6 +13,11 @@ final class Jobs {
 	const LOCK_SECONDS = 120;
 
 	public static function init(): void {
+		if ( Settings::storage_only() ) {
+			// No background work at all: no Lark/notify jobs exist, and no cron event is kept.
+			add_action( 'init', array( self::class, 'unschedule' ) );
+			return;
+		}
 		add_filter( 'cron_schedules', static function ( $s ) {
 			$s['gcalls_crm_minute'] = array( 'interval' => 60, 'display' => 'Gcalls CRM every minute' );
 			return $s;
@@ -22,6 +27,9 @@ final class Jobs {
 	}
 
 	public static function schedule(): void {
+		if ( Settings::storage_only() ) {
+			return;
+		}
 		if ( ! wp_next_scheduled( self::HOOK ) ) {
 			wp_schedule_event( time() + 60, 'gcalls_crm_minute', self::HOOK );
 		}
