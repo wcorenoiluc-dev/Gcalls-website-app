@@ -1,79 +1,161 @@
-# BẢN NHÁP — Chính sách bảo mật `/chinh-sach-bao-mat/` (form tư vấn, bản chỉ lưu)
+# Chính sách bảo mật /chinh-sach-bao-mat/: toàn văn chờ chủ site duyệt
 
-> **TRẠNG THÁI: NHÁP, CHƯA DUYỆT, KHÔNG CÔNG BỐ.** Soạn ngày 2026-11-30 theo đúng những gì
-> Gcalls CRM 0.1.1 (storage-only) + React Shell 0.4.10 thực sự làm. Thay thế bản nháp 2026-11-04
-> (bản đó mô tả HubSpot/Gmail, sai với bản này).
-> Chưa nhận được nội dung "gửi kèm" của chủ site; nếu có văn bản chính thức thì văn bản đó thay
-> bản này, nhưng phải khớp các sự kiện kỹ thuật ở mục 2–5.
-> Mọi `[CHỦ SITE …]` / `[PHÁP LÝ …]` còn trống ⇒ trang giữ ở **Bản nháp** và form **TẮT**.
+> **TRẠNG THÁI: POLICY_READY_FOR_OWNER_REVIEW.** Bản soạn ngày 2026-11-30. Trang này chưa được
+> công bố, form vẫn tắt.
+> Văn bản mô tả đúng những gì Gcalls CRM 0.1.1 (chỉ lưu) và React Shell 0.4.10 thực sự làm.
+> Phần "Ghi chú cho người duyệt" ở cuối file **không đăng** lên trang.
 
 ---
 
-## Chính sách bảo mật
+# Chính sách bảo mật thông tin đăng ký tư vấn
 
-**Cập nhật lần cuối:** [CHỦ SITE ĐIỀN — ngày công bố]
+**Cập nhật lần cuối:** [ngày công bố]
 
-### 1. Đơn vị chịu trách nhiệm
+Chính sách này áp dụng cho thông tin bạn gửi qua form «Đăng ký tư vấn» trên trang
+https://gcalls.co/lien-he/. Văn bản giải thích Gcalls thu thập những gì, dùng vào việc gì,
+lưu ở đâu, ai được xem và bạn có thể yêu cầu gì đối với dữ liệu của mình.
 
-- Tên pháp nhân: **[CHỦ SITE ĐIỀN]**
-- Mã số doanh nghiệp: **[CHỦ SITE ĐIỀN]**
-- Địa chỉ trụ sở: **[CHỦ SITE ĐIỀN]**
-- Email tiếp nhận yêu cầu về dữ liệu cá nhân: **[CHỦ SITE XÁC NHẬN]**
+## 1. Đơn vị chịu trách nhiệm
+
+**Công ty Cổ phần Gcalls**
+- Mã số thuế: 0314324527
+- Địa chỉ: Phòng i102, Tòa nhà A, Khu công nghệ phần mềm, đường nội bộ ĐHQG-HCM, Khu phố 6,
+  Phường Linh Xuân, TP. Hồ Chí Minh, Việt Nam
+- Email tiếp nhận yêu cầu về dữ liệu cá nhân: sales@gcalls.co
 - Hotline: 028 7302 5469
 
-### 2. Dữ liệu thu thập qua form «Đăng ký tư vấn» tại /lien-he/
+## 2. Thông tin chúng tôi thu thập
 
-| Dữ liệu | Bắt buộc |
+**Thông tin bạn nhập vào form:**
+
+| Thông tin | Bắt buộc |
 |---|---|
 | Họ và tên | Có |
 | Email | Có |
 | Số điện thoại | Có |
 | Sản phẩm/giải pháp quan tâm | Có |
-| Tên doanh nghiệp, Chức vụ, Nhu cầu cần tư vấn | Không |
+| Tên doanh nghiệp | Không |
+| Chức vụ | Không |
+| Nhu cầu cần tư vấn | Không |
 | Xác nhận đồng ý với chính sách này | Có |
 
-Hệ thống tự ghi thêm: thời điểm gửi và thời điểm đồng ý; địa chỉ và tiêu đề trang gửi form;
-trang giới thiệu bên ngoài (nếu có, không kèm tham số); tham số chiến dịch `utm_*`, `gclid`,
-`fbclid` **chỉ khi chúng có sẵn trên đường link bạn mở**; loại thiết bị (máy tính/di động/máy
-tính bảng). Hệ thống **không lưu địa chỉ IP**; để chống gửi tự động, chỉ giữ một mã băm một
-chiều của IP trong khoảng 20 phút rồi xóa. Form không đặt cookie theo dõi.
+**Thông tin hệ thống tự ghi khi bạn gửi form:**
+- Thời điểm gửi form và thời điểm bạn xác nhận đồng ý.
+- Địa chỉ và tiêu đề của trang có form.
+- Trang web bên ngoài đã dẫn bạn tới gcalls.co, nếu có. Chỉ ghi tên miền và đường dẫn, không ghi
+  tham số kèm theo.
+- Tham số chiến dịch quảng cáo (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`,
+  `utm_term`, `gclid`, `fbclid`). Chỉ ghi khi các tham số này có sẵn trên đường link bạn đã mở.
+  Giá trị nào trông giống email hoặc số điện thoại sẽ bị bỏ qua.
+- Loại thiết bị: máy tính, máy tính bảng hoặc điện thoại.
+- Dấu hiệu chống gửi tự động (spam), ví dụ thời gian điền form và một trường ẩn mà người dùng
+  thật không điền.
 
-### 3. Mục đích
+**Thông tin chúng tôi không lưu:**
+- Chúng tôi không lưu địa chỉ IP của bạn. Để hạn chế gửi form hàng loạt, hệ thống chỉ giữ tạm một
+  mã băm một chiều được tạo từ địa chỉ IP. Từ mã này không thể khôi phục lại địa chỉ IP. Mã hết
+  hiệu lực sau 20 phút và bị xóa ở lần xử lý kế tiếp.
+- Form không đặt cookie và không ghi thông tin vào bộ nhớ trình duyệt của bạn.
 
-Duy nhất để liên hệ tư vấn về sản phẩm/giải pháp bạn chọn. Mỗi lần bạn gửi form được lưu thành
-một yêu cầu riêng; các yêu cầu lặp lại được đánh dấu để tránh liên hệ trùng, không bị gộp hay xóa.
+## 3. Mục đích sử dụng
 
-### 4. Nơi lưu trữ và ai được xem
+Thông tin chỉ được dùng để **liên hệ tư vấn** theo yêu cầu bạn gửi: gọi điện hoặc gửi email trao
+đổi về sản phẩm/giải pháp bạn quan tâm. Các tham số chiến dịch dùng để biết yêu cầu đến từ kênh
+nào, phục vụ việc đánh giá hiệu quả kênh. Chúng tôi không bán và không cho thuê thông tin của bạn.
 
-- Dữ liệu được lưu trong cơ sở dữ liệu WordPress của website gcalls.co, trên máy chủ do
-  **iNET Media (Hà Nội, Việt Nam)** cung cấp. [CHỦ SITE XÁC NHẬN tên nhà cung cấp/hợp đồng hosting]
-- Chỉ tài khoản quản trị được cấp quyền CRM mới xem được. Người xử lý: **[CHỦ SITE XÁC NHẬN —
-  bộ phận/người liên hệ tư vấn, xử lý thủ công]**.
-- Trong giai đoạn này dữ liệu **không** được gửi sang HubSpot, Lark, email hay bên thứ ba nào.
-  Nếu sau này thay đổi, chính sách này sẽ được cập nhật trước.
+Việc bạn đồng ý cho Gcalls liên hệ tư vấn **không** đồng nghĩa với việc đồng ý nhận email hoặc tin
+nhắn quảng cáo. Nếu sau này Gcalls gửi bản tin hoặc thông tin khuyến mại, chúng tôi sẽ xin sự đồng
+ý riêng.
 
-### 5. Thời hạn lưu
+Mỗi lần bạn gửi form được lưu thành một yêu cầu riêng. Nếu bạn gửi nhiều lần, các yêu cầu được đánh
+dấu là liên quan đến nhau để tránh liên hệ trùng lặp, nhưng không bị gộp hay xóa. Khi bạn gửi thành
+công, màn hình hiển thị một mã đăng ký dạng `GC-…`. Bạn có thể dùng mã này khi liên hệ với Gcalls.
 
-**[CHỦ SITE XÁC NHẬN — ví dụ: N tháng kể từ ngày gửi]**. Hiện việc xóa được thực hiện thủ công
-theo yêu cầu hoặc khi hết thời hạn này.
+## 4. Nơi lưu trữ và ai được truy cập
 
-### 6. Quyền của bạn
+- Thông tin được lưu trong cơ sở dữ liệu của website gcalls.co (WordPress), trên máy chủ hosting
+  mà Gcalls thuê. Nhà cung cấp hosting chỉ vận hành hạ tầng máy chủ.
+- Trong phạm vi chính sách này, thông tin bạn gửi qua form **không được chuyển** sang hệ thống bên
+  ngoài nào: không có phần mềm quản lý khách hàng bên ngoài, không có email tự động, không có công
+  cụ quảng cáo. Website gcalls.co có dùng Google Analytics 4 để thống kê lượt truy cập, nhưng nội
+  dung bạn nhập vào form không được gửi tới công cụ này.
+- Chỉ các tài khoản quản trị website được cấp quyền quản lý đăng ký tư vấn mới xem được danh sách.
+  Người dùng không có quyền này, và khách truy cập, đều không xem được.
+- Người tiếp cận thông tin là nhân sự Gcalls được giao liên hệ tư vấn và bộ phận Marketing của
+  Gcalls.
 
-Bạn có thể yêu cầu xem, sửa, xóa dữ liệu hoặc rút lại đồng ý bằng cách gửi email tới địa chỉ ở
-mục 1 hoặc gọi hotline, kèm họ tên và email/số điện thoại đã dùng (và mã `GC-…` nếu có). Chúng
-tôi phản hồi trong **[CHỦ SITE/PHÁP LÝ ĐIỀN — số ngày]**.
+Nếu Gcalls thay đổi cách lưu trữ hoặc chia sẻ thông tin, ví dụ đưa vào một phần mềm quản lý
+khách hàng, chúng tôi sẽ cập nhật chính sách này trước khi thay đổi có hiệu lực.
 
-### 7. Căn cứ pháp lý
+## 5. Thời hạn lưu trữ
 
-[PHÁP LÝ ĐIỀN — văn bản pháp luật về bảo vệ dữ liệu cá nhân áp dụng.]
+Thông tin đăng ký được lưu **12 tháng kể từ ngày bạn gửi form**. Bộ phận Marketing của Gcalls rà
+soát và xử lý các hồ sơ đã hết thời hạn này. Bạn có thể yêu cầu xóa sớm hơn theo mục 6.
+
+## 6. Quyền của bạn và cách gửi yêu cầu
+
+Bạn có thể yêu cầu:
+- biết Gcalls đang lưu những thông tin nào về bạn;
+- chỉnh sửa thông tin chưa chính xác;
+- xóa thông tin của bạn;
+- rút lại sự đồng ý. Khi đó Gcalls sẽ ngừng liên hệ tư vấn với bạn.
+
+**Cách gửi yêu cầu:** gửi email tới **sales@gcalls.co** hoặc gọi hotline **028 7302 5469**. Hãy
+nêu họ tên, email hoặc số điện thoại bạn đã dùng khi gửi form, và mã đăng ký `GC-…` nếu có. Để bảo
+vệ bạn, Gcalls có thể đề nghị xác minh rằng yêu cầu đúng là của bạn trước khi xử lý.
+
+Gcalls sẽ **phản hồi trong vòng 3 ngày sau khi xác minh yêu cầu**. Thời gian hoàn tất xử lý có thể
+dài hơn tùy nội dung yêu cầu. Nếu cần thêm thời gian, chúng tôi sẽ thông báo trong phản hồi.
+
+## 7. Thay đổi chính sách
+
+Khi có thay đổi, Gcalls cập nhật trang này và ghi lại ngày «Cập nhật lần cuối» ở đầu trang.
 
 ---
 
-## Sự kiện kỹ thuật đã kiểm chứng (cho người duyệt, không đăng)
+## Câu chữ đề xuất cho ô đồng ý (không chọn sẵn)
 
-- Hosting: `gcalls.co` → 202.92.5.49 = `turboweb-102303.000nethost.com`; dải IP thuộc iNET Media
-  Company Limited, 247 Cầu Giấy, Hà Nội (whois, 2026-11-30). `www` qua Cloudflare chỉ để 301.
-- Trường/ghi tự động: `class-leads.php` `Leads::parse()` + `attribution()`; Shell
-  `buildAttribution()` (không còn lưu first-touch vào localStorage vì dialog không mount).
-- Rate-limit: HMAC IP, bucket 10 phút, hết hạn 20 phút, xóa inline.
-- Không gửi ra ngoài: `GCALLS_CRM_STORAGE_ONLY`; nghiệm thu 54/54 (0 HTTP, 0 mail từ CRM).
+**Khuyến nghị: giữ câu đang có trong gói đã nghiệm thu.** Câu này đã đúng phạm vi và đã được kiểm
+thử. Giữ nguyên thì không phải build lại Shell.
+
+> ☐ Tôi đồng ý để Gcalls lưu trữ và sử dụng thông tin trên để liên hệ tư vấn, theo
+> [Chính sách bảo mật](/chinh-sach-bao-mat/). *
+
+Phương án thay thế, ghi rõ tên pháp nhân. Chọn câu này thì phải build lại Shell 0.4.10 và nghiệm thu
+lại từ ZIP mới:
+
+> ☐ Tôi đồng ý để Công ty Cổ phần Gcalls lưu trữ và sử dụng thông tin tôi cung cấp để liên hệ tư
+> vấn theo yêu cầu này, theo [Chính sách bảo mật](/chinh-sach-bao-mat/). *
+
+Cả hai câu đều không bao gồm đồng ý nhận quảng cáo. Ô đồng ý mặc định không được chọn và là trường
+bắt buộc; form chỉ gửi được khi khách tự tick. Liên kết dẫn tới `/chinh-sach-bao-mat/` của chính
+website, mở ở tab mới. Nếu trang này chưa ở trạng thái công bố, form tự đóng.
+
+---
+
+## Ghi chú cho người duyệt (KHÔNG đăng)
+
+**Đã xác minh từ mã nguồn và nghiệm thu:** danh sách trường, dữ liệu ghi tự động, không lưu IP,
+mã băm IP hết hạn sau 20 phút, không cookie/localStorage từ form, không gửi ra ngoài (54/54, 0
+HTTP và 0 mail từ CRM), GA4 không nhận nội dung form, phân quyền xem danh sách, mỗi lần gửi là
+một dòng, mã `GC-…`, ô đồng ý mặc định không chọn và bắt buộc.
+
+**Chưa xác minh, nên không ghi vào văn bản:**
+1. **Tên nhà cung cấp hosting và vị trí trung tâm dữ liệu.** Hồ sơ hosting chỉ cho biết production
+   chạy trên cPanel `turboweb-102303.000nethost.com` (tài khoản hosting của Gcalls). Các máy
+   `*.000nethost.com` thuộc cùng nền tảng với host demo iNET OnePortal, và DNS quản lý tại inet.vn.
+   Không có hợp đồng hay hóa đơn nào nêu tên nhà cung cấp và nơi đặt máy chủ. Nếu chủ site xác nhận
+   (ví dụ «iNET, máy chủ đặt tại Việt Nam»), có thể thêm một câu vào mục 4.
+2. **Căn cứ pháp lý.** Chưa có nội dung được chốt, nên văn bản không viện dẫn điều luật cụ thể. Nếu
+   cần, bộ phận pháp lý bổ sung trước khi công bố.
+
+**Điều cần biết khi vận hành:**
+- Bản 0.1.1 **không có** chức năng xóa trong giao diện vì chức năng xóa PII đang bị khóa. Vì vậy cả
+  hai việc sau hiện đều cần một thao tác kỹ thuật thủ công trên cơ sở dữ liệu:
+  - yêu cầu xóa của khách (mục 6);
+  - rà soát hồ sơ quá 12 tháng (mục 5).
+
+  Cần có người được giao thao tác này trước khi nhận yêu cầu đầu tiên, hoặc mở chức năng xóa trong
+  một bản sau. Văn bản cố ý không mô tả việc xóa là tự động.
+- Hotline và email sales@gcalls.co là kênh tiếp nhận. Người trực các kênh này cần biết quy trình
+  xác minh và mốc phản hồi 3 ngày.
