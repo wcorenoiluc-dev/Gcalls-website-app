@@ -40,7 +40,8 @@ what is live. These packages are built on `de8dd13` = live.
 
 | ZIP | sha256 | Source |
 |---|---|---|
-| `wordpress/dist/gcalls-crm-0.1.1.zip` | `4e6e8aca5e2478e3f9bd16e8e2b779e949a7a779eb5a5509f7c4c4bed6f3b54b` | `git archive 8681c50:…/gcalls-crm` (14 files) |
+| `wordpress/dist/gcalls-crm-0.1.2.zip` | `0d7efff6dfc88f506e879b965f7cb191097805828be731764eac4b472fe778b5` | `git archive 5a412ce:…/gcalls-crm` (14 files) — **install this one** |
+| `wordpress/dist/gcalls-crm-0.1.1.zip` | `4e6e8aca5e2478e3f9bd16e8e2b779e949a7a779eb5a5509f7c4c4bed6f3b54b` | `git archive 8681c50:…/gcalls-crm` (14 files) — superseded |
 | `wordpress/dist/gcalls-react-shell-0.4.10.zip` | `ecbe050361572b3091c96c549e2db6267557e89760f068e05a84c9e73a774400` | `package:react-shell` @ 8681c50 (110 files) |
 | Rollback Shell | `57ce798a6cbdc3b037bbc89c8cdce2e9bd5d8cd3000dfaad6a66925eafc28d08` | main repo `wordpress/dist/gcalls-react-shell-0.4.9.zip` = live |
 
@@ -48,7 +49,12 @@ what is live. These packages are built on `de8dd13` = live.
 lines. `public-ui` (call/Messenger), routes, content-manifest and every PHP include are byte-identical.
 Measurement, theme and mu-plugins are untouched.
 
-Acceptance **from these exact ZIPs**: `run.mjs --crm-zip … --shell-zip …` 54/54. The `--break=lock` control
+The Shell ZIP is **reused unchanged**: 0.1.2 touches no UI, so `gcalls-react-shell-0.4.10.zip`
+(`ecbe0503…`) is still the package to install and 0.4.9 is still the rollback.
+
+Acceptance for 0.1.2: **67/67** from the ZIP that gets installed (`run.mjs --scratch … --evidence …`),
+including the five counting cases the policy names. A deliberate sliding-window mutation fails it
+57/67, so the suite is known to discriminate. The `--break=lock` control
 fails as it should.
 
 ## 0. Gate (owner); all items are required before step 2
