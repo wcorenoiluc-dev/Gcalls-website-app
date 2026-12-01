@@ -141,6 +141,8 @@
 
   function pageTypeFromPath(pathname) {
     if (pathname === '/' || pathname === '') return 'home';
+    /* Gcalls_Measurement::THANK_YOU_PATH — the CRM's virtual thank-you route. */
+    if (pathname === '/cam-on-dang-ky/') return 'thank_you';
     var prefixes = [
       ['/lien-he/', 'contact'],
       ['/san-pham/', 'product_hub'],
@@ -414,6 +416,40 @@
     true
   );
 
+  /* ------------------------------------------- form_destination (0.4.1) */
+
+  /**
+   * GA4 Enhanced Measurement "form interactions" (form_start / form_submit)
+   * sends `form_destination` = the form's action URL. A form with no `action`
+   * attribute resolves to the CURRENT URL, query string and all, so the lead
+   * form on /lien-he/?utm_term=0912…&foo=… put those raw values into GA4
+   * (Google's own redaction masks email-like values and token/email keys, not
+   * phones or arbitrary keys). Measured 2026-12-01 with the property's gtag.js.
+   *
+   * Before any form event can reach gtag — window capture runs ahead of every
+   * document/element listener — an action-less form gets an explicit action:
+   * this path plus the allowlisted campaign keys, the same rule as
+   * page_location. A form that already names its action is never touched.
+   * For the React lead form (submit is prevented, the API is called) the
+   * attribute is inert; for a native action-less form it only drops query
+   * keys a submit would not have needed (GET replaces the query anyway).
+   */
+  function pinFormAction(event) {
+    var target = event.target;
+    var form = target && (target.form || (target.closest && target.closest('form')));
+    if (!form || form.hasAttribute('action')) return;
+    try {
+      form.setAttribute('action', locationFor(window.location.pathname || '/', window.location.search));
+    } catch (e) {
+      /* never break a form */
+    }
+  }
+  if (MODE === 'ga4') {
+    ['pointerdown', 'focusin', 'input', 'change', 'submit'].forEach(function (type) {
+      window.addEventListener(type, pinFormAction, true);
+    });
+  }
+
   /* ----------------------------------------------------------- the lead */
 
   /**
@@ -547,11 +583,24 @@
        * so each in-app navigation looks like a fresh arrival from outside and
        * the landing page never shows as the entrance. It goes through the same
        * allowlist, so it cannot leak a query string either.
+       *
+       * Both are also `set` (0.4.1): the head block sets the first route's
+       * values globally, so without moving them on here every later event
+       * (cta_click, scroll, form_start…) would report the landing URL.
        */
+      var nextLocation = locationFor(context.page_path, window.location.search);
+      var nextReferrer = locationFor(previousPath, previousSearch);
+      if (typeof window.gtag === 'function') {
+        try {
+          window.gtag('set', { page_location: nextLocation, page_referrer: nextReferrer });
+        } catch (e) {
+          /* never break navigation */
+        }
+      }
       send('page_view', {
         page_path: context.page_path,
-        page_location: locationFor(context.page_path, window.location.search),
-        page_referrer: locationFor(previousPath, previousSearch),
+        page_location: nextLocation,
+        page_referrer: nextReferrer,
         page_type: context.page_type,
         language: context.language
       });

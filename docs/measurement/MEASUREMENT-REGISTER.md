@@ -320,6 +320,17 @@ silently altering one would corrupt the attribution it exists to carry.
 PHP and is handed to the front-end script, so client-side navigation filters on
 the same keys; the guard asserts the two cannot drift.
 
+### SECOND CORRECTION (2026-12-01, Measurement 0.4.1) — `dl` CAN be controlled
+
+The section below concluded that no plugin can control `dl`. That was true only of
+the orderings it tried: every `set`/`config` there was queued AFTER `gtag('js')`.
+This property's Google tag sends its page_view while processing `js`, so only what
+is `set` BEFORE `js` reaches that hit. 0.4.1 sets the filtered `page_location`
+and `page_referrer` (plus `send_page_view:false`) before `js` and sends one
+explicit page_view carrying `page_type`. Production measurement, offline proof,
+fixture and live-page overlay results: `GA4-FIRST-HIT-0.4.1.md`. The GA4-side
+redaction below stays on as a second layer.
+
 ### CORRECTION — what the allowlist does NOT do
 
 Earlier revisions of this file claimed the PII rule meant a crafted `?email=`
@@ -367,7 +378,11 @@ Until step 1 is on, treat "no PII in GA4" as **not satisfied**.
 ### page_referrer
 
 For the first page view gtag sends the real `document.referrer`, which is what
-referral attribution needs — untouched on purpose.
+referral attribution needs — untouched on purpose. **Superseded in 0.4.1:** the
+raw value carried the previous page's full query (same site) or a search
+engine's query (other site). It is now `set` before `js`: same site → path +
+allowlisted campaign keys; other site → origin only (enough for referral
+attribution, which works by host).
 
 For SPA page views the script sets `page_referrer` explicitly to the route just
 left. Without it gtag reuses the ORIGINAL document referrer for every virtual
@@ -619,6 +634,19 @@ It loads the **shipped** plugin JS into a real Chrome against a fixture built
 from the site's real markup (`class-react-shell-public-ui.php`), then asserts
 what landed in `window.dataLayer`. It is the regression guard for every change
 to the tracking script.
+
+It stubs `gtag`, so it cannot see what GA4 receives. The payload guard (0.4.1) can:
+
+```bash
+node wordpress/tests/measurement/first-hit/run.mjs --scratch <new dir> --evidence <dir> \
+  --crm-zip <zip> --shell-zip <zip> --measurement <plugin dir|zip> \
+  --gtag-js <saved gtag/js?id=G-65Y73EJ71J> --ga4-id G-65Y73EJ71J
+```
+
+Real WordPress (Playground), real form, the property's own gtag.js served locally,
+every collect hit read and aborted. **Always use the property's gtag.js, not a
+generic one** — a generic library honours on-page `config` and passed 0.4.0, whose
+config production silently ignored.
 
 ### GA4 Realtime
 

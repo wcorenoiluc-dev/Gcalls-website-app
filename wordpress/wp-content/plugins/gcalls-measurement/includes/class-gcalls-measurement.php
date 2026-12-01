@@ -124,25 +124,60 @@ j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNo
 			 * `page_path` stays path-only, which keeps GA4's page reports clean
 			 * while attribution still works off `page_location`.
 			 *
-			 * page_type and language ride along as event parameters. To report on
-			 * them, register each as a custom dimension in GA4
-			 * (Admin -> Custom definitions); until then they are collected but
-			 * not groupable.
+			 * page_type rides along as an event parameter of the page_view. To
+			 * report on it, register it as a custom dimension in GA4
+			 * (Admin -> Custom definitions); until then it is collected but not
+			 * groupable. `language` is NOT sent on this page_view: gtag treats
+			 * it as the reserved field behind `ul` (browser language), so it
+			 * would overwrite the visitor's language rather than add a param.
+			 */
+			/*
+			 * 0.4.1 — ORDER IS THE FIX.
+			 *
+			 * The live Google tag for this property is configured server-side:
+			 * its container fires the GA4 destination, and that destination's
+			 * page_view, while processing `gtag('js')` (event `gtm.init`). Any
+			 * `gtag('config', …)` queued AFTER `js` arrives once the page_view
+			 * is already on the wire and is then ignored as a duplicate config —
+			 * so 0.4.0's filtered page_location and its page_type never reached
+			 * GA4: production sent the raw `location.href` as `dl` and the raw
+			 * `document.referrer` as `dr` (measured 2026-12-01, see
+			 * docs/measurement/GA4-FIRST-HIT-0.4.1.md).
+			 *
+			 * What the container DOES read at gtm.init is everything `set`
+			 * before `js`. So:
+			 *   1. `set` page_location / page_referrer, both filtered, and
+			 *      send_page_view:false — before `js`, so they hold from the
+			 *      first hit on, for the container's auto events too;
+			 *   2. `config` with send_page_view:false (ignored where the
+			 *      container already configured the destination; required where
+			 *      it did not — a container that waits for on-page config);
+			 *   3. ONE explicit page_view carrying page_type.
+			 * Custom parameters (page_type) are never sent from `set`, which is
+			 * why the page_view is explicit rather than automatic.
+			 *
+			 * The inline block precedes the async gtag.js tag so the commands are
+			 * queued before the library can possibly run.
 			 */
 			$ga4      = Gcalls_Measurement_Settings::ga4_id();
 			$location = self::page_location();
+			$referrer = self::page_referrer();
 			?>
-<script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo rawurlencode( $ga4 ); ?>"></script>
 <script>
 window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
-gtag('js', new Date());
-gtag('config', <?php echo wp_json_encode( $ga4 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>, {
-  page_path: <?php echo wp_json_encode( $page['page_path'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>,
+gtag('set', {
   page_location: <?php echo wp_json_encode( $location ); // phpcs:ignore WordPress.Security.EscapeOutput ?>,
-  page_type: <?php echo wp_json_encode( $page['page_type'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>,
-  language: <?php echo wp_json_encode( $page['language'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+  page_referrer: <?php echo wp_json_encode( $referrer ); // phpcs:ignore WordPress.Security.EscapeOutput ?>,
+  send_page_view: false
+});
+gtag('js', new Date());
+gtag('config', <?php echo wp_json_encode( $ga4 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>, { send_page_view: false });
+gtag('event', 'page_view', {
+  page_path: <?php echo wp_json_encode( $page['page_path'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>,
+  page_type: <?php echo wp_json_encode( $page['page_type'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 });
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo rawurlencode( $ga4 ); ?>"></script>
 			<?php
 		}
 		echo "\n<!-- /Gcalls Measurement -->\n";
@@ -251,6 +286,9 @@ gtag('config', <?php echo wp_json_encode( $ga4 ); // phpcs:ignore WordPress.Secu
 		'_gl',
 	);
 
+	/** gcalls-crm's ThankYou::SLUG route; the JS pageTypeFromPath() carries the same path. */
+	public const THANK_YOU_PATH = '/cam-on-dang-ky/';
+
 	/** Longest campaign value passed through; real ones are far shorter. */
 	private const MAX_PARAM_LENGTH = 100;
 
@@ -324,6 +362,74 @@ gtag('config', <?php echo wp_json_encode( $ga4 ); // phpcs:ignore WordPress.Secu
 		return $query ? $url . '?' . http_build_query( $query ) : $url;
 	}
 
+	/**
+	 * The referrer handed to GA4 as page_referrer, filtered like page_location.
+	 *
+	 * Left alone, gtag sends `document.referrer` verbatim. For a same-site
+	 * referrer that is the previous page's full URL — `/lien-he/?email=…` would
+	 * travel to GA4 on the NEXT page's first hit. Read from the Referer header,
+	 * which the browser derives under the same referrer policy as
+	 * `document.referrer`.
+	 */
+	public static function page_referrer(): string {
+		$raw = isset( $_SERVER['HTTP_REFERER'] ) ? (string) wp_unslash( $_SERVER['HTTP_REFERER'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- reduced below.
+
+		return self::clean_referrer( $raw );
+	}
+
+	/**
+	 * Same site: origin + path + allowlisted campaign parameters (the rule of
+	 * page_location). Another site: its origin only — GA4 attributes a referral
+	 * by host, and a foreign path or query can carry anything. A non-web
+	 * referrer (android-app://…) keeps scheme + host, which is what GA4 uses
+	 * to name the app. Anything unparseable becomes ''.
+	 */
+	public static function clean_referrer( string $raw ): string {
+		$raw = trim( $raw );
+		if ( '' === $raw || strlen( $raw ) > 2048 ) {
+			return '';
+		}
+		$p = wp_parse_url( $raw );
+		if ( ! is_array( $p ) || empty( $p['scheme'] ) || empty( $p['host'] ) ) {
+			return '';
+		}
+		$scheme = strtolower( (string) $p['scheme'] );
+		$host   = strtolower( (string) $p['host'] );
+		if ( ! preg_match( '/^[a-z0-9.-]+$/', $host ) ) {
+			return '';
+		}
+		$origin = $scheme . '://' . $host . ( isset( $p['port'] ) ? ':' . (int) $p['port'] : '' );
+
+		if ( 'http' !== $scheme && 'https' !== $scheme ) {
+			return preg_match( '/^[a-z][a-z0-9+.-]*$/', $scheme ) ? $origin . '/' : '';
+		}
+
+		$home      = wp_parse_url( home_url( '/' ) );
+		$home_host = strtolower( (string) ( $home['host'] ?? '' ) );
+		$home_port = isset( $home['port'] ) ? (int) $home['port'] : null;
+		$same      = $host === $home_host && ( isset( $p['port'] ) ? (int) $p['port'] : null ) === $home_port;
+		if ( ! $same ) {
+			return $origin . '/';
+		}
+
+		$path = isset( $p['path'] ) && '' !== $p['path'] ? (string) $p['path'] : '/';
+		$args = array();
+		if ( ! empty( $p['query'] ) ) {
+			parse_str( (string) $p['query'], $args );
+		}
+		$out = array();
+		foreach ( self::CAMPAIGN_PARAMS as $key ) {
+			if ( isset( $args[ $key ] ) && is_string( $args[ $key ] ) ) {
+				$value = sanitize_text_field( $args[ $key ] );
+				if ( self::is_safe_param_value( $value ) ) {
+					$out[ $key ] = $value;
+				}
+			}
+		}
+
+		return $origin . $path . ( $out ? '?' . http_build_query( $out ) : '' );
+	}
+
 	/** This request's path, without the query string. */
 	private static function current_path(): string {
 		$path = wp_parse_url( home_url( add_query_arg( array() ) ), PHP_URL_PATH );
@@ -354,6 +460,16 @@ gtag('config', <?php echo wp_json_encode( $ga4 ); // phpcs:ignore WordPress.Secu
 	 * as templates are renamed or a route moves between the Shell and the theme.
 	 */
 	private static function page_type(): string {
+		/*
+		 * The CRM's thank-you page is a virtual route (a rewrite to a query var,
+		 * no post). WordPress resolves an otherwise empty query as the front
+		 * page, so is_front_page() is true there and 0.4.0 reported it as
+		 * 'home'. Checked first, by path; a disabled route 404s and stays
+		 * not_found.
+		 */
+		if ( self::THANK_YOU_PATH === self::current_path() ) {
+			return is_404() ? 'not_found' : 'thank_you';
+		}
 		if ( is_front_page() ) {
 			return 'home';
 		}
