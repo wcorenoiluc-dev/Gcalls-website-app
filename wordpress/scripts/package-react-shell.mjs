@@ -153,6 +153,16 @@ try {
   process.exit(1)
 }
 
+// Mandatory: the desktop header must really be usable from this ZIP (six labels visible on one line >= 1024 CSS px and the
+// "Đăng ký tư vấn" CTA visible, both keyboard-reachable; anonymous and with the admin bar). On failure the gate renames
+// the ZIP to *.BLOCKED-header-desktop and no .sha256 digest is written, so the release handoff has nothing to ship.
+try {
+  execFileSync('node', [path.join(ROOT, 'scripts/header-desktop-release-gate.mjs'), '--shell-zip', outPath], { cwd: ROOT, stdio: 'inherit' })
+} catch {
+  console.error('package-react-shell: desktop header menu gate failed — release blocked')
+  process.exit(1)
+}
+
 const info = await describe(outPath)
 await writeDigest(outPath, info.sha256)
 
