@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router'
 import { readWpPage } from '@/lib/wp/page'
 import { NotFoundPage } from './NotFoundPage'
+import { ThankYouPage } from './ThankYouPage'
 import '@/styles/wp-content.css'
 
 /**
@@ -15,10 +16,14 @@ import '@/styles/wp-content.css'
  *
  * Any other unknown path (no bootstrap for it) is still the 404 page.
  */
+const THANK_YOU_PATH = '/cam-on-dang-ky/'
+
 export function WpContentPage() {
   const { pathname } = useLocation()
   const page = readWpPage(pathname)
   if (!page) return <NotFoundPage />
+  // Gcalls CRM's thank-you route (Task 12): its bootstrap only exists while the CRM flag is on.
+  if (pathname === THANK_YOU_PATH) return <ThankYouPage />
 
   return (
     <section className="w-full pt-28 pb-20 sm:pt-32" style={{ fontFamily: "'Open Sans', sans-serif" }}>

@@ -344,3 +344,37 @@ export async function fetchPostsPrefix(options: {
 
   return { posts: posts.slice(0, count), total, totalPages }
 }
+
+/**
+ * Specific published posts, by slug, in the order given (thank-you page, Task 12).
+ *
+ * The REST posts endpoint only returns PUBLISHED posts to an anonymous visitor,
+ * so a slug whose post is later unpublished or deleted simply drops out of the
+ * list: the caller renders fewer cards and never a link to a missing article.
+ * Throws `WpRequestError` on failure; the caller decides what a failure shows.
+ */
+export async function fetchPostsBySlugs(
+  slugs: readonly string[],
+  signal?: AbortSignal,
+  lang: LocaleCode = currentLocale(),
+): Promise<WpPost[]> {
+  if (slugs.length === 0) return []
+  const params = new URLSearchParams({
+    slug: slugs.join(','),
+    per_page: String(Math.min(slugs.length, REST_MAX_PER_PAGE)),
+    _embed: 'wp:featuredmedia,wp:term',
+    _fields: 'id,slug,link,date,title,excerpt,_links,_embedded',
+    lang: polylangSlug(lang),
+  })
+  let res: Response
+  try {
+    res = await fetch(`${wpRestBase()}wp/v2/posts?${params}`, { signal, headers: { Accept: 'application/json' } })
+  } catch (cause) {
+    if (cause instanceof DOMException && cause.name === 'AbortError') throw cause
+    throw new WpRequestError('Không kết nối được máy chủ nội dung.')
+  }
+  if (!res.ok) throw new WpRequestError(`Máy chủ nội dung trả về lỗi ${res.status}.`, res.status)
+  const raw = (await res.json()) as RawPost[]
+  const posts = Array.isArray(raw) ? raw.map(normalise) : []
+  return slugs.map((s) => posts.find((p) => p.slug === s)).filter((p): p is WpPost => !!p)
+}
