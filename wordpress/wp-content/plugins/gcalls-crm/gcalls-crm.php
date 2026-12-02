@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Gcalls CRM
  * Description:       Consultation leads stored in WordPress (storage-only build: email, Lark, HubSpot and PII deletion are locked off).
- * Version:           0.1.3
+ * Version:           0.1.4
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            Gcalls
@@ -12,7 +12,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'GCALLS_CRM_VERSION', '0.1.3' );
+define( 'GCALLS_CRM_VERSION', '0.1.4' );
 define( 'GCALLS_CRM_FILE', __FILE__ );
 define( 'GCALLS_CRM_DIR', __DIR__ );
 // Storage-only build: the form saves leads to WordPress and nothing else. Email,

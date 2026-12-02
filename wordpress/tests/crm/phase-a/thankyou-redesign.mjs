@@ -9,6 +9,10 @@
  * as published posts so the article block has real titles/images. Everything that is not 127.0.0.1 is recorded and
  * ABORTED (gtag.js is fulfilled from the local file so Google's library builds the hits); nothing leaves the machine.
  * Fake visitors only.
+ *
+ * CRM 0.1.4 (copy only): the server <title> and the plain-HTML fallback carry the React page's words. Checked in three
+ * states: React normal (A/B/C), React held back (S: Shell JS delayed, pre-mount fallback then mount), JavaScript off (N),
+ * plus the theme fallback CRM prints when the Shell is not serving pages (F).
  */
 import { spawn, execFileSync } from 'node:child_process'
 import crypto from 'node:crypto'
@@ -47,6 +51,8 @@ const THANKS = '/cam-on-dang-ky/'
 const FORM_URL = '/lien-he/'
 const POST_SLUGS = ['tong-dai-tren-trinh-duyet-hoat-dong-the-nao', 'tong-dai-cong-nghe-la-gi-co-nen-dau-tu-vao-tong-dai-ao', 'checklist-danh-gia-san-sang-tich-hop-tong-dai-voi-crm']
 const H1 = 'Cảm ơn bạn đã quan tâm đến Gcalls'
+const FALLBACK_MSG = 'Nếu bạn vừa gửi yêu cầu tư vấn, đội ngũ Gcalls sẽ liên hệ qua thông tin bạn đã cung cấp để trao đổi về nhu cầu của doanh nghiệp.'
+const OLD_COPY = /sớm nhất|Messenger|m\.me\/|đã đăng ký tư vấn|Gcalls đã nhận đăng ký/i
 const BODY = 'Nếu bạn vừa gửi yêu cầu tư vấn, đội ngũ Gcalls sẽ liên hệ qua thông tin bạn đã cung cấp để trao đổi về nhu cầu của doanh nghiệp. Trong lúc chờ, bạn có thể tìm hiểu thêm về sản phẩm và các bài viết dưới đây.'
 
 /* ------------------------------------------------------------ site */
@@ -71,6 +77,11 @@ add_action( 'rest_api_init', static function () {
 		if ( ! $p ) { return array( 'ok' => false ); }
 		wp_update_post( array( 'ID' => $p->ID, 'post_status' => 'draft' ) );
 		return array( 'ok' => true, 'status' => get_post_status( $p->ID ) );
+	} ) );
+	// Test-only: switch the React Shell scope, to render CRM's theme fallback (Shell not serving pages).
+	register_rest_route( 'gcalls-t12/v1', '/shell-scope', array( 'methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => static function ( $r ) {
+		update_option( 'gcalls_react_shell_scope', sanitize_key( (string) $r['scope'] ) );
+		return array( 'scope' => get_option( 'gcalls_react_shell_scope' ) );
 	} ) );
 } );
 `)
@@ -155,13 +166,23 @@ try {
   const ctxOf = (re) => [...ty.text.matchAll(new RegExp(`.{0,60}(?:${re}).{0,40}`, 'g'))].map((x) => x[0].replace(/\s+/g, ' ')).slice(0, 3)
   check('server.no_pii_echo_no_gc', ctxOf('example\\.invalid|probe%40|GC-\\d').length === 0, JSON.stringify(ctxOf('example\\.invalid|probe%40|GC-\\d')))
   evidence.utmEchoInHtml = ctxOf('probe_src')
+  {
+    const title = (ty.text.match(/<title>([^<]*)<\/title>/) || [])[1]
+    const boot = (ty.text.match(/<main class="gcalls-boot-page"[\s\S]*?<\/main>/) || [''])[0]
+    const bootText = boot.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+    evidence.serverFallback = { title, bootText, bootLinks: [...boot.matchAll(/href="([^"]+)"/g)].map((x) => x[1]) }
+    check('server.title_synced', title === H1, title)
+    check('server.fallback_h1_and_message', boot.includes(`<h1>${H1}</h1>`) && bootText.includes(FALLBACK_MSG), bootText.slice(0, 200))
+    check('server.fallback_hotline_home', /<a href="tel:\+842873025469">Gọi hotline 028 7302 5469<\/a>/.test(boot) && />Về trang chủ<\/a>/.test(boot), evidence.serverFallback.bootLinks.join(' '))
+    check('server.no_old_copy_anywhere', !OLD_COPY.test(ty.text.replace(/<script[\s\S]*?<\/script>/g, '')) && !/dưới đây/.test(bootText), (ty.text.match(OLD_COPY) || [''])[0])
+  }
   const smIdx = await http('GET', '/wp-sitemap.xml'); const subs = [...smIdx.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => new URL(x[1]).pathname)
   let smAll = ''; for (const s of subs) smAll += (await http('GET', s)).text
   check('server.not_in_sitemap', smIdx.status === 200 && subs.length > 0 && !smAll.includes('cam-on-dang-ky'), `${subs.length} sub-sitemaps, ${(smAll.match(/<loc>/g) || []).length} locs`)
 
   browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--host-resolver-rules=MAP *google-analytics.com 0.0.0.0, MAP *analytics.google.com 0.0.0.0, MAP *doubleclick.net 0.0.0.0, MAP *.google.com.vn 0.0.0.0, MAP *.google.com 0.0.0.0'] })
-  async function newCtx(width = 1440) {
-    const ctx = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 900 }, deviceScaleFactor: width < 600 ? 2 : 1, isMobile: width < 600, hasTouch: width < 600 })
+  async function newCtx(width = 1440, extra = {}) {
+    const ctx = await browser.newContext({ viewport: { width, height: width < 600 ? 844 : 900 }, deviceScaleFactor: width < 600 ? 2 : 1, isMobile: width < 600, hasTouch: width < 600, ...extra })
     const hits = []; const docs = []; const leaked = []; const posts = []; const errors = []
     await ctx.route('**/*', async (r) => {
       const q = r.request(); const u = new URL(q.url())
@@ -201,10 +222,11 @@ try {
         storage: { local: Object.keys(localStorage), session: Object.keys(sessionStorage).filter((k) => k !== 'wpEmojiSettingsSupports') },
         url: location.href, check: !!root.querySelector('svg.lucide-check'), bg: getComputedStyle(root).backgroundColor,
         card: getComputedStyle(root.querySelector('#ty-heading').closest('div')).backgroundColor,
-        confetti: !!document.querySelector('canvas, [class*=confetti]'),
+        confetti: !!document.querySelector('canvas, [class*=confetti]'), boot: !!document.querySelector('[data-gcalls-boot-page]'),
       }
     })
     check(`${tag}.h1_neutral`, d.h1 === 'Cảm ơn bạn đã quan tâm đến Gcalls' && d.h1count === 1, `${d.h1} (h1×${d.h1count})`)
+    check(`${tag}.document_title_synced_fallback_gone`, d.title === H1 && !d.boot && !OLD_COPY.test(d.all), `title=${d.title} boot=${d.boot}`)
     check(`${tag}.body_copy`, d.text.includes('Nếu bạn vừa gửi yêu cầu tư vấn, đội ngũ Gcalls sẽ liên hệ qua thông tin bạn đã cung cấp để trao đổi về nhu cầu của doanh nghiệp. Trong lúc chờ, bạn có thể tìm hiểu thêm về sản phẩm và các bài viết dưới đây.'))
     check(`${tag}.no_time_promise_no_resubmit`, !/sớm nhất|trong vòng|\d+\s*(giờ|phút)|đăng ký lại|gửi lại/i.test(d.text) && d.forms === 0 && d.buttons.length === 0, `forms=${d.forms} buttons=${JSON.stringify(d.buttons)}`)
     const hot = d.links.find((l) => /^tel:/.test(l.href ?? ''))
@@ -320,6 +342,77 @@ try {
   /* -------------------- internal links on the page resolve locally */
   for (const p of ['/gcalls-plus-webphone/', '/tong-dai-tich-hop-crm/', '/blog/', '/', ...POST_SLUGS.map((s) => `/${s}/`)]) {
     const r = await http('GET', p); check(`links.${p}`, r.status === 200, `${r.status}`)
+  }
+
+  /** Plain-HTML fallback as a reader sees it (pre-mount or no JS). */
+  const fallbackDom = (p) => p.evaluate(() => {
+    const main = document.querySelector('[data-gcalls-boot-page]'); const vis = (el) => !!el && el.checkVisibility() && el.getBoundingClientRect().height > 0
+    return { title: document.title, main: !!main, mainVisible: vis(main), h1: main?.querySelector('h1')?.textContent.trim(), h1count: document.querySelectorAll('h1').length,
+      text: main?.innerText.replace(/\s+/g, ' ').trim() ?? '', all: document.body.innerText, links: [...(main?.querySelectorAll('a') ?? [])].map((a) => ({ text: a.textContent.trim(), href: a.getAttribute('href'), visible: vis(a) })),
+      mounted: !!document.querySelector('[data-gcalls-thank-you]'), robots: [...document.querySelectorAll('meta[name=robots]')].map((x) => x.content),
+      overflow: document.documentElement.scrollWidth > innerWidth + 1, header: vis(document.querySelector('header, #gcalls-header, [data-gcalls-boot-header]')) }
+  })
+  const fallbackChecks = (tag, f) => {
+    check(`${tag}.title_synced`, f.title === H1, f.title)
+    check(`${tag}.fallback_visible_h1_message`, f.main && f.mainVisible && f.h1 === H1 && f.h1count === 1 && f.text.includes(FALLBACK_MSG), f.text.slice(0, 160))
+    const hot = f.links.find((l) => /^tel:/.test(l.href ?? '')); const home = f.links.find((l) => l.text === 'Về trang chủ')
+    check(`${tag}.fallback_hotline_home_visible`, hot?.href === 'tel:+842873025469' && hot.text === 'Gọi hotline 028 7302 5469' && hot.visible && home?.visible && f.links.length === 2, JSON.stringify(f.links))
+    check(`${tag}.no_old_copy_no_time_promise`, !OLD_COPY.test(f.all) && !/dưới đây|trong vòng|\d+\s*(giờ|phút)/.test(f.text), (f.all.match(OLD_COPY) || [''])[0])
+    check(`${tag}.noindex_no_pii_no_overflow`, f.robots.length > 0 && f.robots.every((r) => /noindex/.test(r)) && !/GC-\d/.test(f.all) && piiIn(f.all).length === 0 && !f.overflow, `robots=${f.robots.join('|')} overflow=${f.overflow}`)
+  }
+
+  /* -------------------- S: React slow — Shell JS held back; the fallback shows first, then React replaces it */
+  for (const width of [390, 1440]) {
+    const w = await newCtx(width); const leadsBefore = (await state()).leads; const t = Date.now()
+    let release; const gate = new Promise((r) => { release = r }); let held = 0
+    await w.page.route(/\/plugins\/gcalls-react-shell\/.+\.js(\?|$)/, async (r) => { held++; await gate; return r.fallback() })
+    await w.page.goto(BASE + THANKS, { waitUntil: 'commit' })
+    await w.page.waitForSelector('[data-gcalls-boot-page] h1', { timeout: 20000 }); await sleep(2500)
+    const pre = await fallbackDom(w.page)
+    check(`S${width}.shell_js_held`, held > 0 && !pre.mounted, `held=${held} mounted=${pre.mounted}`)
+    fallbackChecks(`S${width}.pre`, pre)
+    await w.page.screenshot({ path: path.join(SHOTS, `thank-you-${width}-slow-premount.png`) })
+    evidence.loads[`S${width}_pre`] = { title: pre.title, text: pre.text, links: pre.links }
+    release()
+    await w.page.waitForLoadState('networkidle'); await settle(w.page)
+    const post = await w.page.evaluate(() => ({ boot: !!document.querySelector('[data-gcalls-boot-page]'), h1s: [...document.querySelectorAll('h1')].map((h) => h.textContent.trim()), title: document.title, all: document.body.innerText }))
+    check(`S${width}.react_replaced_fallback`, !post.boot && post.h1s.length === 1 && post.h1s[0] === H1 && post.title === H1 && post.all.includes(BODY) && !OLD_COPY.test(post.all), `boot=${post.boot} h1=${post.h1s.join('|')} title=${post.title}`)
+    const pv = tyPageViews(w.hits, t)
+    check(`S${width}.one_thank_you_page_view`, pv.length === 1 && pv[0]['ep.page_type'] === 'thank_you', `${pv.length}`)
+    check(`S${width}.no_lead_no_write_no_errors`, (await state()).leads === leadsBefore && w.posts.length === 0 && w.errors.length === 0, `writes=${w.posts.join(',')} errors=${w.errors.join(';')}`)
+    check(`S${width}.nothing_left_machine`, w.leaked.length === 0, w.leaked.join(' ').slice(0, 200))
+    await w.ctx.close()
+  }
+
+  /* -------------------- N: JavaScript disabled — the fallback is the page */
+  for (const width of [390, 1440]) {
+    const w = await newCtx(width, { javaScriptEnabled: false }); const leadsBefore = (await state()).leads
+    const resp = await w.page.goto(BASE + THANKS, { waitUntil: 'load' }); await sleep(1500)
+    const f = await fallbackDom(w.page)
+    check(`N${width}.status_200_not_mounted`, resp?.status() === 200 && !f.mounted, `${resp?.status()}`)
+    fallbackChecks(`N${width}`, f)
+    check(`N${width}.no_ga_hit_no_write`, w.hits.length === 0 && w.posts.length === 0 && (await state()).leads === leadsBefore, `hits=${w.hits.length} writes=${w.posts.length}`)
+    await w.page.screenshot({ path: path.join(SHOTS, `thank-you-${width}-nojs.png`), fullPage: true })
+    evidence.loads[`N${width}`] = { title: f.title, text: f.text, links: f.links, header: f.header }
+    check(`N${width}.nothing_left_machine`, w.leaked.length === 0, w.leaked.join(' ').slice(0, 200))
+    await w.ctx.close()
+  }
+
+  /* -------------------- F: Shell not serving pages — CRM's theme fallback carries the same words */
+  {
+    const off = await http('POST', '/wp-json/gcalls-t12/v1/shell-scope', { body: { scope: 'disabled' } })
+    const r = await http('GET', THANKS)
+    const title = (r.text.match(/<title>([^<]*)<\/title>/) || [])[1]
+    const main = (r.text.match(/<main id="gcalls-crm-thanks"[\s\S]*?<\/main>/) || [''])[0]
+    const txt = main.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+    evidence.themeFallback = { scope: off.json?.scope, title, text: txt }
+    check('F.theme_fallback_served', off.json?.scope === 'disabled' && r.status === 200 && main !== '' && !r.text.includes('data-gcalls-boot-page'), `scope=${off.json?.scope} status=${r.status}`)
+    check('F.title_h1_message', title === H1 && main.includes(`>${H1}</h1>`) && txt.includes(FALLBACK_MSG), `${title} | ${txt.slice(0, 120)}`)
+    check('F.hotline_home_only', /href="tel:\+842873025469"[^>]*>Gọi hotline 028 7302 5469</.test(main) && /Về trang chủ/.test(main) && (main.match(/<a /g) || []).length === 2, txt)
+    check('F.no_old_copy_noindex', !OLD_COPY.test(r.text.replace(/<script[\s\S]*?<\/script>/g, '')) && /noindex/.test(r.headers.get('x-robots-tag') ?? ''), (r.text.match(OLD_COPY) || [''])[0])
+    const back = await http('POST', '/wp-json/gcalls-t12/v1/shell-scope', { body: { scope: 'all_marketing_routes' } })
+    const again = await http('GET', THANKS)
+    check('F.scope_restored', back.json?.scope === 'all_marketing_routes' && again.text.includes('data-gcalls-boot-page'), back.json?.scope)
   }
 
   /* -------------------- an article that stops being published is dropped, not linked */
