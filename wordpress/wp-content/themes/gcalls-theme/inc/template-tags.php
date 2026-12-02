@@ -378,7 +378,7 @@ function gcalls_footer_columns(): void {
 				esc_attr( $label )
 			);
 			printf(
-				'<h2 class="gcalls-footer__column-title">%s</h2><ul class="gcalls-footer__column-list">',
+				'<h2 class="gcalls-footer__column-title">%s</h2><ul class="gcalls-footer__list gcalls-footer__column-list">',
 				esc_html( $label )
 			);
 
