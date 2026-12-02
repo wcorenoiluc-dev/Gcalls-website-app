@@ -27,6 +27,13 @@ import { THANK_YOU_COPY, THANK_YOU_POST_SLUGS } from '@/content/thankYou'
 /** The two product cards. Names, URLs and the benefit sentence come from the sitemap (the menu's source). */
 const PRODUCT_ROUTES: readonly RoutePath[] = [ROUTES.gcallsPlus, ROUTES.crmIntegration]
 
+/**
+ * From 48rem the Shell's floating contact column (fixed, right 20px, 56px buttons) sits over the
+ * container's 20/32px gutter until the viewport is wide enough (~1384px) for the 1280px container's
+ * margin to clear it. Symmetric gutters keep this page's text and cards out from under it.
+ */
+const CLEAR_FLOATING_CONTACT = 'md:px-[88px] min-[1400px]:px-8'
+
 function ProductCard({ route }: { route: RoutePath }) {
   const entry = getEntry(route)
   if (!entry) return null
@@ -54,7 +61,7 @@ function Articles() {
 
   return (
     <section aria-labelledby="ty-posts-heading" className="w-full pb-16 sm:pb-20">
-      <Container>
+      <Container className={CLEAR_FLOATING_CONTACT}>
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           <h2 id="ty-posts-heading" className="text-[22px] font-extrabold leading-tight text-foreground sm:text-[26px]">
             Bài viết dành cho bạn
@@ -91,7 +98,7 @@ export function ThankYouPage() {
   return (
     <div className="w-full bg-brand-light" data-gcalls-thank-you style={{ fontFamily: "'Open Sans', sans-serif" }}>
       <section aria-labelledby="ty-heading" className="w-full pt-28 pb-12 sm:pt-32 sm:pb-16">
-        <Container>
+        <Container className={CLEAR_FLOATING_CONTACT}>
           <div className="mx-auto max-w-[760px] rounded-[20px] border border-brand-border bg-white px-6 py-8 text-center shadow-[0_14px_40px_rgba(103,58,183,0.08)] sm:px-12 sm:py-12">
             <span
               className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-brand text-white"
@@ -121,7 +128,7 @@ export function ThankYouPage() {
       </section>
 
       <section aria-labelledby="ty-products-heading" className="w-full pb-12 sm:pb-16">
-        <Container>
+        <Container className={CLEAR_FLOATING_CONTACT}>
           <h2 id="ty-products-heading" className="text-[22px] font-extrabold leading-tight text-foreground sm:text-[26px]">
             Tìm hiểu sản phẩm Gcalls
           </h2>
