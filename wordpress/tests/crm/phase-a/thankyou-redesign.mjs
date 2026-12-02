@@ -52,7 +52,10 @@ const FORM_URL = '/lien-he/'
 const POST_SLUGS = ['tong-dai-tren-trinh-duyet-hoat-dong-the-nao', 'tong-dai-cong-nghe-la-gi-co-nen-dau-tu-vao-tong-dai-ao', 'checklist-danh-gia-san-sang-tich-hop-tong-dai-voi-crm']
 const H1 = 'Cảm ơn bạn đã quan tâm đến Gcalls'
 const FALLBACK_MSG = 'Nếu bạn vừa gửi yêu cầu tư vấn, đội ngũ Gcalls sẽ liên hệ qua thông tin bạn đã cung cấp để trao đổi về nhu cầu của doanh nghiệp.'
-const OLD_COPY = /sớm nhất|Messenger|m\.me\/|đã đăng ký tư vấn|Gcalls đã nhận đăng ký/i
+// Old thank-you words, anywhere on the page. The Messenger link was only in the old thank-you body; the site-wide
+// floating contact still offers Messenger, so OLD_LINK is checked inside the thank-you content only.
+const OLD_COPY = /sớm nhất|đã đăng ký tư vấn|Gcalls đã nhận đăng ký/i
+const OLD_LINK = /Messenger|m\.me\//i
 const BODY = 'Nếu bạn vừa gửi yêu cầu tư vấn, đội ngũ Gcalls sẽ liên hệ qua thông tin bạn đã cung cấp để trao đổi về nhu cầu của doanh nghiệp. Trong lúc chờ, bạn có thể tìm hiểu thêm về sản phẩm và các bài viết dưới đây.'
 
 /* ------------------------------------------------------------ site */
@@ -174,7 +177,7 @@ try {
     check('server.title_synced', title === H1, title)
     check('server.fallback_h1_and_message', boot.includes(`<h1>${H1}</h1>`) && bootText.includes(FALLBACK_MSG), bootText.slice(0, 200))
     check('server.fallback_hotline_home', /<a href="tel:\+842873025469">Gọi hotline 028 7302 5469<\/a>/.test(boot) && />Về trang chủ<\/a>/.test(boot), evidence.serverFallback.bootLinks.join(' '))
-    check('server.no_old_copy_anywhere', !OLD_COPY.test(ty.text.replace(/<script[\s\S]*?<\/script>/g, '')) && !/dưới đây/.test(bootText), (ty.text.match(OLD_COPY) || [''])[0])
+    check('server.no_old_copy_anywhere', !OLD_COPY.test(ty.text.replace(/<script[\s\S]*?<\/script>/g, '')) && !OLD_LINK.test(boot) && !/dưới đây/.test(bootText), (ty.text.match(OLD_COPY) || boot.match(OLD_LINK) || [''])[0])
   }
   const smIdx = await http('GET', '/wp-sitemap.xml'); const subs = [...smIdx.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => new URL(x[1]).pathname)
   let smAll = ''; for (const s of subs) smAll += (await http('GET', s)).text
@@ -226,7 +229,7 @@ try {
       }
     })
     check(`${tag}.h1_neutral`, d.h1 === 'Cảm ơn bạn đã quan tâm đến Gcalls' && d.h1count === 1, `${d.h1} (h1×${d.h1count})`)
-    check(`${tag}.document_title_synced_fallback_gone`, d.title === H1 && !d.boot && !OLD_COPY.test(d.all), `title=${d.title} boot=${d.boot}`)
+    check(`${tag}.document_title_synced_fallback_gone`, d.title === H1 && !d.boot && !OLD_COPY.test(d.all), `title=${d.title} boot=${d.boot} old=${(d.all.match(OLD_COPY) || [''])[0]}`)
     check(`${tag}.body_copy`, d.text.includes('Nếu bạn vừa gửi yêu cầu tư vấn, đội ngũ Gcalls sẽ liên hệ qua thông tin bạn đã cung cấp để trao đổi về nhu cầu của doanh nghiệp. Trong lúc chờ, bạn có thể tìm hiểu thêm về sản phẩm và các bài viết dưới đây.'))
     check(`${tag}.no_time_promise_no_resubmit`, !/sớm nhất|trong vòng|\d+\s*(giờ|phút)|đăng ký lại|gửi lại/i.test(d.text) && d.forms === 0 && d.buttons.length === 0, `forms=${d.forms} buttons=${JSON.stringify(d.buttons)}`)
     const hot = d.links.find((l) => /^tel:/.test(l.href ?? ''))
@@ -357,7 +360,7 @@ try {
     check(`${tag}.fallback_visible_h1_message`, f.main && f.mainVisible && f.h1 === H1 && f.h1count === 1 && f.text.includes(FALLBACK_MSG), f.text.slice(0, 160))
     const hot = f.links.find((l) => /^tel:/.test(l.href ?? '')); const home = f.links.find((l) => l.text === 'Về trang chủ')
     check(`${tag}.fallback_hotline_home_visible`, hot?.href === 'tel:+842873025469' && hot.text === 'Gọi hotline 028 7302 5469' && hot.visible && home?.visible && f.links.length === 2, JSON.stringify(f.links))
-    check(`${tag}.no_old_copy_no_time_promise`, !OLD_COPY.test(f.all) && !/dưới đây|trong vòng|\d+\s*(giờ|phút)/.test(f.text), (f.all.match(OLD_COPY) || [''])[0])
+    check(`${tag}.no_old_copy_no_time_promise`, !OLD_COPY.test(f.all) && !OLD_LINK.test(f.text + JSON.stringify(f.links)) && !/dưới đây|trong vòng|\d+\s*(giờ|phút)/.test(f.text), (f.all.match(OLD_COPY) || f.text.match(OLD_LINK) || [''])[0])
     check(`${tag}.noindex_no_pii_no_overflow`, f.robots.length > 0 && f.robots.every((r) => /noindex/.test(r)) && !/GC-\d/.test(f.all) && piiIn(f.all).length === 0 && !f.overflow, `robots=${f.robots.join('|')} overflow=${f.overflow}`)
   }
 
@@ -376,7 +379,7 @@ try {
     release()
     await w.page.waitForLoadState('networkidle'); await settle(w.page)
     const post = await w.page.evaluate(() => ({ boot: !!document.querySelector('[data-gcalls-boot-page]'), h1s: [...document.querySelectorAll('h1')].map((h) => h.textContent.trim()), title: document.title, all: document.body.innerText }))
-    check(`S${width}.react_replaced_fallback`, !post.boot && post.h1s.length === 1 && post.h1s[0] === H1 && post.title === H1 && post.all.includes(BODY) && !OLD_COPY.test(post.all), `boot=${post.boot} h1=${post.h1s.join('|')} title=${post.title}`)
+    check(`S${width}.react_replaced_fallback`, !post.boot && post.h1s.length === 1 && post.h1s[0] === H1 && post.title === H1 && post.all.includes(BODY) && !OLD_COPY.test(post.all), `boot=${post.boot} h1=${post.h1s.join('|')} title=${post.title} old=${(post.all.match(OLD_COPY) || [''])[0]}`)
     const pv = tyPageViews(w.hits, t)
     check(`S${width}.one_thank_you_page_view`, pv.length === 1 && pv[0]['ep.page_type'] === 'thank_you', `${pv.length}`)
     check(`S${width}.no_lead_no_write_no_errors`, (await state()).leads === leadsBefore && w.posts.length === 0 && w.errors.length === 0, `writes=${w.posts.join(',')} errors=${w.errors.join(';')}`)
@@ -409,7 +412,7 @@ try {
     check('F.theme_fallback_served', off.json?.scope === 'disabled' && r.status === 200 && main !== '' && !r.text.includes('data-gcalls-boot-page'), `scope=${off.json?.scope} status=${r.status}`)
     check('F.title_h1_message', title === H1 && main.includes(`>${H1}</h1>`) && txt.includes(FALLBACK_MSG), `${title} | ${txt.slice(0, 120)}`)
     check('F.hotline_home_only', /href="tel:\+842873025469"[^>]*>Gọi hotline 028 7302 5469</.test(main) && /Về trang chủ/.test(main) && (main.match(/<a /g) || []).length === 2, txt)
-    check('F.no_old_copy_noindex', !OLD_COPY.test(r.text.replace(/<script[\s\S]*?<\/script>/g, '')) && /noindex/.test(r.headers.get('x-robots-tag') ?? ''), (r.text.match(OLD_COPY) || [''])[0])
+    check('F.no_old_copy_noindex', !OLD_COPY.test(r.text.replace(/<script[\s\S]*?<\/script>/g, '')) && !OLD_LINK.test(main) && /noindex/.test(r.headers.get('x-robots-tag') ?? ''), (r.text.match(OLD_COPY) || [''])[0])
     const back = await http('POST', '/wp-json/gcalls-t12/v1/shell-scope', { body: { scope: 'all_marketing_routes' } })
     const again = await http('GET', THANKS)
     check('F.scope_restored', back.json?.scope === 'all_marketing_routes' && again.text.includes('data-gcalls-boot-page'), back.json?.scope)
