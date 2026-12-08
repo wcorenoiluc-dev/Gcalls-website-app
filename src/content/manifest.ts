@@ -31,6 +31,7 @@ import { FRESHDESK_SECTIONS } from './sections/freshdesk'
 import { ZENDESK_SECTIONS } from './sections/zendesk'
 import { POS_SECTIONS } from './sections/posIntegration'
 import { BLOG_SECTIONS } from './sections/blog'
+import { PLATFORM_SECTIONS } from './sections/platformIntegrations'
 import {
   EDITABLE_STATUS_LABEL,
   MANIFEST_VERSION,
@@ -68,6 +69,7 @@ const EDITABLE: Record<string, SectionDef[]> = {
   zendesk: ZENDESK_SECTIONS,
   posIntegration: POS_SECTIONS,
   blog: BLOG_SECTIONS,
+  ...PLATFORM_SECTIONS,
 }
 
 /** Deep-clones plain data so `as const`/readonly objects serialise as fresh JSON. */

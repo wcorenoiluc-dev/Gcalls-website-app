@@ -44,6 +44,7 @@
  */
 
 import { ROUTES, type RoutePath } from '@/config/navigation'
+import { PLATFORM_CATEGORIES, PLATFORM_INTEGRATIONS, platformPath } from '@/data/platformIntegrations'
 import type { LeadCtaContext } from '@/lib/leads/ctaLink'
 
 /* ------------------------------------------------------------------ *
@@ -461,6 +462,14 @@ export const INTEGRATIONS_HUB: HubContent = {
         path: ROUTES.zendesk,
         cta: 'Xem tích hợp Zendesk',
       },
+      // Restored 2026-12-09 — one page each (src/data/platformIntegrations.ts).
+      ...PLATFORM_INTEGRATIONS.map((p) => ({
+        title: p.name,
+        supportingLabel: PLATFORM_CATEGORIES[p.category].label,
+        detail: p.capabilities[0].title + '.',
+        path: platformPath(p),
+        cta: `Xem tích hợp ${p.name}`,
+      })),
     ],
     note: 'Tên nền tảng ở đây chỉ để mô tả hệ thống doanh nghiệp có thể đang sử dụng. Khả năng kết nối, trường dữ liệu và hành vi cụ thể có thể khác nhau giữa các nền tảng, và được Gcalls xác nhận theo hệ thống thực tế trước khi triển khai.',
   },

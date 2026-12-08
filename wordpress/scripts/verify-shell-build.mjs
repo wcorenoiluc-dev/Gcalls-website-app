@@ -107,7 +107,7 @@ const sitemapSrc = readFileSync(SITEMAP_FILE, 'utf8')
 
 // ROUTES.key → '/path/' from sitemap.ts (same parse the routes generator uses).
 const pathByKey = {}
-for (const m of sitemapSrc.matchAll(/^\s*([a-zA-Z]+):\s*'(\/[^']*)'/gm)) pathByKey[m[1]] ??= m[2]
+for (const m of sitemapSrc.matchAll(/^\s*([a-zA-Z][a-zA-Z0-9]*):\s*'(\/[^']*)'/gm)) pathByKey[m[1]] ??= m[2]
 
 // Lazy component name → page source path, e.g. VoicebotAiPage → src/pages/VoicebotAiPage.tsx
 const lazyModules = {}

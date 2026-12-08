@@ -23,7 +23,7 @@ const source = await readFile(SITEMAP_SRC, 'utf8')
 
 // Matches lines like:  home: '/',  or  gcallsPlus: '/gcalls-plus-webphone/',
 // inside the ROUTES object literal — a plain key/string-literal pair.
-const ROUTE_LINE = /^\s*([a-zA-Z]+):\s*'(\/[^']*)'/gm
+const ROUTE_LINE = /^\s*([a-zA-Z][a-zA-Z0-9]*):\s*'(\/[^']*)'/gm
 
 const routes = []
 const seenPaths = new Set()
@@ -38,7 +38,7 @@ while ((match = ROUTE_LINE.exec(source))) {
 // Cross-check against the number of keys in the ROUTES object literal itself
 // (no hard-coded count): every `key: '/path/'` line must have been captured.
 const routesBlock = source.match(/export const ROUTES\s*=\s*\{([\s\S]*?)\n\}/)?.[1] ?? ''
-const declaredKeys = (routesBlock.match(/^\s*[a-zA-Z]+:\s*'\//gm) ?? []).length
+const declaredKeys = (routesBlock.match(/^\s*\w+:\s*'\//gm) ?? []).length
 if (routes.length === 0 || routes.length !== declaredKeys) {
   console.error(
     `generate-shell-routes: parsed ${routes.length} routes but ROUTES declares ${declaredKeys}. ` +

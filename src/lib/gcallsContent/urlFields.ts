@@ -3,7 +3,7 @@
  *
  * Run `node scripts/generate-url-fields.mjs` to regenerate from the shipped
  * content-manifest.json; `--check` fails if this file is stale.
- * 104 fields in 82 sections.
+ * 119 fields in 97 sections.
  */
 export const URL_FIELDS: Readonly<Record<string, readonly string[]>> = {
   "/::hero": ["primaryCtaUrl", "secondaryCtaUrl"],
@@ -36,17 +36,28 @@ export const URL_FIELDS: Readonly<Record<string, readonly string[]>> = {
   "/san-pham/::finalCta": ["primaryCta.path", "secondaryCta.path"],
   "/san-pham/::hero": ["secondaryCta.path"],
   "/san-pham/::links": ["items[].path"],
+  "/tich-hop/bitrix24/::hero": ["secondaryCta.href"],
   "/tich-hop/freshdesk/::boundary": ["items[].path"],
   "/tich-hop/freshdesk/::hero": ["secondaryCta.href"],
   "/tich-hop/freshdesk/::links": ["items[].path"],
   "/tich-hop/freshdesk/::related": ["items[].path"],
   "/tich-hop/freshdesk/::trust": ["links[].path"],
   "/tich-hop/freshdesk/::vsHelpdesk": ["cta.path"],
+  "/tich-hop/freshsales/::hero": ["secondaryCta.href"],
+  "/tich-hop/getfly/::hero": ["secondaryCta.href"],
+  "/tich-hop/google-data-studio/::hero": ["secondaryCta.href"],
   "/tich-hop/hubspot/::hero": ["secondaryCta.href"],
   "/tich-hop/hubspot/::links": ["items[].path"],
   "/tich-hop/hubspot/::related": ["items[].path"],
   "/tich-hop/hubspot/::trust": ["links[].path"],
   "/tich-hop/hubspot/::vsCrm": ["cta.path"],
+  "/tich-hop/infobip/::hero": ["secondaryCta.href"],
+  "/tich-hop/jira/::hero": ["secondaryCta.href"],
+  "/tich-hop/kustomer/::hero": ["secondaryCta.href"],
+  "/tich-hop/nhanh-vn/::hero": ["secondaryCta.href"],
+  "/tich-hop/odoo/::hero": ["secondaryCta.href"],
+  "/tich-hop/pancake-pos/::hero": ["secondaryCta.href"],
+  "/tich-hop/pipedrive/::hero": ["secondaryCta.href"],
   "/tich-hop/salesforce/::hero": ["secondaryCta.href"],
   "/tich-hop/salesforce/::links": ["items[].path"],
   "/tich-hop/salesforce/::related": ["items[].path"],
@@ -54,6 +65,10 @@ export const URL_FIELDS: Readonly<Record<string, readonly string[]>> = {
   "/tich-hop/salesforce/::trust": ["links[].path"],
   "/tich-hop/salesforce/::useCases": ["qaNote.link.path"],
   "/tich-hop/salesforce/::vsCrm": ["cta.path"],
+  "/tich-hop/sapo-pos/::hero": ["secondaryCta.href"],
+  "/tich-hop/servicenow/::hero": ["secondaryCta.href"],
+  "/tich-hop/sms-vietguys/::hero": ["secondaryCta.href"],
+  "/tich-hop/tao-quan/::hero": ["secondaryCta.href"],
   "/tich-hop/zendesk/::boundary": ["items[].path"],
   "/tich-hop/zendesk/::hero": ["secondaryCta.href"],
   "/tich-hop/zendesk/::links": ["items[].path"],

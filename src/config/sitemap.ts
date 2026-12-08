@@ -55,6 +55,22 @@ export const ROUTES = {
   zohoCrm: '/tich-hop/zoho-crm/',
   freshdesk: '/tich-hop/freshdesk/',
   zendesk: '/tich-hop/zendesk/',
+  // Legacy platform pages restored 2026-12-09 (src/data/platformIntegrations.ts)
+  bitrix24: '/tich-hop/bitrix24/',
+  freshsales: '/tich-hop/freshsales/',
+  getfly: '/tich-hop/getfly/',
+  odoo: '/tich-hop/odoo/',
+  pipedrive: '/tich-hop/pipedrive/',
+  jira: '/tich-hop/jira/',
+  kustomer: '/tich-hop/kustomer/',
+  servicenow: '/tich-hop/servicenow/',
+  nhanhVn: '/tich-hop/nhanh-vn/',
+  pancakePos: '/tich-hop/pancake-pos/',
+  sapoPos: '/tich-hop/sapo-pos/',
+  taoQuan: '/tich-hop/tao-quan/',
+  infobip: '/tich-hop/infobip/',
+  vietguys: '/tich-hop/sms-vietguys/',
+  googleDataStudio: '/tich-hop/google-data-studio/',
 
   // Industries
   industries: '/nganh/',
@@ -144,6 +160,25 @@ export interface SitemapEntry {
 /* ------------------------------------------------------------------ *
  * The sitemap
  * ------------------------------------------------------------------ */
+
+/** [route key, label, eyebrow, id, title focus] for the restored platform pages. */
+const PLATFORM_ENTRIES: ReadonlyArray<[keyof typeof ROUTES, string, string, string, string]> = [
+  ['bitrix24', 'Bitrix24', 'Tích hợp CRM', 'WEB-INT-101', 'Gọi từ CRM & dữ liệu khách hàng'],
+  ['freshsales', 'Freshsales', 'Tích hợp CRM', 'WEB-INT-102', 'Gọi từ CRM & lịch sử tương tác'],
+  ['getfly', 'Getfly', 'Tích hợp CRM', 'WEB-INT-103', 'Gọi từ CRM & lịch sử tương tác'],
+  ['odoo', 'Odoo', 'Tích hợp CRM', 'WEB-INT-104', 'Gọi từ Odoo & nhật ký cuộc gọi'],
+  ['pipedrive', 'Pipedrive', 'Tích hợp CRM', 'WEB-INT-105', 'Gọi từ pipeline & dữ liệu khách hàng'],
+  ['jira', 'Jira Service Management', 'Tích hợp Helpdesk', 'WEB-INT-106', 'Gọi từ yêu cầu hỗ trợ'],
+  ['kustomer', 'Kustomer', 'Tích hợp Helpdesk', 'WEB-INT-107', 'Cuộc gọi trong quy trình CSKH'],
+  ['servicenow', 'ServiceNow', 'Tích hợp Helpdesk', 'WEB-INT-108', 'Cuộc gọi trong quy trình ITSM'],
+  ['nhanhVn', 'Nhanh.vn', 'Tích hợp POS', 'WEB-INT-109', 'Gọi từ đơn hàng & dữ liệu khách mua'],
+  ['pancakePos', 'Pancake POS', 'Tích hợp POS', 'WEB-INT-110', 'Gọi từ đơn hàng & dữ liệu khách mua'],
+  ['sapoPos', 'Sapo POS', 'Tích hợp POS', 'WEB-INT-111', 'Gọi từ đơn hàng & dữ liệu khách mua'],
+  ['taoQuan', 'Táo Quân', 'Tích hợp POS', 'WEB-INT-112', 'Nhận biết khách & lịch sử mua hàng'],
+  ['infobip', 'Infobip', 'Tích hợp SMS', 'WEB-INT-113', 'Gọi điện & SMS trên một giao diện'],
+  ['vietguys', 'SMS VietGuys', 'Tích hợp SMS', 'WEB-INT-114', 'Gọi điện & SMS brandname'],
+  ['googleDataStudio', 'Looker Studio (Google Data Studio)', 'Tích hợp báo cáo', 'WEB-INT-115', 'Báo cáo tổng đài trực quan'],
+]
 
 export const SITEMAP: SitemapEntry[] = [
   /* ── Core ─────────────────────────────────────────────────────── */
@@ -986,6 +1021,30 @@ export const SITEMAP: SitemapEntry[] = [
       'Dành cho cá nhân và tổ chức muốn giới thiệu Gcalls tới doanh nghiệp có nhu cầu. Điều khoản cụ thể được trao đổi trực tiếp với đội ngũ Gcalls.',
     summary: 'Giới thiệu Gcalls tới doanh nghiệp.',
   },
+  /* ── Legacy platform integrations, restored 2026-12-09 ──────────
+     One page each, rendered by PlatformIntegrationPage. Not in the mega
+     menu (the hub /tich-hop/ lists them). Titles carry no "Popup", SMS or
+     recording claim — those stay in the hedged body copy only. */
+  ...PLATFORM_ENTRIES.map(
+    ([key, label, eyebrow, id, focus]): SitemapEntry => ({
+      id,
+      label,
+      route: ROUTES[key],
+      parent: ROUTES.integrations,
+      group: 'integrations',
+      priority: 0.6,
+      status: 'complete',
+      indexable: true,
+      navVisibility: false,
+      footerVisibility: false,
+      eyebrow,
+      title: `Tổng đài tích hợp ${label} | ${focus}`,
+      exactTitle: true,
+      description: `Gcalls tích hợp ${label}: ${focus} ngay trên hệ thống doanh nghiệp đang dùng. Phạm vi tích hợp được xác nhận theo hệ thống thực tế.`,
+      intro: `Kết nối Gcalls với ${label}. Phạm vi tích hợp được xác nhận theo hệ thống thực tế.`,
+      summary: `Kết nối tổng đài với ${label}.`,
+    }),
+  ),
 ]
 
 /* ------------------------------------------------------------------ *

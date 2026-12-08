@@ -32,7 +32,7 @@ const sitemap = await readFile(SITEMAP_SRC, 'utf8')
 
 /* ROUTES.<key> -> '/path/' */
 const ROUTES = {}
-for (const m of sitemap.matchAll(/^\s*([a-zA-Z]+):\s*'(\/[^']*)'/gm)) ROUTES[m[1]] = m[2]
+for (const m of sitemap.matchAll(/^\s*([a-zA-Z][a-zA-Z0-9]*):\s*'(\/[^']*)'/gm)) ROUTES[m[1]] = m[2]
 if (Object.keys(ROUTES).length === 0) throw new Error('No ROUTES parsed from sitemap.ts')
 
 /** Slice a balanced `[...]` array literal that follows a declaration. */
@@ -73,7 +73,7 @@ const RESOLVE = (routeKey) => {
 /** `item(ROUTES.x)` / `item(ROUTES.x, { label: 'y' })` -> { label?, path } */
 function items(block) {
   const out = []
-  for (const m of block.matchAll(/item\(\s*ROUTES\.([a-zA-Z]+)\s*(?:,\s*\{([^}]*)\})?\s*\)/g)) {
+  for (const m of block.matchAll(/item\(\s*ROUTES\.([a-zA-Z][a-zA-Z0-9]*)\s*(?:,\s*\{([^}]*)\})?\s*\)/g)) {
     const label = (m[2] || '').match(/label:\s*'([^']*)'/)?.[1] || null
     out.push({ label, path: RESOLVE(m[1]) })
   }
@@ -83,7 +83,7 @@ function items(block) {
 const navGroups = objects(arrayLiteral(nav, 'export const NAV_GROUPS')).map((block) => {
   const id = block.match(/\bid:\s*'([^']+)'/)?.[1]
   const label = block.match(/\blabel:\s*'([^']+)'/)?.[1]
-  const overview = block.match(/overview:\s*item\(\s*ROUTES\.([a-zA-Z]+)/)?.[1]
+  const overview = block.match(/overview:\s*item\(\s*ROUTES\.([a-zA-Z][a-zA-Z0-9]*)/)?.[1]
   return { id, label, path: overview ? RESOLVE(overview) : null, children: items(block) }
 })
 
@@ -96,7 +96,7 @@ const footerColumns = objects(arrayLiteral(nav, 'export const FOOTER_COLUMNS')).
 const ctaBlock = nav.slice(nav.indexOf('export const PRIMARY_CTA'))
 const primaryCta = {
   label: ctaBlock.match(/label:\s*'([^']+)'/)?.[1],
-  path: RESOLVE(ctaBlock.match(/path:\s*ROUTES\.([a-zA-Z]+)/)?.[1]),
+  path: RESOLVE(ctaBlock.match(/path:\s*ROUTES\.([a-zA-Z][a-zA-Z0-9]*)/)?.[1]),
 }
 
 const contactBlock = nav.slice(nav.indexOf('export const CONTACT'))

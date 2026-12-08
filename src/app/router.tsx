@@ -63,6 +63,11 @@ const SalesforceIntegrationPage = lazy(() =>
     default: m.SalesforceIntegrationPage,
   })),
 )
+const PlatformIntegrationPage = lazy(() =>
+  import('@/pages/PlatformIntegrationPage').then((m) => ({
+    default: m.PlatformIntegrationPage,
+  })),
+)
 const ZohoCrmIntegrationPage = lazy(() =>
   import('@/pages/ZohoCrmIntegrationPage').then((m) => ({
     default: m.ZohoCrmIntegrationPage,
@@ -223,6 +228,21 @@ export const router = createBrowserRouter([
       { path: ROUTES.hubspot, ...lazyError, element: lazyRoute(<HubspotIntegrationPage />) },
       { path: ROUTES.salesforce, ...lazyError, element: lazyRoute(<SalesforceIntegrationPage />) },
       { path: ROUTES.zohoCrm, ...lazyError, element: lazyRoute(<ZohoCrmIntegrationPage />) },
+      { path: ROUTES.bitrix24, ...lazyError, element: lazyRoute(<PlatformIntegrationPage platform="bitrix24" />) },
+      { path: ROUTES.freshsales, ...lazyError, element: lazyRoute(<PlatformIntegrationPage platform="freshsales" />) },
+      { path: ROUTES.getfly, ...lazyError, element: lazyRoute(<PlatformIntegrationPage platform="getfly" />) },
+      { path: ROUTES.odoo, ...lazyError, element: lazyRoute(<PlatformIntegrationPage platform="odoo" />) },
+      { path: ROUTES.pipedrive, ...lazyError, element: lazyRoute(<PlatformIntegrationPage platform="pipedrive" />) },
+      { path: ROUTES.jira, ...lazyError, element: lazyRoute(<PlatformIntegrationPage platform="jira" />) },
+      { path: ROUTES.kustomer, ...lazyError, element: lazyRoute(<PlatformIntegrationPage platform="kustomer" />) },
+      { path: ROUTES.servicenow, ...lazyError, element: lazyRoute(<PlatformIntegrationPage platform="servicenow" />) },
+      { path: ROUTES.nhanhVn, ...lazyError, element: lazyRoute(<PlatformIntegrationPage platform="nhanhVn" />) },
+      { path: ROUTES.pancakePos, ...lazyError, element: lazyRoute(<PlatformIntegrationPage platform="pancakePos" />) },
+      { path: ROUTES.sapoPos, ...lazyError, element: lazyRoute(<PlatformIntegrationPage platform="sapoPos" />) },
+      { path: ROUTES.taoQuan, ...lazyError, element: lazyRoute(<PlatformIntegrationPage platform="taoQuan" />) },
+      { path: ROUTES.infobip, ...lazyError, element: lazyRoute(<PlatformIntegrationPage platform="infobip" />) },
+      { path: ROUTES.vietguys, ...lazyError, element: lazyRoute(<PlatformIntegrationPage platform="vietguys" />) },
+      { path: ROUTES.googleDataStudio, ...lazyError, element: lazyRoute(<PlatformIntegrationPage platform="googleDataStudio" />) },
       { path: ROUTES.freshdesk, ...lazyError, element: lazyRoute(<FreshdeskIntegrationPage />) },
       { path: ROUTES.zendesk, ...lazyError, element: lazyRoute(<ZendeskIntegrationPage />) },
 

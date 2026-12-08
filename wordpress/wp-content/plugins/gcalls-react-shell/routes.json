@@ -68,6 +68,66 @@
     "path": "/tich-hop/zendesk/"
   },
   {
+    "key": "bitrix24",
+    "path": "/tich-hop/bitrix24/"
+  },
+  {
+    "key": "freshsales",
+    "path": "/tich-hop/freshsales/"
+  },
+  {
+    "key": "getfly",
+    "path": "/tich-hop/getfly/"
+  },
+  {
+    "key": "odoo",
+    "path": "/tich-hop/odoo/"
+  },
+  {
+    "key": "pipedrive",
+    "path": "/tich-hop/pipedrive/"
+  },
+  {
+    "key": "jira",
+    "path": "/tich-hop/jira/"
+  },
+  {
+    "key": "kustomer",
+    "path": "/tich-hop/kustomer/"
+  },
+  {
+    "key": "servicenow",
+    "path": "/tich-hop/servicenow/"
+  },
+  {
+    "key": "nhanhVn",
+    "path": "/tich-hop/nhanh-vn/"
+  },
+  {
+    "key": "pancakePos",
+    "path": "/tich-hop/pancake-pos/"
+  },
+  {
+    "key": "sapoPos",
+    "path": "/tich-hop/sapo-pos/"
+  },
+  {
+    "key": "taoQuan",
+    "path": "/tich-hop/tao-quan/"
+  },
+  {
+    "key": "infobip",
+    "path": "/tich-hop/infobip/"
+  },
+  {
+    "key": "vietguys",
+    "path": "/tich-hop/sms-vietguys/"
+  },
+  {
+    "key": "googleDataStudio",
+    "path": "/tich-hop/google-data-studio/"
+  },
+  {
     "key": "industries",
     "path": "/nganh/"
   },
