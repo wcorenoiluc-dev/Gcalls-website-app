@@ -3,6 +3,7 @@ import { useLocation } from 'react-router'
 import {
   buildOgType,
   buildRobots,
+  PAGE_META,
   SITE_LOCALE,
   SITE_NAME,
   buildCanonical,
@@ -72,6 +73,26 @@ function readSeoOverride(pathname: string): GcallsSeoOverride {
   }
 }
 
+/**
+ * Robots directive the Shell should write, or `null` to leave the server's.
+ *
+ * Inside WordPress (`__GCALLS_SHELL_CONFIG__` present) the robots meta is
+ * owned by the server (Rank Math / gcalls-core). The Shell's own
+ * `buildRobots()` is the pre-launch guard for the standalone SPA and compiles
+ * to a constant `noindex, nofollow` whenever VITE_ALLOW_INDEXING is not set —
+ * and Googlebot renders JS, so writing it here de-indexed every route of
+ * gcalls.co (GSC "Excluded by 'noindex'", 2026-12-08) while curl showed a
+ * clean `index, follow`. In WordPress the Shell therefore only ever ADDS a
+ * noindex: an explicit Content Studio `seo.noindex`, or a route that declares
+ * its own `robots` (blog drafts). It never writes an indexing directive.
+ */
+export function resolveRobots(pathname: string, override: GcallsSeoOverride): string | null {
+  if (override.noindex === true) return 'noindex, nofollow'
+  const inWordPress = typeof window !== 'undefined' && !!window.__GCALLS_SHELL_CONFIG__
+  if (!inWordPress) return buildRobots(pathname)
+  return PAGE_META[pathname]?.robots ?? null
+}
+
 export function Seo() {
   const { pathname } = useLocation()
 
@@ -90,7 +111,7 @@ export function Seo() {
     const canonical = override.canonical ?? buildCanonical(pathname)
     const ogTitle = override.ogTitle ?? title
     const ogDescription = override.ogDescription ?? description
-    const robots = override.noindex === true ? 'noindex, nofollow' : buildRobots(pathname)
+    const robots = resolveRobots(pathname, override)
 
     document.title = title
     document.documentElement.lang = 'vi'
@@ -99,10 +120,12 @@ export function Seo() {
       name: 'description',
       content: description,
     })
-    upsertMeta('meta[name="robots"]', {
-      name: 'robots',
-      content: robots,
-    })
+    if (robots !== null) {
+      upsertMeta('meta[name="robots"]', {
+        name: 'robots',
+        content: robots,
+      })
+    }
 
     upsertLink('canonical', canonical)
 
