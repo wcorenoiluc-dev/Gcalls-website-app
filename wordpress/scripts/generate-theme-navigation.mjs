@@ -80,11 +80,40 @@ function items(block) {
   return out
 }
 
+/* Route path -> sitemap label, so the theme prints the same names as the Shell. */
+const LABELS = {}
+for (const m of sitemap.matchAll(/\{\s*id:\s*'[^']*',\s*label:\s*'([^']*)',\s*route:\s*ROUTES\.([a-zA-Z][a-zA-Z0-9]*)/g)) {
+  if (ROUTES[m[2]]) LABELS[ROUTES[m[2]]] = m[1]
+}
+for (const m of sitemap.matchAll(/\[\s*'([a-zA-Z][a-zA-Z0-9]*)',\s*'([^']*)',/g)) {
+  if (ROUTES[m[1]] && !LABELS[ROUTES[m[1]]]) LABELS[ROUTES[m[1]]] = m[2]
+}
+const labelled = (list) => list.map((i) => ({ label: i.label || LABELS[i.path] || null, path: i.path }))
+
 const navGroups = objects(arrayLiteral(nav, 'export const NAV_GROUPS')).map((block) => {
   const id = block.match(/\bid:\s*'([^']+)'/)?.[1]
   const label = block.match(/\blabel:\s*'([^']+)'/)?.[1]
-  const overview = block.match(/overview:\s*item\(\s*ROUTES\.([a-zA-Z][a-zA-Z0-9]*)/)?.[1]
-  return { id, label, path: overview ? RESOLVE(overview) : null, children: items(block) }
+  const overviewM = block.match(/overview:\s*item\(\s*ROUTES\.([a-zA-Z][a-zA-Z0-9]*)\s*(?:,\s*\{[^}]*label:\s*'([^']*)'[^}]*\})?/)
+  const colStart = block.indexOf('columns:')
+  const ctaAt = block.indexOf('cta:', colStart)
+  const colSrc = colStart === -1 ? '' : block.slice(colStart, ctaAt === -1 ? undefined : ctaAt)
+  const columns = colSrc
+    ? objects(colSrc.slice(colSrc.indexOf('['))).map((c) => ({
+        heading: c.match(/heading:\s*'([^']*)'/)?.[1] || null,
+        items: labelled(items(c)),
+      }))
+    : []
+  const ctaM = ctaAt === -1 ? null : block.slice(ctaAt).match(/label:\s*'([^']*)',\s*path:\s*ROUTES\.([a-zA-Z][a-zA-Z0-9]*)/)
+  return {
+    id,
+    label,
+    path: overviewM ? RESOLVE(overviewM[1]) : null,
+    overviewLabel: overviewM?.[2] || label,
+    compact: /\bcompact:\s*true/.test(block),
+    columns,
+    cta: ctaM ? { label: ctaM[1], path: RESOLVE(ctaM[2]) } : null,
+    children: columns.flatMap((c) => c.items),
+  }
 })
 
 const footerColumns = objects(arrayLiteral(nav, 'export const FOOTER_COLUMNS')).map((block) => ({
@@ -112,6 +141,7 @@ if (navGroups.length !== 6) problems.push(`expected 6 nav groups, parsed ${navGr
 for (const g of navGroups) {
   if (!g.label || !g.path) problems.push(`nav group ${g.id || '?'} missing label or path`)
   if (!g.children.length) problems.push(`nav group ${g.id} has no children`)
+  for (const c of g.children) if (!c.label) problems.push(`nav group ${g.id}: no label for ${c.path}`)
 }
 if (!footerColumns.length) problems.push('no footer columns parsed')
 if (!primaryCta.label || !primaryCta.path) problems.push('PRIMARY_CTA not parsed')

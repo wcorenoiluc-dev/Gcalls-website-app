@@ -15,25 +15,50 @@
       "id": "products",
       "label": "Sản phẩm",
       "path": "/san-pham/",
+      "overviewLabel": "Tất cả sản phẩm",
+      "compact": false,
+      "columns": [
+        {
+          "heading": null,
+          "items": [
+            {
+              "label": "Gcalls Plus Webphone",
+              "path": "/gcalls-plus-webphone/"
+            },
+            {
+              "label": "QA QC Center",
+              "path": "/qc-bot-ai/"
+            },
+            {
+              "label": "Gcalls CX",
+              "path": "/gcalls-cx/"
+            },
+            {
+              "label": "Gcalls Voicebot AI",
+              "path": "/voicebot-ai/"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "label": "Khám phá sản phẩm",
+        "path": "/san-pham/"
+      },
       "children": [
         {
-          "label": "Tất cả sản phẩm",
-          "path": "/san-pham/"
-        },
-        {
-          "label": null,
+          "label": "Gcalls Plus Webphone",
           "path": "/gcalls-plus-webphone/"
         },
         {
-          "label": null,
+          "label": "QA QC Center",
           "path": "/qc-bot-ai/"
         },
         {
-          "label": null,
+          "label": "Gcalls CX",
           "path": "/gcalls-cx/"
         },
         {
-          "label": null,
+          "label": "Gcalls Voicebot AI",
           "path": "/voicebot-ai/"
         }
       ]
@@ -42,25 +67,55 @@
       "id": "solutions",
       "label": "Giải pháp",
       "path": "/giai-phap/",
-      "children": [
+      "overviewLabel": "Tất cả giải pháp",
+      "compact": false,
+      "columns": [
         {
-          "label": "Tất cả giải pháp",
-          "path": "/giai-phap/"
+          "heading": "System integration",
+          "items": [
+            {
+              "label": "Tích hợp CRM",
+              "path": "/tong-dai-tich-hop-crm/"
+            },
+            {
+              "label": "Tích hợp Helpdesk",
+              "path": "/tong-dai-tich-hop-helpdesk/"
+            },
+            {
+              "label": "Tích hợp POS",
+              "path": "/tong-dai-tich-hop-pos/"
+            }
+          ]
         },
         {
-          "label": null,
+          "heading": "Global communication",
+          "items": [
+            {
+              "label": "Tổng đài quốc tế",
+              "path": "/tong-dai-quoc-te/"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "label": "Khám phá giải pháp",
+        "path": "/giai-phap/"
+      },
+      "children": [
+        {
+          "label": "Tích hợp CRM",
           "path": "/tong-dai-tich-hop-crm/"
         },
         {
-          "label": null,
+          "label": "Tích hợp Helpdesk",
           "path": "/tong-dai-tich-hop-helpdesk/"
         },
         {
-          "label": null,
+          "label": "Tích hợp POS",
           "path": "/tong-dai-tich-hop-pos/"
         },
         {
-          "label": null,
+          "label": "Tổng đài quốc tế",
           "path": "/tong-dai-quoc-te/"
         }
       ]
@@ -69,30 +124,202 @@
       "id": "integrations",
       "label": "Tích hợp",
       "path": "/tich-hop/",
-      "children": [
+      "overviewLabel": "Tất cả tích hợp",
+      "compact": true,
+      "columns": [
         {
-          "label": "Tất cả tích hợp",
-          "path": "/tich-hop/"
+          "heading": "CRM",
+          "items": [
+            {
+              "label": "HubSpot",
+              "path": "/tich-hop/hubspot/"
+            },
+            {
+              "label": "Salesforce",
+              "path": "/tich-hop/salesforce/"
+            },
+            {
+              "label": "Zoho CRM",
+              "path": "/tich-hop/zoho-crm/"
+            },
+            {
+              "label": "Bitrix24",
+              "path": "/tich-hop/bitrix24/"
+            },
+            {
+              "label": "Freshsales",
+              "path": "/tich-hop/freshsales/"
+            },
+            {
+              "label": "Getfly",
+              "path": "/tich-hop/getfly/"
+            },
+            {
+              "label": "Odoo",
+              "path": "/tich-hop/odoo/"
+            },
+            {
+              "label": "Pipedrive",
+              "path": "/tich-hop/pipedrive/"
+            }
+          ]
         },
         {
-          "label": null,
+          "heading": "Helpdesk",
+          "items": [
+            {
+              "label": "Freshdesk",
+              "path": "/tich-hop/freshdesk/"
+            },
+            {
+              "label": "Zendesk",
+              "path": "/tich-hop/zendesk/"
+            },
+            {
+              "label": "Jira Service Management",
+              "path": "/tich-hop/jira/"
+            },
+            {
+              "label": "Kustomer",
+              "path": "/tich-hop/kustomer/"
+            },
+            {
+              "label": "ServiceNow",
+              "path": "/tich-hop/servicenow/"
+            }
+          ]
+        },
+        {
+          "heading": "POS & bán hàng",
+          "items": [
+            {
+              "label": "Tích hợp POS",
+              "path": "/tong-dai-tich-hop-pos/"
+            },
+            {
+              "label": "Nhanh.vn",
+              "path": "/tich-hop/nhanh-vn/"
+            },
+            {
+              "label": "Pancake POS",
+              "path": "/tich-hop/pancake-pos/"
+            },
+            {
+              "label": "Sapo POS",
+              "path": "/tich-hop/sapo-pos/"
+            },
+            {
+              "label": "Táo Quân",
+              "path": "/tich-hop/tao-quan/"
+            }
+          ]
+        },
+        {
+          "heading": "SMS & báo cáo",
+          "items": [
+            {
+              "label": "Infobip",
+              "path": "/tich-hop/infobip/"
+            },
+            {
+              "label": "SMS VietGuys",
+              "path": "/tich-hop/sms-vietguys/"
+            },
+            {
+              "label": "Looker Studio (Google Data Studio)",
+              "path": "/tich-hop/google-data-studio/"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "label": "Khám phá tích hợp",
+        "path": "/tich-hop/"
+      },
+      "children": [
+        {
+          "label": "HubSpot",
           "path": "/tich-hop/hubspot/"
         },
         {
-          "label": null,
+          "label": "Salesforce",
           "path": "/tich-hop/salesforce/"
         },
         {
-          "label": null,
+          "label": "Zoho CRM",
           "path": "/tich-hop/zoho-crm/"
         },
         {
-          "label": null,
+          "label": "Bitrix24",
+          "path": "/tich-hop/bitrix24/"
+        },
+        {
+          "label": "Freshsales",
+          "path": "/tich-hop/freshsales/"
+        },
+        {
+          "label": "Getfly",
+          "path": "/tich-hop/getfly/"
+        },
+        {
+          "label": "Odoo",
+          "path": "/tich-hop/odoo/"
+        },
+        {
+          "label": "Pipedrive",
+          "path": "/tich-hop/pipedrive/"
+        },
+        {
+          "label": "Freshdesk",
           "path": "/tich-hop/freshdesk/"
         },
         {
-          "label": null,
+          "label": "Zendesk",
           "path": "/tich-hop/zendesk/"
+        },
+        {
+          "label": "Jira Service Management",
+          "path": "/tich-hop/jira/"
+        },
+        {
+          "label": "Kustomer",
+          "path": "/tich-hop/kustomer/"
+        },
+        {
+          "label": "ServiceNow",
+          "path": "/tich-hop/servicenow/"
+        },
+        {
+          "label": "Tích hợp POS",
+          "path": "/tong-dai-tich-hop-pos/"
+        },
+        {
+          "label": "Nhanh.vn",
+          "path": "/tich-hop/nhanh-vn/"
+        },
+        {
+          "label": "Pancake POS",
+          "path": "/tich-hop/pancake-pos/"
+        },
+        {
+          "label": "Sapo POS",
+          "path": "/tich-hop/sapo-pos/"
+        },
+        {
+          "label": "Táo Quân",
+          "path": "/tich-hop/tao-quan/"
+        },
+        {
+          "label": "Infobip",
+          "path": "/tich-hop/infobip/"
+        },
+        {
+          "label": "SMS VietGuys",
+          "path": "/tich-hop/sms-vietguys/"
+        },
+        {
+          "label": "Looker Studio (Google Data Studio)",
+          "path": "/tich-hop/google-data-studio/"
         }
       ]
     },
@@ -100,33 +327,71 @@
       "id": "industries",
       "label": "Theo ngành",
       "path": "/nganh/",
-      "children": [
+      "overviewLabel": "Tất cả ngành",
+      "compact": false,
+      "columns": [
         {
-          "label": "Tất cả ngành",
-          "path": "/nganh/"
+          "heading": null,
+          "items": [
+            {
+              "label": "Giáo dục",
+              "path": "/nganh/giao-duc/"
+            },
+            {
+              "label": "Tài chính",
+              "path": "/nganh/tai-chinh/"
+            },
+            {
+              "label": "Bảo hiểm",
+              "path": "/nganh/bao-hiem/"
+            }
+          ]
         },
         {
-          "label": null,
+          "heading": null,
+          "items": [
+            {
+              "label": "Bất động sản",
+              "path": "/nganh/bat-dong-san/"
+            },
+            {
+              "label": "Thương mại điện tử",
+              "path": "/nganh/thuong-mai-dien-tu/"
+            },
+            {
+              "label": "BPO",
+              "path": "/nganh/bpo/"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "label": "Xem tất cả ngành",
+        "path": "/nganh/"
+      },
+      "children": [
+        {
+          "label": "Giáo dục",
           "path": "/nganh/giao-duc/"
         },
         {
-          "label": null,
+          "label": "Tài chính",
           "path": "/nganh/tai-chinh/"
         },
         {
-          "label": null,
+          "label": "Bảo hiểm",
           "path": "/nganh/bao-hiem/"
         },
         {
-          "label": null,
+          "label": "Bất động sản",
           "path": "/nganh/bat-dong-san/"
         },
         {
-          "label": null,
+          "label": "Thương mại điện tử",
           "path": "/nganh/thuong-mai-dien-tu/"
         },
         {
-          "label": null,
+          "label": "BPO",
           "path": "/nganh/bpo/"
         }
       ]
@@ -135,33 +400,71 @@
       "id": "resources",
       "label": "Tài nguyên",
       "path": "/tai-nguyen/",
-      "children": [
+      "overviewLabel": "Trung tâm tài nguyên",
+      "compact": false,
+      "columns": [
         {
-          "label": "Trung tâm tài nguyên",
-          "path": "/tai-nguyen/"
+          "heading": "Kiến thức",
+          "items": [
+            {
+              "label": "Blog",
+              "path": "/blog/"
+            },
+            {
+              "label": "Guides",
+              "path": "/tai-nguyen/guides/"
+            },
+            {
+              "label": "Glossary",
+              "path": "/tai-nguyen/glossary/"
+            },
+            {
+              "label": "FAQ",
+              "path": "/tai-nguyen/faq/"
+            }
+          ]
         },
         {
-          "label": null,
+          "heading": "Chuyên sâu",
+          "items": [
+            {
+              "label": "Case Studies",
+              "path": "/tai-nguyen/case-studies/"
+            },
+            {
+              "label": "Ebook",
+              "path": "/tai-nguyen/ebook/"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "label": "Xem tài nguyên",
+        "path": "/tai-nguyen/"
+      },
+      "children": [
+        {
+          "label": "Blog",
           "path": "/blog/"
         },
         {
-          "label": null,
+          "label": "Guides",
           "path": "/tai-nguyen/guides/"
         },
         {
-          "label": null,
+          "label": "Glossary",
           "path": "/tai-nguyen/glossary/"
         },
         {
-          "label": null,
+          "label": "FAQ",
           "path": "/tai-nguyen/faq/"
         },
         {
-          "label": null,
+          "label": "Case Studies",
           "path": "/tai-nguyen/case-studies/"
         },
         {
-          "label": null,
+          "label": "Ebook",
           "path": "/tai-nguyen/ebook/"
         }
       ]
@@ -170,17 +473,34 @@
       "id": "pricing",
       "label": "Bảng giá",
       "path": "/bang-gia/",
+      "overviewLabel": "Bảng giá Gcalls",
+      "compact": false,
+      "columns": [
+        {
+          "heading": null,
+          "items": [
+            {
+              "label": "Bảng giá Gcalls",
+              "path": "/bang-gia/"
+            },
+            {
+              "label": "Ước tính chi phí",
+              "path": "/uoc-tinh-chi-phi/"
+            }
+          ]
+        }
+      ],
+      "cta": {
+        "label": "Xem bảng giá",
+        "path": "/bang-gia/"
+      },
       "children": [
         {
           "label": "Bảng giá Gcalls",
           "path": "/bang-gia/"
         },
         {
-          "label": null,
-          "path": "/bang-gia/"
-        },
-        {
-          "label": null,
+          "label": "Ước tính chi phí",
           "path": "/uoc-tinh-chi-phi/"
         }
       ]

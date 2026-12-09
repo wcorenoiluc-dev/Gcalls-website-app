@@ -37,6 +37,8 @@ export interface NavGroup {
   overview?: NavItem
   columns: NavColumn[]
   cta?: NavItem
+  /** Many short links: wide panel, up to four columns, no descriptions. */
+  compact?: boolean
 }
 
 /** Pull label + summary straight from the sitemap so they cannot drift. */
@@ -98,13 +100,43 @@ export const NAV_GROUPS: NavGroup[] = [
     columns: [
       {
         heading: 'CRM',
-        items: [item(ROUTES.hubspot), item(ROUTES.salesforce), item(ROUTES.zohoCrm)],
+        items: [
+          item(ROUTES.hubspot),
+          item(ROUTES.salesforce),
+          item(ROUTES.zohoCrm),
+          item(ROUTES.bitrix24),
+          item(ROUTES.freshsales),
+          item(ROUTES.getfly),
+          item(ROUTES.odoo),
+          item(ROUTES.pipedrive),
+        ],
       },
       {
         heading: 'Helpdesk',
-        items: [item(ROUTES.freshdesk), item(ROUTES.zendesk)],
+        items: [
+          item(ROUTES.freshdesk),
+          item(ROUTES.zendesk),
+          item(ROUTES.jira),
+          item(ROUTES.kustomer),
+          item(ROUTES.servicenow),
+        ],
+      },
+      {
+        heading: 'POS & bán hàng',
+        items: [
+          item(ROUTES.posIntegration),
+          item(ROUTES.nhanhVn),
+          item(ROUTES.pancakePos),
+          item(ROUTES.sapoPos),
+          item(ROUTES.taoQuan),
+        ],
+      },
+      {
+        heading: 'SMS & báo cáo',
+        items: [item(ROUTES.infobip), item(ROUTES.vietguys), item(ROUTES.googleDataStudio)],
       },
     ],
+    compact: true,
     cta: { label: 'Khám phá tích hợp', path: ROUTES.integrations },
   },
   {

@@ -238,7 +238,7 @@ export function MobileMenu({ open, onClose, triggerRef, anyWidth = false }: Mobi
                                       {navItem.supportingLabel}
                                     </span>
                                   )}
-                                  {navItem.description && (
+                                  {navItem.description && !group.compact && (
                                     <span
                                       className="text-sm leading-relaxed"
                                       style={{ color: '#5b5f6b' }}

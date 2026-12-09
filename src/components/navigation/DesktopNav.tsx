@@ -158,7 +158,11 @@ function NavDropdown({
         id={panelId}
         hidden={!open}
         className={`absolute top-full z-50 pt-2 ${alignEnd ? 'right-0' : 'left-0'} ${
-          multiColumn ? 'w-[520px] max-lg:w-[440px]' : 'w-[300px]'
+          group.compact
+            ? 'w-[760px] max-lg:w-[640px]'
+            : multiColumn
+              ? 'w-[520px] max-lg:w-[440px]'
+              : 'w-[300px]'
         } max-lg:left-1/2 max-lg:right-auto max-lg:-translate-x-1/2`}
         role="group"
         aria-labelledby={buttonId}
@@ -188,7 +192,15 @@ function NavDropdown({
             </Link>
           )}
 
-          <div className={multiColumn ? 'grid grid-cols-2 gap-x-2' : ''}>
+          <div
+            className={
+              group.compact
+                ? 'grid grid-cols-4 gap-x-2 max-lg:grid-cols-2'
+                : multiColumn
+                  ? 'grid grid-cols-2 gap-x-2'
+                  : ''
+            }
+          >
             {group.columns.map((column, index) => (
               <div key={column.heading ?? index}>
                 {column.heading && (
@@ -207,7 +219,7 @@ function NavDropdown({
                         to={navItem.path}
                         data-menu-item
                         aria-current={pathname === navItem.path ? 'page' : undefined}
-                        className="block rounded-lg px-3 py-2.5 transition-colors duration-150 hover:bg-[#f6f3fc] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#673ab7]"
+                        className={`block rounded-lg px-3 ${group.compact ? 'py-1.5' : 'py-2.5'} transition-colors duration-150 hover:bg-[#f6f3fc] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#673ab7]`}
                       >
                         <span
                           className="block text-sm font-medium"
@@ -222,7 +234,7 @@ function NavDropdown({
                             {navItem.supportingLabel}
                           </span>
                         )}
-                        {navItem.description && (
+                        {navItem.description && !group.compact && (
                           <span
                             className="mt-0.5 block text-xs leading-relaxed"
                             style={{ color: '#5b5f6b' }}
