@@ -226,7 +226,15 @@
 
 		var item = toggle.closest( '.gcalls-nav__item' ) || toggle.parentNode;
 
+		// `pinned` = opened by click/keyboard. A hover-open panel is not pinned,
+		// so the click that follows the hover pins it instead of closing it
+		// (same contract as the React Shell DesktopNav, 0.3.4).
+		var pinned = false;
+
 		function setOpen( open ) {
+			if ( ! open ) {
+				pinned = false;
+			}
 			panel.hidden = ! open;
 			toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
 			if ( item && item.classList ) {
@@ -237,7 +245,13 @@
 		setOpen( false );
 
 		toggle.addEventListener( 'click', function () {
-			setOpen( 'true' !== toggle.getAttribute( 'aria-expanded' ) );
+			var isOpen = 'true' === toggle.getAttribute( 'aria-expanded' );
+			if ( isOpen && pinned ) {
+				setOpen( false );
+			} else {
+				setOpen( true );
+				pinned = true;
+			}
 		} );
 
 		// Hover is an enhancement for pointer users only. `setOpen(true)` rather
@@ -249,7 +263,7 @@
 				}
 			} );
 			item.addEventListener( 'pointerleave', function () {
-				if ( window.matchMedia( DESKTOP ).matches ) {
+				if ( window.matchMedia( DESKTOP ).matches && ! pinned ) {
 					setOpen( false );
 				}
 			} );

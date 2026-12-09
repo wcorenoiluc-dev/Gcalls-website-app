@@ -101,36 +101,64 @@ function gcalls_primary_navigation(): bool {
 				esc_html( $label )
 			);
 
-			echo '<div class="gcalls-nav__panel" id="' . esc_attr( $panel_id ) . '" hidden><ul>';
+			$columns = isset( $group['columns'] ) && is_array( $group['columns'] ) && $group['columns']
+				? $group['columns']
+				: array( array( 'heading' => null, 'items' => $children ) );
+			$compact  = ! empty( $group['compact'] );
+			$overview = isset( $group['overviewLabel'] ) && $group['overviewLabel'] ? (string) $group['overviewLabel'] : $label;
+			$arrow    = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+			$panel_class = 'gcalls-nav__panel';
+			if ( count( $columns ) > 1 ) {
+				$panel_class .= ' gcalls-nav__panel--multi';
+			}
+			if ( $compact ) {
+				$panel_class .= ' gcalls-nav__panel--compact';
+			}
+
+			echo '<div class="' . esc_attr( $panel_class ) . '" id="' . esc_attr( $panel_id ) . '" hidden>';
 
 			printf(
-				'<li><a class="gcalls-nav__panel-link gcalls-nav__panel-link--overview" href="%1$s">%2$s</a></li>',
+				'<a class="gcalls-nav__panel-link gcalls-nav__panel-link--overview" href="%1$s"><span>%2$s</span>%3$s</a>',
 				esc_url( home_url( $path ) ),
-				esc_html( $label )
+				esc_html( $overview ),
+				$arrow // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG.
 			);
 
-			foreach ( $children as $child ) {
-				$child_path = isset( $child['path'] ) ? (string) $child['path'] : '';
-
-				if ( '' === $child_path ) {
-					continue;
+			echo '<div class="gcalls-nav__columns">';
+			foreach ( $columns as $column ) {
+				$items = isset( $column['items'] ) && is_array( $column['items'] ) ? $column['items'] : array();
+				echo '<div class="gcalls-nav__column">';
+				if ( ! empty( $column['heading'] ) ) {
+					echo '<p class="gcalls-nav__heading">' . esc_html( (string) $column['heading'] ) . '</p>';
 				}
+				echo '<ul>';
+				foreach ( $items as $child ) {
+					$child_path = isset( $child['path'] ) ? (string) $child['path'] : '';
+					if ( '' === $child_path ) {
+						continue;
+					}
+					$child_label = isset( $child['label'] ) && $child['label'] ? (string) $child['label'] : gcalls_path_title( $child_path );
+					printf(
+						'<li><a class="gcalls-nav__panel-link" href="%1$s">%2$s</a></li>',
+						esc_url( home_url( $child_path ) ),
+						esc_html( $child_label )
+					);
+				}
+				echo '</ul></div>';
+			}
+			echo '</div>';
 
-				/*
-				 * The generator only carries an explicit label when the React
-				 * source overrode one; otherwise the route's own page title is
-				 * the correct name, and WordPress knows it.
-				 */
-				$child_label = isset( $child['label'] ) && $child['label'] ? (string) $child['label'] : gcalls_path_title( $child_path );
-
+			if ( ! empty( $group['cta']['path'] ) && ! empty( $group['cta']['label'] ) ) {
 				printf(
-					'<li><a class="gcalls-nav__panel-link" href="%1$s">%2$s</a></li>',
-					esc_url( home_url( $child_path ) ),
-					esc_html( $child_label )
+					'<a class="gcalls-nav__panel-cta" href="%1$s">%2$s%3$s</a>',
+					esc_url( home_url( (string) $group['cta']['path'] ) ),
+					esc_html( (string) $group['cta']['label'] ),
+					$arrow // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG.
 				);
 			}
 
-			echo '</ul></div>';
+			echo '</div>';
 		} else {
 			printf(
 				'<a class="gcalls-nav__link" href="%1$s">%2$s</a>',

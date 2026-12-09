@@ -2624,6 +2624,53 @@ body:not(.home) .gcalls-footer {
 .gcalls-nav__panel-link:focus-visible { background: var(--gcalls-surface-alt); color: var(--gcalls-brand); }
 .gcalls-nav__panel-link--overview { font-weight: 700; }
 
+/* Mega-menu panel — mirrors the React Shell DesktopNav (overview row, column
+   headings, CTA). Generated from navigation.json; see inc/template-tags.php. */
+.gcalls-nav .gcalls-nav__panel .gcalls-nav__panel-link--overview {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	margin-bottom: 0.5rem;
+	background: #faf9fc;
+	color: var(--gcalls-brand);
+	font-size: 0.875rem;
+}
+.gcalls-nav__heading {
+	margin: 0;
+	padding: 0.5rem 0.75rem 0.25rem;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: #9ca3af;
+}
+.gcalls-nav .gcalls-nav__panel .gcalls-nav__panel-cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	margin-top: 0.5rem;
+	padding: 0.5rem 0.75rem;
+	border-radius: var(--gcalls-radius-sm);
+	color: var(--gcalls-brand);
+	font-size: 0.875rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+.gcalls-nav__panel-cta:hover,
+.gcalls-nav__panel-cta:focus-visible { background: var(--gcalls-surface-alt); }
+@media (min-width: 1024px) {
+	.gcalls-nav__panel { width: 300px; padding: 0.75rem; }
+	.gcalls-nav__panel--multi { width: 520px; }
+	.gcalls-nav__panel--compact { width: 760px; }
+	.gcalls-nav__panel--multi .gcalls-nav__columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.5rem; }
+	.gcalls-nav__panel--compact .gcalls-nav__columns { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	.gcalls-nav__panel--compact .gcalls-nav__panel-link:not(.gcalls-nav__panel-link--overview) { min-height: 0; padding: 0.375rem 0.75rem; font-size: 0.875rem; }
+	.gcalls-nav .gcalls-nav__panel .gcalls-nav__panel-cta { display: flex; width: max-content; min-width: 100%; box-sizing: border-box; border-top: 1px solid var(--gcalls-border); border-radius: 0; padding-top: 0.75rem; }
+	.gcalls-nav__item:nth-last-child(-n+2) > .gcalls-nav__panel { left: auto; right: 0; }
+	.gcalls-nav__item:nth-child(3) > .gcalls-nav__panel--compact { left: 50%; transform: translateX(-50%); }
+}
+
 /* Below the mega-menu breakpoint the panels are plain nested lists inside the
    drawer — no absolute positioning, so nothing can overflow the viewport. */
 @media (max-width: 1023.98px) {
