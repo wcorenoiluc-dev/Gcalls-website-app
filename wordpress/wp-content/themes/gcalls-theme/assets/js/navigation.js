@@ -318,3 +318,40 @@
 		} );
 	} );
 } )();
+
+/*
+ * Header order (0.8.13): mirror the React Shell — menu · VI · CTA.
+ * The React Shell plugin injects its language switcher into the header bar,
+ * outside <nav>, while the CTA lives inside <nav> (so the mobile panel keeps
+ * it). On desktop the switcher is moved into the nav right before the CTA;
+ * below 1024px it goes back to the bar, where the mobile layout expects it.
+ */
+( function () {
+	var inner = document.querySelector( '#gcalls-header .gcalls-header__inner' );
+	var nav = inner && inner.querySelector( '.gcalls-nav' );
+	if ( ! nav || ! window.matchMedia ) {
+		return;
+	}
+	var mq = window.matchMedia( '(min-width: 1024px)' );
+	function place() {
+		var lang = inner.querySelector( '[data-gcalls-lang]' );
+		if ( ! lang ) {
+			return;
+		}
+		var cta = nav.querySelector( ':scope > .gcalls-nav__cta' );
+		if ( mq.matches && cta ) {
+			if ( lang.parentNode !== nav || lang.nextElementSibling !== cta ) {
+				nav.insertBefore( lang, cta );
+			}
+		} else if ( lang.parentNode === nav ) {
+			inner.insertBefore( lang, inner.querySelector( '.gcalls-header__toggle' ) );
+		}
+	}
+	place();
+	if ( mq.addEventListener ) {
+		mq.addEventListener( 'change', place );
+	}
+	// The switcher is injected by another script; catch it whenever it lands.
+	new MutationObserver( place ).observe( inner, { childList: true } );
+	document.addEventListener( 'DOMContentLoaded', place );
+} )();

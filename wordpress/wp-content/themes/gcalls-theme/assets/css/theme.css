@@ -2734,3 +2734,22 @@ body:not(.home) .gcalls-footer {
 	.gcalls-header .gcalls-nav__list > li > .gcalls-nav__link { font-size: 14px; padding-inline: 0.625rem; }
 	.gcalls-header .gcalls-nav__cta .gcalls-cta { font-size: 14px; }
 }
+
+/* Header order + CTA mirror the React Shell (0.8.13): menu · VI · CTA.
+   On desktop navigation.js moves the plugin's language switcher into the
+   nav, right before the CTA (it is injected outside <nav>). The CTA copies
+   the Shell CtaLink: 14px radius, 10px 20px padding, brand shadow, 12px
+   after the switcher. */
+@media (min-width: 1024px) {
+	#gcalls-header .gcalls-nav > .gcalls-lang { order: 2; margin-left: auto; }
+	.gcalls-header .gcalls-nav__list { order: 1; }
+	.gcalls-header .gcalls-nav__cta { order: 3; margin-left: calc(12px - 0.5rem); }
+	.gcalls-header .gcalls-nav__cta .gcalls-cta {
+		min-height: 40px;
+		padding: 10px 20px;
+		border-radius: 14px;
+		line-height: 20px;
+		font-weight: 600;
+		box-shadow: 0 2px 16px rgba(103, 58, 183, 0.28);
+	}
+}
