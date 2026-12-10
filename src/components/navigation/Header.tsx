@@ -108,7 +108,7 @@ export function Header() {
           boxShadow: scrolled ? '0 1px 12px rgba(103,58,183,0.07)' : 'none',
         }}
       >
-        <div className="max-w-7xl mx-auto px-5 min-[1024px]:px-6 xl:px-8 h-16 flex items-center justify-between gap-3 min-[1024px]:gap-2 xl:gap-3">
+        <div className="max-w-[1440px] mx-auto px-5 min-[1024px]:px-4 xl:px-8 h-16 flex items-center justify-between gap-3 min-[1024px]:gap-2 xl:gap-4">
           <GcallsLogo variant="header" />
 
           <SafeBoundary onError={onNavError}>
@@ -124,7 +124,7 @@ export function Header() {
               /* Carries conversion context so a header lead is attributed to
                  the header, not recorded as an untracked direct visit. */
               to={leadCtaHref({ intent: 'consultation', source: 'consultation' })}
-              className="hidden md:inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-sm font-semibold px-4 xl:px-5 py-2.5 max-lg:min-h-11 rounded-xl transition-colors duration-150 hover:bg-[#5929a8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#673ab7]"
+              className="hidden md:inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-sm min-[1024px]:max-xl:text-[13px] font-semibold px-4 min-[1024px]:max-xl:px-3 xl:px-5 py-2.5 max-lg:min-h-11 rounded-xl transition-colors duration-150 hover:bg-[#5929a8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#673ab7]"
               style={{
                 background: '#673ab7',
                 color: '#fff',
