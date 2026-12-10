@@ -42,6 +42,42 @@ class Gcalls_React_Shell_Legacy_Redirects {
 		'/gcalls-tich-hop-google-data-studio/' => '/tich-hop/google-data-studio/',
 	);
 
+	/**
+	 * Other 2022 URLs that 404'd after the cutover (0.4.20). No equivalent
+	 * page exists, so each goes to the closest current page. Deliberately NOT
+	 * here: /dieu-khoan-dich-vu/ and /terms-of-service/ - there is no terms
+	 * page, and sending a terms URL to the privacy policy would misstate what
+	 * the visitor is reading. They stay 404 until the owner publishes terms.
+	 *
+	 * @var array<string, string>
+	 */
+	public const LEGACY = array(
+		'/dau-so-1800/'                      => '/bang-gia/',
+		'/dau-so-1900/'                      => '/bang-gia/',
+		'/dau-so-co-dinh-voip/'              => '/bang-gia/',
+		'/dau-so-di-dong-voip/'              => '/bang-gia/',
+		'/privacy-policy/'                   => '/chinh-sach-bao-mat/',
+		'/cam-on-ban-da-dang-ky/'            => '/lien-he/',
+		'/gcalls-dang-ky-dung-thu/'          => '/lien-he/',
+		'/newsletter-signup/'                => '/blog/',
+		'/gcalls-mobile-app/'                => '/gcalls-plus-webphone/',
+		'/tai-nghe-call-center/'             => '/san-pham/',
+		'/tuyen-dung/'                       => '/cong-ty/',
+		'/bao-chi-va-nhan-dien-thuong-hieu/' => '/cong-ty/',
+		'/gcalls-event/'                     => '/cong-ty/',
+		'/lich-su-kien-gcalls/'              => '/cong-ty/',
+		'/gcalls-vi-mot-tuong-lai-xanh/'     => '/cong-ty/',
+		'/globish-gcalls-tim-den-nhau-tu-giai-doan-kho-khan/' => '/tai-nguyen/case-studies/',
+		'/giai-phap-bao-hanh-thong-minh-qranty/'              => '/cong-ty/doi-tac/',
+		'/giai-phap-dao-tao/'                                 => '/nganh/giao-duc/',
+		'/giai-phap-thue-ngoai-nhan-su-cham-soc-khach-hang-ban-hang-telesales/' => '/nganh/bpo/',
+		'/best-virtual-phone-system-for-small-medium-business-2023/'            => '/blog/',
+		'/uncategorized/'                    => '/blog/',
+	);
+
+	/** Path prefixes that were page-builder internals, never content: 410. */
+	public const GONE_PREFIXES = array( '/elementskit-content/' );
+
 	public static function init() {
 		add_action( 'template_redirect', array( __CLASS__, 'maybe_redirect' ), -1 );
 	}
@@ -53,11 +89,21 @@ class Gcalls_React_Shell_Legacy_Redirects {
 		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : '/'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		$path = (string) wp_parse_url( $uri, PHP_URL_PATH );
 		$path = '/' . trim( strtolower( $path ), '/' ) . '/';
-		if ( ! isset( self::MAP[ $path ] ) ) {
+		foreach ( self::GONE_PREFIXES as $prefix ) {
+			if ( 0 === strpos( $path, $prefix ) ) {
+				status_header( 410 );
+				nocache_headers();
+				header( 'X-Robots-Tag: noindex', true );
+				echo '410 Gone';
+				exit;
+			}
+		}
+		$to = self::MAP[ $path ] ?? self::LEGACY[ $path ] ?? null;
+		if ( null === $to ) {
 			return;
 		}
 		$query  = (string) wp_parse_url( $uri, PHP_URL_QUERY );
-		$target = home_url( self::MAP[ $path ] ) . ( '' !== $query ? '?' . $query : '' );
+		$target = home_url( $to ) . ( '' !== $query ? '?' . $query : '' );
 		wp_safe_redirect( $target, 301, 'Gcalls React Shell' );
 		exit;
 	}
