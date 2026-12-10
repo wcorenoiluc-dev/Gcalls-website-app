@@ -222,6 +222,11 @@ export const CONTACT = {
    */
   fanpage: 'https://www.facebook.com/gcallsvietnam/',
   messengerHref: 'https://m.me/gcallsvietnam',
+  /**
+   * Gcalls Official Account on Zalo OA (owner-supplied 2026-12-10).
+   * OA ID 2550381247068031429. Plain link only: no Zalo SDK or chat widget.
+   */
+  zaloHref: 'https://zalo.me/2550381247068031429',
 } as const
 
 /* ------------------------------------------------------------------ *

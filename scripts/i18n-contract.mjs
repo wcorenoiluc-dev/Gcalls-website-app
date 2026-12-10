@@ -70,11 +70,12 @@ eq('switcher names', L.LOCALES.map((l) => l.name), ['Tiếng Việt', 'English',
 // Plugin data: generated public-ui.json == TS sources; PHP fallback constants == generated data.
 const UI = JSON.parse(fs.readFileSync(path.join(ROOT, 'wordpress/wp-content/plugins/gcalls-react-shell/public-ui.json'), 'utf8'))
 eq('public-ui locales', UI.locales.map((l) => [l.code, l.label, l.name, l.public]), L.LOCALES.map((l) => [l.code, l.label, l.name, l.public]))
-eq('public-ui contact', [UI.contact.phoneHref, UI.contact.messengerHref], ['tel:+842873025469', 'https://m.me/gcallsvietnam'])
+eq('public-ui contact', [UI.contact.phoneHref, UI.contact.messengerHref, UI.contact.zaloHref], ['tel:+842873025469', 'https://m.me/gcallsvietnam', 'https://zalo.me/2550381247068031429'])
 const php = fs.readFileSync(path.join(ROOT, 'wordpress/wp-content/plugins/gcalls-react-shell/includes/class-react-shell-public-ui.php'), 'utf8')
 const phpConst = (n) => (php.match(new RegExp(`const ${n}\\s*=\\s*'([^']+)'`)) || [])[1]
 eq('php fallback phoneHref', phpConst('FALLBACK_PHONE_HREF'), UI.contact.phoneHref)
 eq('php fallback messenger', phpConst('FALLBACK_MESSENGER_HREF'), UI.contact.messengerHref)
+eq('php fallback zalo', phpConst('FALLBACK_ZALO_HREF'), UI.contact.zaloHref)
 eq('php fallback phone', phpConst('FALLBACK_PHONE'), UI.contact.phone)
 eq('no fake translated path', R.translatedPath('/gcalls-plus-webphone/', 'en'), null)
 

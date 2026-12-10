@@ -25,6 +25,9 @@
 .gcalls-fc__icon { width: 24px; height: 24px; display: block; }
 .gcalls-fc__icon--lg { width: 28px; height: 28px; }
 .gcalls-fc__icon--sm { width: 20px; height: 20px; }
+/* The Zalo mark is a wordmark (≈3.4:1 inside a 24 box): size by width. */
+.gcalls-fc__icon--zalo { width: 36px; height: 36px; }
+.gcalls-fc__icon--zalo-sm { width: 40px; height: 40px; }
 
 .gcalls-contact a:focus-visible,
 .gcalls-contact button:focus-visible,
@@ -71,6 +74,12 @@
 	background: #ffffff;
 	color: #673ab7;
 	box-shadow: 0 0 0 1px rgba(103, 58, 183, 0.25), 0 8px 24px rgba(76, 29, 149, 0.22);
+}
+/* Zalo brand blue #0068FF; white on it is 4.9:1. */
+.gcalls-contact a.gcalls-fc__btn--zalo {
+	background: #0068ff;
+	color: #ffffff;
+	box-shadow: 0 8px 24px rgba(0, 104, 255, 0.32);
 }
 
 .gcalls-fc__label {
@@ -122,7 +131,7 @@
 	bottom: 0;
 	z-index: 40;
 	display: grid;
-	grid-template-columns: 1fr 1fr;
+	grid-template-columns: 1fr 1fr 0.8fr;
 	gap: 8px;
 	padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
 	border-top: 1px solid rgba(103, 58, 183, 0.15);
@@ -136,14 +145,26 @@
 	justify-content: center;
 	gap: 8px;
 	min-height: 48px;
-	padding: 0 12px;
+	padding: 0 10px;
 	border-radius: 12px;
+	position: relative;
+	min-width: 0;
+	white-space: nowrap;
 	font-size: 15px;
 	font-weight: 700;
 	text-decoration: none;
 }
 .gcalls-contact a.gcalls-cb__btn--primary { background: #673ab7; color: #ffffff; }
 .gcalls-contact a.gcalls-cb__btn--light { background: #ffffff; color: #4c1d95; box-shadow: 0 0 0 1px rgba(103, 58, 183, 0.3); }
+.gcalls-contact a.gcalls-cb__btn--zalo { background: #0068ff; color: #ffffff; }
+.gcalls-contact a.gcalls-cb__btn svg { flex-shrink: 0; }
+/* Three buttons at 320px: drop the phone/Messenger glyphs, keep their words. */
+@media (max-width: 359px) {
+	.gcalls-contact a.gcalls-cb__btn:not(.gcalls-cb__btn--zalo) svg { display: none; }
+	.gcalls-contact a.gcalls-cb__btn { font-size: 14px; }
+}
+/* The wordmark already reads "Zalo"; keep the text for assistive tech only. */
+.gcalls-cb__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .gcalls-contact[data-typing='true'] .gcalls-contact-bar { display: none; }
 
 .gcalls-contact-spacer { height: calc(72px + env(safe-area-inset-bottom, 0px)); }

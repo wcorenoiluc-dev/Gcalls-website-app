@@ -3,7 +3,8 @@
   "contact": {
     "phone": "028 7302 5469",
     "phoneHref": "tel:+842873025469",
-    "messengerHref": "https://m.me/gcallsvietnam"
+    "messengerHref": "https://m.me/gcallsvietnam",
+    "zaloHref": "https://zalo.me/2550381247068031429"
   },
   "primaryCta": {
     "label": "Đăng ký tư vấn",
@@ -92,6 +93,9 @@
     "contact.messenger.label": "Nhắn Messenger",
     "contact.messenger.short": "Messenger",
     "contact.messenger.aria": "Nhắn tin cho Gcalls qua Messenger (mở tab mới)",
+    "contact.zalo.label": "Chat Zalo OA",
+    "contact.zalo.short": "Zalo",
+    "contact.zalo.aria": "Nhắn tin cho Gcalls Official Account qua Zalo (mở tab mới)",
     "contact.group.aria": "Liên hệ nhanh với Gcalls",
     "contact.collapse": "Thu gọn nút liên hệ",
     "contact.expand": "Mở nút liên hệ",

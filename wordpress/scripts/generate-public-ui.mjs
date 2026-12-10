@@ -51,7 +51,7 @@ if (!locales.some((l) => l.code === 'vi' && l.public === true)) problems.push('v
 /* vi strings needed server-side. */
 const strings = {}
 for (const m of viSrc.matchAll(/^\s*'((?:contact|lang)\.[a-zA-Z.]+)':\s*'([^']*)'/gm)) strings[m[1]] = m[2]
-for (const k of ['contact.call.label', 'contact.call.short', 'contact.call.aria', 'contact.messenger.label', 'contact.messenger.short', 'contact.messenger.aria', 'contact.group.aria', 'contact.collapse', 'contact.expand', 'lang.switcher.aria', 'lang.current', 'lang.pending', 'lang.menu.fallback']) {
+for (const k of ['contact.call.label', 'contact.call.short', 'contact.call.aria', 'contact.messenger.label', 'contact.messenger.short', 'contact.messenger.aria', 'contact.zalo.label', 'contact.zalo.short', 'contact.zalo.aria', 'contact.group.aria', 'contact.collapse', 'contact.expand', 'lang.switcher.aria', 'lang.current', 'lang.pending', 'lang.menu.fallback']) {
   if (!strings[k]) problems.push(`missing vi string ${k}`)
 }
 
@@ -59,8 +59,11 @@ const contact = { phone: nav.contact?.phone, phoneHref: nav.contact?.phoneHref }
 const navSrc = await readFile(path.join(ROOT, 'src/config/navigation.ts'), 'utf8')
 const messenger = navSrc.match(/messengerHref:\s*'([^']+)'/)
 contact.messengerHref = messenger ? messenger[1] : undefined
+const zalo = navSrc.match(/zaloHref:\s*'([^']+)'/)
+contact.zaloHref = zalo ? zalo[1] : undefined
 if (contact.phoneHref !== 'tel:+842873025469') problems.push(`phoneHref is ${contact.phoneHref}`)
 if (contact.messengerHref !== 'https://m.me/gcallsvietnam') problems.push(`messengerHref is ${contact.messengerHref}`)
+if (contact.zaloHref !== 'https://zalo.me/2550381247068031429') problems.push(`zaloHref is ${contact.zaloHref}`)
 if (!Array.isArray(nav.navGroups) || nav.navGroups.length < 3) problems.push('navGroups missing')
 
 if (problems.length) {

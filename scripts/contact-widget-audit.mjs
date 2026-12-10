@@ -48,6 +48,7 @@ const ROUTES = QUICK
 const VIEWPORTS = [[1440, 900], [820, 1180], [390, 844]]
 const TEL = 'tel:+842873025469'
 const MSG = 'https://m.me/gcallsvietnam'
+const ZALO = 'https://zalo.me/2550381247068031429'
 
 let server
 if (SERVE) {
@@ -114,6 +115,10 @@ for (const adminBar of [false, true]) {
       const phone = st.items.find((i) => i.kind === 'phone'), msg = st.items.find((i) => i.kind === 'messenger')
       if (!phone || phone.href !== TEL) fail(ctx, `phone href ${phone && phone.href}`)
       if (!msg || msg.href !== MSG || msg.target !== '_blank' || !/noopener/.test(msg.rel)) fail(ctx, `messenger ${msg && [msg.href, msg.target, msg.rel]}`)
+      const zalo = st.items.find((i) => i.kind === 'zalo')
+      if (!zalo || zalo.href !== ZALO || zalo.target !== '_blank' || !/noopener/.test(zalo.rel)) fail(ctx, `zalo ${zalo && [zalo.href, zalo.target, zalo.rel]}`)
+      const order = st.items.map((i) => i.kind).filter((k) => k !== 'toggle')
+      if (order.join() !== 'phone,messenger,zalo') fail(ctx, `contact order ${order}`)
       for (const i of st.items) {
         if (!i.name) fail(ctx, `${i.kind} no accessible name`)
         if (i.w < 44 || i.h < 44) fail(ctx, `${i.kind} ${Math.round(i.w)}x${Math.round(i.h)} < 44`)

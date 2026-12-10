@@ -101,6 +101,7 @@ window.gcallsMeasurement = {"mode":"${mode}","origin":"http://127.0.0.1/","campa
   <div class="gcalls-contact-bar" role="group" aria-label="Lien he">
     <a class="gcalls-cb__btn gcalls-cb__btn--primary" href="tel:+842873025469" data-contact="phone">Gọi ngay</a>
     <a class="gcalls-cb__btn gcalls-cb__btn--light" href="https://m.me/gcallsvietnam" target="_blank" rel="noopener noreferrer" data-contact="messenger">Messenger</a>
+    <a class="gcalls-cb__btn gcalls-cb__btn--zalo" href="https://zalo.me/2550381247068031429" target="_blank" rel="noopener noreferrer" data-contact="zalo">Zalo</a>
   </div>
 </div>
 <script src="/gcalls-measurement.js"></script>
@@ -173,6 +174,7 @@ async function run(mode) {
   await page.click('[data-cta-section="final"] a')
   await page.click('.gcalls-contact-bar a[href^="tel:"]')
   await page.click('.gcalls-contact-bar a[href^="https://m.me"]')
+  await page.click('.gcalls-contact-bar a[href^="https://zalo.me"]')
   /* The desktop dock renders a SECOND phone link; it must identify identically. */
   await page.click('.gcalls-floating-contact a[href^="tel:"]')
 
@@ -223,12 +225,16 @@ async function run(mode) {
   check('messenger_click fired once',
     events.filter((e) => e.event === 'messenger_click').length === 1)
   check('messenger cta_id is floating_messenger', byId('floating_messenger').length === 1)
+  check('zalo_click fired once', events.filter((e) => e.event === 'zalo_click').length === 1)
+  check('zalo cta_id is floating_zalo', byId('floating_zalo').length === 1)
+  check('zalo destination is the bare OA url',
+    events.some((e) => e.event === 'zalo_click' && e.cta_destination === 'https://zalo.me/2550381247068031429'))
   check('plain nav link produced no event',
     !events.some((e) => e.cta_destination === '/san-pham/'))
   check('in-page hash link produced no event',
     !events.some((e) => String(e.cta_destination).includes('estimator')))
-  check('exactly 9 click events total — one per click, never two',
-    events.length === 9,
+  check('exactly 10 click events total — one per click, never two',
+    events.length === 10,
     `got ${events.length}: ${JSON.stringify(events.map((e) => e.event))}`)
 
   const badIds = events.filter((e) => e.cta_id && !/^[a-z0-9]+(_[a-z0-9]+)*$/.test(e.cta_id))
@@ -337,10 +343,10 @@ async function run(mode) {
   const gtagEvents = gtagCalls.filter((c) => c[0] === 'event')
 
   if (mode === 'ga4') {
-    check('every action reached gtag exactly once', gtagEvents.length === 15,
+    check('every action reached gtag exactly once', gtagEvents.length === 16,
       `got ${gtagEvents.length}: ${JSON.stringify(gtagEvents.map((c) => c[1]))}`)
-    check('gtag got the 13 non-page_view events',
-      gtagEvents.filter((c) => c[1] !== 'page_view').length === 13,
+    check('gtag got the 14 non-page_view events',
+      gtagEvents.filter((c) => c[1] !== 'page_view').length === 14,
       JSON.stringify(gtagEvents.map((c) => c[1])))
     check('gtag got exactly 2 page_view events',
       gtagEvents.filter((c) => c[1] === 'page_view').length === 2)

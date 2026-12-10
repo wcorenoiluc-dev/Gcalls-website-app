@@ -340,6 +340,7 @@
     if (intent) return slug(intent);
     if (href.indexOf('tel:') === 0 || href.indexOf('mailto:') === 0) return 'click';
     if (/^https?:\/\/(m\.me|(?:www\.)?messenger\.com)\//i.test(href)) return 'click';
+    if (/^https?:\/\/zalo\.me\//i.test(href)) return 'click';
 
     try {
       var url = new URL(href, window.location.origin);
@@ -377,6 +378,7 @@
     if (/^https?:\/\/(m\.me|www\.messenger\.com|messenger\.com)\//i.test(href)) {
       return 'messenger_click';
     }
+    if (/^https?:\/\/zalo\.me\//i.test(href)) return 'zalo_click';
     return 'cta_click';
   }
 
@@ -401,6 +403,7 @@
 
       if (name === 'phone_click') identity.id = identity.id.replace(/_click$/, '_phone');
       if (name === 'messenger_click') identity.id = identity.id.replace(/_click$/, '_messenger');
+      if (name === 'zalo_click') identity.id = identity.id.replace(/_click$/, '_zalo');
 
       send(name, {
         cta_id: identity.id,
