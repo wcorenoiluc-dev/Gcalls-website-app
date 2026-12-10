@@ -43,7 +43,7 @@ import { NAV_GROUPS, type NavGroup } from '@/config/navigation'
  */
 
 const linkClass =
-  'px-1.5 py-2 xl:px-3 2xl:px-4 inline-flex items-center whitespace-nowrap text-[13px] xl:text-sm font-medium rounded-lg transition-colors duration-150 ' +
+  'px-1 py-2 xl:px-2.5 inline-flex items-center whitespace-nowrap text-[13px] xl:text-sm font-medium rounded-lg transition-colors duration-150 ' +
   'text-[#5b5f6b] hover:text-[#673ab7] hover:bg-[#f6f3fc] ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#673ab7]'
 
@@ -321,7 +321,7 @@ export function DesktopNav() {
   return (
     <nav
       ref={navRef}
-      className="hidden min-[1024px]:flex flex-nowrap items-center gap-0 xl:gap-1 2xl:gap-2"
+      className="hidden min-[1024px]:flex flex-nowrap items-center gap-0 xl:gap-1"
       aria-label="Điều hướng chính"
       data-gcalls-desktop-nav
     >

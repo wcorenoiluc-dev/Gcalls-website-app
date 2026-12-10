@@ -108,14 +108,14 @@ export function Header() {
           boxShadow: scrolled ? '0 1px 12px rgba(103,58,183,0.07)' : 'none',
         }}
       >
-        <div className="max-w-[1440px] mx-auto px-5 min-[1024px]:px-4 xl:px-8 h-16 flex items-center justify-between gap-3 min-[1024px]:gap-2 xl:gap-4">
+        <div className="max-w-[1280px] mx-auto px-5 lg:px-8 h-16 flex items-center gap-3 min-[1024px]:gap-4 xl:gap-8">
           <GcallsLogo variant="header" />
 
           <SafeBoundary onError={onNavError}>
             <DesktopNav />
           </SafeBoundary>
 
-          <div className="flex flex-none items-center gap-2 xl:gap-3">
+          <div className="ml-auto flex flex-none items-center gap-2 xl:gap-3">
             <SafeBoundary fallback={<LanguageSwitcherFallback />}>
               <LanguageSwitcher />
             </SafeBoundary>
