@@ -2753,3 +2753,38 @@ body:not(.home) .gcalls-footer {
 		box-shadow: 0 2px 16px rgba(103, 58, 183, 0.28);
 	}
 }
+
+/* Mobile/tablet header mirrors the React Shell (0.8.14): 64px bar + 1px
+   border, 124px logo, 8px between switcher, CTA and toggle, a transparent
+   44px toggle (radius 10px, pulled 8px into the gutter). From 768px the CTA
+   sits in the bar (moved there by navigation.js), as in the Shell. */
+@media (max-width: 1023.98px) {
+	.gcalls-header .gcalls-header__inner { min-height: 64px; column-gap: 8px; }
+	/* The panel is absolutely positioned with no top: as a child of a
+	   centred flex row it was centred on the 64px bar and, 300px+ tall, rose
+	   over the header. Anchor it to the bar's bottom edge. */
+	.gcalls-header .gcalls-nav { top: 100%; }
+	.gcalls-header .gcalls-header__toggle {
+		border: 0;
+		border-radius: 10px;
+		background: transparent;
+		color: #673ab7;
+		margin-right: -8px;
+	}
+	.gcalls-header .gcalls-header__toggle:hover { background: #f5f1fc; }
+	#gcalls-header .gcalls-header__inner > .gcalls-nav__cta { margin: 0; order: 0; }
+	#gcalls-header .gcalls-header__inner > .gcalls-nav__cta .gcalls-cta {
+		min-height: 44px;
+		padding: 10px 16px;
+		border-radius: 12px;
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 20px;
+		white-space: nowrap;
+		box-shadow: 0 2px 16px rgba(103, 58, 183, 0.28);
+	}
+}
+@media (max-width: 767.98px) {
+	.gcalls-header .gcalls-header__inner { min-height: 64px; }
+	.gcalls-branding__logo { height: auto; width: 124px; max-width: 124px; }
+}

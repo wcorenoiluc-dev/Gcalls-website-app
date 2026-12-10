@@ -333,23 +333,36 @@
 		return;
 	}
 	var mq = window.matchMedia( '(min-width: 1024px)' );
+	var tablet = window.matchMedia( '(min-width: 768px) and (max-width: 1023.98px)' );
+	var ctaBox = nav.querySelector( ':scope > .gcalls-nav__cta' );
 	function place() {
+		var toggle = inner.querySelector( ':scope > .gcalls-header__toggle' );
+		// CTA: in the bar on tablets (Shell shows it from md), else in <nav>.
+		if ( ctaBox ) {
+			if ( tablet.matches ) {
+				if ( ctaBox.parentNode !== inner ) {
+					inner.insertBefore( ctaBox, toggle );
+				}
+			} else if ( ctaBox.parentNode !== nav ) {
+				nav.appendChild( ctaBox );
+			}
+		}
 		var lang = inner.querySelector( '[data-gcalls-lang]' );
 		if ( ! lang ) {
 			return;
 		}
-		var cta = nav.querySelector( ':scope > .gcalls-nav__cta' );
-		if ( mq.matches && cta ) {
-			if ( lang.parentNode !== nav || lang.nextElementSibling !== cta ) {
-				nav.insertBefore( lang, cta );
+		if ( mq.matches && ctaBox ) {
+			if ( lang.parentNode !== nav || lang.nextElementSibling !== ctaBox ) {
+				nav.insertBefore( lang, ctaBox );
 			}
-		} else if ( lang.parentNode === nav ) {
-			inner.insertBefore( lang, inner.querySelector( '.gcalls-header__toggle' ) );
+		} else if ( lang.parentNode !== inner || ( ctaBox && ctaBox.parentNode === inner && lang.nextElementSibling !== ctaBox ) ) {
+			inner.insertBefore( lang, ctaBox && ctaBox.parentNode === inner ? ctaBox : toggle );
 		}
 	}
 	place();
 	if ( mq.addEventListener ) {
 		mq.addEventListener( 'change', place );
+		tablet.addEventListener( 'change', place );
 	}
 	// The switcher is injected by another script; catch it whenever it lands.
 	new MutationObserver( place ).observe( inner, { childList: true } );
